@@ -1,0 +1,213 @@
+{
+  "preset": "mouse_lung",
+  "species": "Mus musculus",
+  "feature_id_type": "gene_symbol",
+  "scope": "Mouse lung epithelial exploratory comparison; override for other biology.",
+  "genes": [
+    "Sftpc",
+    "Ager",
+    "Scgb1a1",
+    "Orm1",
+    "Krt8",
+    "Cldn4"
+  ],
+  "gene_roles": {
+    "Sftpc": "AT2 reference",
+    "Ager": "AT1 reference",
+    "Scgb1a1": "Club reference",
+    "Orm1": "Project Primed_specific reference",
+    "Krt8": "Transitional reference",
+    "Cldn4": "Transitional reference"
+  },
+  "modules": {
+    "Club": {
+      "label": "Club",
+      "genes": [
+        "Scgb1a1",
+        "Scgb3a2",
+        "Cyp2f2",
+        "Pigr",
+        "Cldn10"
+      ],
+      "source": "E09 PANELS$Club",
+      "recorded_related_dois": [],
+      "note": "Operational Club program; not a standalone classifier."
+    },
+    "homeo_AT2": {
+      "label": "homeo AT2",
+      "genes": [
+        "Etv5",
+        "Abca3",
+        "Cebpa",
+        "Lpcat1",
+        "Fgfr2"
+      ],
+      "source": "E09 PANELS$AT2_maintenance",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020"
+      ],
+      "note": "AT2 maintenance proxy, not a complete homeostatic identity rule."
+    },
+    "mature_AT1": {
+      "label": "mature AT1",
+      "genes": [
+        "Ager",
+        "Aqp5",
+        "Rtkn2",
+        "Clic5",
+        "Cav1",
+        "Cav2",
+        "Spock2",
+        "Vegfa"
+      ],
+      "source": "E09 PANELS$AT1_mature",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020"
+      ],
+      "note": "Mature AT1 expression program; requires context for identity."
+    },
+    "cell_cycling": {
+      "label": "cell cycling",
+      "genes": [
+        "Mki67",
+        "Top2a",
+        "Cdk1",
+        "Cenpa",
+        "Ube2c",
+        "Birc5",
+        "Ccnb1",
+        "Ccnb2",
+        "Cdc20",
+        "Mcm2",
+        "Mcm3",
+        "Mcm4",
+        "Mcm5",
+        "Mcm6",
+        "Mcm7",
+        "Pcna",
+        "Tyms",
+        "Rrm2"
+      ],
+      "source": "E09 PANELS$Cycling_G2M + Cycling_S",
+      "recorded_related_dois": [],
+      "note": "Deduplicated union of E09 G2M and S panels; not a cell-cycle phase label."
+    },
+    "DATP": {
+      "label": "DATP",
+      "genes": [
+        "Cldn4",
+        "Krt8",
+        "Ndrg1",
+        "Sprr1a",
+        "AW112010"
+      ],
+      "source": "E09 PANELS$DATP_Choi",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020"
+      ],
+      "note": "Project-selected DATP_Choi panel; not a lineage inference."
+    },
+    "PATS": {
+      "label": "PATS",
+      "genes": [
+        "Krt8",
+        "Krt18",
+        "Krt19",
+        "Cldn4",
+        "Cdkn1a",
+        "Sfn",
+        "Ndrg1",
+        "Lgals3",
+        "Itgb6",
+        "Anxa3",
+        "Emp2"
+      ],
+      "source": "E09 PANELS$Transitional_extended",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020",
+        "10.1038/s41467-020-17358-3"
+      ],
+      "note": "Operational transitional proxy. Member list is exactly identical to ADI."
+    },
+    "ADI": {
+      "label": "ADI",
+      "genes": [
+        "Krt8",
+        "Krt18",
+        "Krt19",
+        "Cldn4",
+        "Cdkn1a",
+        "Sfn",
+        "Ndrg1",
+        "Lgals3",
+        "Itgb6",
+        "Anxa3",
+        "Emp2"
+      ],
+      "source": "project lung_module_genesets.R Transitional_regeneration_DATP_PATS_ADI",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020",
+        "10.1038/s41467-020-17358-3"
+      ],
+      "note": "Shared transitional proxy. Member list is exactly identical to PATS."
+    },
+    "primed_AT2": {
+      "label": "primed AT2",
+      "genes": [
+        "Ptges",
+        "Orm1",
+        "Sting1",
+        "Ifitm2",
+        "Ifitm3",
+        "Itga7",
+        "Lrg1",
+        "Zbp1",
+        "Cxcl17",
+        "Egfl6",
+        "Egfl7"
+      ],
+      "source": "E09 PANELS$Primed_Choi",
+      "recorded_related_dois": [
+        "10.1016/j.stem.2020.06.020"
+      ],
+      "note": "Project-selected Primed_Choi panel, not the legacy AP1-rich primed panel. Sting1 is the project-mapped symbol for Tmem173."
+    },
+    "stressed_AT2": {
+      "label": "stressed AT2",
+      "genes": [
+        "Fos",
+        "Fosb",
+        "Jun",
+        "Junb",
+        "Jund",
+        "Egr1",
+        "Atf3",
+        "Ier2",
+        "Zfp36",
+        "Dusp1"
+      ],
+      "source": "project functional_state$Stress_AP1",
+      "recorded_related_dois": [],
+      "note": "General AP1 stress program; not AT2-specific and may reflect processing stress."
+    }
+  },
+  "provenance": {
+    "captured_on": "2026-11-18",
+    "source_project": "proj_cs6m_TDmmu",
+    "sources": {
+      "e10_scores": {
+        "project_relative_path": "explore/E10_integrationHvgPcKGrid_1116_codex/results/tables/index/ucell_gene_sets.tsv",
+        "sha256": "d5f9eca3dd0eae0854442c2b2fd69185e1e23cbe822e00d0b506e3f35056ce66"
+      },
+      "e09_panels": {
+        "project_relative_path": "explore/E09_e05MixedRemovalLnNone_1111_codex/config/panels.R",
+        "sha256": "541f4f82358a6a4dfdc7062d9c0649e3be68967f0c787e7ec0fc60a1a6c4f5a1"
+      },
+      "project_modules": {
+        "project_relative_path": ".project/environments/scRNA-f4003562/scripts/examples/lung_module_genesets.R",
+        "sha256": "dba8456104b3f38c16b7b05f9bab472dbd27235345455bbe01e4c51d3f81420a"
+      }
+    },
+    "note": "Project operational selections copied from actual artifacts. Source paths are provenance only, not runtime dependencies. Recorded DOIs are inherited source attribution, not a new literature review or a claim of verbatim published signatures."
+  }
+}

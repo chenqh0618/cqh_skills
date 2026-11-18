@@ -1,0 +1,70 @@
+{
+  "profile": "e10_reference",
+  "note": "Reference choices, not mandatory algorithms or a full-grid requirement. Resolve paths, sample fields and biological applicability before running.",
+  "input": {
+    "object": null,
+    "cells_file": null,
+    "species": null,
+    "feature_id_type": null,
+    "normalization_unit": "sample",
+    "batch_column": "sample",
+    "group_column": "group"
+  },
+  "normalization": {
+    "methods": ["LogNormalize", "SCT"],
+    "log_scale_factor": 10000,
+    "sct_ncells": 5000,
+    "regress_covariates": []
+  },
+  "integration": {
+    "methods": ["none", "harmony", "rpca"],
+    "dims": 50,
+    "method_args": {"harmony": {}, "rpca": {}}
+  },
+  "grid": {
+    "hvg": [2000, 3000, 4000],
+    "pca_fit": 50,
+    "dims_use": [10, 20, 30],
+    "snn_k": [10, 20, 30],
+    "resolutions": [0.1, 0.2, 0.3, 0.4, 0.5]
+  },
+  "embedding": {
+    "methods": ["umap", "tsne"],
+    "umap": {"method": "uwot", "metric": "cosine", "n_neighbors": [30], "min_dist": [0.3], "spread": 1},
+    "tsne": {"method": "Rtsne", "perplexity": [30]}
+  },
+  "clustering": {"method": "Leiden", "objective": "modularity"},
+  "panels": {
+    "preset": "mouse_lung",
+    "genes": null,
+    "modules_file": null,
+    "modules_mode": "replace",
+    "module_overrides": {},
+    "module_remove": []
+  },
+  "scores": {
+    "method": "UCell",
+    "assay_policy": "by_normalization",
+    "assay_by_normalization": {"LogNormalize": "RNA", "SCT": "SCT"},
+    "assay": null,
+    "layer": "data",
+    "max_rank": 1500,
+    "ties_method": "average",
+    "ncores": 1,
+    "smooth": false
+  },
+  "plots": {
+    "gene_assay": "RNA",
+    "gene_layer": "data",
+    "gene_quantiles": [0.01, 0.99],
+    "ucell_limits": [0, 1],
+    "panel_columns": 3,
+    "gene_panels_per_page": 6,
+    "module_panels_per_page": 9,
+    "export": ["png", "pdf"],
+    "png_dpi": 300
+  },
+  "seed": 1234,
+  "output_dir": null,
+  "html": {"image_mode": "relative_local_links", "layout": "side_by_side"}
+}

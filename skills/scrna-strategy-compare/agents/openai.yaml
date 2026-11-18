@@ -1,0 +1,6 @@
+interface:
+  display_name: "scRNA 多策略对比"
+  short_description: "仅点名时执行同一细胞集的多策略分析，生成基因与模块左右对比本地 HTML"
+  default_prompt: "使用 $scrna-strategy-compare 对指定细胞集开展可配置的整合、降维和聚类比较，并生成本地链接的左右对比 HTML。"
+policy:
+  allow_implicit_invocation: false

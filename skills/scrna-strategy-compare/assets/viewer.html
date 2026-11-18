@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light;--ink:#203540;--muted:#536a76;--line:#d8e2e6;--accent:#096e67}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 5px}h2{font-size:19px;margin:0}p{margin:6px 0}.muted{color:var(--muted);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
+button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+.status{overflow-wrap:anywhere;font-size:14px;margin:8px 0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
+figure{margin:0}figure img{width:100%;height:auto;display:block;max-height:calc(100vh - 260px);min-height:80px;object-fit:contain;cursor:zoom-in}figcaption{margin-top:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.error{color:#953e2c;background:#fff4f0;border:1px solid #eac2b7;padding:10px;overflow-wrap:anywhere}.loading{color:var(--muted);font-size:13px}
+details{margin-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer}li{margin:5px 0}.path{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}[hidden]{display:none!important}
+dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96vw;max-height:95vh}dialog::backdrop{background:#12232bd9}.zoom-tools{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.zoom-area{overflow:auto;max-width:92vw;max-height:80vh}.zoom-area img{display:block;max-width:100%;height:auto}.zoom-area.full img{max-width:none}
+@media(max-width:900px){main{padding:12px}.viewer{grid-template-columns:1fr}figure img{max-height:none}.controls{gap:8px}.panel-head{flex-wrap:wrap}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:white}.controls,button,.page-control,details{display:none}main{padding:0}figure img{max-height:145mm}.viewer{gap:10px}.panel{break-inside:avoid}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">__TITLE__</h1><p id="description" class="muted"></p>
+<section id="controls" class="controls" aria-label="策略与展示选择">
+<label>嵌入<select id="embedding"></select></label>
+<label>左侧内容<select id="mode"><option value="gene">基因</option><option value="module">UCell 模块</option></select></label>
+<button id="reset" type="button">重置</button>
+</section>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p id="branch-error" class="error" hidden></p>
+<section class="viewer" aria-label="同一分支左右对比">
+<article class="panel">
+<div class="panel-head"><h2 id="left-title">基因</h2><label id="left-page-label" class="page-control" hidden>组图页<select id="left-page"></select></label></div>
+<figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p><img id="left-image" alt="左侧组图" tabindex="0" role="button" hidden><figcaption id="left-caption"></figcaption></figure>
+<a id="left-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
+</article>
+<article class="panel">
+<div class="panel-head"><h2>Cluster / resolution</h2><label id="right-page-label" class="page-control" hidden>组图页<select id="right-page"></select></label></div>
+<figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p><img id="right-image" alt="右侧聚类组图" tabindex="0" role="button" hidden><figcaption id="right-caption"></figcaption></figure>
+<a id="right-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
+</article>
+</section>
+<details><summary>数据说明与使用方式</summary><ul id="notes"></ul><p>图片由本地相对链接加载，HTML 与图片目录需保持相对关系。可直接打开 HTML，或在包含 HTML 和图片的目录启动本地 HTTP 服务。本页不依赖网络、外部脚本或技能安装路径。</p></details>
+<noscript><p class="error">本页参数切换需要启用 JavaScript。</p></noscript>
+</main>
+<dialog id="zoom"><div class="zoom-tools"><span id="zoom-title">查看组图</span><div><button id="zoom-size" type="button">原始尺寸</button> <button id="zoom-close" type="button">关闭</button></div></div><div id="zoom-area" class="zoom-area"><img id="zoom-image" alt="放大的组图"></div></dialog>
+<script id="viewer-data" type="application/json">__DATA__</script>
+<script id="viewer-runtime">
+(() => {
+  'use strict';
+  const data = JSON.parse(document.getElementById('viewer-data').textContent);
+  const byId = id => document.getElementById(id);
+  const controls = byId('controls');
+  const embedding = byId('embedding');
+  const mode = byId('mode');
+  const selectors = new Map();
+  let current = null;
+  let view = null;
+
+  function setOptions(select, values, preferred) {
+    select.replaceChildren();
+    values.forEach(value => {
+      const option = document.createElement('option');
+      option.value = value; option.textContent = value;
+      select.appendChild(option);
+    });
+    select.value = values.includes(preferred) ? preferred : (values[0] || '');
+    select.disabled = values.length === 0;
+  }
+
+  function clearPanel(side, message) {
+    const image = byId(side + '-image');
+    image.onload = null; image.onerror = null;
+    image.hidden = true; image.removeAttribute('src');
+    byId(side + '-loading').hidden = true;
+    byId(side + '-caption').textContent = '';
+    byId(side + '-source').hidden = true;
+    byId(side + '-page-label').hidden = true;
+    byId(side + '-error').textContent = message;
+    byId(side + '-error').hidden = !message;
+  }
+
+  function showImage(side, page, kind) {
+    if (!page) { clearPanel(side, '此组合没有可用组图。'); return; }
+    const image = byId(side + '-image');
+    const error = byId(side + '-error');
+    const loading = byId(side + '-loading');
+    const source = byId(side + '-source');
+    const alt = current.id + ' · ' + embedding.value + ' · ' + kind;
+    image.hidden = true; error.hidden = true; loading.hidden = false;
+    image.alt = alt;
+    image.onload = () => { image.hidden = false; loading.hidden = true; error.hidden = true; };
+    image.onerror = () => {
+      image.hidden = true; loading.hidden = true; error.hidden = false;
+      error.textContent = '图片加载失败：' + page.path + '。请检查 HTML 与图片目录的相对位置。';
+    };
+    image.src = page.path;
+    byId(side + '-caption').textContent = page.caption || alt;
+    source.href = page.path; source.hidden = false;
+    source.textContent = '打开原图 · ' + page.path;
+  }
+
+  function updatePanel(side, pages, kind, keepPage) {
+    const select = byId(side + '-page');
+    const preferred = keepPage ? select.value : '0';
+    const indices = pages.map((_, i) => String(i));
+    setOptions(select, indices, preferred);
+    [...select.options].forEach((option, i) => { option.textContent = (i + 1) + ' / ' + pages.length; });
+    byId(side + '-page-label').hidden = pages.length <= 1;
+    showImage(side, pages[Number(select.value)], kind);
+  }
+
+  function renderLeft(keepPage = false) {
+    byId('left-title').textContent = mode.value === 'gene' ? '基因表达组图' : 'UCell 模块组图';
+    if (!view) { clearPanel('left', '此分支没有可用组图。'); return; }
+    updatePanel('left', view[mode.value], mode.value, keepPage);
+  }
+
+  function renderEmbedding() {
+    view = current && current.views[embedding.value];
+    if (!view) {
+      clearPanel('left', '此分支没有可用组图。');
+      clearPanel('right', '此分支没有可用组图。');
+      return;
+    }
+    [...mode.options].forEach(option => { option.disabled = !view[option.value].length; });
+    if (!view[mode.value].length) mode.value = view.gene.length ? 'gene' : 'module';
+    mode.disabled = false;
+    renderLeft();
+    updatePanel('right', view.cluster, 'cluster / resolution', false);
+  }
+
+  function chooseRecord() {
+    let candidates = data.records;
+    data.axes.forEach(axis => {
+      const select = selectors.get(axis.key);
+      const available = axis.values.filter(value => candidates.some(record => record.params[axis.key] === value));
+      setOptions(select, available, select.value);
+      candidates = candidates.filter(record => record.params[axis.key] === select.value);
+    });
+    current = candidates[0] || null;
+    view = null;
+    const branchError = byId('branch-error');
+    if (!current) {
+      byId('status').textContent = '没有匹配的分支';
+      branchError.hidden = false; branchError.textContent = '结果清单中没有这个组合。';
+      setOptions(embedding, [], ''); mode.disabled = true;
+      renderEmbedding(); return;
+    }
+    byId('status').textContent = current.id + ' · ' + data.axes.map(a => a.label + '=' + current.params[a.key]).join(' · ');
+    branchError.hidden = current.status !== 'failed';
+    branchError.textContent = current.status === 'failed' ? '分支未完成：' + current.reason : '';
+    const names = Object.keys(current.views);
+    setOptions(embedding, names, embedding.value);
+    mode.disabled = names.length === 0;
+    renderEmbedding();
+  }
+
+  byId('title').textContent = data.title;
+  byId('description').textContent = data.description;
+  data.notes.forEach(note => { const li = document.createElement('li'); li.textContent = note; byId('notes').appendChild(li); });
+  data.axes.forEach((axis, i) => {
+    const label = document.createElement('label');
+    const span = document.createElement('span'); span.textContent = axis.label;
+    const select = document.createElement('select'); select.id = 'axis-' + i;
+    select.setAttribute('aria-label', axis.label);
+    label.appendChild(span); label.appendChild(select);
+    controls.insertBefore(label, embedding.parentElement);
+    selectors.set(axis.key, select);
+    select.addEventListener('change', chooseRecord);
+  });
+  embedding.addEventListener('change', renderEmbedding);
+  mode.addEventListener('change', () => renderLeft());
+  byId('left-page').addEventListener('change', () => renderLeft(true));
+  byId('right-page').addEventListener('change', () => { if (view) updatePanel('right', view.cluster, 'cluster / resolution', true); });
+  byId('reset').addEventListener('click', () => {
+    const first = data.records[0];
+    data.axes.forEach(axis => setOptions(selectors.get(axis.key), axis.values, first.params[axis.key]));
+    mode.value = 'gene'; chooseRecord();
+  });
+  const zoom = byId('zoom');
+  ['left', 'right'].forEach(side => {
+    const image = byId(side + '-image');
+    const open = () => {
+      if (image.hidden || !image.getAttribute('src')) return;
+      byId('zoom-image').src = image.src; byId('zoom-image').alt = image.alt;
+      byId('zoom-title').textContent = image.alt;
+      byId('zoom-area').classList.remove('full'); byId('zoom-size').textContent = '原始尺寸';
+      zoom.showModal();
+    };
+    image.addEventListener('click', open);
+    image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  });
+  byId('zoom-close').addEventListener('click', () => zoom.close());
+  byId('zoom-size').addEventListener('click', () => {
+    const full = byId('zoom-area').classList.toggle('full');
+    byId('zoom-size').textContent = full ? '适应窗口' : '原始尺寸';
+  });
+  byId('reset').click();
+})();
+</script>
+</body>
+</html>
