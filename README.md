@@ -4,6 +4,7 @@
 
 | Skill | 用途 | 入口 |
 | --- | --- | --- |
+| `program-init` | 初始化以分析单元为核心的项目工作区：explore 单入口，用户裁决发表到 results 或归档；含单元管理脚本、依赖网络 HTML、单元 reports 与项目级假说-证据汇总。 | [SKILL.md](skills/program-init/SKILL.md) |
 | `project-init-loose` | 初始化松耦合项目工作区，提供任务记录、索引与可恢复归档工具。 | [SKILL.md](skills/project-init-loose/SKILL.md) |
 | `ablesci-fulltext` | 通过科研通按 DOI 选择求助论文全文或支持材料，分别去重、下载核验与采纳。 | [SKILL.md](skills/ablesci-fulltext/SKILL.md) |
 | `create-calendar-dida` | 以滴答远端项目清单作为白名单，按内容归类日程、添加三维标签、判断优先级并安排日期。 | [SKILL.md](skills/create-calendar-dida/SKILL.md) |
@@ -36,10 +37,11 @@
 ```bash
 skill_repo="/absolute/path/to/cqh_skills"
 mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills"
-for name in project-init-loose ablesci-fulltext create-calendar-dida clarify-report report-ppt analysis-pipeline-html biomedical-paper-detail-reader biomedical-paper-mainline-reader biomedical-paper-story-reader-beginner; do
+for name in project-init-loose program-init ablesci-fulltext create-calendar-dida clarify-report report-ppt analysis-pipeline-html biomedical-paper-detail-reader biomedical-paper-mainline-reader biomedical-paper-story-reader-beginner; do
     ln -sT "$skill_repo/skills/$name" "$HOME/.agents/skills/$name"
 done
 ln -sT "$skill_repo/skills/project-init-loose" "$HOME/.claude/skills/project-init-loose"
+ln -sT "$skill_repo/skills/program-init" "$HOME/.claude/skills/program-init"
 ln -sT "$skill_repo/skills/analysis-pipeline-html" "$HOME/.claude/skills/analysis-pipeline-html"
 for name in clarify-report report-ppt; do
     ln -sT "$skill_repo/adapters/claude/$name" "$HOME/.claude/skills/$name"
@@ -96,6 +98,7 @@ Claude Code 状态栏使用 `/claude-statusline` 交互选择列和主题，或�
 
 ```bash
 python3 -B -m unittest discover -s skills/project-init-loose/tests -v
+python3 -B -m unittest discover -s skills/program-init/tests -v
 python -B -m unittest discover -s skills/report-ppt/tests -v
 python3 -B -m unittest discover -s skills/analysis-pipeline-html/tests -v
 ```
