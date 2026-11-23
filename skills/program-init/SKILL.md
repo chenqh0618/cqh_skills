@@ -30,7 +30,7 @@ description: 初始化以分析单元为核心的生物信息学项目工作区�
 - 根 `CLAUDE.md`（`AGENTS.md` 为其软链）是唯一常驻规则：读取入口、分析哲学（先做能决定方向的分析，验证为决策服务，严格检查集中在发表前）和科学要求。
 - `.project/WORKFLOW.md` 说明单元拆分、交付、发表与归档；`python3 .project/units.py` 负责 `new / start / finish / check / publish / archive / restore / path / index`。
 - 每个单元：`ABSTRACT.md`、`AS_RUN.md`、`scripts/ logs/ outputs/`，以及 `reports/method.html`、`reports/results.html`；有假说时加 `hypotheses.toml`，由脚本渲染 `reports/hypothesis.html`。
-- 项目根的 `UNITS.md`、`UNITS.html`（全部 / 活跃 / 已发表三个范围的依赖网络）和 `HYPOTHESES.md`（已发表单元的假说与证据）均由 `index` 生成。
+- 项目根的 `UNITS.md`、`UNITS.html` 和 `HYPOTHESES.md`（已发表单元的假说与证据）均由 `index` 生成。`UNITS.html` 顶部可按名称、问题或当前结论检索全部、活跃或已发表单元。总表列出当前范围的命中项，依赖图同时显示这些单元的直接上下游，可跨范围查看。
 - 三个状态的单元采用相同的 Git 规则，跟踪 `scripts/`、`config/`、`ABSTRACT.md`、`AS_RUN.md` 和可选的 `hypotheses.toml`。单元产物、报告、日志和缓存留在本地。
 
 本 skill 只影响新初始化的项目。`project-init-loose` 建立的旧项目结构不同（A/E 双入口），不自动迁移；需要时与用户逐项确认迁移范围。

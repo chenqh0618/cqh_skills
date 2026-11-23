@@ -96,9 +96,9 @@ def section(text, heading):
     return match[1].strip() if match else ""
 
 
-def first_line(text):
-    line = next((x.strip() for x in text.splitlines() if x.strip()), "")
-    return "" if UNFILLED in line else line
+def summary_section(text, heading):
+    lines = section(text, heading).splitlines()
+    return "\n".join(line for line in lines if UNFILLED not in line).strip()
 
 
 # ── reading ──────────────────────────────────────────────────────────────────
@@ -268,8 +268,8 @@ def unit_record(root, units, item):
     return {"id": item["id"], "name": item["path"].name, "dir": relative(root, item["path"]),
             "stage": item["stage"], "status": item["meta"]["status"],
             "created_at": item["meta"]["created_at"], "created_by": item["meta"]["created_by"],
-            "question": first_line(section(item["text"], "问题")),
-            "conclusion": first_line(section(item["text"], "当前结论")),
+            "question": summary_section(item["text"], "问题"),
+            "conclusion": summary_section(item["text"], "当前结论"),
             "upstream": item["meta"]["upstream"], "downstream": downstream(units, item["id"]),
             "decision": item["meta"].get("decision", {}), "reports": reports,
             "abstract": relative(root, item["path"] / "ABSTRACT.md"),
@@ -298,7 +298,8 @@ def units_markdown(records):
             continue
         rows += ["| ID | 单元 | 状态 | 问题 | 当前结论 | 上游 | 入口 |", "|---|---|---|---|---|---|---|"]
         for r in chosen:
-            values = [r["id"], r["name"], r["status"], r["question"], r["conclusion"], " ".join(r["upstream"])]
+            values = [r["id"], r["name"], r["status"], r["question"].partition("\n")[0],
+                      r["conclusion"].partition("\n")[0], " ".join(r["upstream"])]
             rows.append("| " + " | ".join(cell(v) for v in values) + f" | [ABSTRACT]({r['abstract']}) |")
         rows.append("")
     return "\n".join(rows)

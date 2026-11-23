@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
 header{padding:18px 24px 0}
-h1{font-size:24px;margin:0}
+h1{font-size:clamp(32px,3.6vw,46px);line-height:1.2;margin:0;overflow-wrap:anywhere}
 .sub{color:var(--ink2);font-size:14px;margin:2px 0 0}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 24px}
 .seg{display:inline-flex;border:1px solid var(--axis);border-radius:9px;overflow:hidden}
@@ -39,6 +39,10 @@ h1{font-size:24px;margin:0}
 a{color:var(--active)}
 .empty{color:var(--ink2);padding:28px;text-align:center}
 section.block{padding:18px 24px 40px}
+.table-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:10px}
+.table-tools h2{font-size:18px;margin:0}
+.search-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 8px}
+#unit-search{width:23em;max-width:100%;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:5px 10px}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
 .scroll{overflow-x:auto}
 th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
@@ -47,6 +51,8 @@ tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:var(--line)}
 td{white-space:nowrap}td.q{min-width:220px;white-space:normal}
 svg text{font-family:inherit;fill:var(--ink)}
 .node{cursor:pointer}.node rect.box{fill:var(--surface);stroke:var(--axis);stroke-width:1}
+.node.hit rect.box{fill:color-mix(in srgb,var(--active) 16%,var(--surface));stroke:var(--active)}
+.node.related rect.box{stroke:var(--ink2);stroke-dasharray:5 3}
 .node:hover rect.box,.node:focus rect.box{stroke:var(--ink2)}
 .node.sel rect.box{stroke:var(--sel);stroke-width:2.5}
 .node.dim{opacity:.38}
@@ -64,6 +70,10 @@ svg text{font-family:inherit;fill:var(--ink)}
 <body>
 <header>
   <h1 id="title">分析单元</h1>
+  <div class="search-tools" role="search">
+    <input type="search" id="unit-search" aria-controls="graph table" aria-label="检索单元名称、问题或当前结论" placeholder="检索单元名称、问题或当前结论">
+    <span class="sub" id="search-key" hidden>着色为匹配单元，虚线框为直接上下游</span>
+  </div>
   <p class="sub" id="meta"></p>
 </header>
 <div class="bar">
@@ -76,7 +86,13 @@ svg text{font-family:inherit;fill:var(--ink)}
     <div class="panel" id="graph"></div>
     <aside class="panel" id="detail"></aside>
   </div>
-  <section class="block"><div class="scroll"><table id="table"></table></div></section>
+  <section class="block" aria-labelledby="table-title">
+    <div class="table-tools">
+      <h2 id="table-title">单元总表</h2><span class="sub" id="table-count" role="status"></span>
+    </div>
+    <div class="scroll"><table id="table"></table></div>
+    <p class="empty" id="no-matches" hidden>没有匹配的分析单元。</p>
+  </section>
 </div>
 <section class="block" id="tab-hyp" hidden></section>
 <script type="application/json" id="data">__PROGRAM_INIT_DATA__</script>
@@ -107,10 +123,29 @@ function fill(node, ...children) { node.replaceChildren(...children.flat(Infinit
 const shortName = u => u.name.replace(/^E\d+_/, "").replace(/_\d{4}_[a-z]+$/, "");
 const clip = (text, n) => text.length > n ? text.slice(0, n - 1) + "…" : text;
 const visible = () => DATA.units.filter(VIEWS.find(v => v[0] === state.view)[2]);
+const searchBox = document.getElementById("unit-search");
 
-function layout(units) {
+function searchResults() {
+  const scoped = visible();
+  const normalize = text => text.replace(/`([^`]+)`/g, "$1").trim().toLowerCase().replace(/\s+/g, " ");
+  const query = normalize(searchBox.value);
+  const matches = query ? scoped.filter(u =>
+    [u.name, u.question, u.conclusion].some(field => normalize(field).includes(query))) : scoped;
+  const hitIds = new Set(matches.map(u => u.id));
+  const graphIds = new Set(hitIds);
+  if (query) {
+    for (const u of matches) {
+      for (const id of [...u.upstream, ...u.downstream]) graphIds.add(id);
+    }
+  }
+  const graph = Array.from(graphIds, id => byId[id]);
+  const showEdge = (a, b) => !query || hitIds.has(a) || hitIds.has(b);
+  return {scoped, query, matches, hitIds, graphIds, graph, showEdge};
+}
+
+function layout(units, showEdge) {
   const shown = new Set(units.map(u => u.id)), layer = {};
-  const depth = u => layer[u.id] ??= Math.max(-1, ...u.upstream.filter(x => shown.has(x)).map(x => depth(byId[x]))) + 1;
+  const depth = u => layer[u.id] ??= Math.max(-1, ...u.upstream.filter(x => shown.has(x) && showEdge(x, u.id)).map(x => depth(byId[x]))) + 1;
   units.forEach(depth);
   const columns = [];
   units.forEach(u => (columns[layer[u.id]] ??= []).push(u));
@@ -120,7 +155,7 @@ function layout(units) {
   for (let sweep = 0; sweep < 4; sweep++) {
     const forward = sweep % 2 === 0;
     for (const col of forward ? columns : [...columns].reverse()) {
-      const key = u => mean((forward ? u.upstream : u.downstream).filter(x => shown.has(x))) ?? row[u.id];
+      const key = u => mean((forward ? u.upstream : u.downstream).filter(x => shown.has(x) && showEdge(x, u.id))) ?? row[u.id];
       col.map(u => [key(u), u]).sort((a, b) => a[0] - b[0] || a[1].id.localeCompare(b[1].id))
          .forEach(([, u], i) => row[u.id] = i);
       col.sort((a, b) => row[a.id] - row[b.id]);
@@ -129,12 +164,11 @@ function layout(units) {
   return {columns, layer, row, shown};
 }
 
-function drawGraph() {
+function drawGraph({graph:units, query, hitIds, showEdge}) {
   const box = document.getElementById("graph");
-  fill(box, );
-  const units = visible();
-  if (!units.length) { box.append(h("p", {class: "empty"}, "此范围内没有分析单元。")); return; }
-  const {columns, layer, row, shown} = layout(units);
+  fill(box);
+  if (!units.length) { box.append(h("p", {class: "empty"}, query ? "此范围内没有匹配的单元。" : "此范围内没有分析单元。")); return; }
+  const {columns, layer, row, shown} = layout(units, showEdge);
   const W = 178, H = 70, GX = 54, GY = 18, PAD = 14;
   const tallest = Math.max(...columns.map(c => c.length));
   const pos = u => ({x: PAD + layer[u.id] * (W + GX),
@@ -147,18 +181,19 @@ function drawGraph() {
   const sel = state.selected && shown.has(state.selected) ? byId[state.selected] : null;
   const near = sel ? new Set([sel.id, ...sel.upstream, ...sel.downstream]) : null;
   for (const u of units) for (const up of u.upstream) {
-    if (!shown.has(up)) continue;
+    if (!shown.has(up) || !showEdge(up, u.id)) continue;
     const a = pos(byId[up]), b = pos(u), x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 2, y2 = b.y + H / 2, mid = (x1 + x2) / 2;
     const hot = sel && (u.id === sel.id || up === sel.id);
-    svg.append(h("path", {class: "edge" + (hot ? " hot" : sel ? " dim" : ""), "marker-end": "url(#arrow)",
+    svg.append(h("path", {class: "edge" + (hot ? " hot" : sel && !query ? " dim" : ""), "marker-end": "url(#arrow)",
       d: `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}));
   }
   for (const u of units) {
     const {x, y} = pos(u), hidden = u.upstream.filter(id => !shown.has(id));
-    const cls = "node" + (sel && u.id === sel.id ? " sel" : "") + (near && !near.has(u.id) ? " dim" : "");
+    const role = query ? (hitIds.has(u.id) ? "hit" : "related") : "";
+    const cls = "node " + role + (sel && u.id === sel.id ? " sel" : "") + (!query && near && !near.has(u.id) ? " dim" : "");
     const open = () => select(u.id);
-    svg.append(h("g", {class: cls, transform: `translate(${x},${y})`, tabindex: 0, role: "button",
-        "aria-label": `${u.id} ${shortName(u)} ${STAGE[u.stage]}`, onclick: open,
+    svg.append(h("g", {class: cls, "data-id":u.id, transform: `translate(${x},${y})`, tabindex: 0, role: "button",
+        "aria-label": [u.id, shortName(u), STAGE[u.stage], role === "hit" ? "匹配单元" : role === "related" ? "直接上下游" : ""].join(" ").trim(), onclick: open,
         onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }},
       h("title", {}, `${u.name}\n${u.question || ""}`),
       h("rect", {class: "box", width: W, height: H, rx: 8}),
@@ -169,16 +204,19 @@ function drawGraph() {
       hidden.length ? h("text", {class: "hid", x: 18, y: 61}, clip(`未显示的上游：${hidden.join(" ")}`, 22)) : null));
   }
   box.append(svg);
-  if (sel) box.scrollLeft = pos(sel).x + W / 2 - box.clientWidth / 2;
+  if (sel) box.scrollTo(pos(sel).x + W / 2 - box.clientWidth / 2, pos(sel).y + H / 2 - box.clientHeight / 2);
 }
 
-function chip(id) {
-  return h("button", {class: "chip", onclick: () => select(id)}, `${id} ${clip(shortName(byId[id]), 16)}`);
+function chip(id, result) {
+  const label = `${id} ${clip(shortName(byId[id]), 16)}`;
+  if (result.query && !result.graphIds.has(id)) return h("a", {class:"chip", href:byId[id].abstract}, label);
+  return h("button", {class: "chip", onclick: () => select(id)}, label);
 }
 
-function drawDetail() {
+function drawDetail(result) {
   const box = document.getElementById("detail");
   const u = byId[state.selected];
+  if (!u && result.query && !result.matches.length) { fill(box); return; }
   if (!u) { fill(box, h("p", {class: "empty"}, "点击网络图中的节点或下表的一行，查看单元详情。")); return; }
   const links = [["方法过程", u.reports.method], ["结果解读", u.reports.results], ["假说-证据", u.reports.hypothesis],
                  ["ABSTRACT", u.abstract], ["目录", u.dir + "/"]].filter(x => x[1]);
@@ -191,16 +229,19 @@ function drawDetail() {
     h("h3", {}, "问题"), h("p", {}, u.question || "—"),
     h("h3", {}, "当前结论"), h("p", {}, u.conclusion || "尚未填写"),
     h("h3", {}, "阅读"), h("div", {class: "chips"}, links.map(([label, href]) => h("a", {class: "chip", href}, label))),
-    h("h3", {}, "上游"), h("div", {class: "chips"}, u.upstream.length ? u.upstream.map(chip) : "无"),
-    h("h3", {}, "下游"), h("div", {class: "chips"}, u.downstream.length ? u.downstream.map(chip) : "无"),
+    h("h3", {}, "上游"), h("div", {class: "chips"}, u.upstream.length ? u.upstream.map(id => chip(id, result)) : "无"),
+    h("h3", {}, "下游"), h("div", {class: "chips"}, u.downstream.length ? u.downstream.map(id => chip(id, result)) : "无"),
     action ? [h("h3", {}, "最近一次裁决"), h("p", {}, `${action} · ${(d.at || "").slice(0, 10)}`
       + (d.reason ? ` · ${d.reason}` : "") + (d.replacement ? ` · 替代单元 ${d.replacement}` : ""))] : null,
     u.hypotheses.length ? [h("h3", {}, "假说"), u.hypotheses.map(x => h("p", {},
       h("span", {class: "pill " + x.verdict}, VERDICT[x.verdict]), (x.key ? x.key + "：" : "") + x.statement))] : null);
 }
 
-function drawTable() {
-  const rows = visible().map(u => h("tr", {class: u.id === state.selected ? "sel" : "", onclick: () => select(u.id)},
+function drawTable({scoped, query, matches}) {
+  document.getElementById("table-count").textContent = query
+    ? `匹配 ${matches.length} / ${scoped.length} 个单元` : `${scoped.length} 个单元`;
+  document.getElementById("no-matches").hidden = !query || matches.length > 0;
+  const rows = matches.map(u => h("tr", {class: u.id === state.selected ? "sel" : "", onclick: () => select(u.id)},
     h("td", {}, h("strong", {}, u.id)), h("td", {}, shortName(u)), h("td", {}, STAGE[u.stage]), h("td", {}, STATUS[u.status]),
     h("td", {class: "q"}, u.question || "—"), h("td", {class: "q"}, u.conclusion || "—"),
     h("td", {}, u.upstream.join(" ") || "—"), h("td", {}, u.downstream.join(" ") || "—"),
@@ -230,25 +271,42 @@ function segmented(id, options, current, pick) {
   fill(document.getElementById(id), options.map(([key, label]) =>
     h("button", {"aria-pressed": String(key === current), onclick: () => pick(key)}, label)));
 }
-function select(id) { state.selected = state.selected === id ? null : id; draw(); }
+function select(id) {
+  const result = searchResults();
+  if (result.query && !result.graphIds.has(id)) searchBox.value = "";
+  if (!searchBox.value.trim() && !result.scoped.includes(byId[id])) state.view = "all";
+  state.selected = !result.query && state.selected === id ? null : id;
+  draw();
+}
 function setTab(tab) { state.tab = tab; draw(); }
 function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
+  searchBox.value = q.get("q") || "";
   if (VIEWS.some(v => v[0] === q.get("view"))) state.view = q.get("view");
   if (["units", "hyp"].includes(q.get("tab"))) state.tab = q.get("tab");
   if (byId[q.get("unit")]) state.selected = q.get("unit");
 }
-function draw() {
-  history.replaceState(null, "", "#" + new URLSearchParams({view: state.view, tab: state.tab, ...(state.selected ? {unit: state.selected} : {})}));
+function draw(preferMatch = false) {
+  const result = searchResults();
+  if (result.query && (!result.graphIds.has(state.selected) || (preferMatch && !result.hitIds.has(state.selected)))) {
+    state.selected = result.matches[0]?.id || null;
+  }
+  if (!result.query && !result.graphIds.has(state.selected)) state.selected = null;
+  document.getElementById("search-key").hidden = !result.query || state.tab !== "units";
+  const hash = new URLSearchParams({view:state.view, tab:state.tab});
+  if (result.query) hash.set("q", searchBox.value);
+  if (state.selected) hash.set("unit", state.selected);
+  history.replaceState(null, "", "#" + hash);
   const count = key => DATA.units.filter(VIEWS.find(v => v[0] === key)[2]).length;
-  segmented("views", VIEWS.map(([key, label]) => [key, `${label} ${count(key)}`]), state.view, key => { state.view = key; draw(); });
+  segmented("views", VIEWS.map(([key, label]) => [key, `${label} ${count(key)}`]), state.view, key => { state.view = key; draw(true); });
   segmented("tabs", [["units", "单元网络"], ["hyp", `假说-证据 ${DATA.hypotheses.length}`]], state.tab, setTab);
   document.getElementById("tab-units").hidden = state.tab !== "units";
   document.getElementById("tab-hyp").hidden = state.tab !== "hyp";
   document.getElementById("views").style.visibility = state.tab === "units" ? "visible" : "hidden";
-  drawGraph(); drawDetail(); drawTable(); drawHypotheses();
+  drawGraph(result); drawDetail(result); drawTable(result); drawHypotheses();
 }
 document.title = `${DATA.project} · 分析单元`;
+searchBox.addEventListener("input", () => { state.tab = "units"; draw(true); });
 document.getElementById("title").textContent = `${DATA.project} · 分析单元`;
 document.getElementById("meta").textContent = `生成于 ${DATA.generated_at.replace("T", " ").slice(0, 16)} · 箭头由上游指向下游 · 由 .project/units.py index 重建`;
 fill(document.getElementById("legend"), Object.entries(STAGE).map(([key, label]) =>

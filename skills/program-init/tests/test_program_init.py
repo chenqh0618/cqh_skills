@@ -94,6 +94,20 @@ class ProgramInitTest(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.project.iterdir()), ["results"])
         self.assertEqual((self.project / "results/keep.txt").read_text(), "mine")
 
+    def test_dashboard_indexes_full_question_and_conclusion_for_search(self):
+        self.scaffold()
+        _, unit = self.new("markerPanel")
+        self.assertEqual(self.dashboard()["units"][0]["conclusion"], "")
+        abstract = unit / "ABSTRACT.md"
+        text = abstract.read_text().replace("测试问题", "测试问题\n如何比较时间点？")
+        text = re.sub(r"(?m)^（待填写）一两句：.*$", "结果汇总\n\n两个时点方向一致。", text)
+        abstract.write_text(text)
+        self.units("index")
+        record = self.dashboard()["units"][0]
+        self.assertEqual(record["question"], "测试问题\n如何比较时间点？")
+        self.assertEqual(record["conclusion"], "结果汇总\n\n两个时点方向一致。")
+        self.assertNotIn("两个时点方向一致", (self.project / "UNITS.md").read_text())
+
     def test_git_tracks_unit_sources_in_each_stage(self):
         keep = {"scripts/nested/run.py", "config/nested/settings.yaml", "ABSTRACT.md", "AS_RUN.md", "hypotheses.toml"}
         skip = {"logs/run.log", "reports/method.html", "outputs/summary.tsv", "work/temp.txt", "notes.md",
