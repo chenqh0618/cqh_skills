@@ -1,0 +1,16 @@
+# 本单元检验的假说与当前证据；改完运行 `python3 .project/units.py index` 重新生成 reports/hypothesis.html。
+# verdict: supported / refuted / mixed / inconclusive / untested
+# evidence.direction: support / against / neutral；source 为相对单元根的图或表路径，可省略。
+
+[[hypothesis]]
+key = ""          # 项目级编号（如 "H01"），跨单元检验同一假说时填相同编号；仅本单元使用可留空
+statement = ""
+prediction = ""   # 若假说成立，本单元应观察到什么
+verdict = "untested"
+next = ""         # 判定之后最值得做的下一步
+
+# [[hypothesis.evidence]]
+# direction = "support"
+# summary = "一句话：看到了什么（含关键数字）"
+# source = "outputs/figures/example.png"
+# caveat = ""

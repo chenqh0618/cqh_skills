@@ -1,0 +1,73 @@
+# ── 原始数据：只读外部数据，不入库 ──
+/data/
+
+# BEGIN program-init managed ignores
+# 三种状态都跟踪单元脚本、配置、摘要、运行记录和可选的假说记录
+!/explore/E[0-9]*/
+/explore/E[0-9]*/*
+!/explore/E[0-9]*/scripts/
+!/explore/E[0-9]*/config/
+!/explore/E[0-9]*/ABSTRACT.md
+!/explore/E[0-9]*/AS_RUN.md
+!/explore/E[0-9]*/hypotheses.toml
+
+!/results/E[0-9]*/
+/results/E[0-9]*/*
+!/results/E[0-9]*/scripts/
+!/results/E[0-9]*/config/
+!/results/E[0-9]*/ABSTRACT.md
+!/results/E[0-9]*/AS_RUN.md
+!/results/E[0-9]*/hypotheses.toml
+
+!/_archived/E[0-9]*/
+/_archived/E[0-9]*/*
+!/_archived/E[0-9]*/scripts/
+!/_archived/E[0-9]*/config/
+!/_archived/E[0-9]*/ABSTRACT.md
+!/_archived/E[0-9]*/AS_RUN.md
+!/_archived/E[0-9]*/hypotheses.toml
+
+# 本地文档、环境实体与参考数据
+/docs/
+/envs/
+/resources_ref/
+
+# 工具运行时文件
+/.project/units.lock
+/.program-init-*/
+/explore/.new-unit-*/
+.unit-*
+# END program-init managed ignores
+
+# ── 通用大文件兜底 ──
+*.rds
+*.h5
+*.h5ad
+*.h5seurat
+*.qs
+*.qs2
+*.loom
+*.bam
+*.bai
+*.bw
+*.mtx
+*.mtx.gz
+*.tsv.gz
+*.tbi
+*.npz
+*.pkl
+*.fastq
+*.fastq.gz
+
+# ── 系统 / 编辑器 / 运行时 ──
+.DS_Store
+*~
+.Rhistory
+.RData
+.Rproj.user/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
