@@ -20,6 +20,8 @@ UCell 默认按已选归一化策略显式映射 assay：LogNormalize→RNA、SC
 
 相同表达矩阵、面板和评分参数只计算一次，按 cell ID 回接各分支。Harmony/RPCA 改变表示空间并不必然改变 assay 表达；PC/k/resolution 也不会自行改变 UCell。RNA 与 SCT 分数或 feature universe 不同时，在图注中明确口径，避免宣称分数差异由批次校正引起。可以参考上游同口径评分并验证复用；不能仅凭字段名继承。
 
+技术指标和样本分类的字段映射、连续色阶、分类图例与绘图命令见 [Technical 与 Metadata 组图](cell-context.md)。
+
 ## 组图
 
 - 左侧默认基因2×3、模块3×3，三列；自定义数量按三列增减行，超过默认每页6/9个时分页，空白格不补伪造变量。

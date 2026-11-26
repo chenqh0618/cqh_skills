@@ -49,7 +49,9 @@ python3 .project/units.py path E03                         # 供脚本按 ID 解
 python3 .project/units.py index                            # 重建三个索引与 hypothesis.html
 ```
 
-`UNITS.html` 是离线单文件，无外部依赖；地址可带状态，例如 `UNITS.html#view=published&unit=E03` 或 `#tab=hyp`。
+`UNITS.html` 可离线查看。层次依赖图展示上下游顺序，星云网状图按当前可见依赖自动分簇。圆越大，直接相连的单元越多，虚线箭头表示跨簇依赖。拖动圆点或编号可调整位置。本次打开页面期间，切回同一张图会保留手动位置，点击「恢复自动布局」可重置当前图。
+
+地址可带状态，例如 `UNITS.html#view=published&layout=network&unit=E03` 打开已发表单元的星云图，`#tab=hyp` 打开假说与证据。
 
 ## 验证
 

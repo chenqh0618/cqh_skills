@@ -22,11 +22,21 @@ h1{font-size:clamp(32px,3.6vw,46px);line-height:1.2;margin:0;overflow-wrap:anywh
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:0 24px}
-@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+.layout{--graph-height:clamp(510px,78vh,870px);display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:0 24px}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:850px){.layout{--graph-height:max(315px,54vh)}}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-#graph{overflow:auto;min-height:260px;max-height:72vh;padding:10px}
-#detail{padding:14px 18px;max-height:72vh;overflow:auto}
+.graph-panel{min-width:0;overflow:hidden}
+.graph-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.graph-tools h2{font-size:17px;margin:0}
+.graph-tools .seg button,.graph-tools>button{padding:4px 9px;font-size:14px}
+.graph-tools>button{font-family:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:6px;cursor:pointer}
+.graph-tools>button:disabled{opacity:.55;cursor:default}
+#graph{overflow:auto;height:var(--graph-height)}
+#graph svg{display:block}
+#graph.fit svg{width:100%;height:100%}
+#detail{padding:14px 18px;max-height:calc(var(--graph-height) + 60px);overflow:auto}
+@media (max-width:1000px){#detail{max-height:52vh}}
 #detail h2{font-size:19px;margin:0 0 2px;word-break:break-all}
 #detail h3{font-size:14px;color:var(--ink2);margin:14px 0 2px;font-weight:600}
 #detail p{margin:2px 0}
@@ -62,6 +72,23 @@ svg text{font-family:inherit;fill:var(--ink)}
 .node text.hid{font-size:12px;fill:var(--muted)}
 .edge{fill:none;stroke:var(--axis);stroke-width:1.6}
 .edge.hot{stroke:var(--sel);stroke-width:2.4}.edge.dim{opacity:.3}
+.network .node{pointer-events:bounding-box;cursor:grab;touch-action:none;user-select:none;--solid:color-mix(in srgb,var(--dot) 58%,var(--ink))}
+.network .node.dragging{cursor:grabbing}
+.network .node.dim{opacity:1}
+.network .node circle{fill:color-mix(in srgb,var(--dot) 13%,var(--surface));stroke:var(--dot);stroke-width:1.7}
+.network .node.dim circle{fill:var(--surface);stroke:color-mix(in srgb,var(--dot) 50%,var(--axis))}
+.network .node text.id{font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.network .node.related circle{stroke-dasharray:4 3}
+.network .node.hit circle,.network .node.sel circle{fill:var(--solid)}
+.network .node.hit text,.network .node.sel text{fill:var(--surface)}
+.network .node text.external{fill:var(--ink);stroke:var(--surface);stroke-width:3;stroke-linejoin:round;paint-order:stroke;pointer-events:auto}
+.network .node:hover circle,.network .node.sel circle,.network .node:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.network .node:focus{outline:none}
+.network .node:focus-visible circle{stroke-width:4;filter:drop-shadow(0 0 2px var(--dot))}
+.network .edge:not(.hot){stroke:var(--muted)}
+.network .edge.dim{opacity:.6}
+.network .edge.cross{stroke-dasharray:5 4}
+.network .edge.cross:not(.hot){opacity:.45}
 .hyp{border-top:1px solid var(--line);padding:10px 0}
 .hyp:first-child{border-top:0}
 .hyp ul{margin:4px 0 4px 18px;padding:0}
@@ -83,7 +110,19 @@ svg text{font-family:inherit;fill:var(--ink)}
 </div>
 <div id="tab-units">
   <div class="layout">
-    <div class="panel" id="graph"></div>
+    <section class="panel graph-panel" aria-labelledby="graph-title">
+      <div class="graph-tools">
+        <h2 id="graph-title">单元关系</h2>
+        <div class="seg" id="graph-modes" role="group" aria-label="关系图布局">
+          <button type="button" value="layered" aria-pressed="true" aria-controls="graph">层次依赖图</button>
+          <button type="button" value="network" aria-pressed="false" aria-controls="graph">星云网状图</button>
+        </div>
+        <button type="button" id="fit" aria-pressed="false" aria-controls="graph">适应全图</button>
+        <button type="button" id="reset-layout" aria-controls="graph" hidden disabled>恢复自动布局</button>
+        <span class="sub" id="network-key" hidden></span>
+      </div>
+      <div id="graph"></div>
+    </section>
     <aside class="panel" id="detail"></aside>
   </div>
   <section class="block" aria-labelledby="table-title">
@@ -106,11 +145,16 @@ const DIRECTION = {support: "✓ 支持", against: "✗ 反对", neutral: "– �
 const VIEWS = [["all", "全部", u => true], ["active", "活跃（不含归档）", u => u.stage !== "archived"],
                ["published", "已发表", u => u.stage === "published"]];
 const byId = Object.fromEntries(DATA.units.map(u => [u.id, u]));
-const state = {view: "active", tab: "units", selected: null};
+const state = {view: "active", tab: "units", layout: "layered", selected: null};
+const el = id => document.getElementById(id);
+const narrowScreen = matchMedia("(max-width:540px)");
+const fitMode = {layered:false, network:!narrowScreen.matches};
+const manualLayouts = new Map();
+let lastResult;
 const SVG = "http://www.w3.org/2000/svg";
 
 function h(tag, attrs, ...children) {
-  const svg = ["svg", "g", "rect", "path", "text", "title", "defs", "marker"].includes(tag);
+  const svg = ["svg", "g", "rect", "circle", "path", "text", "title", "defs", "marker"].includes(tag);
   const node = svg ? document.createElementNS(SVG, tag) : document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
     if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
@@ -129,6 +173,7 @@ function searchResults() {
   const scoped = visible();
   const normalize = text => text.replace(/`([^`]+)`/g, "$1").trim().toLowerCase().replace(/\s+/g, " ");
   const query = normalize(searchBox.value);
+  if (lastResult?.view === state.view && lastResult.query === query) return lastResult;
   const matches = query ? scoped.filter(u =>
     [u.name, u.question, u.conclusion].some(field => normalize(field).includes(query))) : scoped;
   const hitIds = new Set(matches.map(u => u.id));
@@ -139,13 +184,21 @@ function searchResults() {
     }
   }
   const graph = Array.from(graphIds, id => byId[id]);
-  const showEdge = (a, b) => !query || hitIds.has(a) || hitIds.has(b);
-  return {scoped, query, matches, hitIds, graphIds, graph, showEdge};
+  const edges = [], neighbours = new Map(graph.map(u => [u.id, new Set()]));
+  for (const u of graph) for (const parent of u.upstream) {
+    if (!graphIds.has(parent) || (query && !hitIds.has(parent) && !hitIds.has(u.id))) continue;
+    edges.push([parent, u.id]);
+    neighbours.get(parent).add(u.id);
+    neighbours.get(u.id).add(parent);
+  }
+  lastResult = {view:state.view, scoped, query, matches, hitIds, graphIds, graph, edges, neighbours};
+  return lastResult;
 }
 
-function layout(units, showEdge) {
-  const shown = new Set(units.map(u => u.id)), layer = {};
-  const depth = u => layer[u.id] ??= Math.max(-1, ...u.upstream.filter(x => shown.has(x) && showEdge(x, u.id)).map(x => depth(byId[x]))) + 1;
+const cardWidth = 178, cardHeight = 70;
+function layeredLayout({graph:units, neighbours}) {
+  const layer = {};
+  const depth = u => layer[u.id] ??= Math.max(-1, ...u.upstream.filter(x => neighbours.get(u.id).has(x)).map(x => depth(byId[x]))) + 1;
   units.forEach(depth);
   const columns = [];
   units.forEach(u => (columns[layer[u.id]] ??= []).push(u));
@@ -155,56 +208,296 @@ function layout(units, showEdge) {
   for (let sweep = 0; sweep < 4; sweep++) {
     const forward = sweep % 2 === 0;
     for (const col of forward ? columns : [...columns].reverse()) {
-      const key = u => mean((forward ? u.upstream : u.downstream).filter(x => shown.has(x) && showEdge(x, u.id))) ?? row[u.id];
+      const key = u => mean((forward ? u.upstream : u.downstream).filter(x => neighbours.get(u.id).has(x))) ?? row[u.id];
       col.map(u => [key(u), u]).sort((a, b) => a[0] - b[0] || a[1].id.localeCompare(b[1].id))
          .forEach(([, u], i) => row[u.id] = i);
       col.sort((a, b) => row[a.id] - row[b.id]);
     }
   }
-  return {columns, layer, row, shown};
+  const gx = 54, gy = 18, pad = 14;
+  const tallest = Math.max(...columns.map(c => c.length));
+  const positions = new Map(units.map(({id}) => [id, {
+    x:pad + layer[id]*(cardWidth+gx) + cardWidth/2,
+    y:pad + (row[id] + (tallest-columns[layer[id]].length)/2)*(cardHeight+gy) + cardHeight/2
+  }]));
+  return {positions, width:2*pad + columns.length*cardWidth + (columns.length-1)*gx,
+    height:2*pad + tallest*cardHeight + (tallest-1)*gy};
 }
 
-function drawGraph({graph:units, query, hitIds, showEdge}) {
-  const box = document.getElementById("graph");
-  fill(box);
-  if (!units.length) { box.append(h("p", {class: "empty"}, query ? "此范围内没有匹配的单元。" : "此范围内没有分析单元。")); return; }
-  const {columns, layer, row, shown} = layout(units, showEdge);
-  const W = 178, H = 70, GX = 54, GY = 18, PAD = 14;
-  const tallest = Math.max(...columns.map(c => c.length));
-  const pos = u => ({x: PAD + layer[u.id] * (W + GX),
-                     y: PAD + row[u.id] * (H + GY) + (tallest - columns[layer[u.id]].length) * (H + GY) / 2});
-  const width = PAD * 2 + columns.length * W + (columns.length - 1) * GX;
-  const height = PAD * 2 + tallest * H + (tallest - 1) * GY;
-  const svg = h("svg", {width, height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": "分析单元依赖网络"},
-    h("defs", {}, h("marker", {id: "arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse"},
-      h("path", {d: "M0,0 L10,5 L0,10 z", fill: "context-stroke"}))));
-  const sel = state.selected && shown.has(state.selected) ? byId[state.selected] : null;
-  const near = sel ? new Set([sel.id, ...sel.upstream, ...sel.downstream]) : null;
-  for (const u of units) for (const up of u.upstream) {
-    if (!shown.has(up) || !showEdge(up, u.id)) continue;
-    const a = pos(byId[up]), b = pos(u), x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 2, y2 = b.y + H / 2, mid = (x1 + x2) / 2;
-    const hot = sel && (u.id === sel.id || up === sel.id);
-    svg.append(h("path", {class: "edge" + (hot ? " hot" : sel && !query ? " dim" : ""), "marker-end": "url(#arrow)",
-      d: `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}`}));
+function dependencyClusters(positions, neighbours, edgeCount) {
+  const groups = new Map();
+  for (const [id, p] of positions) {
+    const adjacent = neighbours.get(id);
+    groups.set(id, {id, members:[p], degree:adjacent.size, springs:[],
+      links:new Map([...adjacent].map(other => [other,1]))});
   }
-  for (const u of units) {
-    const {x, y} = pos(u), hidden = u.upstream.filter(id => !shown.has(id));
+  while (true) {
+    let best = 0, left, right;
+    for (const a of groups.values()) for (const [id, weight] of a.links) {
+      if (id <= a.id) continue;
+      const b = groups.get(id);
+      // Integer numerator of the modularity gain on the undirected dependency graph.
+      const gain = 2*edgeCount*weight - a.degree*b.degree;
+      if (gain > best || (gain > 0 && gain === best && (a.id < left.id || (a.id === left.id && id < right.id)))) {
+        best = gain; left = a; right = b;
+      }
+    }
+    if (!left) break;
+    left.links.delete(right.id);
+    for (const [id, weight] of right.links) {
+      if (id === left.id) continue;
+      const total = (left.links.get(id) || 0) + weight;
+      left.links.set(id,total);
+      groups.get(id).links.delete(right.id);
+      groups.get(id).links.set(left.id,total);
+    }
+    left.members.push(...right.members);
+    left.degree += right.degree;
+    groups.delete(right.id);
+  }
+  return groups;
+}
+
+// Apply the same spring and collision rules to individual units and to whole clusters.
+function settle(nodes, springs, gap, pullX, pullY) {
+  const seedSpacing = Math.max(40, ...nodes.map(p => p.layoutRadius));
+  nodes.forEach((p,i) => {
+    const angle = i*Math.PI*(3-Math.sqrt(5)), spread = seedSpacing*Math.sqrt(i);
+    p.x = spread*Math.cos(angle); p.y = spread*Math.sin(angle);
+  });
+  if (nodes.length < 2) return;
+  for (let step = 0; step < 360; step++) {
+    // Let connected units gather before expanding the circles to their full size.
+    const spacing = Math.min(1, step/180);
+    for (const p of nodes) { p.fx = -pullX*p.x; p.fy = -pullY*p.y; }
+    for (let i = 0; i < nodes.length; i++) for (let j = i+1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dx = b.x-a.x, dy = b.y-a.y;
+      const dist = Math.max(0.01, Math.hypot(dx,dy));
+      const force = (2200/(dist*dist) + Math.max(0, (a.layoutRadius+b.layoutRadius+gap+5)*spacing-dist)*0.7)/dist;
+      a.fx -= dx*force; a.fy -= dy*force;
+      b.fx += dx*force; b.fy += dy*force;
+    }
+    for (const [a,b,weight] of springs) {
+      const dx = b.x-a.x, dy = b.y-a.y, dist = Math.max(0.01, Math.hypot(dx,dy));
+      const force = 0.1*weight*(dist-(a.layoutRadius+b.layoutRadius+gap+16)*spacing)/dist;
+      a.fx += dx*force; a.fy += dy*force;
+      b.fx -= dx*force; b.fy -= dy*force;
+    }
+    for (const p of nodes) {
+      const scale = Math.min(0.8, 12/Math.max(0.01, Math.hypot(p.fx,p.fy)));
+      p.x += p.fx*scale; p.y += p.fy*scale;
+    }
+  }
+  // Give even crowded hubs a clear gap for the arrowheads.
+  for (let pass = 0; pass < 80; pass++) {
+    let largestOverlap = 0;
+    for (let i = 0; i < nodes.length; i++) for (let j = i+1; j < nodes.length; j++) {
+      const a = nodes[i], b = nodes[j], dx = b.x-a.x, dy = b.y-a.y;
+      const dist = Math.hypot(dx,dy), overlap = a.layoutRadius+b.layoutRadius+gap-dist;
+      if (overlap <= 0) continue;
+      largestOverlap = Math.max(largestOverlap, overlap);
+      const shiftX = (dist ? dx/dist : 1)*overlap/2, shiftY = (dist ? dy/dist : 0)*overlap/2;
+      a.x -= shiftX; a.y -= shiftY; b.x += shiftX; b.y += shiftY;
+    }
+    if (largestOverlap < 0.1) break;
+  }
+}
+
+function networkLayout({graph, edges, neighbours}, narrow) {
+  const ids = graph.map(u => u.id).sort();
+  const positions = new Map(ids.map(id => {
+    const r = Math.sqrt(16**2 + 85*neighbours.get(id).size)/2;
+    // Reserve room for the unit ID even when its circle is small.
+    return [id, {id, r, layoutRadius:Math.max(r+15, id.length*5+6)}];
+  }));
+  const groups = dependencyClusters(positions, neighbours, edges.length);
+  for (const g of groups.values()) for (const p of g.members) p.cluster = g.id;
+  const orderedEdges = [...edges].sort(([a,b],[c,d]) => a.localeCompare(c) || b.localeCompare(d));
+  const key = JSON.stringify([ids, orderedEdges]);
+  for (const [from,to] of orderedEdges) {
+    const a = positions.get(from), b = positions.get(to);
+    if (a.cluster === b.cluster) groups.get(a.cluster).springs.push([a,b,1]);
+  }
+  const clusterSprings = [];
+  for (const g of groups.values()) {
+    settle(g.members, g.springs, 5, 0.035, 0.045);
+    // Enclose the complete local layout, including external labels, in a spacing circle.
+    const midX = (Math.min(...g.members.map(p => p.x-p.layoutRadius))+Math.max(...g.members.map(p => p.x+p.layoutRadius)))/2;
+    const midY = (Math.min(...g.members.map(p => p.y-p.layoutRadius))+Math.max(...g.members.map(p => p.y+p.layoutRadius)))/2;
+    for (const p of g.members) { p.x -= midX; p.y -= midY; }
+    g.layoutRadius = Math.max(...g.members.map(p => Math.hypot(p.x,p.y)+p.layoutRadius));
+    for (const [id, count] of [...g.links].sort(([a],[b]) => a.localeCompare(b))) {
+      if (g.id < id) clusterSprings.push([g,groups.get(id),Math.sqrt(count)]);
+    }
+  }
+  settle([...groups.values()], clusterSprings, 38, narrow ? 0.035 : 0.013, narrow ? 0.025 : 0.045);
+  for (const g of groups.values()) for (const p of g.members) { p.x += g.x; p.y += g.y; }
+  const nodes = [...positions.values()], pad = 15;
+  const left = Math.min(...nodes.map(p => p.x-p.layoutRadius))-pad, top = Math.min(...nodes.map(p => p.y-p.layoutRadius))-pad;
+  for (const p of nodes) { p.x -= left; p.y -= top; }
+  return {positions, narrow, key, clusterCount:groups.size, width:Math.ceil(Math.max(...nodes.map(p => p.x+p.layoutRadius))+pad),
+    height:Math.ceil(Math.max(...nodes.map(p => p.y+p.layoutRadius))+pad)};
+}
+
+function edgePath(a, b, network) {
+  if (network) {
+    const dx = b.x-a.x, dy = b.y-a.y, dist = Math.hypot(dx,dy) || 1;
+    const x1 = a.x+dx*(a.r+1)/dist, y1 = a.y+dy*(a.r+1)/dist;
+    const x2 = b.x-dx*(b.r+3)/dist, y2 = b.y-dy*(b.r+3)/dist;
+    return `M${x1},${y1} L${x2},${y2}`;
+  }
+  const x1 = a.x+cardWidth/2, x2 = b.x-cardWidth/2-2, mid = (x1+x2)/2;
+  return `M${x1},${a.y} C${mid},${a.y} ${mid},${b.y} ${x2},${b.y}`;
+}
+
+function insideFrame(x,y,box,width,height) {
+  return {x:Math.max(3-box.x, Math.min(x,width-3-box.x-box.width)),
+    y:Math.max(3-box.y, Math.min(y,height-3-box.y-box.height))};
+}
+
+function networkFrame(layout, graph) {
+  // Include the panel's blank space in the same coordinate system for both zoom modes.
+  const panel = graph.getBoundingClientRect();
+  const scale = Math.min(1, panel.width/layout.width, panel.height/layout.height);
+  const width = panel.width/scale, height = panel.height/scale;
+  const insetX = (width-layout.width)/2, insetY = (height-layout.height)/2;
+  const saved = manualLayouts.get(layout.key);
+  const positions = new Map();
+  for (const [id,p] of layout.positions) {
+    const moved = saved?.get(id);
+    const xy = moved ? insideFrame(moved.x*width,moved.y*height,moved.box,width,height) : {x:p.x+insetX,y:p.y+insetY};
+    positions.set(id, {...p, ...xy});
+  }
+  return {positions, width, height};
+}
+
+function enableNodeDrag(svg, {positions,width,height}, key) {
+  let drag, suppressClick = false;
+  const point = e => new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  function move(x,y) {
+    const {node, p, paths} = drag;
+    p.x = x; p.y = y;
+    node.setAttribute("transform", `translate(${x} ${y})`);
+    for (const path of paths) {
+      path.setAttribute("d", edgePath(positions.get(path.dataset.from),positions.get(path.dataset.to),true));
+    }
+  }
+  svg.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || !e.isPrimary || drag) return;
+    suppressClick = false;
+    const node = e.target.closest(".node");
+    if (!node) return;
+    const id = node.dataset.id, p = positions.get(id), start = point(e);
+    drag = {node, p, pointer:e.pointerId, startX:p.x, startY:p.y, offsetX:p.x-start.x, offsetY:p.y-start.y,
+      clientX:e.clientX, clientY:e.clientY, box:node.getBBox(), moved:false,
+      paths:svg.querySelectorAll(`.edge[data-from="${id}"],.edge[data-to="${id}"]`)};
+    node.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    if (!drag.moved && Math.hypot(e.clientX-drag.clientX,e.clientY-drag.clientY) < 4) return;
+    drag.moved = true;
+    drag.node.classList.add("dragging");
+    const here = point(e);
+    const xy = insideFrame(here.x+drag.offsetX,here.y+drag.offsetY,drag.box,width,height);
+    move(xy.x,xy.y);
+  });
+  function finish(e) {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    if (drag.moved) {
+      if (e.type === "pointerup") {
+        const saved = manualLayouts.get(key) || new Map();
+        saved.delete(drag.p.id);
+        saved.set(drag.p.id,{x:drag.p.x/width,y:drag.p.y/height,box:drag.box});
+        manualLayouts.set(key,saved);
+        svg.append(drag.node);
+        el("reset-layout").disabled = false;
+      } else {
+        move(drag.startX,drag.startY);
+      }
+      suppressClick = true;
+    }
+    drag.node.classList.remove("dragging");
+    drag = null;
+  }
+  svg.addEventListener("pointerup", finish);
+  svg.addEventListener("pointercancel", finish);
+  svg.addEventListener("lostpointercapture", finish);
+  // Pointer capture delivers the release even outside the SVG. A drag must not activate the unit.
+  svg.addEventListener("click", e => {
+    if (suppressClick && e.detail) { e.stopPropagation(); suppressClick = false; }
+  }, true);
+}
+
+function drawGraph(result, centerSelection = true) {
+  const {graph:shown, graphIds, query, hitIds, edges, neighbours} = result;
+  const graph = el("graph");
+  const network = state.layout === "network", fit = fitMode[state.layout];
+  graph.classList.toggle("fit", fit);
+  graph.classList.toggle("network", network);
+  el("network-key").hidden = !network || !shown.length;
+  el("reset-layout").hidden = !network;
+  el("reset-layout").disabled = true;
+  el("fit").setAttribute("aria-pressed", String(fit));
+  el("fit").textContent = fit ? "原尺寸" : "适应全图";
+  for (const button of el("graph-modes").children) button.setAttribute("aria-pressed", String(button.value === state.layout));
+  if (!shown.length) { graph.replaceChildren(h("p", {class:"empty"}, query ? "此范围内没有匹配的单元。" : "此范围内没有分析单元。")); return; }
+  if (network && result.network?.narrow !== narrowScreen.matches) result.network = networkLayout(result, narrowScreen.matches);
+  const frame = network ? networkFrame(result.network, graph) : layeredLayout(result);
+  const {positions, width, height} = frame;
+  if (network) {
+    el("network-key").textContent = result.network.clusterCount + " 个依赖簇 · 虚线跨簇 · 圆越大，直连越多 · 可拖动节点";
+    el("reset-layout").disabled = !manualLayouts.has(result.network.key);
+  }
+  const svg = h("svg", {width, height, viewBox:[0, 0, width, height].join(" "),
+    role:"group", "aria-label":network ? "星云网状图" : "层次依赖图"}, h("defs", {}, h("marker", {id:"arrow", viewBox:"0 0 10 10",
+      refX:9, refY:5, markerWidth:6, markerHeight:6, orient:"auto"}, h("path", {d:"M0,0 L10,5 L0,10 z", fill:"context-stroke"}))));
+  const selected = byId[state.selected];
+  const near = neighbours.get(state.selected);
+  for (const [parent, child] of edges) {
+    const hot = selected && (parent === selected.id || child === selected.id);
+    const cross = network && positions.get(parent).cluster !== positions.get(child).cluster;
+    svg.append(h("path", {class:"edge " + (cross ? "cross " : "") + (hot ? "hot" : selected && !query ? "dim" : ""),
+      "data-from":parent, "data-to":child,
+      "marker-end":"url(#arrow)", d:edgePath(positions.get(parent), positions.get(child), network)}));
+  }
+  // A manually placed unit stays reachable if its new position overlaps another unit.
+  const moved = network && manualLayouts.get(result.network.key);
+  const nodeOrder = moved ? [...shown.filter(u => !moved.has(u.id)), ...Array.from(moved.keys(), id => byId[id])] : shown;
+  for (const u of nodeOrder) {
+    const {x,y,r} = positions.get(u.id), name = shortName(u);
+    const hidden = u.upstream.filter(id => !graphIds.has(id));
+    const choose = () => select(u.id, "graph");
+    const cls = selected?.id === u.id ? "sel" : !query && selected && !near.has(u.id) ? "dim" : "";
     const role = query ? (hitIds.has(u.id) ? "hit" : "related") : "";
-    const cls = "node " + role + (sel && u.id === sel.id ? " sel" : "") + (!query && near && !near.has(u.id) ? " dim" : "");
-    const open = () => select(u.id);
-    svg.append(h("g", {class: cls, "data-id":u.id, transform: `translate(${x},${y})`, tabindex: 0, role: "button",
-        "aria-label": [u.id, shortName(u), STAGE[u.stage], role === "hit" ? "匹配单元" : role === "related" ? "直接上下游" : ""].join(" ").trim(), onclick: open,
-        onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } }},
-      h("title", {}, `${u.name}\n${u.question || ""}`),
-      h("rect", {class: "box", width: W, height: H, rx: 8}),
-      h("rect", {x: 0, y: 0, width: 7, height: H, rx: 3, fill: `var(--${u.stage})`}),
-      h("text", {class: "id", x: 18, y: 23}, u.id),
-      h("text", {class: "st", x: W - 10, y: 23, "text-anchor": "end"}, `${STAGE[u.stage]} · ${STATUS[u.status]}`),
-      h("text", {class: "nm", x: 18, y: 44}, clip(shortName(u), 20)),
-      hidden.length ? h("text", {class: "hid", x: 18, y: 61}, clip(`未显示的上游：${hidden.join(" ")}`, 22)) : null));
+    const label = STAGE[u.stage];
+    const degreeText = network ? "当前图中直连 " + neighbours.get(u.id).size + " 个单元" : "";
+    const node = h("g", {class:"node " + cls + " " + role, transform:`translate(${x} ${y})`, "data-id":u.id, style:`--dot:var(--${u.stage})`,
+      tabindex:0, role:"button", "aria-pressed":String(u.id === selected?.id),
+      "aria-label":[u.id, name, label, degreeText, role === "hit" ? "匹配单元" : role === "related" ? "直接上下游" : ""].filter(Boolean).join(" "), onclick:choose,
+      onkeydown:e => { if (e.key === "Enter" || e.key === " ") {e.preventDefault(); choose();} }},
+      h("title", {}, [u.id + " · " + name, degreeText, u.question, hidden.length ? "未显示的上游：" + hidden.join("、") : ""].filter(Boolean).join("\n")));
+    if (network) {
+      node.dataset.cluster = positions.get(u.id).cluster;
+      const externalLabel = 2*r < 9*u.id.length + 4;
+      node.append(h("circle", {r}), h("text", {class:externalLabel ? "id external" : "id", y:externalLabel ? r+10 : 0}, u.id));
+    } else {
+      node.append(h("g", {transform:`translate(${-cardWidth/2} ${-cardHeight/2})`},
+        h("rect", {class: "box", width: cardWidth, height: cardHeight, rx: 8}),
+        h("rect", {x: 0, y: 0, width: 7, height: cardHeight, rx: 3, fill: `var(--${u.stage})`}),
+        h("text", {class: "id", x: 18, y: 23}, u.id),
+        h("text", {class: "st", x: cardWidth - 10, y: 23, "text-anchor": "end"}, `${STAGE[u.stage]} · ${STATUS[u.status]}`),
+        h("text", {class: "nm", x: 18, y: 44}, clip(shortName(u), 20)),
+        hidden.length ? h("text", {class: "hid", x: 18, y: 61}, clip(`未显示的上游：${hidden.join(" ")}`, 22)) : null));
+    }
+    svg.append(node);
   }
-  box.append(svg);
-  if (sel) box.scrollTo(pos(sel).x + W / 2 - box.clientWidth / 2, pos(sel).y + H / 2 - box.clientHeight / 2);
+  if (network) enableNodeDrag(svg, frame, result.network.key);
+  graph.replaceChildren(svg);
+  if (selected && !fit && centerSelection) {
+    const {x,y} = positions.get(selected.id);
+    graph.scrollTo(Math.max(0, x - graph.clientWidth/2), Math.max(0, y - graph.clientHeight/2));
+  }
 }
 
 function chip(id, result) {
@@ -226,6 +519,7 @@ function drawDetail(result) {
     h("h2", {}, u.name),
     h("p", {}, h("span", {class: "pill " + u.stage}, STAGE[u.stage]), h("span", {class: "pill"}, STATUS[u.status]),
       h("span", {class: "sub"}, `${u.created_at.slice(0, 10)} · ${u.created_by}`)),
+    state.layout === "network" ? h("p", {class:"sub"}, `当前图中直连 ${result.neighbours.get(u.id).size} 个单元`) : null,
     h("h3", {}, "问题"), h("p", {}, u.question || "—"),
     h("h3", {}, "当前结论"), h("p", {}, u.conclusion || "尚未填写"),
     h("h3", {}, "阅读"), h("div", {class: "chips"}, links.map(([label, href]) => h("a", {class: "chip", href}, label))),
@@ -259,7 +553,7 @@ function drawHypotheses() {
     DATA.hypotheses.map(g => h("div", {class: "panel", style: "padding:6px 18px;margin:12px 0"},
       h("h2", {style: "font-size:19px;margin:8px 0"}, h("span", {class: "pill " + g.verdict}, VERDICT[g.verdict]), g.key),
       g.members.map(m => h("div", {class: "hyp"},
-        h("p", {}, h("button", {class: "chip", onclick: () => { setTab("units"); select(m.unit); }}, m.unit), " ",
+        h("p", {}, h("button", {class: "chip", onclick: () => { state.tab = "units"; select(m.unit, "hyp"); }}, m.unit), " ",
           h("span", {class: "pill " + m.verdict}, VERDICT[m.verdict]), m.statement),
         m.prediction ? h("p", {class: "sub"}, "预测：" + m.prediction) : null,
         h("ul", {}, m.evidence.map(e => h("li", {}, `${DIRECTION[e.direction]}：${e.summary}`,
@@ -271,22 +565,24 @@ function segmented(id, options, current, pick) {
   fill(document.getElementById(id), options.map(([key, label]) =>
     h("button", {"aria-pressed": String(key === current), onclick: () => pick(key)}, label)));
 }
-function select(id) {
+function select(id, source) {
   const result = searchResults();
   if (result.query && !result.graphIds.has(id)) searchBox.value = "";
   if (!searchBox.value.trim() && !result.scoped.includes(byId[id])) state.view = "all";
-  state.selected = !result.query && state.selected === id ? null : id;
-  draw();
+  state.selected = source !== "hyp" && !result.query && state.selected === id ? null : id;
+  draw(false, source !== "graph" || state.layout === "layered");
+  if (source === "graph") el("graph").querySelector(`.node[data-id="${id}"]`)?.focus({preventScroll:true});
 }
 function setTab(tab) { state.tab = tab; draw(); }
 function readHash() {
   const q = new URLSearchParams(location.hash.slice(1));
   searchBox.value = q.get("q") || "";
   if (VIEWS.some(v => v[0] === q.get("view"))) state.view = q.get("view");
+  if (q.get("layout") === "network") state.layout = "network";
   if (["units", "hyp"].includes(q.get("tab"))) state.tab = q.get("tab");
   if (byId[q.get("unit")]) state.selected = q.get("unit");
 }
-function draw(preferMatch = false) {
+function draw(preferMatch = false, centerSelection = true) {
   const result = searchResults();
   if (result.query && (!result.graphIds.has(state.selected) || (preferMatch && !result.hitIds.has(state.selected)))) {
     state.selected = result.matches[0]?.id || null;
@@ -294,6 +590,7 @@ function draw(preferMatch = false) {
   if (!result.query && !result.graphIds.has(state.selected)) state.selected = null;
   document.getElementById("search-key").hidden = !result.query || state.tab !== "units";
   const hash = new URLSearchParams({view:state.view, tab:state.tab});
+  if (state.layout === "network") hash.set("layout", "network");
   if (result.query) hash.set("q", searchBox.value);
   if (state.selected) hash.set("unit", state.selected);
   history.replaceState(null, "", "#" + hash);
@@ -303,7 +600,9 @@ function draw(preferMatch = false) {
   document.getElementById("tab-units").hidden = state.tab !== "units";
   document.getElementById("tab-hyp").hidden = state.tab !== "hyp";
   document.getElementById("views").style.visibility = state.tab === "units" ? "visible" : "hidden";
-  drawGraph(result); drawDetail(result); drawTable(result); drawHypotheses();
+  if (state.tab === "units") {
+    drawGraph(result, centerSelection); drawDetail(result); drawTable(result);
+  } else drawHypotheses();
 }
 document.title = `${DATA.project} · 分析单元`;
 searchBox.addEventListener("input", () => { state.tab = "units"; draw(true); });
@@ -311,6 +610,23 @@ document.getElementById("title").textContent = `${DATA.project} · 分析单元`
 document.getElementById("meta").textContent = `生成于 ${DATA.generated_at.replace("T", " ").slice(0, 16)} · 箭头由上游指向下游 · 由 .project/units.py index 重建`;
 fill(document.getElementById("legend"), Object.entries(STAGE).map(([key, label]) =>
   h("span", {}, h("i", {style: `background:var(--${key})`}), label)));
+for (const button of el("graph-modes").children) button.addEventListener("click", () => {
+  if (button.value === state.layout) return;
+  state.layout = button.value;
+  draw();
+});
+el("fit").addEventListener("click", () => {
+  fitMode[state.layout] = !fitMode[state.layout];
+  drawGraph(searchResults());
+});
+el("reset-layout").addEventListener("click", () => {
+  const result = searchResults();
+  manualLayouts.delete(result.network.key);
+  drawGraph(result,false);
+});
+window.addEventListener("resize", () => {
+  if (state.tab === "units" && state.layout === "network") drawGraph(searchResults(),false);
+});
 readHash();
 draw();
 </script>

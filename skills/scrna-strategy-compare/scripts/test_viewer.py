@@ -65,6 +65,15 @@ class ViewerTests(unittest.TestCase):
             ],
         }
 
+    def test_context_only_and_legacy_views(self):
+        record = self.data["records"][0]
+        record["views"]["UMAP"] = {"metadata": [self.image()], "cluster": [self.image()]}
+        self.write()
+        data, _ = prepare_manifest(self.source, self.output)
+        self.assertTrue(data["records"][0]["views"]["UMAP"]["metadata"])
+        self.assertEqual(data["records"][0]["views"]["UMAP"]["gene"], [])
+        self.assertEqual(data["records"][2]["views"]["tSNE"]["technical"], [])
+
     def image(self):
         self.counter += 1
         relative = f"figures/map {self.counter} #图.svg"
@@ -80,6 +89,60 @@ class ViewerTests(unittest.TestCase):
 
     def write(self):
         self.source.write_text(json.dumps(self.data, ensure_ascii=False))
+
+    def add_f1_fixture(self):
+        r1, r2 = self.data["records"][:2]
+        r1["views"]["UMAP"]["gene"][1]["signals"] = ["Ager"]
+        r1["views"]["tSNE"]["gene"][0]["signals"] = ["Ager"]
+        r2["views"]["UMAP"]["module"][1]["signals"] = ["Mature AT1"]
+        self.data["f1_targets"] = [
+            dict(signal_type="gene", signal="Ager", branch="r1", resolution=.4,
+                 cluster="3", f1=.625, same_f1_branches=2),
+            dict(signal_type="module", signal="AT1_mature", label="Mature AT1",
+                 branch="r2", resolution=.2, cluster="0", f1=.375),
+            dict(signal_type="gene", signal="Absent", reason="无高信号细胞"),
+        ]
+
+    def add_knn_fixture(self):
+        self.data["records"][1]["views"]["UMAP"]["gene"][0]["signals"] = ["Ager"]
+        self.data["knn_targets"] = [
+            dict(signal_type="gene", signal="Ager", branch="r2", k=20, purity=.6, baseline=.11, same_purity_branches=2),
+            dict(signal_type="module", signal="AT1_mature", label="Mature AT1", reason="高信号细胞不足"),
+        ]
+
+    def test_knn_targets_without_cluster(self):
+        self.add_knn_fixture()
+        self.write()
+        data=prepare_manifest(self.source,self.output)[0]
+        self.assertEqual(data["knn_targets"][0]["pages"],{"UMAP":0})
+        self.assertNotIn("f1_targets",data)
+        original=self.data["knn_targets"][0]
+        for change in ({"baseline":1.1},{"purity":-1},{"k":0},{"same_purity_branches":0},{"resolution":.2}):
+            with self.subTest(change=change):
+                self.data["knn_targets"][0]={**original,**change}
+                self.write()
+                with self.assertRaises(ValueError):prepare_manifest(self.source,self.output)
+
+    def test_f1_pages_and_invalid_targets(self):
+        self.add_f1_fixture()
+        self.write()
+        targets = prepare_manifest(self.source, self.output)[0]["f1_targets"]
+        self.assertEqual(targets[0]["pages"], {"UMAP": 1, "tSNE": 0})
+        self.assertEqual(targets[1]["pages"], {"UMAP": 1})
+        self.assertNotIn("branch", targets[2])
+        original = self.data["f1_targets"][0]
+        for override in [{"branch": "failed"}, {"branch": "nonexistent"}, {"f1": 1.1},
+                         {"same_f1_branches": 0}, {"label": "missing"}]:
+            with self.subTest(override=override):
+                self.data["f1_targets"][0] = {**original, **override}
+                self.write()
+                with self.assertRaises(ValueError):
+                    prepare_manifest(self.source, self.output)
+        self.data["f1_targets"][0] = original
+        self.data["records"][0]["views"]["UMAP"]["gene"][0]["signals"] = ["Ager"]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "expected one"):
+            prepare_manifest(self.source, self.output)
 
     def test_paths_schema_and_pagination(self):
         self.write()
@@ -137,6 +200,9 @@ class ViewerTests(unittest.TestCase):
 
     def test_script_text_and_nonlocal_links(self):
         self.data["title"] = '</script><img src=x onerror=alert(1)>'
+        for view in self.data["records"][0]["views"].values():
+            view["technical"] = [self.image()]
+            view["metadata"] = [self.image()]
         self.write(); build(self.source, self.output)
         blocks = Scripts(self.output.read_text()).blocks
         self.assertEqual(len(blocks), 2)
@@ -149,14 +215,22 @@ class ViewerTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "Node unavailable: interactive DOM execution not tested")
     def test_real_generated_script_events(self):
-        self.write(); build(self.source, self.output)
-        blocks = Scripts(self.output.read_text()).blocks
-        bundle = self.root / "test-bundle.json"
-        bundle.write_text(json.dumps({"data": blocks["viewer-data"], "runtime": blocks["viewer-runtime"]}))
-        result = subprocess.run(["node", str(Path(__file__).with_name("test_viewer_dom.cjs")), str(bundle)],
-                                capture_output=True, text=True, timeout=20)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("PASS", result.stdout)
+        for view in self.data["records"][0]["views"].values():
+            view["technical"] = [self.image()]
+            view["metadata"] = [self.image()]
+        for mode in ("none","f1","both","knn"):
+            with self.subTest(mode=mode):
+                if mode == "f1":self.add_f1_fixture()
+                if mode == "both":self.add_knn_fixture()
+                if mode == "knn":del self.data["f1_targets"]
+                self.write(); build(self.source, self.output, replace=mode!="none")
+                blocks = Scripts(self.output.read_text()).blocks
+                bundle = self.root / "test-bundle.json"
+                bundle.write_text(json.dumps({"data": blocks["viewer-data"], "runtime": blocks["viewer-runtime"]}))
+                result = subprocess.run(["node", str(Path(__file__).with_name("test_viewer_dom.cjs")), str(bundle)],
+                                        capture_output=True, text=True, timeout=20)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("PASS", result.stdout)
 
 
 if __name__ == "__main__":

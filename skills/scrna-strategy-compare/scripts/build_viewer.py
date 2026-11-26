@@ -13,6 +13,7 @@ import tempfile
 from urllib.parse import quote, urlsplit
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/viewer.html"
+LEFT_KINDS = ("gene", "module", "technical", "metadata")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
 
 
@@ -32,6 +33,64 @@ def scalar_key(value):
         return text_field(value, "axis value")
     require(math.isfinite(value), "axis values must be finite")
     return str(int(value)) if value == int(value) else str(value)
+
+
+def prepare_targets(entries, records, metric):
+    """Resolve each rank-one signal's page separately for every embedding."""
+    require(isinstance(entries, list), f"{metric}_targets must be a list")
+    by_id = {record["id"]: record for record in records}
+    targets, seen = [], set()
+    for entry in entries:
+        require(isinstance(entry, dict), "each ranking target must be an object")
+        kind = entry.get("signal_type")
+        require(kind in ("gene", "module"), "signal_type must be gene or module")
+        signal = text_field(entry.get("signal"), "ranked signal")
+        label = text_field(entry.get("label", signal), "ranked signal label")
+        require((kind, signal) not in seen, f"duplicate {metric} target: {kind}/{signal}")
+        seen.add((kind, signal))
+        target = {"signal_type": kind, "signal": signal, "label": label}
+        if "reason" in entry:
+            require("branch" not in entry, f"{signal}: unavailable target has a branch")
+            target["reason"] = text_field(entry["reason"], f"{signal}.reason")
+        else:
+            branch = text_field(entry.get("branch"), f"{signal}.branch")
+            record = by_id.get(branch)
+            require(record and record.get("status", "completed") == "completed",
+                    f"{signal}: {metric} branch must exist and be completed: {branch}")
+            tie_field = "same_f1_branches" if metric == "f1" else "same_purity_branches"
+            ties = entry.get(tie_field, 1)
+            require(type(ties) is int and ties >= 1, f"{signal}: invalid tie count")
+            score_field = "f1" if metric == "f1" else "purity"
+            score = entry.get(score_field)
+            require(type(score) in (int, float) and 0 <= score <= 1, f"{signal}: invalid {score_field}")
+            target.update({score_field: score, tie_field: ties})
+            if metric == "f1":
+                resolution = entry.get("resolution")
+                require(type(resolution) in (int, float) and math.isfinite(resolution),
+                        f"{signal}: invalid resolution")
+                target.update(resolution=resolution, cluster=scalar_key(entry.get("cluster")))
+            else:
+                require("resolution" not in entry and "cluster" not in entry,
+                        f"{signal}: kNN targets have no cluster or resolution")
+                k, baseline = entry.get("k"), entry.get("baseline")
+                require(type(k) is int and k > 0, f"{signal}: invalid neighbor count")
+                if "k" in record["params"]:
+                    require(scalar_key(k) == scalar_key(record["params"]["k"]), f"{signal}: k mismatch")
+                require(type(baseline) in (int, float) and 0 <= baseline <= 1, f"{signal}: invalid baseline")
+                target.update(k=k, baseline=baseline)
+            pages = {}
+            for embedding, view in record["views"].items():
+                matches = []
+                for i, page in enumerate(view.get(kind, [])):
+                    names = page.get("signals", [])
+                    require(isinstance(names, list), f"{signal}: signals must be a list")
+                    if label in names:
+                        matches.append(i)
+                require(len(matches) == 1, f"{branch}/{embedding}: expected one {kind} page for {label}")
+                pages[embedding] = matches[0]
+            target.update(branch=branch, pages=pages)
+        targets.append(target)
+    return targets
 
 
 def prepare_manifest(source, output):
@@ -109,16 +168,21 @@ def prepare_manifest(source, output):
         cleaned_views = {}
         for embedding, view in views.items():
             text_field(embedding, "embedding name")
-            require(isinstance(view, dict) and set(view) <= {"gene", "module", "cluster"},
-                    f"{ident}/{embedding}: expected gene/module/cluster page lists")
+            require(isinstance(view, dict) and set(view) <= {*LEFT_KINDS, "cluster"},
+                    f"{ident}/{embedding}: expected gene/module/technical/metadata/cluster page lists")
             converted = {kind: pages(view.get(kind, []), f"{ident}/{embedding}/{kind}")
-                         for kind in ("gene", "module", "cluster")}
+                         for kind in (*LEFT_KINDS, "cluster")}
             require(converted["cluster"], f"{ident}/{embedding}: cluster pages required")
-            require(converted["gene"] or converted["module"], f"{ident}/{embedding}: at least one left panel required")
+            require(any(converted[kind] for kind in LEFT_KINDS), f"{ident}/{embedding}: at least one left panel required")
             cleaned_views[embedding] = converted
         clean.append({"id": ident, "params": params, "status": status, "reason": reason, "views": cleaned_views})
-    return {"title": title, "description": description, "notes": notes,
-            "axes": normalized_axes, "records": clean}, file_count
+    payload = {"title": title, "description": description, "notes": notes,
+               "axes": normalized_axes, "records": clean}
+    for metric in ("f1", "knn"):
+        key = metric + "_targets"
+        if key in data:
+            payload[key] = prepare_targets(data[key], records, metric)
+    return payload, file_count
 
 
 def build(source, output, replace=False):

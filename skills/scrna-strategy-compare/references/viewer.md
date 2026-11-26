@@ -7,7 +7,7 @@
 ```json
 {
   "title": "某细胞集的策略比较",
-  "description": "固定细胞集，左侧基因或模块，右侧各 resolution 聚类。",
+  "description": "固定细胞集，左侧按类别查看组图，右侧各 resolution 聚类。",
   "notes": ["每个模块使用的 assay/layer 和面板来源见评分表。"],
   "axes": [
     {"key": "normalization", "label": "Normalization", "values": ["LogNormalize", "SCT"]},
@@ -23,6 +23,8 @@
         "UMAP": {
           "gene": [{"path": "figures/ln_none_pc15/genes.png", "caption": "RNA/data；6基因，2×3"}],
           "module": [{"path": "figures/ln_none_pc15/modules.png", "caption": "RNA/data UCell；9模块，3×3"}],
+          "technical": [{"path": "figures/ln_none_pc15/technical.png", "caption": "QC 原单位，固定色阶"}],
+          "metadata": [{"path": "figures/ln_none_pc15/metadata.png", "caption": "样本属性，固定颜色"}],
           "cluster": [{"path": "figures/ln_none_pc15/clusters.png", "caption": "resolution=0.15/0.35"}]
         }
       }
@@ -42,10 +44,36 @@
 - `values` 为字符串或有限数值，按给定顺序显示。`params` 必须包含且仅包含所有轴，每个组合唯一；相同组合有多个 run 时添加 run/version 轴。
 - 不要求笛卡尔积齐全。选择器从左到右约束后续可选值，前序参数改变后，后序保留仍有效的选择，否则选第一个实际存在值。清单中的 failed 组合仍可选并显示原因；默认选择第一条记录。
 - `views` 按真实嵌入命名，例如 UMAP、tSNE；后端 reduction 作为轴、caption 或 notes 明确记录。同一 view 的左右图必须使用同一坐标。缺少某嵌入就不提供该选项。
-- 每类图都是 page 列表，一页只放一个对象；不同基因／模块数量在绘图阶段排版。多页显示“组图页”选择框；只有基因／模块模式，没有单变量选择框。
-- completed 记录至少有一个 view；每个 view 需要 cluster 图和至少一种左图。关闭模块时传 `module: []`，缺失类型不会显示为可用。failed 记录需要 reason 且 views 为空，避免露出旧结果。
+- 每类图都是 page 列表，一页只放一个对象；不同基因／模块数量在绘图阶段排版。左侧用四个内容按钮切换 `gene`、`module`、`technical`、`metadata`，选中项高亮。整份清单缺少的类别隐藏，当前嵌入缺少的类别禁用。多页左图在页码框两侧提供“上一页”和“下一页”，首尾禁用对应方向。切换类别从第一页开始，页码框支持直接跳页。旧清单可省略新字段。
+- completed 记录至少有一个 view；每个 view 需要 cluster 图和至少一种左图。关闭任一左图类别时可省略该键或传空列表，缺失类型不会显示为可用。failed 记录需要 reason 且 views 为空，避免露出旧结果。
 - 完成态路径不存在／空文件时构建失败。文件在页面生成后被移动或服务器无法读取时，页面清除旧图并提示失败路径，避免左右配错。
 - `caption` 与 `notes` 填实际表达层、分数尺度、坐标来源和关键限制；例如 PATS/ADI 用相同面板必须注明。标题与说明以文本渲染，避免把用户字符解释为 HTML。
+
+## 按信号的最高 F1 定位
+
+完整排名可在清单顶层提供可选的 `f1_targets` 数组。每个“类型、信号”取本页排名表已有的 `rank=1`；按 celltype 和排名范围分别关联，不得跨主扫描、补充投射或不同细胞集取优。核对胜出 branch 的参数与清单记录一致，使用原始 resolution、簇号、F1 和 `same_f1_branches`。并列时沿用排名脚本的次序。没有排名数据的旧清单直接沿用手动选择。
+
+```json
+"f1_targets": [
+  {"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.48,"same_f1_branches":1},
+  {"signal_type":"module","signal":"AT1_mature","label":"Mature AT1","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
+  {"signal_type":"gene","signal":"Absent","reason":"无高信号细胞"}
+]
+```
+
+`signal` 保留排名表的 ID，`label` 为实际作图名称，缺省时取 ID。在胜出记录的每种嵌入中，Gene 或 UCell 页面对象应通过 `signals` 列出该页实际画出的名称，如 `{"path":"figures/genes.png","signals":["Sftpc","Ager"]}`。生成器逐嵌入匹配唯一页码并内嵌离线索引。缺页、重名跨页或分支失败会报错。不可排名条目仅提供 `reason`，在选择框中禁用。
+
+选择信号会同步全部建图参数、左图类别和页码，在右图标题旁显示目标 resolution、簇号和 F1。手动更改建图参数、左图类别或页码会清除定位；切换嵌入时保持定位。右侧继续使用同一分支的聚类组图。
+
+## F1 与 kNN 双指标定位
+
+可另行提供顶层 `knn_targets` 数组；信号类型、ID、展示标签、branch ID、页定位和不可排名原因与 `f1_targets` 相同。一个 kNN 第一名记录示例：
+
+```json
+{"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15_k20","k":20,"purity":0.42,"baseline":0.10,"same_purity_branches":1}
+```
+
+数值使用实际结果。若手动参数含 k，其值须与该记录一致。kNN 条目省略 resolution 和 cluster。两种指标齐全时默认 F1，切换指标会带入同一信号；没有可用第一名时显示原因并保留参数。只提供一套索引时使用相应指标，均未提供时保留手动模式。
 
 ## 生成与更新
 

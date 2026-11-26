@@ -11,6 +11,14 @@ main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
 label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
 button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+.mode-control{max-width:100%;min-width:0}.control-label{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
+.mode-buttons,.page-buttons{display:flex;align-items:center;gap:4px}.mode-buttons{flex-wrap:wrap}
+.mode-buttons button,.page-buttons button{align-self:center;min-height:34px;font-size:14px;line-height:1.3}
+.mode-buttons button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}
+.mode-buttons button:not(:disabled):not([aria-pressed="true"]):hover,.page-buttons button:not(:disabled):hover{background:#e9f3f2;border-color:var(--accent)}
+.page-buttons select{min-width:66px;min-height:34px;font-size:14px}.page-buttons button{white-space:nowrap}
+.f1-control{width:13rem;max-width:100%;min-width:0}.f1-control select{width:100%;min-width:0}
+.f1-result{margin:3px 0 0;color:var(--accent);font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .status{overflow-wrap:anywhere;font-size:14px;margin:8px 0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
 figure{margin:0}figure img{width:100%;height:auto;display:block;max-height:calc(100vh - 260px);min-height:80px;object-fit:contain;cursor:zoom-in}figcaption{margin-top:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
@@ -25,20 +33,34 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 <main>
 <h1 id="title">__TITLE__</h1><p id="description" class="muted"></p>
 <section id="controls" class="controls" aria-label="策略与展示选择">
+<label id="rank-metric-control" hidden>评估指标<select id="rank-metric"></select></label>
+<label id="f1-control" class="f1-control" hidden><span id="rank-label">按最高 F1 定位</span><select id="f1-signal"><option value="">手动选择参数</option></select></label>
 <label>嵌入<select id="embedding"></select></label>
-<label>左侧内容<select id="mode"><option value="gene">基因</option><option value="module">UCell 模块</option></select></label>
+<div class="mode-control"><span class="control-label" id="mode-label">左侧内容</span>
+<div id="mode" class="mode-buttons" role="group" aria-labelledby="mode-label">
+<button type="button" value="gene" aria-controls="left-image" aria-pressed="false" title="基因表达">Gene</button>
+<button type="button" value="module" aria-controls="left-image" aria-pressed="false" title="模块评分">UCell</button>
+<button type="button" value="technical" aria-controls="left-image" aria-pressed="false" title="技术指标">Technical</button>
+<button type="button" value="metadata" aria-controls="left-image" aria-pressed="false" title="样本信息">Metadata</button>
+</div></div>
 <button id="reset" type="button">重置</button>
 </section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <p id="branch-error" class="error" hidden></p>
 <section class="viewer" aria-label="同一分支左右对比">
 <article class="panel">
-<div class="panel-head"><h2 id="left-title">基因</h2><label id="left-page-label" class="page-control" hidden>组图页<select id="left-page"></select></label></div>
+<div class="panel-head"><h2 id="left-title">基因</h2>
+<div id="left-page-label" class="page-control" hidden><label for="left-page">组图页</label>
+<div class="page-buttons">
+<button id="left-prev" type="button" aria-controls="left-image" disabled>上一页</button>
+<select id="left-page"></select>
+<button id="left-next" type="button" aria-controls="left-image" disabled>下一页</button>
+</div></div></div>
 <figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p><img id="left-image" alt="左侧组图" tabindex="0" role="button" hidden><figcaption id="left-caption"></figcaption></figure>
 <a id="left-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
 <article class="panel">
-<div class="panel-head"><h2>Cluster / resolution</h2><label id="right-page-label" class="page-control" hidden>组图页<select id="right-page"></select></label></div>
+<div class="panel-head"><div><h2>Cluster / resolution</h2><p id="f1-result" class="f1-result" role="status" aria-live="polite" hidden></p></div><label id="right-page-label" class="page-control" hidden>组图页<select id="right-page"></select></label></div>
 <figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p><img id="right-image" alt="右侧聚类组图" tabindex="0" role="button" hidden><figcaption id="right-caption"></figcaption></figure>
 <a id="right-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
@@ -55,10 +77,104 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   const byId = id => document.getElementById(id);
   const controls = byId('controls');
   const embedding = byId('embedding');
-  const mode = byId('mode');
+  const f1Select = byId('f1-signal');
+  const f1Result = byId('f1-result');
+  const targets = new Map();
+  const metricSelect = byId('rank-metric');
+  const metricNames = {f1:'F1 score', knn:'kNN Marker Purity'};
+  const metrics = Object.keys(metricNames).filter(m => (data[m+'_targets'] || []).length);
+  let metric = metrics[0] || 'f1';
+  let targetKey = '';
+  const recordsById = new Map(data.records.map(record => [record.id, record]));
+  let activeTarget = null;
+  const modeButtons = [...byId('mode').children];
+  let selectedMode = 'gene';
+  const modeTitles = {gene:'基因表达组图', module:'UCell 模块组图', technical:'Technical · 技术指标', metadata:'Metadata · 样本信息'};
+  for (const button of modeButtons) {
+    button.hidden = !data.records.some(record => Object.values(record.views).some(v => v[button.value].length));
+    button.addEventListener('click', () => {
+      const keepPage = selectedMode === button.value;
+      if (!keepPage) clearTarget();
+      selectedMode = button.value;
+      renderLeft(keepPage);
+    });
+  }
   const selectors = new Map();
   let current = null;
   let view = null;
+
+  function clearTarget() {
+    activeTarget = null;
+    targetKey = '';
+    f1Select.value = '';
+    f1Result.textContent = '';
+    f1Result.hidden = true;
+  }
+
+  function signalOptions() {
+    targets.clear();
+    f1Select.replaceChildren();
+    const manual = document.createElement('option');
+    manual.value = ''; manual.textContent = '手动选择参数'; f1Select.appendChild(manual);
+    byId('rank-label').textContent = metric === 'f1' ? '按最高 F1 定位' : '按最高局部纯度定位';
+    for (const [kind, groupName] of [['gene','Gene'], ['module','UCell']]) {
+      const group = document.createElement('optgroup');
+      group.label = groupName;
+      for (const target of data[metric+'_targets'] || []) {
+        if (target.signal_type !== kind) continue;
+        const option = document.createElement('option');
+        option.value = kind + ':' + target.signal;
+        option.textContent = target.label === target.signal ? target.signal : target.label + ' (' + target.signal + ')';
+        if (target.reason) {
+          option.textContent += ' · ' + target.reason;
+          option.disabled = true;
+        }
+        group.appendChild(option);
+        targets.set(option.value, target);
+      }
+      if (group.children.length) f1Select.appendChild(group);
+    }
+    byId('f1-control').hidden = targets.size === 0;
+  }
+
+  function applyTarget(key) {
+    if (!key) { clearTarget(); return; }
+    targetKey = key;
+    const target = targets.get(key);
+    if (!target || target.reason) {
+      activeTarget = null;
+      f1Select.value = target ? key : '';
+      const name = target ? target.signal : key.substring(key.indexOf(':')+1);
+      f1Result.textContent = name+' · '+metricNames[metric]+' · '+(target?.reason || '无可用排名')+'；保留当前参数';
+    } else {
+      activeTarget = target;
+      f1Select.value = key;
+      selectedMode = target.signal_type;
+      chooseRecord(recordsById.get(target.branch).params);
+      let note, ties;
+      if (metric === 'f1') {
+        note = target.signal+' · resolution '+target.resolution+' · 簇 '+target.cluster+' · F1 '+target.f1.toFixed(3);
+        ties = target.same_f1_branches;
+      } else {
+        note = target.signal+' · k = '+target.k+' · 局部纯度 '+target.purity.toFixed(3)+' · 随机基线 '+target.baseline.toFixed(3);
+        ties = target.same_purity_branches;
+      }
+      if (ties > 1) note += '（'+ties+' 个分支并列最高）';
+      f1Result.textContent = note;
+    }
+    f1Result.hidden = false;
+  }
+
+  setOptions(metricSelect, metrics, metric);
+  for (const option of metricSelect.options) option.textContent = metricNames[option.value];
+  byId('rank-metric-control').hidden = metrics.length < 2;
+  signalOptions();
+  metricSelect.addEventListener('change', () => {
+    metric = metricSelect.value;
+    signalOptions();
+    applyTarget(targetKey);
+  });
+  f1Select.addEventListener('change', () => applyTarget(f1Select.value));
 
   function setOptions(select, values, preferred) {
     select.replaceChildren();
@@ -79,6 +195,10 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     byId(side + '-caption').textContent = '';
     byId(side + '-source').hidden = true;
     byId(side + '-page-label').hidden = true;
+    if (side === 'left') {
+      byId('left-prev').disabled = true;
+      byId('left-next').disabled = true;
+    }
     byId(side + '-error').textContent = message;
     byId(side + '-error').hidden = !message;
   }
@@ -103,42 +223,57 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     source.textContent = '打开原图 · ' + page.path;
   }
 
-  function updatePanel(side, pages, kind, keepPage) {
+  function updatePanel(side, pages, kind, preferred = '0') {
     const select = byId(side + '-page');
-    const preferred = keepPage ? select.value : '0';
     const indices = pages.map((_, i) => String(i));
     setOptions(select, indices, preferred);
     [...select.options].forEach((option, i) => { option.textContent = (i + 1) + ' / ' + pages.length; });
     byId(side + '-page-label').hidden = pages.length <= 1;
-    showImage(side, pages[Number(select.value)], kind);
+    const pageIndex = Number(select.value);
+    if (side === 'left') {
+      byId('left-prev').disabled = pageIndex === 0;
+      byId('left-next').disabled = pageIndex >= pages.length - 1;
+    }
+    showImage(side, pages[pageIndex], kind);
   }
 
   function renderLeft(keepPage = false) {
-    byId('left-title').textContent = mode.value === 'gene' ? '基因表达组图' : 'UCell 模块组图';
+    for (const button of modeButtons) {
+      button.disabled = !view || !view[button.value].length;
+      button.setAttribute('aria-pressed', String(!button.disabled && selectedMode === button.value));
+    }
+    byId('left-title').textContent = modeTitles[selectedMode];
     if (!view) { clearPanel('left', '此分支没有可用组图。'); return; }
-    updatePanel('left', view[mode.value], mode.value, keepPage);
+    const preferred = activeTarget ? String(activeTarget.pages[embedding.value])
+                                   : (keepPage ? byId('left-page').value : '0');
+    updatePanel('left', view[selectedMode], selectedMode, preferred);
   }
 
   function renderEmbedding() {
     view = current && current.views[embedding.value];
-    if (!view) {
-      clearPanel('left', '此分支没有可用组图。');
-      clearPanel('right', '此分支没有可用组图。');
-      return;
+    if (view && !view[selectedMode].length) {
+      selectedMode = modeButtons.find(button => view[button.value].length).value;
     }
-    [...mode.options].forEach(option => { option.disabled = !view[option.value].length; });
-    if (!view[mode.value].length) mode.value = view.gene.length ? 'gene' : 'module';
-    mode.disabled = false;
     renderLeft();
-    updatePanel('right', view.cluster, 'cluster / resolution', false);
+    if (view) updatePanel('right', view.cluster, 'cluster / resolution');
+    else clearPanel('right', '此分支没有可用组图。');
   }
 
-  function chooseRecord() {
+  function stepLeftPage(delta) {
+    const select = byId('left-page');
+    const next = Number(select.value) + delta;
+    if (!view || next < 0 || next >= view[selectedMode].length) return;
+    clearTarget();
+    select.value = String(next);
+    renderLeft(true);
+  }
+
+  function chooseRecord(params = null) {
     let candidates = data.records;
     data.axes.forEach(axis => {
       const select = selectors.get(axis.key);
       const available = axis.values.filter(value => candidates.some(record => record.params[axis.key] === value));
-      setOptions(select, available, select.value);
+      setOptions(select, available, params ? params[axis.key] : select.value);
       candidates = candidates.filter(record => record.params[axis.key] === select.value);
     });
     current = candidates[0] || null;
@@ -147,7 +282,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     if (!current) {
       byId('status').textContent = '没有匹配的分支';
       branchError.hidden = false; branchError.textContent = '结果清单中没有这个组合。';
-      setOptions(embedding, [], ''); mode.disabled = true;
+      setOptions(embedding, [], '');
       renderEmbedding(); return;
     }
     byId('status').textContent = current.id + ' · ' + data.axes.map(a => a.label + '=' + current.params[a.key]).join(' · ');
@@ -155,7 +290,6 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     branchError.textContent = current.status === 'failed' ? '分支未完成：' + current.reason : '';
     const names = Object.keys(current.views);
     setOptions(embedding, names, embedding.value);
-    mode.disabled = names.length === 0;
     renderEmbedding();
   }
 
@@ -170,16 +304,19 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     label.appendChild(span); label.appendChild(select);
     controls.insertBefore(label, embedding.parentElement);
     selectors.set(axis.key, select);
-    select.addEventListener('change', chooseRecord);
+    select.addEventListener('change', () => { clearTarget(); chooseRecord(); });
   });
   embedding.addEventListener('change', renderEmbedding);
-  mode.addEventListener('change', () => renderLeft());
-  byId('left-page').addEventListener('change', () => renderLeft(true));
-  byId('right-page').addEventListener('change', () => { if (view) updatePanel('right', view.cluster, 'cluster / resolution', true); });
+  byId('left-prev').addEventListener('click', () => stepLeftPage(-1));
+  byId('left-next').addEventListener('click', () => stepLeftPage(1));
+  byId('left-page').addEventListener('change', () => { clearTarget(); renderLeft(true); });
+  byId('right-page').addEventListener('change', () => { if (view) updatePanel('right', view.cluster, 'cluster / resolution', byId('right-page').value); });
   byId('reset').addEventListener('click', () => {
-    const first = data.records[0];
-    data.axes.forEach(axis => setOptions(selectors.get(axis.key), axis.values, first.params[axis.key]));
-    mode.value = 'gene'; chooseRecord();
+    clearTarget();
+    if (metrics.length && metric !== metrics[0]) {
+      metric = metrics[0]; metricSelect.value = metric; signalOptions();
+    }
+    selectedMode = 'gene'; chooseRecord(data.records[0].params);
   });
   const zoom = byId('zoom');
   ['left', 'right'].forEach(side => {
