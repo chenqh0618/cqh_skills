@@ -1,0 +1,9 @@
+{
+  "format": "archive-v3",
+  "sample": "CS6",
+  "target": "HMF10",
+  "input_dir": "parse_barcode_v3/res/06_cellConsensus/CS6",
+  "reference": "parse_barcode_v3/res/ref/ref.fa",
+  "output_dir": "phylogeny/CS6-HMF10-run01",
+  "methods": ["nj", "ml"]
+}

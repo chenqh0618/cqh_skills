@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "bundled_on": "2026-11-19",
+  "extraction_software": {
+    "Biopython": "1.88"
+  },
+  "references": {
+    "hmf9": {
+      "file": "hmf9.fa",
+      "target": "HMF9",
+      "length_bp": 1170,
+      "cdna_analysis_interval": [91, 1170],
+      "sequence_sha256": "e19b657d21e33a131b9d7000cf14d2662554619cda44d81820d35ff23d82c2da",
+      "file_sha256": "d669c3d14760e2eb2b76a6fd57a6c9f62db6618713af02d04de5820a17ddf177",
+      "source": {
+        "path": "/public/data/cqh_data/proj_archive/proj_HMFmmu/data_scRNA_v1/temp/载体/4-19 HMF9.dna",
+        "file_sha256": "2d2b8100348896fef0e8dfe80b847b7a37b97517c4853e8f8c281d2a493fc436",
+        "format": "SnapGene",
+        "record_length_bp": 15316,
+        "feature_label": "EGFP+Pool9F+HMF9+BuffR (keep)",
+        "feature_part_index_0based": 2,
+        "start_0based": 8324,
+        "end_0based_exclusive": 9494,
+        "strand": "+",
+        "boundary_check": "YCP1 feature end == target start; YCP3 feature start == target end"
+      },
+      "cross_checks": [
+        {
+          "path": "/public/data/cqh_data/proj_archive/proj_HMFmmu/data_scRNA_v1/temp.fa",
+          "file_sha256": "b4ced04e7a9647896e1ba1565aff283a3e262de67cff5ae910e8a4167a6ab363",
+          "record": "HMF9_EGFP",
+          "start_0based": 841,
+          "end_0based_exclusive": 2011,
+          "sequence_match": "exact_unique_subsequence"
+        }
+      ]
+    },
+    "hmf10": {
+      "file": "hmf10.fa",
+      "target": "HMF10",
+      "length_bp": 1170,
+      "cdna_analysis_interval": [91, 1170],
+      "sequence_sha256": "32f0bd68e67594e4d2e14458a8eb4bc3862c8809e1070830ac1c26750600431c",
+      "file_sha256": "781a34009602b555d586ad90aa2c5ba77ee44270686756913eaa84483abe49c3",
+      "source": {
+        "path": "/public/data/cqh_data/proj_archive/proj_HMFmmu/data_scRNA_v1/temp/载体/4-19 HMF10.dna",
+        "file_sha256": "164806ca82162ccff9eab1645058d8bf1d9e269c6bdf723c63f4cba61c8ea510",
+        "format": "SnapGene",
+        "record_length_bp": 15430,
+        "feature_label": "mCherry+Pool10F+HMF10+BuffR (keep)",
+        "feature_part_index_0based": 2,
+        "start_0based": 11106,
+        "end_0based_exclusive": 12276,
+        "strand": "+",
+        "boundary_check": "YCP1 feature end == target start; YCP3 feature start == target end"
+      },
+      "cross_checks": [
+        {
+          "path": "/public/data/cqh_data/proj_archive/proj_HMFmmu/data_scRNA_v1/temp.fa",
+          "file_sha256": "b4ced04e7a9647896e1ba1565aff283a3e262de67cff5ae910e8a4167a6ab363",
+          "record": "HMF10_mCherry",
+          "start_0based": 832,
+          "end_0based_exclusive": 2002,
+          "sequence_match": "exact_unique_subsequence"
+        },
+        {
+          "path": "/public/data/cqh_data/proj_archive/_archived/proj_hmf/proj_hmf10_0316/parse_barcode_v3/res/ref/ref.fa",
+          "file_sha256": "fa72698c2c463ef278ce5cae6e46ed04738c33966073dd13c1c18422283b3cd1",
+          "record": "HMF10",
+          "sequence_match": "exact_full_reference"
+        },
+        {
+          "path": "/public/data/cqh_data/proj_archive/_archived/proj_hmf/proj_hmf_0321/data/hmf10.fa",
+          "file_sha256": "fa72698c2c463ef278ce5cae6e46ed04738c33966073dd13c1c18422283b3cd1",
+          "record": "HMF10",
+          "sequence_match": "exact_full_reference"
+        }
+      ]
+    }
+  }
+}

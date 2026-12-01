@@ -1,0 +1,10 @@
+name: ccs-barcode-phylogeny
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.9
+  - r-base>=4.0
+  - r-ape>=5.6
+  - r-phangorn>=2.11
+  - iqtree>=2.2

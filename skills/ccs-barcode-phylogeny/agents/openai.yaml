@@ -1,0 +1,6 @@
+interface:
+  display_name: "HMF 细胞 barcode 谱系树"
+  short_description: "指名从逐细胞共识与变异证据构建样本内谱系树，支持全样本或细胞亚群"
+  default_prompt: "使用 $ccs-barcode-phylogeny 从指定样本的 cell consensus barcode 构建谱系树并报告分支支持度。"
+policy:
+  allow_implicit_invocation: false

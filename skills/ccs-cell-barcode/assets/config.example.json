@@ -1,0 +1,37 @@
+{
+  "inputs": [{"id": "ccs01", "path": "data/ccs.bam", "sample": null}],
+  "reference": {"builtin": "hmf10"},
+  "whitelist": "data/cell_whitelist.tsv",
+  "sample_tags": "data/sample_tags.fa",
+  "output_dir": "results/ccs_cell_barcode_run01",
+  "threads": 4,
+  "scratch_root": "/home/data/cqh/analysis_cache",
+  "execution": {
+    "chunk_records": 20000,
+    "ssd_reserve_bytes": 1073741824
+  },
+  "layout": {
+    "tail_adapter": "AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT",
+    "cell_length": 16,
+    "umi_length": 12,
+    "cell_orientation": "reverse_complement"
+  },
+  "filters": {
+    "min_mapq": 20,
+    "min_read_length": 700,
+    "max_read_length": 1600,
+    "min_aligned_bases": 700,
+    "sample_search_bases": 100,
+    "sample_min_score": 50,
+    "adapter_min_score": 5,
+    "min_base_quality": 20
+  },
+  "consensus": {
+    "lineage_weight": 10,
+    "lineage_min_frac": 0.3,
+    "other_min_frac": 0.7,
+    "strong_umi_min_reads": 4,
+    "weak_min_umis": 3,
+    "min_covered_frac": 0.5
+  }
+}

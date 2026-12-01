@@ -1,0 +1,5 @@
+{
+  "configs": ["library_a.json", "library_b.json"],
+  "max_parallel_libraries": 2,
+  "cpu_budget": 8
+}

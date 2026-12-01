@@ -12,6 +12,9 @@
 | `report-ppt` | 生成正式 PPTX，包含图表解读、逐页讲稿、证据来源和成品检查。 | [SKILL.md](skills/report-ppt/SKILL.md) |
 | `analysis-pipeline-html` | 按步骤解释分析目的、方法与参数、结果和关键图表，生成离线单文件 HTML；默认展开本单元，可选完整上游流程。 | [SKILL.md](skills/analysis-pipeline-html/SKILL.md) |
 | `scrna-integration-delivery` | 仅用户指名时组织 scRNA 整合注释交付；内置人／小鼠肺上皮 subtype、state 与 marker 候选，按指定范围整理或补图。 | [SKILL.md](skills/scrna-integration-delivery/SKILL.md) |
+| `ccs-cell-barcode` | 仅用户指名时，从 CCS、HMF 参考和细胞白名单获取匹配 reads 与细胞共识序列，附可执行流程和证据。 | [SKILL.md](skills/ccs-cell-barcode/SKILL.md) |
+| `ccs-barcode-qc` | 仅用户指名时使用，HMFmmu 项目专用：从 HMF barcode 测序和已完成的细胞共识生成读数回收、细胞质量、突变谱和共享组合的离线 HTML。 | [SKILL.md](skills/ccs-barcode-qc/SKILL.md) |
+| `ccs-barcode-phylogeny` | 仅用户指名时，从 HMF 细胞共识构建全样本或亚群谱系树，默认 NJ 和 ML，可选 MP。 | [SKILL.md](skills/ccs-barcode-phylogeny/SKILL.md) |
 | `biomedical-paper-detail-reader` | 生物医学原始研究逐图精读，梳理研究框架、证据链和结论边界，交付独立 HTML。 | [SKILL.md](skills/biomedical-paper-detail-reader/SKILL.md) |
 | `biomedical-paper-mainline-reader` | 生物医学论文主线精读，聚焦关键证据，并提炼对肺损伤修复细胞动态与分子机制研究的可迁移启发，交付独立 HTML。 | [SKILL.md](skills/biomedical-paper-mainline-reader/SKILL.md) |
 | `biomedical-paper-story-reader-beginner` | 面向生物医学初学者，在故事线中补足背景、术语、实验读出和对照原理，加入概念框及读图路线，交付离线单文件 HTML。 | [SKILL.md](skills/biomedical-paper-story-reader-beginner/SKILL.md) |
@@ -67,12 +70,15 @@ $report-ppt 根据指定分析任务的结果目录制作中文 PPTX，面向初
 $analysis-pipeline-html 为 E01 生成分析流程解读 HTML。
 $analysis-pipeline-html 使用模式 2，从项目原始数据到 E01 结论讲解完整流程。
 $scrna-integration-delivery 整理指定分析单元的整合注释结果，并补齐组成图。
+$ccs-cell-barcode 使用指定 CCS、HMF10 参考和 cell whitelist，输出匹配 reads 与细胞共识序列；混样数据另提供 sample-tag FASTA。
 $biomedical-paper-mainline-reader 围绕关键证据解读论文，并提炼对肺损伤修复课题的启发。
 $biomedical-paper-story-reader-beginner 面向生物医学初学者解读这篇论文，先解释必要概念和实验原理，再带读关键图并生成离线 HTML。
 $codex-statusline 为 Codex 配置显示模型、剩余上下文、用量限制、目录名和 Git 分支的状态栏。
 ```
 
 `scrna-integration-delivery` 仅配置 Codex 用户级入口，关闭隐式调用；普通 scRNA 分析请求不会自动选用。详细目录、DotPlot 与组成规则在显式调用后按本次任务读取。
+
+`ccs-cell-barcode` 同样关闭隐式调用，源码和必要脚本自包含，内置已核对来源的 HMF9/HMF10 靶序列（各 1170 bp），可用 `reference.builtin` 选择，也支持外部 FASTA。需要 Python/pysam、pbmm2、seqkit；Snakemake 为可选调度器，环境与配置模板在技能目录中。支持文库内分块和多文库并行；SSD 用于临时文件，每库核验后自动清理。HMF9 与 HMF10 均有 E01 真实 CCS 预检对照。安装入口：`ln -sT "$skill_repo/skills/ccs-cell-barcode" "$HOME/.agents/skills/ccs-cell-barcode"`。验证范围见技能内 `references/validation.md`。
 
 Claude Code 使用对应的 `/project-init-loose`、`/clarify-report`、`/report-ppt`。调用报告 skill 时可指定任务范围、结果目录、读者或听众及详略要求；两个报告 skill 保留手动调用设置，`project-init-loose` 保留原有调用行为。
 

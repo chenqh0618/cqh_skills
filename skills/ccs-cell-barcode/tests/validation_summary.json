@@ -1,0 +1,186 @@
+{
+  "complete_groups": {
+    "input_reads": 498,
+    "matched_reads": 480,
+    "cross_sample_rejected": 18,
+    "cells": 2,
+    "umis": 14,
+    "identity_matches_archive": true,
+    "umi_counts_match_archive": true,
+    "old_variants": 11,
+    "new_variants": 11,
+    "added_variants": [],
+    "removed_variants": [],
+    "source": "Archived oriented, filtered sample CCS FASTQ; complete cell groups"
+  },
+  "raw_ccs": {
+    "sampled_records": 1000,
+    "source": "/public/data/cqh_data/proj_archive/_archived/proj_hmf/proj_hmf10_0316/parse_barcode_v3/res/data/raw_ccs.bam",
+    "qc": {
+      "alignment": {
+        "primary_reads": 1000,
+        "long_read": 95,
+        "retained": 459,
+        "short_alignment": 88,
+        "nonprimary_alignment": 150,
+        "short_read": 24,
+        "unmapped": 334
+      },
+      "matching": {
+        "not_in_sample_whitelist": 165,
+        "matched": 154,
+        "no_tail_adapter": 2,
+        "low_sample_score": 137,
+        "multiple_tail_adapters": 1
+      },
+      "cell": {
+        "no_matched_reads": 75723,
+        "pass": 116
+      }
+    }
+  },
+  "work_dir": "/tmp/ccs-cell-barcode-real-validation-v2",
+  "validation_date": "2026-11-19",
+  "limitations": [
+    "HMF9 not validated with real data",
+    "Full HMF10 dataset not rerun",
+    "Cell pass is coverage/conflict status, not proof of a detected mutation"
+  ],
+  "parallel_ssd_validation": {
+    "date": "2026-11-22",
+    "baseline_skill_commit": "fb9da9300bd3674756dfbcc4c30694e582f30f9c",
+    "source": "E01_ccsCellBarcode_1120_codex/work/pilot_inputs; first 10000 BAM records per library",
+    "baseline": "E01_ccsCellBarcode_1120_codex/work/pilot_runs/<library>",
+    "software": {
+      "python": "3.13.18",
+      "pysam": "0.24.1",
+      "pbmm2": "26.2.99",
+      "seqkit": "2.14.0",
+      "snakemake_test": "9.27.2"
+    },
+    "tests": {
+      "run": 36,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "execution": {
+      "cpu_budget": 8,
+      "max_parallel_libraries": 2,
+      "library_threads": 4,
+      "chunk_records": 1000,
+      "batch_elapsed_seconds": 58.63
+    },
+    "comparison": "Seven consensus, statistics, variant and QC files compared as uncompressed bytes. Four read-level files compared as complete records, including qualities; order differences confined to tied alignment coordinates. Fixed-BAM replay compared normalized FASTQ, sample heads and alignment audit in order.",
+    "libraries": {
+      "m2_hmf9": {
+        "primary_reads": 10000,
+        "matched_reads": 1149,
+        "scratch_bytes_before_cleanup": 54463935,
+        "scratch_bytes_after_cleanup": 0,
+        "content_sha256": {
+          "cell_consensus.fasta.gz": "6e538a176b03a32f58e503ca69578c777962e5d7ea683ed22e480cfed1876eb0",
+          "cell_consensus.aligned.tsv.gz": "602626c2a2dc5d1357a83aade46c9dda7f2baa93865886f69e934c0cd242feb9",
+          "umi_stats.tsv.gz": "cbc48f026fd50458fa86f057b2683d554f92eaaf357bc452266b13f277c79846",
+          "umi_variants.tsv.gz": "aabcd08c565142606617ec7cba3fbf69c4fc1833e6f83884674f4332437c3084",
+          "cell_variants.tsv.gz": "452c5bd4b29e636767c8a631de80909ac968c1a22340cb325ade8206e5ea9ebf",
+          "cell_stats.tsv": "58061347562300aafbe362d4b9e0c98333a8010519ddf82015e5595d76623c08",
+          "qc_summary.tsv": "69efd132f49031a90822ac3906b99e04c0572ce13d8271cb778962b1a0acd7b9",
+          "matched_reads.fastq.gz": "ba630a3f13756ac6162804553965855e1b0fb2ae48554b6b56b6302eb4e4fd64",
+          "read_cell_map.tsv.gz": "f122a67f45ab83341ee6c848caa5f02e4eb6274d5284c00864f0b56e0f4ee885",
+          "alignment_audit.tsv.gz": "6c25f472ccf7eef31653b28b417e683e7322818842382c410f6a7de28ce73506",
+          "matching_audit.tsv.gz": "a1c214f7216310033a60e4ab6b2181baf11fad62af0a787187e9393c1255b871"
+        },
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_extraction_identical": true,
+        "elapsed_seconds": 28.55
+      },
+      "m2_hmf10": {
+        "primary_reads": 10000,
+        "matched_reads": 1679,
+        "scratch_bytes_before_cleanup": 92693190,
+        "scratch_bytes_after_cleanup": 0,
+        "content_sha256": {
+          "cell_consensus.fasta.gz": "d18eb0c6d628f9aa0a19876b4b0ead4d07f2d0ba38d97fbc792021dc89ff27bf",
+          "cell_consensus.aligned.tsv.gz": "dd03a509d88513078ce1313b32616ce8851474d410953c973e803bf1c3de955f",
+          "umi_stats.tsv.gz": "44f67433c8177a989bdbd64f3a273d68fca9452f293c2ef8514807c520ad5048",
+          "umi_variants.tsv.gz": "9414d0c2ddc5dd49f10d33e3102edaca9f657d5af755ea1674f51eac03c72530",
+          "cell_variants.tsv.gz": "6ac4c7bd122278f119a668fed4feef39318b6bd0bc22523adaaae2d4c58c987e",
+          "cell_stats.tsv": "6988096fd07f04a873fbcd53debc32458200c15ace22aa9820e1cc00c0bf4625",
+          "qc_summary.tsv": "c08369b24edd7bf3f6bb7574f60e96abbe816eff4df98fd8facef2b8adf57ca6",
+          "matched_reads.fastq.gz": "6665203428231fd502fd7ba024dad703e6341ce6e4813d6d9a0c7249e760d267",
+          "read_cell_map.tsv.gz": "c7946f7722937c44ee5bf8e22ea8f36747adec2e5db96a1b244a70880f06f876",
+          "alignment_audit.tsv.gz": "89ead6d76d6a5aeef9660579bca69930932201a32e7af9bcc1ff6be962b00a5e",
+          "matching_audit.tsv.gz": "06d5f23307b655e18d86b142de2c427e3b7dec8b43a0a1aacc33c5c56037f411"
+        },
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_extraction_identical": true,
+        "elapsed_seconds": 35.57
+      },
+      "m8_hmf9": {
+        "primary_reads": 10000,
+        "matched_reads": 1055,
+        "scratch_bytes_before_cleanup": 28561273,
+        "scratch_bytes_after_cleanup": 0,
+        "content_sha256": {
+          "cell_consensus.fasta.gz": "9606c03670a310b1c2443b96851c50afe33b1a8851a98021a3113856e751fb89",
+          "cell_consensus.aligned.tsv.gz": "144f29ee6d4e09a164678a5076a4d552dd672f49145acb273cbe86f9f537dc09",
+          "umi_stats.tsv.gz": "bb56e54467424ceec7ade33dc756ae980fe37d65b9506fc307ba9b2dd5453b19",
+          "umi_variants.tsv.gz": "d17382f9ffeebc259e03ee849206df1ab2f60ffb168dbbcd97c594bb9ab67677",
+          "cell_variants.tsv.gz": "95ad8b64f2c8c171521e081564adcdfa6617263cd86aa2249ab3e318b8ac6d09",
+          "cell_stats.tsv": "45f878421f50fa21d98028f5298415c7a1fa9370e482c1a317bf9397cd6c5844",
+          "qc_summary.tsv": "56fcb1fb656db6adffe13c1f9c3be83b50790ed36beef2c0cfa290a144834fa4",
+          "matched_reads.fastq.gz": "47d520654a48f8e3bfdb76a212b3e6394130aa633101faaf17f29ec24bbe554e",
+          "read_cell_map.tsv.gz": "37d36c2dca2aea057b42c8b8974f702470c2a58bb4dad1e09e635ec0efb155da",
+          "alignment_audit.tsv.gz": "d9c744645fd5e2d1bc0eb944b585450aa24286e21a222fb5aec18558794ec1dd",
+          "matching_audit.tsv.gz": "3f10d0442c950e319f478cf2d53b30e5c290e0b7feff8a10162865ddac7280e5"
+        },
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_extraction_identical": true,
+        "elapsed_seconds": 22.05
+      },
+      "m8_hmf10": {
+        "primary_reads": 10000,
+        "matched_reads": 2094,
+        "scratch_bytes_before_cleanup": 45963832,
+        "scratch_bytes_after_cleanup": 0,
+        "content_sha256": {
+          "cell_consensus.fasta.gz": "0af658cb7444ce031a04de92afc1b15df1317f138a28c9860dbbc7d20458d7bc",
+          "cell_consensus.aligned.tsv.gz": "0864b42d1e264a87d0d1bc3112dfe9c456b99652e7add42838d4f468eb3297f3",
+          "umi_stats.tsv.gz": "908f1e69d0dd3d3369b27f35b1e4c91bdabff2fc9b2313b0dbf9881348875e72",
+          "umi_variants.tsv.gz": "866819f6ddd073aac1a862f630b3da1bdf898343d095832049af9f10b878da5e",
+          "cell_variants.tsv.gz": "4be369d6e6fe05494e277c8e61426e5bf3850d04bcfe6ec2e09db40180d1a59e",
+          "cell_stats.tsv": "50a98c7590ea93f4f0388ed9d6f228cb899b3c08fb0840b5d57d4273aed9a47a",
+          "qc_summary.tsv": "7c2c7f4d19fe4328ffd3f59fb2ed68cb3e949ce8a18f3585acb48198c0543011",
+          "matched_reads.fastq.gz": "076887f9c93c4f77880400f7582fa447d1b9ef5d345d10825d49f3b72ff167c7",
+          "read_cell_map.tsv.gz": "6730210941b200d5280a7453f91eee2325d95af6a6b197261028a790bf515ef4",
+          "alignment_audit.tsv.gz": "55ead3b08995d04d3fbfbc99175ba40fb7da9dcf96aaa86332b80e2cf90bc9d7",
+          "matching_audit.tsv.gz": "e0c9fd40be8d9d2f701f881271ad298221045c81ca939f52d3e4b4ff1a1ff6da"
+        },
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_extraction_identical": true,
+        "elapsed_seconds": 23.06
+      }
+    }
+  }
+}

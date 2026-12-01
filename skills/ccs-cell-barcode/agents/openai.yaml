@@ -1,0 +1,6 @@
+interface:
+  display_name: "CCS 细胞 barcode 序列"
+  short_description: "仅在点名时从 CCS 与 HMF 参考提取匹配细胞的靶序列并生成共识"
+  default_prompt: "使用 $ccs-cell-barcode 从 CCS、HMF9/HMF10 参考和细胞白名单获取匹配 reads 及细胞共识序列。"
+policy:
+  allow_implicit_invocation: false

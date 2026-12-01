@@ -1,0 +1,43 @@
+"""Delegate library checkpoints and disposable scratch to the native runner."""
+from pathlib import Path
+import json
+import sys
+
+ROOT = Path(workflow.basedir).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from ccs_cell_barcode import inspect_inputs, load_config, signature, versions
+
+CONFIG = str(Path(config["run_config"]).resolve())
+CFG = load_config(CONFIG)
+inspect_inputs(CFG)
+if workflow.cores < CFG["threads"]:
+    raise ValueError("Set --cores at least config.threads")
+OUT = CFG["output_dir"]
+state = Path(OUT) / "state/run.json"
+if state.exists():
+    previous = json.loads(state.read_text())
+    if previous["signature"] != signature(CFG)[0] or previous["versions"] != versions(CFG):
+        raise ValueError("Input/config/code/software changed; choose a new output_dir")
+elif Path(OUT).exists() and any(p.is_file() or p.is_symlink() for p in Path(OUT).rglob("*")):
+    raise ValueError("Unrecognized or legacy output; choose a new output_dir")
+
+SCRIPT = str(ROOT / "scripts/ccs_cell_barcode.py")
+PYTHON = sys.executable
+SOURCE = [i["path"] for i in CFG["inputs"]] + [CFG["reference"]["fasta"], CFG["whitelist"], CONFIG]
+if CFG["sample_tags"]:
+    SOURCE.append(CFG["sample_tags"])
+PRODUCTS = [str(Path(OUT) / name) for name in (
+    "matched_reads.fastq.gz", "read_cell_map.tsv.gz", "cell_consensus.fasta.gz",
+    "alignment_audit.tsv.gz", "matching_audit.tsv.gz", "cell_consensus.aligned.tsv.gz",
+    "read_evidence.tsv.gz", "umi_stats.tsv.gz", "umi_variants.tsv.gz", "cell_variants.tsv.gz", "cell_stats.tsv",
+    "config.resolved.json", "qc_summary.tsv", "run_manifest.json", "state/report.done.json",
+    "state/cleanup.done.json")]
+
+rule all:
+    input: PRODUCTS
+
+rule library:
+    input: SOURCE
+    output: PRODUCTS
+    threads: CFG["threads"]
+    shell: "{PYTHON:q} {SCRIPT:q} --config {CONFIG:q} --resume"

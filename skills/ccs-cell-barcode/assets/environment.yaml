@@ -1,0 +1,11 @@
+name: ccs-cell-barcode
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.11
+  - pysam
+  - pbmm2
+  - seqkit
+  - pyyaml
+  - snakemake-minimal

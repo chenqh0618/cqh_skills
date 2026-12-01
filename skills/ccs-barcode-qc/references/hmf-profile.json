@@ -1,0 +1,21 @@
+{
+  "project": "../../..",
+  "unit": "..",
+  "upstream": {
+    "evidence": "E02",
+    "annotations": "E03",
+    "calls": "E05",
+    "distribution": "E06"
+  },
+  "sample_info": "data/sample_info.tsv",
+  "references": {
+    "HMF9": "scripts/ccs-cell-barcode-v2/assets/references/hmf9.fa",
+    "HMF10": "scripts/ccs-cell-barcode-v2/assets/references/hmf10.fa"
+  },
+  "bam_python": "envs/ccs-cell-barcode/bin/python",
+  "workers": 8,
+  "groups": [
+    "control",
+    "cs"
+  ]
+}
