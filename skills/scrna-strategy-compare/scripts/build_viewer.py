@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import math
 import os
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 from urllib.parse import quote, urlsplit
@@ -25,6 +27,54 @@ def require(condition, message):
 def text_field(value, name):
     require(isinstance(value, str) and bool(value.strip()), f"{name}: expected nonempty text")
     return value
+
+
+def file_hash(path):
+    with path.open("rb") as stream:
+        h = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+class DeliveryFiles:
+    """Plan relocatable URLs before copying anything or replacing the HTML."""
+    def __init__(self, output):
+        self.root = output.parent.resolve()
+        self.assets = self.root / (output.stem + "_assets")
+        self.hashes = {}
+        self.copies = {}
+
+    def url(self, source, *, download=False):
+        path = source.resolve(strict=True)
+        # Use a real in-tree path so that even absolute symlinks are relocatable.
+        if path.is_relative_to(self.root) and path.name == source.name:
+            target = path
+        else:
+            if path not in self.hashes:
+                self.hashes[path] = file_hash(path)
+            sha = self.hashes[path]
+            if download:
+                target = self.assets / "tables" / sha / source.name
+            else:
+                target = self.assets / sha[:2] / (sha + source.suffix.lower())
+            require(target.resolve() == target, f"unexpected symlink in delivery asset path: {target}")
+            self.copies[target] = (path, sha)
+        return quote(target.relative_to(self.root).as_posix(), safe="/")
+
+    def materialize(self):
+        for dest, (src, sha) in self.copies.items():
+            if dest.exists() and file_hash(dest) == sha:
+                continue
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as stream:
+                tmp = Path(stream.name)
+            try:
+                shutil.copy2(src, tmp)
+                require(file_hash(tmp) == sha, f"source changed during copy: {src}")
+                os.replace(tmp, dest)
+            finally:
+                tmp.unlink(missing_ok=True)
 
 
 def scalar_key(value):
@@ -89,13 +139,82 @@ def prepare_targets(entries, records, metric):
                 require(len(matches) == 1, f"{branch}/{embedding}: expected one {kind} page for {label}")
                 pages[embedding] = matches[0]
             target.update(branch=branch, pages=pages)
+            if metric == "f1":
+                cluster_pages = {}
+                for embedding, view in record["views"].items():
+                    tagged = any("resolutions" in p for p in view["cluster"])
+                    if tagged:
+                        matches = [i for i,p in enumerate(view["cluster"]) if scalar_key(resolution) in
+                                   [scalar_key(v) for v in p.get("resolutions",[])]]
+                        require(len(matches)==1, f"{branch}/{embedding}: ambiguous or absent F1 resolution page")
+                        cluster_pages[embedding] = matches[0]
+                    elif len(view["cluster"])==1:
+                        cluster_pages[embedding] = 0
+                target["cluster_pages"] = cluster_pages
         targets.append(target)
     return targets
 
 
-def prepare_manifest(source, output):
-    """Validate identities, axes, and local files; rebase URLs to output.parent."""
+def evaluation_report(path, output, records, delivery=None):
+    if delivery is None:
+        delivery = DeliveryFiles(output)
+    report = json.loads(path.read_text(encoding="utf-8"))
+    require(isinstance(report, dict), "evaluation must be an object")
+    coverage = text_field(report.get("coverage"), "evaluation coverage")
+    notes = report.get("notes", [])
+    require(isinstance(notes,list) and all(isinstance(n,str) for n in notes), "invalid evaluation notes")
+    by_id = {record["id"]: record for record in records}
+    tasks = []
+    require(isinstance(report.get("tasks"),list) and report["tasks"], "empty evaluation tasks")
+    for task in report["tasks"]:
+        title = text_field(task.get("title"), "evaluation task")
+        note = text_field(task.get("note"), "evaluation interpretation")
+        require(isinstance(task.get("rows"),list), "invalid evaluation rows")
+        rows = []
+        for row in task["rows"]:
+            result = {k:text_field(row.get(k),"evaluation "+k) for k in ("candidate","status","evidence")}
+            details = row.get("details",[])
+            require(isinstance(details,list) and all(isinstance(d,str) for d in details),"invalid evaluation detail")
+            result["details"] = details
+            params = row.get("params")
+            require(isinstance(params,dict), "evaluation params must be an object")
+            result["params"] = {k:scalar_key(v) for k,v in params.items()}
+            branch = row.get("record")
+            if branch is not None:
+                rec = by_id.get(branch)
+                require(rec and rec.get("status","completed")=="completed", f"unknown or failed evaluation target: {branch}")
+                for k,v in result["params"].items():
+                    if k in rec["params"]:
+                        require(scalar_key(rec["params"][k])==v, f"{branch}: evaluation parameter mismatch for {k}")
+                pages = {}
+                if "resolution" in params and "resolution" not in rec["params"]:
+                    for emb,view in rec["views"].items():
+                        matched = [i for i,p in enumerate(view["cluster"]) if result["params"]["resolution"] in
+                                   [scalar_key(v) for v in p.get("resolutions",[])]]
+                        require(len(matched)==1, f"{branch}/{emb}: identify one cluster page for the evaluated resolution")
+                        pages[emb] = matched[0]
+                result.update(record=branch,pages=pages)
+            rows.append(result)
+        purpose = task.get("purpose","")
+        require(purpose in ("","identity","resolution","state"),"unknown evaluation purpose")
+        tasks.append(dict(title=title,purpose=purpose,note=note,rows=rows))
+    links = []
+    for link in report.get("links",[]):
+        rel = text_field(link.get("path"), "evaluation table path")
+        require(not urlsplit(rel).scheme and not rel.startswith(("/","\\")) and not Path(rel).is_absolute(), "expected a relative evaluation table path")
+        target = path.parent / rel
+        require(target.name.lower().endswith((".tsv",".tsv.gz",".csv",".csv.gz",".json")) and target.is_file() and target.stat().st_size,
+                f"missing or invalid evaluation table: {rel}")
+        links.append({"label":text_field(link.get("label"),"evaluation link text"),
+                      "path":delivery.url(target, download=True)})
+    return dict(coverage=coverage,tasks=tasks,links=links,notes=notes)
+
+
+def prepare_manifest(source, output, evaluation=None, *, delivery=None):
+    """Validate inputs and plan links rooted inside the HTML directory; read-only."""
     source, output = Path(source).absolute(), Path(output).absolute()
+    if delivery is None:
+        delivery = DeliveryFiles(output)
     data = json.loads(source.read_text(encoding="utf-8"))
     require(isinstance(data, dict), "manifest must be an object")
     title = text_field(data.get("title"), "title")
@@ -130,13 +249,12 @@ def prepare_manifest(source, output):
             rel = text_field(page.get("path"), f"{context}.path")
             require(not urlsplit(rel).scheme and not rel.startswith("//") and not Path(rel).is_absolute(),
                     f"{context}: image path must be local and relative, not a URL")
-            # Preserve the intended link route through symlinks; do not realpath images.
-            target = Path(os.path.abspath(source.parent / rel))
+            target = source.parent / rel
             require(target.suffix.lower() in IMAGE_SUFFIXES, f"{context}: unsupported image type {target.suffix}")
             require(target.is_file() and target.stat().st_size > 0, f"{context}: missing or empty image: {target}")
             caption = page.get("caption", "")
             require(isinstance(caption, str), f"{context}.caption must be text")
-            result.append({"path": quote(os.path.relpath(target, output.parent).replace(os.sep, "/"), safe="/"),
+            result.append({"path": delivery.url(target),
                            "caption": caption})
             file_count += 1
         return result
@@ -182,20 +300,28 @@ def prepare_manifest(source, output):
         key = metric + "_targets"
         if key in data:
             payload[key] = prepare_targets(data[key], records, metric)
+    if evaluation is not None or "evaluation" in data:
+        if evaluation is None:
+            rel = text_field(data["evaluation"], "evaluation manifest path")
+            require(not urlsplit(rel).scheme and not Path(rel).is_absolute() and not rel.startswith("//"), "expected a local relative evaluation manifest")
+            evaluation = source.parent / rel
+        payload["evaluation"] = evaluation_report(Path(evaluation).absolute(),output,records,delivery)
     return payload, file_count
 
 
-def build(source, output, replace=False):
+def build(source, output, replace=False, evaluation=None):
     output = Path(output).absolute()
     require(Path(source).resolve() != output.resolve(), "output must differ from manifest")
     require(replace or not output.exists(), f"output exists: {output}; use --replace for an intentional update")
-    data, file_count = prepare_manifest(source, output)
+    delivery = DeliveryFiles(output)
+    data, file_count = prepare_manifest(source, output, evaluation, delivery=delivery)
     # JSON inside a script must not contain an HTML closing tag from user text.
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     page = TEMPLATE.read_text(encoding="utf-8").replace("__TITLE__", html.escape(data["title"]))
     page = page.replace("__DATA__", payload)
     output.parent.mkdir(parents=True, exist_ok=True)
+    delivery.materialize()
     tmp_name = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent,
@@ -208,22 +334,24 @@ def build(source, output, replace=False):
         if tmp_name and os.path.exists(tmp_name):
             os.unlink(tmp_name)
     return {"status": "passed", "output": str(output), "records": len(data["records"]),
-            "image_references": file_count, "image_mode": "relative_local_links", "bytes": output.stat().st_size}
+            "image_references": file_count, "external_assets_collected": len(delivery.copies),
+            "image_mode": "relative_local_links", "bytes": output.stat().st_size}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--evaluation", type=Path, help="Attach a computed evaluation.json to an existing viewer manifest")
     parser.add_argument("--replace", action="store_true")
     parser.add_argument("--check", action="store_true", help="Validate input and paths without writing output")
     args = parser.parse_args()
     try:
         if args.check:
-            data, n = prepare_manifest(args.manifest, args.output)
+            data, n = prepare_manifest(args.manifest, args.output, args.evaluation)
             report = {"status": "passed", "records": len(data["records"]), "image_references": n, "wrote_output": False}
         else:
-            report = build(args.manifest, args.output, args.replace)
+            report = build(args.manifest, args.output, args.replace, args.evaluation)
         print(json.dumps(report, ensure_ascii=False, indent=2))
     except (ValueError, OSError, KeyError, TypeError) as exc:
         print(json.dumps({"status": "failed", "error": str(exc)}, ensure_ascii=False), file=sys.stderr)

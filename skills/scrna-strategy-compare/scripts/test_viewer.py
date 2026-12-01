@@ -145,6 +145,8 @@ class ViewerTests(unittest.TestCase):
             prepare_manifest(self.source, self.output)
 
     def test_paths_schema_and_pagination(self):
+        # A name that stays inside the delivery keeps its escaped URL.
+        self.output = self.root / "viewer.html"
         self.write()
         report = build(self.source, self.output)
         self.assertEqual(report["records"], 4)
@@ -162,11 +164,51 @@ class ViewerTests(unittest.TestCase):
                         self.assertIn("%23", p["path"])
         self.assertEqual(payload["axes"][1]["values"], ["15", "25"])
 
+    def test_external_assets_and_tables_travel_with_output(self):
+        self.write()
+        table = self.root / "指标 #1.tsv"
+        table.write_text("unit\tvalue\na\t1\n")
+        evidence = self.root / "evidence.json"
+        evidence.write_text(json.dumps({"coverage":"example","tasks":[{"title":"task","note":"note","rows":[]}],
+                                       "links":[{"label":"data","path":table.name}]}))
+        prepare_manifest(self.source, self.output, evidence)
+        self.assertFalse(self.output.parent.exists())
+        build(self.source, self.output, evaluation=evidence)
+        data = json.loads(Scripts(self.output.read_text()).blocks["viewer-data"])
+        def delivered(url):
+            path = (self.output.parent / unquote(url)).resolve()
+            self.assertTrue(path.is_relative_to(self.output.parent.resolve()), url)
+            self.assertTrue(path.is_file())
+            return path
+        img = data["records"][0]["views"]["UMAP"]["gene"][0]["path"]
+        self.assertEqual(delivered(img).read_bytes(), (self.root/self.data["records"][0]["views"]["UMAP"]["gene"][0]["path"]).read_bytes())
+        linked = delivered(data["evaluation"]["links"][0]["path"])
+        self.assertEqual(linked.name, table.name)
+        self.assertEqual(linked.read_bytes(), table.read_bytes())
+
     def test_duplicate_parameter_combinations_rejected(self):
         item = deepcopy(self.data["records"][0]); item["id"] = "another"
         self.data["records"].append(item); self.write()
         with self.assertRaisesRegex(ValueError, "duplicate parameter combination"):
             prepare_manifest(self.source, self.output)
+
+    def test_symlink_to_external_source_survives_relocation(self):
+        self.output.parent.mkdir()
+        link = self.output.parent / "linked_figures"
+        link.symlink_to(self.root / "figures", target_is_directory=True)
+        image = self.data["records"][0]["views"]["UMAP"]["gene"][0]
+        original = self.root / image["path"]
+        image["path"] = str(link.relative_to(self.root) / original.name)
+        self.write()
+        build(self.source, self.output)
+        moved = self.root / "moved"
+        self.output.parent.rename(moved)
+        (self.root / "figures").rename(self.root / "upstream_offline")
+        payload = json.loads(Scripts((moved / self.output.name).read_text()).blocks["viewer-data"])
+        url = payload["records"][0]["views"]["UMAP"]["gene"][0]["path"]
+        target = (moved / unquote(url)).resolve()
+        self.assertTrue(target.is_relative_to(moved))
+        self.assertEqual(target.read_bytes(), (self.root / "upstream_offline" / original.name).read_bytes())
 
     def test_missing_file_fails_without_overwriting_output(self):
         self.write(); build(self.source, self.output)

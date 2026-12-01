@@ -42,6 +42,7 @@
     "module_overrides": {},
     "module_remove": []
   },
+  "evaluation": {"complete_comparison": true, "unit": null, "reference_kind": null, "baseline": null, "panel_cap": 200, "panel_limit": 20000, "asw_cap": 4000, "full_space_limit": 12, "full_partition_limit": 100, "f1_tolerance": 0.01, "rho_tolerance": 0.01},
   "knn_marker_purity": {"space": "graph_reduction", "k": "follow_snn_k", "metric": "euclidean", "exclude_self": true, "allow_same_sample": true, "high_quantile": 0.9},
   "scores": {
     "method": "UCell",

@@ -27,7 +27,7 @@ SNN 在指定高维 representation 上构建，UMAP/tSNE 用于展示，不能�
 
 - none 明确保留未校正 PCA；每种整合方法记录实际 reduction 名与有效状态，缺失时停止对应分支，不静默回退 PCA。
 - 按当前细胞集重建需要的 normalization／HVG；继承的 feature metadata 需与新计算统计区分，检查 VariableFeatures 和实际 PCA loading features，避免旧字段覆盖当前 HVG。
-- 每个 k 使用不同图名，每个 resolution 使用不同标签列。保留全部结果，默认不指定“最佳分辨率”。需要 active identities 时注明其仅为对象接口选择。
+- 每个 k 使用不同图名，每个 resolution 使用不同标签列。保留全部结果，由系统评价按用途和覆盖范围给出分辨率建议。需要 active identities 时注明其仅为对象接口选择。
 - 显式维数／邻域参数不满足细胞数上限时报告该组合不可运行。参考默认值可按算法可用范围收缩，但须记录请求值、有效值和原因；不能只漏掉该组合。
 - RPCA 的 `k.weight` 同时受样本与实际 anchor cells 约束。缓存 anchors；只在可辨识的上限报错时有界调整并记录有效值。比较分支时注明后端参数是否一致，不把单次任务中选出的70或90当作通用默认。
 - E10 的 SCT-RPCA 曾用直接传参适配器避免在调用栈携带大对象；这是特定环境兼容经验。只有相同实现问题出现时按实际环境处理，不能把适配器无条件写入所有项目。

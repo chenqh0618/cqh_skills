@@ -27,11 +27,17 @@ details{margin-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer
 dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96vw;max-height:95vh}dialog::backdrop{background:#12232bd9}.zoom-tools{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.zoom-area{overflow:auto;max-width:92vw;max-height:80vh}.zoom-area img{display:block;max-width:100%;height:auto}.zoom-area.full img{max-width:none}
 @media(max-width:900px){main{padding:12px}.viewer{grid-template-columns:1fr}figure img{max-height:none}.controls{gap:8px}.panel-head{flex-wrap:wrap}}
 @media print{@page{size:A4 landscape;margin:10mm}body{background:white}.controls,button,.page-control,details{display:none}main{padding:0}figure img{max-height:145mm}.viewer{gap:10px}.panel{break-inside:avoid}h1{font-size:17px}}
+.evaluation{background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}.eval-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eval-head select{max-width:100%}.eval-row{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:14px;overflow-wrap:anywhere}.eval-row strong{display:block}.eval-row small{display:block;color:var(--muted)}.evaluation details{margin-top:6px}.eval-links a{margin-right:14px;color:var(--accent)}@media(max-width:700px){.eval-row{grid-template-columns:1fr}.eval-row button{justify-self:start}.evaluation{padding:10px}.eval-head{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main>
 <h1 id="title">__TITLE__</h1><p id="description" class="muted"></p>
+<section id="evaluation" class="evaluation" hidden aria-labelledby="evaluation-title">
+<div class="eval-head"><h2 id="evaluation-title">系统评价</h2><select id="evaluation-task" aria-label="评价用途"></select></div>
+<p class="muted" id="evaluation-coverage"></p><p id="evaluation-note"></p><div id="evaluation-rows"></div>
+<details id="evaluation-more" hidden><summary>其他候选</summary><div id="evaluation-rest"></div></details>
+<details><summary>数据范围与评价表</summary><ul id="evaluation-notes"></ul><p class="eval-links" id="evaluation-links"></p></details></section>
 <section id="controls" class="controls" aria-label="策略与展示选择">
 <label id="rank-metric-control" hidden>评估指标<select id="rank-metric"></select></label>
 <label id="f1-control" class="f1-control" hidden><span id="rank-label">按最高 F1 定位</span><select id="f1-signal"><option value="">手动选择参数</option></select></label>
@@ -87,6 +93,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   let targetKey = '';
   const recordsById = new Map(data.records.map(record => [record.id, record]));
   let activeTarget = null;
+  let evaluationTarget = null;
   const modeButtons = [...byId('mode').children];
   let selectedMode = 'gene';
   const modeTitles = {gene:'基因表达组图', module:'UCell 模块组图', technical:'Technical · 技术指标', metadata:'Metadata · 样本信息'};
@@ -105,6 +112,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 
   function clearTarget() {
     activeTarget = null;
+    evaluationTarget = null;
     targetKey = '';
     f1Select.value = '';
     f1Result.textContent = '';
@@ -154,6 +162,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
       let note, ties;
       if (metric === 'f1') {
         note = target.signal+' · resolution '+target.resolution+' · 簇 '+target.cluster+' · F1 '+target.f1.toFixed(3);
+        if(Object.keys(target.cluster_pages||{}).length<Object.keys(target.pages).length) note+=' · 未登记页码的嵌入请按分辨率选图';
         ties = target.same_f1_branches;
       } else {
         note = target.signal+' · k = '+target.k+' · 局部纯度 '+target.purity.toFixed(3)+' · 随机基线 '+target.baseline.toFixed(3);
@@ -255,7 +264,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
       selectedMode = modeButtons.find(button => view[button.value].length).value;
     }
     renderLeft();
-    if (view) updatePanel('right', view.cluster, 'cluster / resolution');
+    if (view) updatePanel('right', view.cluster, 'cluster / resolution',String(evaluationTarget?.pages[embedding.value] ?? activeTarget?.cluster_pages?.[embedding.value] ?? 0));
     else clearPanel('right', '此分支没有可用组图。');
   }
 
@@ -293,6 +302,50 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     renderEmbedding();
   }
 
+  function initEvaluation(ev) {
+    const picker=byId('evaluation-task');
+    const textNode=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
+    byId('evaluation').hidden=false;
+    const failed=data.records.filter(r=>r.status==='failed').length;
+    byId('evaluation-coverage').textContent=ev.coverage+' · 本页 '+data.records.length+' 个分支记录'+(failed?'，其中 '+failed+' 个未完成':'');
+    ev.tasks.forEach((task,i)=>{const opt=textNode('option',task.title);opt.value=String(i);picker.appendChild(opt);});
+    ev.notes.forEach(n=>byId('evaluation-notes').appendChild(textNode('li',n)));
+    ev.links.forEach(link=>{const a=textNode('a',link.label);a.href=link.path;a.download='';byId('evaluation-links').appendChild(a);});
+    function show() {
+      const task=ev.tasks[Number(picker.value)];
+      byId('evaluation-note').textContent=task.note;
+      const front=byId('evaluation-rows'),rest=byId('evaluation-rest');
+      front.replaceChildren();rest.replaceChildren();
+      byId('evaluation-more').hidden=task.rows.length<=2;byId('evaluation-more').open=false;
+      task.rows.forEach((row,i)=>{
+        const box=document.createElement('div');box.className='eval-row';
+        const name=document.createElement('div');
+        name.appendChild(textNode('strong',row.status+' · '+row.candidate));
+        name.appendChild(textNode('small',Object.entries(row.params).map(([k,v])=>k+'='+v).join(' · ')));
+        box.appendChild(name);
+        const evidence=textNode('div',row.evidence);
+        if(row.details.length){
+          const details=document.createElement('details'),list=document.createElement('ul');
+          details.appendChild(textNode('summary','指标明细'));
+          row.details.forEach(item=>list.appendChild(textNode('li',item)));
+          details.appendChild(list);evidence.appendChild(details);
+        }
+        box.appendChild(evidence);
+        if(row.record) {
+          const b=textNode('button','定位到原图');b.type='button';b.dataset.candidate=row.candidate;
+          b.addEventListener('click',()=>{
+            clearTarget();evaluationTarget=row;selectedMode=task.purpose==='state'?'module':'gene';chooseRecord(recordsById.get(row.record).params);
+            f1Result.textContent=task.title+' · '+row.candidate;f1Result.hidden=false;
+            byId('controls').scrollIntoView({block:'start'});embedding.focus({preventScroll:true});
+          });box.appendChild(b);
+        }
+        (i<2?front:rest).appendChild(box);
+      });
+    }
+    const first=ev.tasks.findIndex(task=>task.rows.some(r=>r.status!=='稳定性诊断'));picker.value=String(first<0?0:first);
+    picker.addEventListener('change',show);show();
+  }
+  if(data.evaluation) initEvaluation(data.evaluation);
   byId('title').textContent = data.title;
   byId('description').textContent = data.description;
   data.notes.forEach(note => { const li = document.createElement('li'); li.textContent = note; byId('notes').appendChild(li); });
@@ -310,7 +363,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   byId('left-prev').addEventListener('click', () => stepLeftPage(-1));
   byId('left-next').addEventListener('click', () => stepLeftPage(1));
   byId('left-page').addEventListener('change', () => { clearTarget(); renderLeft(true); });
-  byId('right-page').addEventListener('change', () => { if (view) updatePanel('right', view.cluster, 'cluster / resolution', byId('right-page').value); });
+  byId('right-page').addEventListener('change', () => { if (evaluationTarget || activeTarget?.cluster_pages) clearTarget(); if (view) updatePanel('right', view.cluster, 'cluster / resolution', byId('right-page').value); });
   byId('reset').addEventListener('click', () => {
     clearTarget();
     if (metrics.length && metric !== metrics[0]) {
