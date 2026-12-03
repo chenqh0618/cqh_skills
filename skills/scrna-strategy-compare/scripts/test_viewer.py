@@ -19,7 +19,8 @@ class Scripts(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.blocks = {}
-        self.modes = []
+        self.article = None
+        self.article_selects = {}
         self.section = None
         self.rank_fields = []
         self.rank_lists = []
@@ -30,6 +31,11 @@ class Scripts(HTMLParser):
         attrs = dict(attrs)
         if tag == "section":
             self.section = attrs.get("id")
+        if tag == "article":
+            self.article = attrs.get("aria-label")
+            self.article_selects[self.article] = []
+        if self.article and tag == "select":
+            self.article_selects[self.article].append(attrs["id"])
         if self.section == "rank-controls":
             if tag in ("input", "select"):
                 self.rank_fields.append((tag, attrs))
@@ -38,8 +44,6 @@ class Scripts(HTMLParser):
         if tag == "script":
             self.current = attrs.get("id")
             self.blocks[self.current] = ""
-        if tag == "button" and attrs.get("aria-controls") == "left-image" and "value" in attrs:
-            self.modes.append(attrs["value"])
 
     def handle_data(self, data):
         if self.current is not None:
@@ -50,6 +54,8 @@ class Scripts(HTMLParser):
             self.current = None
         if tag == "section":
             self.section = None
+        if tag == "article":
+            self.article = None
 
 
 class ViewerTests(unittest.TestCase):
@@ -189,6 +195,27 @@ class ViewerTests(unittest.TestCase):
         for _, attrs in page.rank_fields[1:]:
             self.assertEqual(attrs["role"], "combobox")
             self.assertIn(attrs["aria-controls"], page.rank_lists)
+        self.assertEqual(page.article_selects, {"左框": ["left-mode", "left-page"],
+                                                "右框": ["right-mode", "right-page"]})
+
+    def test_six_panel_layout_and_historical_pages(self):
+        self.use_celltypes(["AT2"])
+        view = self.data["records"][0]["views"]["UMAP"]
+        self.data["signal_panels_per_page"] = 6
+        self.write()
+        prepare_manifest(self.source, self.output)
+        for kind in ("gene", "module", "cellclass_identity"):
+            page = view[kind][0]
+            original = page["signals"]
+            page["signals"] = [f"test_{i}" for i in range(7)]
+            self.write()
+            with self.assertRaisesRegex(ValueError, "more than six"):
+                prepare_manifest(self.source, self.output)
+            page["signals"] = original
+        del self.data["signal_panels_per_page"]
+        view["gene"][0]["signals"].extend([f"legacy_{i}" for i in range(8)])
+        self.write()
+        prepare_manifest(self.source, self.output)
 
     def test_scope_pages_and_rank_targets(self):
         self.use_celltypes(["AT1", "AT2", "Club"])
@@ -474,8 +501,7 @@ class ViewerTests(unittest.TestCase):
     def check_dom(self):
         page = Scripts(self.output.read_text())
         bundle = self.root / "test-bundle.json"
-        bundle.write_text(json.dumps({"data": page.blocks["viewer-data"], "runtime": page.blocks["viewer-runtime"],
-                                     "modes": page.modes}))
+        bundle.write_text(json.dumps({"data": page.blocks["viewer-data"], "runtime": page.blocks["viewer-runtime"]}))
         result = subprocess.run(["node", str(Path(__file__).with_name("test_viewer_dom.cjs")), str(bundle)],
                                 capture_output=True, text=True, timeout=20)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

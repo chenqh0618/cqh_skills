@@ -71,11 +71,12 @@
     "ucell_limits": [0, 1],
     "panel_columns": 3,
     "gene_panels_per_page": 6,
-    "module_panels_per_page": 9,
+    "module_panels_per_page": 6,
+    "identity_panels_per_page": 6,
     "export": ["png", "pdf"],
     "png_dpi": 300
   },
   "seed": 1234,
   "output_dir": null,
-  "html": {"image_mode": "relative_local_links", "layout": "side_by_side"}
+  "html": {"image_mode": "relative_local_links", "layout": "side_by_side", "initial_left": "cluster", "initial_right": "gene"}
 }

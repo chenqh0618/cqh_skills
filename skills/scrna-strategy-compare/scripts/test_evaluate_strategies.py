@@ -105,10 +105,13 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(prior,out.read_bytes())
         rec["record"]="r";rec["params"]["resolution"]=.7;desc.write_text(json.dumps(report))
         with self.assertRaisesRegex(ValueError,"resolution"):build(src,out,True,desc)
-    def test_f1_tracks_right_page_across_embeddings(self):
-        view=lambda rs:{"gene":[{"signals":["A"]}],"cluster":[{"resolutions":[v]} for v in rs]}
+    def test_f1_tracks_cluster_and_signal_pages_across_embeddings(self):
+        def view(resolutions):
+            return {"gene": [{"path": "gene.png", "signals": ["A"]}],
+                    "cluster": [{"path": f"clusters_{v}.png", "resolutions": [v]} for v in resolutions]}
         records=[dict(id="r",params={},views={"UMAP":view([.3,.7]),"tSNE":view([.7,.3])})]
         targets=[dict(signal_type="gene",signal="A",branch="r",resolution=.7,cluster=2,f1=.8)]
         item=prepare_targets(targets,records,"f1")[0]
         self.assertEqual(item["cluster_pages"],{"UMAP":1,"tSNE":0})
+        self.assertEqual(item["pages"], {"UMAP": 0, "tSNE": 0})
 if __name__=="__main__":unittest.main()

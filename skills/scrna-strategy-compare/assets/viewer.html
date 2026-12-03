@@ -11,12 +11,9 @@ main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
 label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button,.signal-field input{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
 button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
-.mode-control{max-width:100%;min-width:0}.control-label{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
-.mode-buttons,.page-buttons{display:flex;align-items:center;gap:4px}.mode-buttons{flex-wrap:wrap}
-.mode-buttons button,.page-buttons button{align-self:center;min-height:34px;font-size:14px;line-height:1.3}
-.mode-buttons button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}
-.mode-buttons button:not(:disabled):not([aria-pressed="true"]):hover,.page-buttons button:not(:disabled):hover{background:#e9f3f2;border-color:var(--accent)}
-#left-page-label{min-width:0;max-width:100%}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;font-size:14px;text-overflow:ellipsis}.page-buttons button{white-space:nowrap;flex:none}
+.pane-mode,.page-control{min-width:0;max-width:100%}.pane-mode select{max-width:100%;min-height:34px;color:var(--ink)}
+.page-buttons{display:flex;align-items:center;gap:4px}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;text-overflow:ellipsis}
+.page-buttons button{align-self:center;min-height:34px;font-size:14px;white-space:nowrap;flex:none}
 .rank-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
 .rank-row label,.signal-field{min-width:0}.rank-row select,.signal-field input{width:100%;height:36px;font-size:14px}
 .signal-field{position:relative}.signal-field label{margin-bottom:3px}.signal-field input{padding-right:30px}
@@ -61,34 +58,28 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 </section>
 <section id="controls" class="controls" aria-label="策略与展示选择">
 <label>嵌入<select id="embedding"></select></label>
-<div class="mode-control"><span class="control-label" id="mode-label">左侧内容</span>
-<div id="mode" class="mode-buttons" role="group" aria-labelledby="mode-label">
-<button type="button" value="gene" aria-controls="left-image" aria-pressed="false" title="基因表达">Gene</button>
-<button type="button" value="module" aria-controls="left-image" aria-pressed="false" title="模块评分">UCell</button>
-<button type="button" value="cellclass_identity" aria-controls="left-image" aria-pressed="false" title="各细胞大类的连续身份评分">cellclass 身份</button>
-<button type="button" value="celltype_identity" aria-controls="left-image" aria-pressed="false" title="各细胞类型的连续身份评分">celltype 身份</button>
-<button type="button" value="technical" aria-controls="left-image" aria-pressed="false" title="技术指标">Technical</button>
-<button type="button" value="metadata" aria-controls="left-image" aria-pressed="false" title="样本信息">Metadata</button>
-</div></div>
 <button id="reset" type="button">重置</button>
 </section>
 <p id="status" class="status" role="status" aria-live="polite"></p>
 <p id="branch-error" class="error" hidden></p>
-<section class="viewer" aria-label="同一分支左右对比">
-<article class="panel">
-<div class="panel-head"><h2 id="left-title">基因</h2>
+<p id="f1-result" class="f1-result" role="status" aria-live="polite" hidden></p>
+<section class="viewer" aria-label="同一分支双图对比">
+<article class="panel" aria-label="左框">
+<div class="panel-head"><label class="pane-mode">左框内容<select id="left-mode" aria-controls="left-image"></select></label>
 <div id="left-page-label" class="page-control" hidden><label for="left-page">组图页</label>
-<div class="page-buttons">
-<button id="left-prev" type="button" aria-controls="left-image" disabled>上一页</button>
-<select id="left-page"></select>
-<button id="left-next" type="button" aria-controls="left-image" disabled>下一页</button>
-</div></div></div>
-<figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p><img id="left-image" alt="左侧组图" tabindex="0" role="button" hidden><figcaption id="left-caption"></figcaption></figure>
+<div class="page-buttons"><button id="left-prev" type="button" aria-controls="left-image" disabled>上一页</button>
+<select id="left-page"></select><button id="left-next" type="button" aria-controls="left-image" disabled>下一页</button></div></div></div>
+<figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p>
+<img id="left-image" alt="左框组图" tabindex="0" role="button" hidden><figcaption id="left-caption"></figcaption></figure>
 <a id="left-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
-<article class="panel">
-<div class="panel-head"><div><h2>Cluster / resolution</h2><p id="f1-result" class="f1-result" role="status" aria-live="polite" hidden></p></div><label id="right-page-label" class="page-control" hidden>组图页<select id="right-page"></select></label></div>
-<figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p><img id="right-image" alt="右侧聚类组图" tabindex="0" role="button" hidden><figcaption id="right-caption"></figcaption></figure>
+<article class="panel" aria-label="右框">
+<div class="panel-head"><label class="pane-mode">右框内容<select id="right-mode" aria-controls="right-image"></select></label>
+<div id="right-page-label" class="page-control" hidden><label for="right-page">组图页</label>
+<div class="page-buttons"><button id="right-prev" type="button" aria-controls="right-image" disabled>上一页</button>
+<select id="right-page"></select><button id="right-next" type="button" aria-controls="right-image" disabled>下一页</button></div></div></div>
+<figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p>
+<img id="right-image" alt="右框组图" tabindex="0" role="button" hidden><figcaption id="right-caption"></figcaption></figure>
 <a id="right-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
 </section>
@@ -114,18 +105,11 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   const recordsById = new Map(data.records.map(record => [record.id, record]));
   let activeTarget = null;
   let evaluationTarget = null;
-  const modeButtons = [...byId('mode').children];
-  let selectedMode = 'gene';
-  const modeTitles = {gene:'基因表达组图', module:'UCell 模块组图', cellclass_identity:'cellclass 身份评分', celltype_identity:'celltype 身份评分', technical:'Technical · 技术指标', metadata:'Metadata · 样本信息'};
-  for (const button of modeButtons) {
-    button.hidden = !data.records.some(record => Object.values(record.views).some(v => v[button.value].length));
-    button.addEventListener('click', () => {
-      const keepPage = selectedMode === button.value;
-      if (!keepPage) clearTarget();
-      selectedMode = button.value;
-      renderLeft(keepPage);
-    });
-  }
+  const modeTitles = {cluster:'Cluster / resolution', gene:'Gene', module:'UCell score', cellclass_identity:'cellclass 身份', celltype_identity:'celltype 身份', technical:'Technical', metadata:'Metadata'};
+  const modes = Object.keys(modeTitles).filter(kind =>
+    data.records.some(record => Object.values(record.views).some(v => v[kind].length)));
+  const initialRight = modes.includes('gene') ? 'gene' : modes.find(kind => kind !== 'cluster') || 'gene';
+  const panes = {left:{mode:'cluster', page:0}, right:{mode:initialRight, page:0}};
   const selectors = new Map();
   let current = null;
   let view = null;
@@ -194,9 +178,9 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 
   function applySignal(signal) {
     if (!signal) {
-      const restoreView = selectedSignal?.group === 'identity' && !byId('left-image').getAttribute('src');
+      const restoreView = selectedSignal?.group === 'identity' && !byId('right-image').getAttribute('src');
       clearTarget();
-      if (restoreView) renderEmbedding();
+      if (restoreView) renderPane('right');
       return;
     }
     selectedSignal = signal;
@@ -206,14 +190,15 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     pickers.forEach(sync => sync(signal));
     if (!activeTarget) {
       if (signal.group === 'identity') {
-        selectedMode = signal.kind;
-        renderLeft();
+        panes.right.mode = signal.kind;
+        renderPane('right');
       } else {
         showResult(signal.title+' · '+metricNames[metric]+' · '+(target?.reason || '无可用排名'));
       }
       return;
     }
-    selectedMode = target.signal_type;
+    panes.left.mode = 'cluster';
+    panes.right.mode = target.signal_type;
     chooseRecord(recordsById.get(target.branch).params);
     let note, ties;
     if (metric === 'f1') {
@@ -262,10 +247,9 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   function clearPanel(side, message) {
     clearImage(side, message);
     byId(side + '-page-label').hidden = true;
-    if (side === 'left') {
-      byId('left-prev').disabled = true;
-      byId('left-next').disabled = true;
-    }
+    setOptions(byId(side + '-page'), [], '');
+    byId(side + '-prev').disabled = true;
+    byId(side + '-next').disabled = true;
   }
 
   function showImage(side, page, kind) {
@@ -303,58 +287,49 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     });
     byId(side + '-page-label').hidden = pages.length <= 1;
     const pageIndex = Number(select.value);
-    if (side === 'left') {
-      byId('left-prev').disabled = pageIndex === 0;
-      byId('left-next').disabled = pageIndex >= pages.length - 1;
-    }
+    byId(side + '-prev').disabled = pageIndex === 0;
+    byId(side + '-next').disabled = pageIndex >= pages.length - 1;
     showImage(side, pages[pageIndex], kind);
   }
 
-  function renderLeft(keepPage = false) {
-    for (const button of modeButtons) {
-      button.disabled = !view || !view[button.value].length;
-      button.setAttribute('aria-pressed', String(!button.disabled && selectedMode === button.value));
-    }
-    byId('left-title').textContent = modeTitles[selectedMode];
-    if (selectedSignal?.group === 'identity' && !activeTarget) {
-      const pages = view?.[selectedMode] || [];
+  function renderPane(side) {
+    const pane = panes[side];
+    const mode = byId(side + '-mode');
+    mode.value = pane.mode;
+    mode.disabled = !view;
+    for (const option of mode.options) option.disabled = !view?.[option.value].length;
+    const pages = view?.[pane.mode] || [];
+    if (side === 'right' && selectedSignal?.group === 'identity' && !activeTarget) {
       const hasSignal = page => page.signals?.includes(selectedSignal.signal);
       const index = pages.findIndex(page => page.path && hasSignal(page));
       const missingRank = selectedSignal.ranks[metric]?.reason || (metric ? metricNames[metric]+' 无排名' : '');
-      const note = [selectedSignal.title, '仅展示', missingRank].filter(Boolean).join(' · ');
       if (index < 0) {
         const reason = pages.find(hasSignal)?.reason || current?.reason || '当前分支与嵌入未登记该身份图。';
-        clearPanel('left', reason);
+        clearPanel(side, reason);
         showResult([selectedSignal.title, missingRank, reason].filter(Boolean).join(' · '));
-      } else {
-        updatePanel('left', pages, selectedMode, String(index));
-        showResult(note);
+        return;
       }
+      pane.page = index;
+      showResult([selectedSignal.title, '仅展示', missingRank].filter(Boolean).join(' · '));
+    }
+    if (!pages.length) {
+      clearPanel(side, current?.reason || '此分支与嵌入没有 '+modeTitles[pane.mode]+' 组图。');
       return;
     }
-    if (!view) { clearPanel('left', '此分支没有可用组图。'); return; }
-    const preferred = activeTarget ? String(activeTarget.pages[embedding.value])
-                                   : (keepPage ? byId('left-page').value : '0');
-    updatePanel('left', view[selectedMode], selectedMode, preferred);
+    pane.page = Math.min(pane.page, pages.length - 1);
+    updatePanel(side, pages, modeTitles[pane.mode], String(pane.page));
   }
 
   function renderEmbedding() {
-    view = current && current.views[embedding.value];
-    if (view && !view[selectedMode].length && selectedSignal?.group !== 'identity') {
-      selectedMode = modeButtons.find(button => view[button.value].length).value;
+    view = current?.views[embedding.value];
+    if (activeTarget && view) {
+      panes.left.page = activeTarget.cluster_pages?.[embedding.value] ?? 0;
+      panes.right.page = activeTarget.pages[embedding.value];
+    } else if (evaluationTarget && view) {
+      panes.left.page = evaluationTarget.pages[embedding.value] ?? 0;
     }
-    renderLeft();
-    if (view) updatePanel('right', view.cluster, 'cluster / resolution',String(evaluationTarget?.pages[embedding.value] ?? activeTarget?.cluster_pages?.[embedding.value] ?? 0));
-    else clearPanel('right', '此分支没有可用组图。');
-  }
-
-  function stepLeftPage(delta) {
-    const select = byId('left-page');
-    const next = Number(select.value) + delta;
-    if (!view || next < 0 || next >= view[selectedMode].length) return;
-    clearTarget();
-    select.value = String(next);
-    renderLeft(true);
+    renderPane('left');
+    renderPane('right');
   }
 
   function chooseRecord(params = null) {
@@ -414,7 +389,11 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
         if(row.record) {
           const b=textNode('button','定位到原图');b.type='button';b.dataset.candidate=row.candidate;
           b.addEventListener('click',()=>{
-            clearTarget();evaluationTarget=row;selectedMode=task.purpose==='state'?'module':'gene';chooseRecord(recordsById.get(row.record).params);
+            clearTarget();
+            evaluationTarget = row;
+            panes.left.mode = 'cluster';
+            panes.right = {mode: task.purpose === 'state' ? 'module' : initialRight, page:0};
+            chooseRecord(recordsById.get(row.record).params);
             f1Result.textContent=task.title+' · '+row.candidate;f1Result.hidden=false;
             byId('controls').scrollIntoView({block:'start'});embedding.focus({preventScroll:true});
           });box.appendChild(b);
@@ -440,16 +419,33 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     select.addEventListener('change', () => { clearTarget(); chooseRecord(); });
   });
   embedding.addEventListener('change', renderEmbedding);
-  byId('left-prev').addEventListener('click', () => stepLeftPage(-1));
-  byId('left-next').addEventListener('click', () => stepLeftPage(1));
-  byId('left-page').addEventListener('change', () => { clearTarget(); renderLeft(true); });
-  byId('right-page').addEventListener('change', () => { if (evaluationTarget || activeTarget?.cluster_pages) clearTarget(); if (view) updatePanel('right', view.cluster, 'cluster / resolution', byId('right-page').value); });
+  for (const side of Object.keys(panes)) {
+    const mode = byId(side + '-mode'), page = byId(side + '-page');
+    setOptions(mode, modes, panes[side].mode);
+    for (const option of mode.options) option.textContent = modeTitles[option.value];
+    function choosePane(kind, index) {
+      clearTarget();
+      panes[side] = {mode:kind, page:index};
+      renderPane(side);
+    }
+    mode.addEventListener('change', () => choosePane(mode.value, 0));
+    page.addEventListener('change', () => choosePane(mode.value, Number(page.value)));
+    for (const [button, delta] of [['prev', -1], ['next', 1]]) {
+      byId(side+'-'+button).addEventListener('click', () => {
+        const next = panes[side].page + delta;
+        if (next >= 0 && next < (view?.[mode.value]?.length || 0)) choosePane(mode.value, next);
+      });
+    }
+  }
   byId('reset').addEventListener('click', () => {
     clearTarget();
     if (metrics.length && metric !== metrics[0]) {
       metric = metrics[0]; metricSelect.value = metric;
     }
-    selectedMode = 'gene'; chooseRecord(data.records[0].params);
+    panes.left = {mode:'cluster', page:0};
+    panes.right = {mode:initialRight, page:0};
+    embedding.value = '';
+    chooseRecord(data.records[0].params);
   });
   const zoom = byId('zoom');
   ['left', 'right'].forEach(side => {

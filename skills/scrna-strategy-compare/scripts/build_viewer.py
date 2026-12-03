@@ -17,7 +17,8 @@ from urllib.parse import quote, urlsplit
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/viewer.html"
 PICKER_SCRIPT = TEMPLATE.with_name("signal_picker.js")
 IDENTITY_KINDS = ("cellclass_identity", "celltype_identity")
-LEFT_KINDS = ("gene", "module", "cellclass_identity", "celltype_identity", "technical", "metadata")
+BIOLOGICAL_KINDS = ("gene", "module", *IDENTITY_KINDS)
+FIGURE_KINDS = ("cluster", *BIOLOGICAL_KINDS, "technical", "metadata")
 TYPE_PANELS = ("gene", "module", "celltype_identity")
 PANEL_FIELDS = {"gene": "genes", "module": "modules"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
@@ -266,6 +267,10 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
     data = json.loads(source.read_text(encoding="utf-8"))
     require(isinstance(data, dict), "manifest must be an object")
     title = text_field(data.get("title"), "title")
+    six_panel = "signal_panels_per_page" in data
+    if six_panel:
+        require(type(data["signal_panels_per_page"]) is int and data["signal_panels_per_page"] == 6,
+                "signal_panels_per_page: expected 6 for the 2 × 3 layout")
     celltypes = name_list(data["celltypes"], "celltypes", allow_empty=True) if "celltypes" in data else None
     expected = {}
     if celltypes is not None and (len(celltypes) > 1 or "by_celltype" in data):
@@ -302,6 +307,9 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
             caption = page.get("caption", "")
             require(isinstance(caption, str), f"{context}.caption must be text")
             item = {"caption": caption}
+            if six_panel and kind in BIOLOGICAL_KINDS and "path" in page:
+                ids_on_page = name_list(page.get("signals"), f"{context}.signals")
+                require(len(ids_on_page) <= 6, f"{context}: more than six plotted signals on one page")
             if kind in IDENTITY_KINDS and ("signals" in page or "signal_labels" in page):
                 signals = name_list(page.get("signals"), f"{context}.signals", allow_empty=True)
                 labels = page.get("signal_labels", {})
@@ -362,14 +370,15 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
         cleaned_views = {}
         for embedding, view in views.items():
             text_field(embedding, "embedding name")
-            require(isinstance(view, dict) and set(view) <= {*LEFT_KINDS, "cluster"},
-                    f"{ident}/{embedding}: unknown view kind, expected {', '.join((*LEFT_KINDS, 'cluster'))}")
+            require(isinstance(view, dict) and set(view) <= set(FIGURE_KINDS),
+                    f"{ident}/{embedding}: unknown view kind, expected {', '.join(FIGURE_KINDS)}")
             converted = {kind: pages(view.get(kind, []), kind, f"{ident}/{embedding}/{kind}")
-                         for kind in (*LEFT_KINDS, "cluster")}
+                         for kind in FIGURE_KINDS}
             if celltypes is not None:
                 check_scope(view, celltypes, expected, f"{ident}/{embedding}")
             require(converted["cluster"], f"{ident}/{embedding}: cluster pages required")
-            require(any(converted[kind] for kind in LEFT_KINDS), f"{ident}/{embedding}: at least one left panel required")
+            require(any(figures for kind, figures in converted.items() if kind != "cluster"),
+                    f"{ident}/{embedding}: at least one signal or context figure required")
             cleaned_views[embedding] = converted
         clean.append({"id": ident, "params": params, "status": status, "reason": reason, "views": cleaned_views})
     payload = {"title": title, "description": description, "notes": notes,

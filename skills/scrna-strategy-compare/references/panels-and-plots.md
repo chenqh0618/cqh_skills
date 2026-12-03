@@ -20,13 +20,15 @@
 
 ## 内置字典与自定义覆盖
 
-[小鼠肺上皮预设](../assets/mouse_lung.json)收录 E10/E09 的基因和 UCell 定义，以及 HMFmmu 的 E93 大类 marker 成员与来源指纹。`by_celltype` 将适用的基因、模块和身份代理面板与 AT1、AT2、Club 关联。沿用身份代理的原始含义，例如 `homeo_AT2` 描述 AT2 维持程序。遇到其他类型按上述来源补齐。大类预设沿用项目的七项 UCell，基质分为四项分别展示。
+[小鼠肺上皮预设](../assets/mouse_lung.json)使用 E96 的 98 个基因及 45 个可评分 UCell 模块。六类及各自的公共、主要和附录信号见[逐类型索引](mouse-lung-panels.md)。独立的 cellclass 身份栏使用 E93 七项 UCell 程序。类型内的身份代理取索引列出的 E96 程序，解释范围见各自的 `interpretation`。
 
-仅在小鼠肺上皮任务适用时采用；其他组织／物种优先用用户或项目字典。Ensembl 与 symbol 应显式映射，禁止仅改变大小写作为跨物种映射。每模块保存 requested/matched/missing genes、匹配比例、实际 assay/layer 和完整 feature universe。
+运行 `python3 scripts/select_mouse_lung_panels.py AT2 Club > resolved_panels.json` 可取得这两类完整定义的有序并集及逐类型归属。模块的 `genes` 列出 E96 原请求的正向成员。`e96_matched_genes`、`e96_missing_genes` 和 `e96_symbol_mapping` 记录其输入对象的实际情况。在新对象上按真实 feature 重新匹配、去重并报告差异。`negative_context` 只供解释，`expression_only` 中的六项使用各自的单基因表达。原始证据物种、适用模型和来源可按 `sources` 回查。
+
+选择器接收内置的六类。混合任务中对有内置定义的类型取子集，其余类型按本节的来源规则补齐后合并。其他组织或物种优先用用户或项目字典。Ensembl 与 symbol 需有明确映射。每模块保存 requested/matched/missing genes、匹配比例、实际 assay/layer 和完整 feature universe。
 
 显式指定的范围优先。全局 `panels.genes` 列表整体替换默认 Gene 集，`modules_file` 为 `{模块名: [基因,...]}`，`modules_mode=replace` 整套替换，`merge` 按名合并，然后应用 `module_overrides` 和 `module_remove`。在用户保留的范围内标注逐类型归属，记录显式排除造成的缺项。明确给出空集合时关闭对应栏。null 表示使用上述默认解析流程。
 
-默认 homeo_AT2 使用 AT2 maintenance 程序；stressed_AT2 使用 AP1 应激程序，均不是专一身份分类器。默认 PATS 与 ADI 的11个成员及顺序完全一致，在相同输入和参数下分数应相同；保留两个名称时需在来源表和页面说明此事实。高分不自动新增细胞标签。
+E96 的 PATS 与 ADI 分别为 3 基因和 5 基因程序，成员无交集。E96 原评分在共同的内源 RNA/data 上使用 UCell、maxRank 1500 和平均并列秩。复用上游分数时核验实际成员、表达层与计算参数，同名程序可能来自其他定义。
 
 ## 表达与 UCell
 
@@ -42,13 +44,32 @@ UCell 默认按已选归一化策略显式映射 assay：LogNormalize→RNA、SC
 
 ## 组图
 
-- 左侧默认基因2×3、模块3×3，三列；自定义数量按三列增减行，超过默认每页6/9个时分页，空白格不补伪造变量。
-- 右侧每个 panel 一个 resolution，标题只标 resolution/簇数，完整 branch 参数放总标题，避免重复长标题相互覆盖。
+- 四类连续生物信号均使用固定的 2 行 × 3 列画布。每组按输入顺序每六项分页，末页保留相同大小和空白格。图页在任一框使用同一文件。
+- Cluster 组图每个 panel 一个 resolution，标题标 resolution 和簇数，共同参数放在总标题。
 - 两侧必须采用同一 cell ID 顺序与同一嵌入坐标。每个 panel 使用相同坐标范围／纵横比；页面切换参数时同步两幅图。
-- 同一基因在可比表达层的所有分支固定显示范围。默认1%–99%截断并映射0–1用于共用图例，标明这是相对显示值；若上分位数为0但有非零表达，用实际最大值作显示上界并记录，避免将稀有阳性全部抹去。
-- UCell 图默认显示实际0–1分数，共享色条；不同模块高低不直接代表同一生物学强度。必要时允许每模块固定分位数色阶，但需明显标注显示转换。
-- 缺失基因、缺评分显示灰底与原因；全零表达可明确显示为0，不能与缺失混淆。
+- 同一基因在可比表达层的所有分支固定颜色范围。默认采用固定细胞集的 P1–P99，色条标注实际端点和表达单位。非负表达的上分位数为零而存在阳性值时，采用实际最大值作为上界并记录。
+- UCell 模块图默认使用原始 0–1 分数，各页沿用相同尺度。使用每模块固定分位数时标出端点、单位和评分层。
+- 缺失基因或缺少可用评分时登记缺项原因页。全零表达保留原始零值和相应色阶。
 - 高表达／高分细胞最后绘制以减少遮盖。聚类颜色仅在声明的对应范围内有含义，不假定不同分辨率相同簇号代表相同细胞群。
 - 用标准科学绘图工具直接生成组图，保留 PDF 与300 dpi PNG参考输出；按最终宽屏显示尺寸检查字体与边界。组图为可再生产物，当前用户允许的样式更新可覆盖。
 
 每张图登记 branch、嵌入、类别、页、变量顺序、坐标来源、表达／分数来源和路径；原始逐细胞数值、面板覆盖、颜色范围与实际计算参数另存任务目录，供核查。
+
+### 从已有坐标生成六格图
+
+输入坐标和信号值为含唯一 `cell_id` 的 TSV 或 TSV.GZ。两表覆盖整个固定对象。配置按类别列出有序分组，公共组可省略 `celltypes`。以下示例只展开一个类型的 Gene 和 module。
+
+```json
+{
+  "gene": [{"celltypes":["AT2"], "unit":"RNA log1p / 10k", "fields":[{"id":"Sftpc"},{"id":"Abca3"}]}],
+  "module": [{"celltypes":["AT2"], "unit":"RNA UCell", "fields":[{"id":"AT2_surfactant","column":"score_surfactant","label":"AT2 surfactant"}]}]
+}
+```
+
+```bash
+python3 scripts/plot_signal_panels.py --coordinates coords.tsv.gz --xy UMAP_1 UMAP_2 \
+  --values signals.tsv.gz --config plot_fields.json --output figures/UMAP \
+  --title "Mouse lung epithelium" --subtitle "UMAP | frozen RNA scores" > umap_pages.json
+```
+
+两个身份类别也使用此接口。每项可用 `limits` 指定固定上下界；UCell 模块默认 0–1，其他连续信号默认使用全表 P1–P99，端点相同时使用实际范围。身份 UCell 若采用 0–1，可在组上写 `"limits":[0,1]`。色条标出原值与单位。以 `{"id":"…","reason":"…"}` 登记缺项。返回的页记录包含 PNG 相对路径、有序 ID 和实际色阶，并生成配套 PDF。把图路径换算到 manifest 所在目录，合并对应的 Cluster、Technical、Metadata 页。每种唯一嵌入仅绘制一次。

@@ -100,10 +100,9 @@ def scale_limits(values, quantiles):
     return [float(lo), float(hi)]
 
 
-def technical_page(fields, data, pos, title, subtitle):
-    cols = min(2, len(fields))
+def continuous_page(fields, data, pos, title, subtitle, cols, rows, *, label_size=30, scale_size=21):
     height = PLOT_TOP + SIDE + 83
-    im, draw = new_page(cols, math.ceil(len(fields) / cols), height, title, subtitle)
+    im, draw = new_page(cols, rows, height, title, subtitle)
     for i, field in enumerate(fields):
         x, y = location(i, cols, height)
         v = data[field["column"]].to_numpy(dtype=float)
@@ -113,16 +112,21 @@ def technical_page(fields, data, pos, title, subtitle):
         scaled = np.clip((v - lo) / (hi - lo), 0, 1) if hi > lo else np.full(len(v), .5)
         colors = VIRIDIS[np.rint(scaled * 255).astype(int)]
         im.paste(dots(pos, np.argsort(v, kind="stable"), colors), (x, y + PLOT_TOP))
-        label(draw, (x + SIDE / 2, y + 4), field["label"], 30, SIDE, bold=True)
+        label(draw, (x + SIDE / 2, y + 4), field["label"], label_size, SIDE, bold=True)
         left, bar_y = x + (SIDE - 256) // 2, y + PLOT_TOP + SIDE + 9
         if hi > lo:
             im.paste(Image.fromarray(np.repeat(VIRIDIS[None, :, :], 15, axis=0)), (left, bar_y))
         else:
             draw.rectangle((left, bar_y, left + 255, bar_y + 14), fill=tuple(VIRIDIS[128]))
-        label(draw, (left - 9, bar_y + 8), f"{lo:,.0f}" if abs(lo) >= 1000 else f"{lo:.3g}", 21, 120, anchor="rm")
-        label(draw, (left + 265, bar_y + 8), f"{hi:,.0f}" if abs(hi) >= 1000 else f"{hi:.3g}", 21, 120, anchor="lm")
-        label(draw, (x + SIDE / 2, bar_y + 22), field["unit"], 21, SIDE)
+        label(draw, (left - 9, bar_y + 8), f"{lo:,.0f}" if abs(lo) >= 1000 else f"{lo:.3g}", scale_size, 120, anchor="rm")
+        label(draw, (left + 265, bar_y + 8), f"{hi:,.0f}" if abs(hi) >= 1000 else f"{hi:.3g}", scale_size, 120, anchor="lm")
+        label(draw, (x + SIDE / 2, bar_y + 22), field["unit"], scale_size, SIDE)
     return im
+
+
+def technical_page(fields, data, pos, title, subtitle):
+    cols = min(2, len(fields))
+    return continuous_page(fields, data, pos, title, subtitle, cols, math.ceil(len(fields) / cols))
 
 
 def legend(draw, x, y, entries, columns, row_height, size, width=SIDE):
@@ -162,14 +166,18 @@ def metadata_page(fields, data, pos, order, title, subtitle):
     return im
 
 
-def render(coordinates, attributes, config, output_dir, title, subtitle):
-    """Both data frames have unique cell IDs as index. Return relative page records."""
+def align_cells(coordinates, attributes):
     if (not coordinates.index.is_unique or not attributes.index.is_unique or
             coordinates.index.hasnans or attributes.index.hasnans or
             "" in coordinates.index or "" in attributes.index or
             len(coordinates) != len(attributes) or not coordinates.index.isin(attributes.index).all()):
         raise ValueError("Coordinate and attribute cell IDs must match uniquely")
-    attributes = attributes.loc[coordinates.index]
+    return attributes if attributes.index.equals(coordinates.index) else attributes.loc[coordinates.index]
+
+
+def render(coordinates, attributes, config, output_dir, title, subtitle):
+    """Both data frames have unique cell IDs as index. Return relative page records."""
+    attributes = align_cells(coordinates, attributes)
     pos = screen_positions(coordinates)
     order = np.random.default_rng(config.get("seed", 1234)).permutation(len(attributes))
     result = {}

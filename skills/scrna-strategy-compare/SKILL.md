@@ -5,7 +5,7 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 # scRNA 多策略比较
 
-每个分支在同一嵌入上对照左侧信号组图与右侧多分辨率聚类。默认展示 Gene、UCell、cellclass 身份、Technical 和 Metadata。多 celltype 对象另展示 celltype 身份。两种身份栏都按逐细胞连续评分着色。
+两个画框共用上方选择的整合策略、参数和嵌入。初始左框为 Cluster，右框为 Gene。每框内部独立选择 Cluster、Gene、UCell、cellclass 身份、适用的 celltype 身份、Technical 或 Metadata，并独立翻页。身份图按逐细胞连续评分着色。
 
 ## 调用与边界
 
@@ -27,7 +27,9 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 按[面板、评分与图形](references/panels-and-plots.md)准备连续身份评分。多 celltype 时，Gene 和 UCell 均纳入公共面板及**每个纳入类型**已有的专用基因和模块，按类型组织，在全部固定细胞上计算和展示。优先使用项目面板，缺项从适配的技能预设、匹配物种与组织的可追溯来源补齐。小鼠肺上皮可用[内置字典](assets/mouse_lung.json)。
 
-调用时可提供基因列表、模块文件或自然语言要求。基因列表整体替换；模块可整套替换、按名覆盖、添加或移除，最终把实际成员写入配置。自定义基因／模块数量决定组图布局，不依赖固定六基因或九模块。默认 PATS 和 ADI 成员完全相同，必须披露同源面板与同分结果。
+内置 `mouse_lung` 的 Gene 和 UCell 采用 E96 六类的完整主表和附录。按本次类型运行 `scripts/select_mouse_lung_panels.py AT2 Club` 等命令，保存解析结果。各类型的基因、程序及单基因表达项见[逐类型索引](references/mouse-lung-panels.md)。用户可显式替换基因、增删或替换模块。
+
+Gene、UCell、cellclass 身份、celltype 身份统一按 2 行 × 3 列绘图，每页最多 6 项，尾页保留空位。用 `scripts/plot_signal_panels.py` 或等效实现从冻结的细胞值和坐标生成实际图片、色阶、信号 ID 和页码。技术、元数据和簇图使用其专用布局。
 
 逐类型核对 Gene、UCell 及适用身份栏的来源、成员、实际匹配和评分口径。将查找后仍缺的面板及原因列在对应栏。缺失 feature 与实测零表达分别登记。
 
@@ -55,9 +57,9 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。完整比较将实算的 `evaluation.json` 通过 `--evaluation` 接入展示。随附的 `scripts/build_viewer.py` 将模板和搜索控件打包为离线 HTML。
 
-新比较把基础类型清单写入 manifest 的 `celltypes`。完整多类型比较同时传入解析后的 `by_celltype`，供生成器核对每个类型下实际展示或列为缺项的基因与模块 ID。每个可用嵌入登记适用的左栏和右侧聚类图，支持切换、分页与放大。完整比较登记每个 Gene 和 UCell 信号的 F1 和 kNN 第一名，分别定位目标簇或最佳邻域分支。输出普通 HTML 及本地资源目录，可一起移动。
+新比较把基础类型清单和六格规则写入 manifest 的 `celltypes`、`signal_panels_per_page: 6`。完整多类型比较传入解析后的 `by_celltype`。每个可用嵌入登记各类别的实际图页，两个框共用此清单。完整比较登记 Gene 和 UCell 的 F1 与 kNN 第一名。输出普通 HTML 及可一起移动的本地资源目录。
 
-在身份图页登记实际画出的信号 ID 和展示名，身份排名标明对应的 cellclass 或 celltype 图栏。分支参数上方单独排列“评估指标、Gene、UCell score、Identity”。后三框可输入 ID 或名称筛选。选中有排名的信号定位最佳分支，仅有图的身份在当前分支查看。
+身份图页登记实际信号 ID 和展示名。分支参数上方单列“评估指标、Gene、UCell score、Identity”。选择有排名的信号时，两框进入最佳分支，左框显示簇图，右框定位信号页。仅有图的身份在当前分支的右框查看。
 
 ## 7. 验证并交付
 
