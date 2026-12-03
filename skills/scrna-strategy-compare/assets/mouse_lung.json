@@ -191,10 +191,35 @@
       "note": "General AP1 stress program; not AT2-specific and may reflect processing stress."
     }
   },
+  "cellclass_identity": {
+    "source": "hmf_cellclass_markers",
+    "method": "UCell",
+    "note": "Mouse lung project panels for a broad identity check. Stromal programs are shown separately under their source labels.",
+    "panels": {
+      "Epithelial_pan": ["Epcam", "Cdh1", "Krt8", "Krt18", "Krt19"],
+      "Endothelial_pan": ["Pecam1", "Cdh5", "Kdr", "Esam"],
+      "Immune_pan": ["Ptprc", "Cd53", "Coro1a", "Lcp1"],
+      "Stromal_fibroblast": ["Col1a1", "Col1a2", "Col3a1", "Dcn", "Lum", "Pdgfra"],
+      "Stromal_mural": ["Pdgfrb", "Rgs5", "Cspg4", "Myh11", "Cnn1"],
+      "Stromal_mesothelial": ["Msln", "Upk3b", "Wt1"],
+      "Stromal_glial": ["Plp1", "Mpz", "Cdh19", "Kcna1"]
+    }
+  },
+  "by_celltype": {
+    "AT1": {"genes": ["Ager"], "modules": ["mature_AT1"], "identity_module": "mature_AT1"},
+    "AT2": {"genes": ["Sftpc", "Orm1"], "modules": ["homeo_AT2", "primed_AT2", "stressed_AT2"], "identity_module": "homeo_AT2"},
+    "Club": {"genes": ["Scgb1a1"], "modules": ["Club"], "identity_module": "Club"}
+  },
   "provenance": {
     "captured_on": "2026-11-18",
     "source_project": "proj_cs6m_TDmmu",
     "sources": {
+      "hmf_cellclass_markers": {
+        "project": "proj_HMFmmu/data_scRNA",
+        "captured_on": "2026-12-03",
+        "project_relative_path": "explore/E93_combinedCellclassSctHarmony_1127_codex/config/cellclass_markers.tsv",
+        "sha256": "82b706d57980170231987b35ff1e8746c3b78a928eaacb072986dce716014696"
+      },
       "e10_scores": {
         "project_relative_path": "explore/E10_integrationHvgPcKGrid_1116_codex/results/tables/index/ucell_gene_sets.tsv",
         "sha256": "d5f9eca3dd0eae0854442c2b2fd69185e1e23cbe822e00d0b506e3f35056ce66"

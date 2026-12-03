@@ -62,7 +62,7 @@ function pickMode(value) {
   press(modeButton(value));
   assert.deepEqual(selected('mode').children.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>b.value),[value]);
 }
-for (const value of ['gene', 'module', 'technical', 'metadata']) {
+for (const value of bundle.modes) {
   const button = new Element('button'); button.value = value; selected('mode').appendChild(button);
 }
 add('left-prev','button'); add('left-next','button');
@@ -81,6 +81,49 @@ const document = {
 new vm.Script(bundle.runtime).runInNewContext({document, Map, JSON});
 drain();
 const r1 = data.records[0], r2 = data.records[1], r3 = data.records[2];
+if (data.celltypes) {
+  const multi = data.celltypes.length > 1;
+  assert.equal(modeButton('cellclass_identity').hidden, false);
+  assert.equal(modeButton('celltype_identity').hidden, !multi);
+  pickMode('cellclass_identity');
+  assert.equal(selected('left-image').src, r1.views.UMAP.cellclass_identity[0].path);
+  change('embedding', 'tSNE');
+  assert.equal(selected('left-image').src, r1.views.tSNE.cellclass_identity[0].path);
+  assert.equal(selected('right-image').src, r1.views.tSNE.cluster[0].path);
+  if (multi) {
+    pickMode('celltype_identity');
+    press(selected('left-next'));
+    assert.equal(selected('left-image').src, r1.views.tSNE.celltype_identity[1].path);
+    change('axis-0', 'RPCA');
+    assert.equal(selected('left-image').src, r2.views.tSNE.celltype_identity[0].path);
+    assert.equal(selected('right-image').src, r2.views.tSNE.cluster[0].path);
+    pickMode('module');
+    const gap = r2.views.tSNE.module.findIndex(p => p.reason);
+    change('left-page', String(gap));
+    assert.equal(selected('left-image').getAttribute('src'), null);
+    assert.ok(selected('left-source').hidden);
+    assert.equal(selected('left-error').textContent, r2.views.tSNE.module[gap].reason);
+    assert.ok(selected('left-page').options[gap].textContent.includes('Club'));
+    assert.equal(selected('left-page-label').hidden, false);
+    assert.equal(selected('right-image').src, r2.views.tSNE.cluster[0].path);
+    press(selected('left-prev'));
+    assert.equal(selected('left-image').src, r2.views.tSNE.module[gap-1].path);
+  }
+  change('f1-signal', 'gene:Shared');
+  assert.equal(selected('left-image').src, r2.views.tSNE.gene[1].path);
+  assert.equal(selected('right-image').src, r2.views.tSNE.cluster[1].path);
+  change('rank-metric', 'knn');
+  change('f1-signal', 'module:AT2_program');
+  for (const embedding of ['tSNE', 'UMAP']) {
+    change('embedding', embedding);
+    const typed = r1.views[embedding].module.find(p => p.celltypes.includes('AT2'));
+    assert.equal(selected('left-image').src, typed.path);
+    assert.equal(selected('right-image').src, r1.views[embedding].cluster[0].path);
+  }
+  console.log('PASS identity visibility, navigation, per-type missing evidence and ranked pages');
+  return;
+}
+assert.ok(modeButton('celltype_identity').hidden && modeButton('cellclass_identity').hidden);
 assert.equal(selected('left-image').src, r1.views.UMAP.gene[0].path);
 assert.equal(selected('right-image').src, r1.views.UMAP.cluster[0].path);
 assert.equal(selected('f1-control').hidden,!(data.f1_targets || data.knn_targets));

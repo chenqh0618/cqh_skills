@@ -16,11 +16,11 @@ button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}b
 .mode-buttons button,.page-buttons button{align-self:center;min-height:34px;font-size:14px;line-height:1.3}
 .mode-buttons button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}
 .mode-buttons button:not(:disabled):not([aria-pressed="true"]):hover,.page-buttons button:not(:disabled):hover{background:#e9f3f2;border-color:var(--accent)}
-.page-buttons select{min-width:66px;min-height:34px;font-size:14px}.page-buttons button{white-space:nowrap}
+#left-page-label{min-width:0;max-width:100%}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;font-size:14px;text-overflow:ellipsis}.page-buttons button{white-space:nowrap;flex:none}
 .f1-control{width:13rem;max-width:100%;min-width:0}.f1-control select{width:100%;min-width:0}
 .f1-result{margin:3px 0 0;color:var(--accent);font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .status{overflow-wrap:anywhere;font-size:14px;margin:8px 0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
-.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
 figure{margin:0}figure img{width:100%;height:auto;display:block;max-height:calc(100vh - 260px);min-height:80px;object-fit:contain;cursor:zoom-in}figcaption{margin-top:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .error{color:#953e2c;background:#fff4f0;border:1px solid #eac2b7;padding:10px;overflow-wrap:anywhere}.loading{color:var(--muted);font-size:13px}
 details{margin-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer}li{margin:5px 0}.path{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}[hidden]{display:none!important}
@@ -46,6 +46,8 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 <div id="mode" class="mode-buttons" role="group" aria-labelledby="mode-label">
 <button type="button" value="gene" aria-controls="left-image" aria-pressed="false" title="基因表达">Gene</button>
 <button type="button" value="module" aria-controls="left-image" aria-pressed="false" title="模块评分">UCell</button>
+<button type="button" value="cellclass_identity" aria-controls="left-image" aria-pressed="false" title="各细胞大类的连续身份评分">cellclass 身份</button>
+<button type="button" value="celltype_identity" aria-controls="left-image" aria-pressed="false" title="各细胞类型的连续身份评分">celltype 身份</button>
 <button type="button" value="technical" aria-controls="left-image" aria-pressed="false" title="技术指标">Technical</button>
 <button type="button" value="metadata" aria-controls="left-image" aria-pressed="false" title="样本信息">Metadata</button>
 </div></div>
@@ -96,7 +98,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   let evaluationTarget = null;
   const modeButtons = [...byId('mode').children];
   let selectedMode = 'gene';
-  const modeTitles = {gene:'基因表达组图', module:'UCell 模块组图', technical:'Technical · 技术指标', metadata:'Metadata · 样本信息'};
+  const modeTitles = {gene:'基因表达组图', module:'UCell 模块组图', cellclass_identity:'cellclass 身份评分', celltype_identity:'celltype 身份评分', technical:'Technical · 技术指标', metadata:'Metadata · 样本信息'};
   for (const button of modeButtons) {
     button.hidden = !data.records.some(record => Object.values(record.views).some(v => v[button.value].length));
     button.addEventListener('click', () => {
@@ -196,24 +198,34 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     select.disabled = values.length === 0;
   }
 
-  function clearPanel(side, message) {
+  function clearImage(side, message) {
     const image = byId(side + '-image');
     image.onload = null; image.onerror = null;
     image.hidden = true; image.removeAttribute('src');
     byId(side + '-loading').hidden = true;
     byId(side + '-caption').textContent = '';
     byId(side + '-source').hidden = true;
+    byId(side + '-source').removeAttribute('href');
+    byId(side + '-error').textContent = message;
+    byId(side + '-error').hidden = !message;
+  }
+
+  function clearPanel(side, message) {
+    clearImage(side, message);
     byId(side + '-page-label').hidden = true;
     if (side === 'left') {
       byId('left-prev').disabled = true;
       byId('left-next').disabled = true;
     }
-    byId(side + '-error').textContent = message;
-    byId(side + '-error').hidden = !message;
   }
 
   function showImage(side, page, kind) {
     if (!page) { clearPanel(side, '此组合没有可用组图。'); return; }
+    if (page.reason) {
+      clearImage(side, page.reason);
+      byId(side + '-caption').textContent = page.caption || (page.celltypes || []).join('、');
+      return;
+    }
     const image = byId(side + '-image');
     const error = byId(side + '-error');
     const loading = byId(side + '-loading');
@@ -236,7 +248,10 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     const select = byId(side + '-page');
     const indices = pages.map((_, i) => String(i));
     setOptions(select, indices, preferred);
-    [...select.options].forEach((option, i) => { option.textContent = (i + 1) + ' / ' + pages.length; });
+    [...select.options].forEach((option, i) => {
+      const types = pages[i].celltypes;
+      option.textContent = (i + 1) + ' / ' + pages.length + (types ? ' · ' + types.join('、') : '');
+    });
     byId(side + '-page-label').hidden = pages.length <= 1;
     const pageIndex = Number(select.value);
     if (side === 'left') {

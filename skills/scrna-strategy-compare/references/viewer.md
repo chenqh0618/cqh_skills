@@ -8,6 +8,11 @@
 {
   "title": "某细胞集的策略比较",
   "description": "固定细胞集，左侧按类别查看组图，右侧各 resolution 聚类。",
+  "celltypes": ["AT1", "AT2"],
+  "by_celltype": {
+    "AT1": {"genes": ["Ager"], "modules": ["mature_AT1"]},
+    "AT2": {"genes": ["Sftpc"], "modules": ["homeo_AT2"]}
+  },
   "notes": ["每个模块使用的 assay/layer 和面板来源见评分表。"],
   "axes": [
     {"key": "normalization", "label": "Normalization", "values": ["LogNormalize", "SCT"]},
@@ -21,11 +26,19 @@
       "status": "completed",
       "views": {
         "UMAP": {
-          "gene": [{"path": "figures/ln_none_pc15/genes.png", "caption": "RNA/data；6基因，2×3"}],
-          "module": [{"path": "figures/ln_none_pc15/modules.png", "caption": "RNA/data UCell；9模块，3×3"}],
+          "gene": [
+            {"path": "figures/ln_none_pc15/at1_genes.png", "celltypes": ["AT1"], "signals": ["Ager"], "caption": "AT1 · Ager，RNA/data"},
+            {"path": "figures/ln_none_pc15/at2_genes.png", "celltypes": ["AT2"], "signals": ["Sftpc"], "caption": "AT2 · Sftpc，RNA/data"}
+          ],
+          "module": [
+            {"path": "figures/ln_none_pc15/at1_modules.png", "celltypes": ["AT1"], "signals": ["mature_AT1"], "caption": "AT1 · mature AT1，RNA UCell 0–1"},
+            {"path": "figures/ln_none_pc15/at2_modules.png", "celltypes": ["AT2"], "signals": ["homeo_AT2"], "caption": "AT2 · homeo AT2，RNA UCell 0–1"}
+          ],
+          "cellclass_identity": [{"path": "figures/ln_none_pc15/classes.png", "caption": "小鼠肺各大类，RNA UCell 0–1"}],
+          "celltype_identity": [{"path": "figures/ln_none_pc15/types.png", "celltypes": ["AT1", "AT2"], "caption": "AT1 和 AT2，两幅连续 RNA 身份评分图，跨分支固定色阶"}],
           "technical": [{"path": "figures/ln_none_pc15/technical.png", "caption": "QC 原单位，固定色阶"}],
           "metadata": [{"path": "figures/ln_none_pc15/metadata.png", "caption": "样本属性，固定颜色"}],
-          "cluster": [{"path": "figures/ln_none_pc15/clusters.png", "caption": "resolution=0.15/0.35"}]
+          "cluster": [{"path": "figures/ln_none_pc15/clusters.png", "resolutions": [0.2, 0.4], "caption": "resolution 0.2、0.4"}]
         }
       }
     },
@@ -44,24 +57,27 @@
 - `values` 为字符串或有限数值，按给定顺序显示。`params` 必须包含且仅包含所有轴，每个组合唯一；相同组合有多个 run 时添加 run/version 轴。
 - 不要求笛卡尔积齐全。选择器从左到右约束后续可选值，前序参数改变后，后序保留仍有效的选择，否则选第一个实际存在值。清单中的 failed 组合仍可选并显示原因；默认选择第一条记录。
 - `views` 按真实嵌入命名，例如 UMAP、tSNE；后端 reduction 作为轴、caption 或 notes 明确记录。同一 view 的左右图必须使用同一坐标。缺少某嵌入就不提供该选项。
-- 每类图都是 page 列表，一页只放一个对象；不同基因／模块数量在绘图阶段排版。左侧用四个内容按钮切换 `gene`、`module`、`technical`、`metadata`，选中项高亮。整份清单缺少的类别隐藏，当前嵌入缺少的类别禁用。多页左图在页码框两侧提供“上一页”和“下一页”，首尾禁用对应方向。切换类别从第一页开始，页码框支持直接跳页。旧清单可省略新字段。
-- completed 记录至少有一个 view；每个 view 需要 cluster 图和至少一种左图。关闭任一左图类别时可省略该键或传空列表，缺失类型不会显示为可用。failed 记录需要 reason 且 views 为空，避免露出旧结果。
+- 新比较在清单顶层登记本次共同拟合的 `celltypes`。每个完成的嵌入均需 `cellclass_identity`。多个基础类型时另需 `celltype_identity`，单个类型时省略。两栏都接受分好页的连续身份评分组图。若基础类型清单确实未定，传 `[]` 并在 notes 说明来源限制。旧清单可直接重建，省略顶层 `celltypes` 时沿用原有校验口径。
+- 多类型清单的 `gene`、`module` 和 `celltype_identity` 各自覆盖所有纳入类型。每页的 `celltypes` 列出该页信号所属类型，公共页可省略此字段，逐信号归属保存在解析配置。图注写明内容与评分口径。页码选择框展示类型名称，切换类别从第一页开始。根据用户显式范围关闭 Gene 或 UCell 时，该键传空列表。
+- 完整多类型比较从解析配置取 `panels.by_celltype` 写入清单顶层 `by_celltype`。生成器将每个类型的 `genes`、`modules` 与各嵌入该类型页及公共页的信号 ID 核对。若某个类型的所有信号共用一页，在该页列出对应类型名。
+- 查找或匹配后仍缺少适用面板时，保留文字页，如 `{"celltypes":["AT2"],"signals":["homeo_AT2"],"reason":"该模块只匹配到一个基因，无法计算 UCell。"}`。已有 ID 的缺项计入清单核对，仅有类型、尚无可靠定义时可省略 `signals`。原因页省略 `path`，可与有图页一起翻页。排名跳转只定位实图。
+- completed 记录至少有一个 view，每个 view 需要 cluster 图和至少一种左栏。整份清单未提供的栏隐藏，个别嵌入缺少的栏禁用。failed 记录需要 reason 且 views 为空。
 - 完成态路径不存在／空文件时构建失败。文件在页面生成后被移动或服务器无法读取时，页面清除旧图并提示失败路径，避免左右配错。
 - `caption` 与 `notes` 填实际表达层、分数尺度、坐标来源和关键限制；例如 PATS/ADI 用相同面板必须注明。标题与说明以文本渲染，避免把用户字符解释为 HTML。
 
 ## 按信号的最高 F1 定位
 
-完整排名可在清单顶层提供可选的 `f1_targets` 数组。每个“类型、信号”取本页排名表已有的 `rank=1`；按 celltype 和排名范围分别关联，不得跨主扫描、补充投射或不同细胞集取优。核对胜出 branch 的参数与清单记录一致，使用原始 resolution、簇号、F1 和 `same_f1_branches`。并列时沿用排名脚本的次序。没有排名数据的旧清单直接沿用手动选择。
+完整排名在清单顶层提供 `f1_targets` 数组。共同整合的对象使用全体固定细胞上的排名，页面的 celltype 表示面板归属。分别拟合的细胞集、主扫描和补充投射各自关联本范围内的 `rank=1`。核对胜出 branch 的参数、原始 resolution、簇号、F1 和 `same_f1_branches`。并列时沿用排名脚本的次序。没有排名数据的旧清单沿用手动选择。
 
 ```json
 "f1_targets": [
   {"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.48,"same_f1_branches":1},
-  {"signal_type":"module","signal":"AT1_mature","label":"Mature AT1","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
+  {"signal_type":"module","signal":"mature_AT1","label":"mature AT1","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
   {"signal_type":"gene","signal":"Absent","reason":"无高信号细胞"}
 ]
 ```
 
-`signal` 保留排名表的 ID，`label` 为实际作图名称，缺省时取 ID。在胜出记录的每种嵌入中，Gene 或 UCell 页面对象应通过 `signals` 列出该页实际画出的名称，如 `{"path":"figures/genes.png","signals":["Sftpc","Ager"]}`。生成器逐嵌入匹配唯一页码并内嵌离线索引。缺页、重名跨页或分支失败会报错。不可排名条目仅提供 `reason`，在选择框中禁用。
+`signal` 保留排名表的 ID，`label` 是用于展示的名称。新比较在每个 Gene 或 UCell 页的 `signals` 中列出实际信号 ID。不同定义必须使用不同 ID，共享 ID 在多个类型页重复展示时，两种排名均跳至当前嵌入内第一次实际绘制该信号的页。旧清单继续按展示名称唯一匹配。缺少目标图页或分支失败会报错。不可排名条目以 `reason` 记录原因。
 
 选择信号会同步全部建图参数、左图类别和页码，在右图标题旁显示目标 resolution、簇号和 F1。手动更改建图参数、左图类别或页码会清除定位；切换嵌入时保持定位。右侧继续使用同一分支的聚类组图。
 
@@ -95,9 +111,9 @@ python3 <skill>/scripts/build_viewer.py <task>/results/viewer_manifest.json \
 python3 <skill>/scripts/test_viewer.py
 ```
 
-测试使用临时素材，覆盖不同参数轴、缺失组合、非默认基因／模块数量对应的分页、失败分支、路径转义、图片缺失和有界输出更新；Node 可用时执行生成 HTML 的实际 JS、模拟 DOM 事件，并断言左右图片路径和显示状态。Node 缺失时跳过交互测试并明确报告。
+测试使用临时素材，覆盖多类型比较、单类型细分、旧清单、逐类型信号缺项、共享信号排名跳转及文件路径。Node 可用时执行生成页面的 JS，检查参数、嵌入、图层和分页切换后的左右图片。
 
-这类 DOM 测试不等于浏览器解码和布局验收。验收时仅开放交付目录，检查图片与下载表都能从这个根目录访问。有浏览器时额外打开真实页面，检查 `img.complete && naturalWidth > 0`、控制台、两种展示模式、参数切换、放大、窄屏和本地 HTTP 访问。只取得 HTTP 200 或只通过语法检查不能报告“浏览器功能正常”。
+浏览器验收时分别从本地文件和以交付目录为根的 HTTP 服务打开页面。检查实际适用的身份栏与其他图层、左右图解码、参数切换、分页、放大、窄屏和下载表，确认缺项页显示原因并清除上一页的图片。
 
 ## 系统评价入口
 

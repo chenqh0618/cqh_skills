@@ -19,13 +19,17 @@ class Scripts(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.blocks = {}
+        self.modes = []
         self.current = None
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
         if tag == "script":
-            self.current = dict(attrs).get("id")
+            self.current = attrs.get("id")
             self.blocks[self.current] = ""
+        if tag == "button" and attrs.get("aria-controls") == "left-image" and "value" in attrs:
+            self.modes.append(attrs["value"])
 
     def handle_data(self, data):
         if self.current is not None:
@@ -79,7 +83,7 @@ class ViewerTests(unittest.TestCase):
         relative = f"figures/map {self.counter} #图.svg"
         path = self.root / relative
         path.parent.mkdir(exist_ok=True)
-        path.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><rect width="80" height="60" fill="white"/><circle cx="40" cy="30" r="10" fill="#096e67"/></svg>')
+        path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="60"><title>Figure {self.counter}</title><rect width="80" height="60" fill="white"/><circle cx="40" cy="30" r="10" fill="#096e67"/></svg>')
         return {"path": relative, "caption": f"page {self.counter}"}
 
     def view(self, gene, module, cluster):
@@ -89,6 +93,133 @@ class ViewerTests(unittest.TestCase):
 
     def write(self):
         self.source.write_text(json.dumps(self.data, ensure_ascii=False))
+
+    def use_celltypes(self, celltypes):
+        records = []
+        for method in ("PCA", "RPCA"):
+            views = {}
+            for embedding in ("UMAP", "tSNE"):
+                order = celltypes if embedding == "UMAP" else celltypes[1:] + celltypes[:1]
+                view = {
+                    "cellclass_identity": [self.image()],
+                    "gene": [{**self.image(), "signals": ["Pan"]}],
+                    "module": [],
+                    "cluster": [{**self.image(), "resolutions": [0.2]}, {**self.image(), "resolutions": [0.4]}],
+                }
+                for name in order:
+                    view["gene"].append({**self.image(), "celltypes": [name], "signals": [name + "_marker", "Shared"]})
+                    if name == "Club":
+                        module = {"signals": ["Club_program"], "reason": "示例中缺少 Club 程序的成员表"}
+                    else:
+                        module = {**self.image(), "signals": [name + "_program"]}
+                    view["module"].append({**module, "celltypes": [name]})
+                if len(celltypes) > 1:
+                    view["celltype_identity"] = [{**self.image(), "celltypes": [name]} for name in order]
+                views[embedding] = view
+            records.append({"id": method, "params": {"method": method}, "views": views})
+        self.data = {
+            "title": "身份面板测试", "celltypes": celltypes, "records": records,
+            "by_celltype": {name: {"genes": [name + "_marker", "Shared", "Pan"], "modules": [name + "_program"]}
+                            for name in celltypes},
+            "axes": [{"key": "method", "values": ["PCA", "RPCA"]}],
+            "f1_targets": [dict(signal_type="gene", signal="Shared", branch="RPCA", resolution=0.4, cluster="2", f1=.5)],
+            "knn_targets": [dict(signal_type="module", signal="AT2_program", label="Maturation", branch="PCA",
+                                 k=20, purity=.7, baseline=.1)],
+        }
+
+    def test_scope_pages_and_rank_targets(self):
+        self.use_celltypes(["AT1", "AT2", "Club"])
+        self.write()
+        data, images = prepare_manifest(self.source, self.output)
+        self.assertEqual(data["celltypes"], ["AT1", "AT2", "Club"])
+        for record in data["records"]:
+            for view in record["views"].values():
+                for kind in ("celltype_identity", "gene", "module"):
+                    self.assertEqual({t for page in view[kind] for t in page.get("celltypes", [])}, set(data["celltypes"]))
+        self.assertEqual(images, sum("path" in p for r in data["records"] for v in r["views"].values()
+                                     for pages in v.values() for p in pages))
+        self.assertEqual(data["f1_targets"][0]["pages"], {"UMAP": 1, "tSNE": 1})
+        self.assertEqual(data["knn_targets"][0]["pages"], {"UMAP": 1, "tSNE": 0})
+        gap = data["records"][0]["views"]["UMAP"]["module"][-1]
+        self.assertEqual(gap["celltypes"], ["Club"])
+        self.assertIn("reason", gap)
+        self.assertNotIn("path", gap)
+
+    def test_missing_scope_evidence_is_reported(self):
+        self.use_celltypes(["AT1", "AT2", "Club"])
+        view = self.data["records"][0]["views"]["tSNE"]
+        original = deepcopy(view)
+        for kind in ("gene", "module", "celltype_identity", "cellclass_identity"):
+            with self.subTest(kind=kind):
+                view.pop(kind)
+                self.write()
+                with self.assertRaisesRegex(ValueError, kind):
+                    prepare_manifest(self.source, self.output)
+                view[kind] = original[kind]
+        for kind in ("gene", "module", "celltype_identity"):
+            with self.subTest(kind=kind):
+                view[kind] = [page for page in original[kind] if "AT2" not in page.get("celltypes", [])]
+                self.write()
+                with self.assertRaisesRegex(ValueError, "missing celltypes: AT2"):
+                    prepare_manifest(self.source, self.output)
+                view[kind] = original[kind]
+        view["gene"][1]["celltypes"] = ["Undeclared"]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "undeclared celltype"):
+            prepare_manifest(self.source, self.output)
+
+    def test_single_parent_and_explicit_gene_override(self):
+        self.use_celltypes(["AT2"])
+        self.data["description"] = "AT2 内细分多个状态"
+        self.write()
+        data, _ = prepare_manifest(self.source, self.output)
+        view = data["records"][0]["views"]["UMAP"]
+        self.assertTrue(view["cellclass_identity"])
+        self.assertFalse(view["celltype_identity"])
+        self.data["records"][0]["views"]["UMAP"]["celltype_identity"] = [self.image()]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "single celltype"):
+            prepare_manifest(self.source, self.output)
+        self.use_celltypes(["AT1", "AT2"])
+        del self.data["f1_targets"]
+        for record in self.data["records"]:
+            for view in record["views"].values():
+                view["gene"] = []
+        self.write()
+        self.assertFalse(prepare_manifest(self.source, self.output)[0]["records"][0]["views"]["UMAP"]["gene"])
+
+    def test_each_types_requested_ids_and_missing_reasons(self):
+        self.use_celltypes(["AT1", "AT2", "Club"])
+        view = self.data["records"][1]["views"]["UMAP"]
+        at2_genes = next(p for p in view["gene"] if p.get("celltypes") == ["AT2"])
+        at2_genes["signals"].remove("AT2_marker")
+        view["gene"][1]["signals"].append("AT2_marker")  # Shown only on the AT1 page.
+        self.write()
+        with self.assertRaisesRegex(ValueError, "gene/AT2: missing signal IDs: AT2_marker"):
+            prepare_manifest(self.source, self.output)
+        at2_genes["signals"].append("AT2_marker")
+        gap = view["module"][-1]
+        del gap["signals"]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "module/Club: missing signal IDs: Club_program"):
+            prepare_manifest(self.source, self.output)
+        gap["signals"] = ["Club_program"]
+        self.data["knn_targets"][0].update(signal="Club_program", branch="RPCA")
+        self.write()
+        with self.assertRaisesRegex(ValueError, "missing module page for signal ID Club_program"):
+            prepare_manifest(self.source, self.output)
+
+    def test_unresolved_celltypes_still_require_class_scores_or_reason(self):
+        self.data["celltypes"] = []
+        view = {"cellclass_identity": [{"reason": "大类面板缺少可核对的成员"}], "cluster": [self.image()]}
+        self.data["records"][0]["views"] = {"UMAP": view}
+        self.data["records"] = self.data["records"][:1]
+        self.write()
+        self.assertEqual(prepare_manifest(self.source, self.output)[0]["celltypes"], [])
+        del view["cellclass_identity"]
+        self.write()
+        with self.assertRaisesRegex(ValueError, "cellclass_identity"):
+            prepare_manifest(self.source, self.output)
 
     def add_f1_fixture(self):
         r1, r2 = self.data["records"][:2]
@@ -266,13 +397,26 @@ class ViewerTests(unittest.TestCase):
                 if mode == "both":self.add_knn_fixture()
                 if mode == "knn":del self.data["f1_targets"]
                 self.write(); build(self.source, self.output, replace=mode!="none")
-                blocks = Scripts(self.output.read_text()).blocks
-                bundle = self.root / "test-bundle.json"
-                bundle.write_text(json.dumps({"data": blocks["viewer-data"], "runtime": blocks["viewer-runtime"]}))
-                result = subprocess.run(["node", str(Path(__file__).with_name("test_viewer_dom.cjs")), str(bundle)],
-                                        capture_output=True, text=True, timeout=20)
-                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertIn("PASS", result.stdout)
+                self.check_dom()
+
+    @unittest.skipUnless(shutil.which("node"), "Node unavailable: interactive DOM execution not tested")
+    def test_identity_script_events(self):
+        for names in (["AT1", "AT2", "Club"], ["AT2"]):
+            with self.subTest(celltypes=names):
+                self.use_celltypes(names)
+                self.write()
+                build(self.source, self.output, replace=self.output.exists())
+                self.check_dom()
+
+    def check_dom(self):
+        page = Scripts(self.output.read_text())
+        bundle = self.root / "test-bundle.json"
+        bundle.write_text(json.dumps({"data": page.blocks["viewer-data"], "runtime": page.blocks["viewer-runtime"],
+                                     "modes": page.modes}))
+        result = subprocess.run(["node", str(Path(__file__).with_name("test_viewer_dom.cjs")), str(bundle)],
+                                capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS", result.stdout)
 
 
 if __name__ == "__main__":

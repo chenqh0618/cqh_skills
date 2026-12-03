@@ -15,7 +15,9 @@ import tempfile
 from urllib.parse import quote, urlsplit
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/viewer.html"
-LEFT_KINDS = ("gene", "module", "technical", "metadata")
+LEFT_KINDS = ("gene", "module", "cellclass_identity", "celltype_identity", "technical", "metadata")
+TYPE_PANELS = ("gene", "module", "celltype_identity")
+PANEL_FIELDS = {"gene": "genes", "module": "modules"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
 
 
@@ -27,6 +29,46 @@ def require(condition, message):
 def text_field(value, name):
     require(isinstance(value, str) and bool(value.strip()), f"{name}: expected nonempty text")
     return value
+
+
+def name_list(value, context, *, allow_empty=False):
+    require(isinstance(value, list) and (value or allow_empty), f"{context}: expected a list of names")
+    names = [text_field(name, context) for name in value]
+    require(len(set(names)) == len(names), f"{context}: duplicate name")
+    return names
+
+
+def expected_panels(by_type, celltypes):
+    require(isinstance(by_type, dict) and set(by_type) == set(celltypes),
+            "by_celltype must cover the declared celltypes")
+    result = {}
+    for name, spec in by_type.items():
+        require(isinstance(spec, dict), f"by_celltype/{name}: expected a panel definition")
+        result[name] = {kind: set(name_list(spec.get(field), f"by_celltype/{name}/{field}", allow_empty=True))
+                        for kind, field in PANEL_FIELDS.items()}
+    return result
+
+
+def check_scope(view, celltypes, expected, context):
+    require(view.get("cellclass_identity"), f"{context}: cellclass_identity needs a score page or missing reason")
+    if not celltypes:
+        return  # The class panels still apply when the input type inventory is unresolved.
+    if len(celltypes) == 1:
+        require(not view.get("celltype_identity"), f"{context}: omit celltype_identity for a single celltype")
+        return
+    for kind in TYPE_PANELS:
+        require(kind in view, f"{context}: missing {kind} pages")
+        if kind in PANEL_FIELDS and not view[kind]:
+            continue  # An explicit empty list closes this content at the user's request.
+        covered = {name for page in view[kind] for name in page.get("celltypes", [])}
+        missing = [name for name in celltypes if name not in covered]
+        require(not missing, f"{context}/{kind}: missing celltypes: {', '.join(missing)}")
+        if kind in PANEL_FIELDS:
+            for name in celltypes:
+                shown = {signal for page in view[kind] if name in page.get("celltypes", celltypes)
+                         for signal in page.get("signals", [])}
+                missing_ids = sorted(expected[name][kind] - shown)
+                require(not missing_ids, f"{context}/{kind}/{name}: missing signal IDs: {', '.join(missing_ids)}")
 
 
 def file_hash(path):
@@ -85,7 +127,7 @@ def scalar_key(value):
     return str(int(value)) if value == int(value) else str(value)
 
 
-def prepare_targets(entries, records, metric):
+def prepare_targets(entries, records, metric, *, scoped=False):
     """Resolve each rank-one signal's page separately for every embedding."""
     require(isinstance(entries, list), f"{metric}_targets must be a list")
     by_id = {record["id"]: record for record in records}
@@ -134,9 +176,13 @@ def prepare_targets(entries, records, metric):
                 for i, page in enumerate(view.get(kind, [])):
                     names = page.get("signals", [])
                     require(isinstance(names, list), f"{signal}: signals must be a list")
-                    if label in names:
+                    if (signal if scoped else label) in names and "path" in page:
                         matches.append(i)
-                require(len(matches) == 1, f"{branch}/{embedding}: expected one {kind} page for {label}")
+                # A shared signal can be plotted in multiple type sections under the same stable ID.
+                if scoped:
+                    require(matches, f"{branch}/{embedding}: missing {kind} page for signal ID {signal}")
+                else:
+                    require(len(matches) == 1, f"{branch}/{embedding}: expected one {kind} page for {label}")
                 pages[embedding] = matches[0]
             target.update(branch=branch, pages=pages)
             if metric == "f1":
@@ -218,6 +264,10 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
     data = json.loads(source.read_text(encoding="utf-8"))
     require(isinstance(data, dict), "manifest must be an object")
     title = text_field(data.get("title"), "title")
+    celltypes = name_list(data["celltypes"], "celltypes", allow_empty=True) if "celltypes" in data else None
+    expected = {}
+    if celltypes is not None and (len(celltypes) > 1 or "by_celltype" in data):
+        expected = expected_panels(data.get("by_celltype"), celltypes)
     description = data.get("description", "")
     require(isinstance(description, str), "description must be text")
     notes = data.get("notes", [])
@@ -240,22 +290,35 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
 
     file_count = 0
 
-    def pages(value, context):
+    def pages(value, kind, context):
         nonlocal file_count
         require(isinstance(value, list), f"{context}: use a list of page objects")
         result = []
         for page in value:
             require(isinstance(page, dict), f"{context}: page must be an object")
+            caption = page.get("caption", "")
+            require(isinstance(caption, str), f"{context}.caption must be text")
+            item = {"caption": caption}
+            if celltypes is not None and "celltypes" in page:
+                names = name_list(page["celltypes"], f"{context}.celltypes")
+                require(set(names) <= set(celltypes), f"{context}: undeclared celltype")
+                item["celltypes"] = names
+            if celltypes is not None and kind in PANEL_FIELDS and ("path" in page or "signals" in page):
+                name_list(page.get("signals"), f"{context}.signals")
+            if "reason" in page and (celltypes is not None or "path" not in page):
+                require(kind in (*TYPE_PANELS, "cellclass_identity") and "path" not in page,
+                        f"{context}: a missing panel has a reason instead of an image")
+                item["reason"] = text_field(page["reason"], f"{context}.reason")
+                result.append(item)
+                continue
             rel = text_field(page.get("path"), f"{context}.path")
             require(not urlsplit(rel).scheme and not rel.startswith("//") and not Path(rel).is_absolute(),
                     f"{context}: image path must be local and relative, not a URL")
             target = source.parent / rel
             require(target.suffix.lower() in IMAGE_SUFFIXES, f"{context}: unsupported image type {target.suffix}")
             require(target.is_file() and target.stat().st_size > 0, f"{context}: missing or empty image: {target}")
-            caption = page.get("caption", "")
-            require(isinstance(caption, str), f"{context}.caption must be text")
-            result.append({"path": delivery.url(target),
-                           "caption": caption})
+            item["path"] = delivery.url(target)
+            result.append(item)
             file_count += 1
         return result
 
@@ -287,19 +350,23 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
         for embedding, view in views.items():
             text_field(embedding, "embedding name")
             require(isinstance(view, dict) and set(view) <= {*LEFT_KINDS, "cluster"},
-                    f"{ident}/{embedding}: expected gene/module/technical/metadata/cluster page lists")
-            converted = {kind: pages(view.get(kind, []), f"{ident}/{embedding}/{kind}")
+                    f"{ident}/{embedding}: unknown view kind, expected {', '.join((*LEFT_KINDS, 'cluster'))}")
+            converted = {kind: pages(view.get(kind, []), kind, f"{ident}/{embedding}/{kind}")
                          for kind in (*LEFT_KINDS, "cluster")}
+            if celltypes is not None:
+                check_scope(view, celltypes, expected, f"{ident}/{embedding}")
             require(converted["cluster"], f"{ident}/{embedding}: cluster pages required")
             require(any(converted[kind] for kind in LEFT_KINDS), f"{ident}/{embedding}: at least one left panel required")
             cleaned_views[embedding] = converted
         clean.append({"id": ident, "params": params, "status": status, "reason": reason, "views": cleaned_views})
     payload = {"title": title, "description": description, "notes": notes,
                "axes": normalized_axes, "records": clean}
+    if celltypes is not None:
+        payload["celltypes"] = celltypes
     for metric in ("f1", "knn"):
         key = metric + "_targets"
         if key in data:
-            payload[key] = prepare_targets(data[key], records, metric)
+            payload[key] = prepare_targets(data[key], records, metric, scoped=celltypes is not None)
     if evaluation is not None or "evaluation" in data:
         if evaluation is None:
             rel = text_field(data["evaluation"], "evaluation manifest path")

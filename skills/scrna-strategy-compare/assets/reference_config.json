@@ -4,6 +4,7 @@
   "input": {
     "object": null,
     "cells_file": null,
+    "celltypes": null,
     "species": null,
     "feature_id_type": null,
     "normalization_unit": "sample",
@@ -36,6 +37,8 @@
   "clustering": {"method": "Leiden", "objective": "modularity"},
   "panels": {
     "preset": "mouse_lung",
+    "cellclass_identity": null,
+    "by_celltype": {},
     "genes": null,
     "modules_file": null,
     "modules_mode": "replace",
