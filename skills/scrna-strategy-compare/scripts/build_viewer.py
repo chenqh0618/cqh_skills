@@ -15,6 +15,8 @@ import tempfile
 from urllib.parse import quote, urlsplit
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/viewer.html"
+PICKER_SCRIPT = TEMPLATE.with_name("signal_picker.js")
+IDENTITY_KINDS = ("cellclass_identity", "celltype_identity")
 LEFT_KINDS = ("gene", "module", "cellclass_identity", "celltype_identity", "technical", "metadata")
 TYPE_PANELS = ("gene", "module", "celltype_identity")
 PANEL_FIELDS = {"gene": "genes", "module": "modules"}
@@ -135,7 +137,7 @@ def prepare_targets(entries, records, metric, *, scoped=False):
     for entry in entries:
         require(isinstance(entry, dict), "each ranking target must be an object")
         kind = entry.get("signal_type")
-        require(kind in ("gene", "module"), "signal_type must be gene or module")
+        require(kind in ("gene", "module", *IDENTITY_KINDS), "unknown ranked signal_type")
         signal = text_field(entry.get("signal"), "ranked signal")
         label = text_field(entry.get("label", signal), "ranked signal label")
         require((kind, signal) not in seen, f"duplicate {metric} target: {kind}/{signal}")
@@ -176,10 +178,10 @@ def prepare_targets(entries, records, metric, *, scoped=False):
                 for i, page in enumerate(view.get(kind, [])):
                     names = page.get("signals", [])
                     require(isinstance(names, list), f"{signal}: signals must be a list")
-                    if (signal if scoped else label) in names and "path" in page:
+                    if (signal if scoped or kind in IDENTITY_KINDS else label) in names and "path" in page:
                         matches.append(i)
                 # A shared signal can be plotted in multiple type sections under the same stable ID.
-                if scoped:
+                if scoped or kind in IDENTITY_KINDS:
                     require(matches, f"{branch}/{embedding}: missing {kind} page for signal ID {signal}")
                 else:
                     require(len(matches) == 1, f"{branch}/{embedding}: expected one {kind} page for {label}")
@@ -289,6 +291,7 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
         normalized_axes.append({"key": key, "label": text_field(axis.get("label", key), "axis.label"), "values": values})
 
     file_count = 0
+    identity_labels = {kind: {} for kind in IDENTITY_KINDS}
 
     def pages(value, kind, context):
         nonlocal file_count
@@ -299,6 +302,16 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
             caption = page.get("caption", "")
             require(isinstance(caption, str), f"{context}.caption must be text")
             item = {"caption": caption}
+            if kind in IDENTITY_KINDS and ("signals" in page or "signal_labels" in page):
+                signals = name_list(page.get("signals"), f"{context}.signals", allow_empty=True)
+                labels = page.get("signal_labels", {})
+                require(isinstance(labels, dict) and set(labels) <= set(signals),
+                        f"{context}: signal_labels must refer to identity IDs on this page")
+                for signal, label in labels.items():
+                    label = text_field(label, f"{context}.{signal}")
+                    require(identity_labels[kind].setdefault(signal, label) == label,
+                            f"{kind}/{signal}: conflicting identity labels")
+                item["signals"] = signals
             if celltypes is not None and "celltypes" in page:
                 names = name_list(page["celltypes"], f"{context}.celltypes")
                 require(set(names) <= set(celltypes), f"{context}: undeclared celltype")
@@ -361,6 +374,8 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
         clean.append({"id": ident, "params": params, "status": status, "reason": reason, "views": cleaned_views})
     payload = {"title": title, "description": description, "notes": notes,
                "axes": normalized_axes, "records": clean}
+    if any(identity_labels.values()):
+        payload["identity_labels"] = identity_labels
     if celltypes is not None:
         payload["celltypes"] = celltypes
     for metric in ("f1", "knn"):
@@ -385,7 +400,8 @@ def build(source, output, replace=False, evaluation=None):
     # JSON inside a script must not contain an HTML closing tag from user text.
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    page = TEMPLATE.read_text(encoding="utf-8").replace("__TITLE__", html.escape(data["title"]))
+    page = TEMPLATE.read_text(encoding="utf-8").replace("/*__SIGNAL_PICKER__*/", PICKER_SCRIPT.read_text(encoding="utf-8"))
+    page = page.replace("__TITLE__", html.escape(data["title"]))
     page = page.replace("__DATA__", payload)
     output.parent.mkdir(parents=True, exist_ok=True)
     delivery.materialize()

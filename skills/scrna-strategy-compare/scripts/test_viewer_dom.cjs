@@ -33,6 +33,8 @@ class Element {
   addEventListener(type, callback) { (this.events[type] ??= []).push(callback); }
   emit(type, extra = {}) { for (const f of this.events[type] || []) f({target:this, preventDefault(){}, ...extra}); }
   click() { if (!this.disabled) this.emit('click'); }
+  select() { this.selectionStart = 0; this.selectionEnd = this.value.length; }
+  scrollIntoView() {}
   showModal() { this.open = true; }
   close() { this.open = false; }
   set src(value) {
@@ -52,8 +54,24 @@ function selected(id) { return elements.get(id); }
 add('viewer-data').textContent = bundle.data;
 ['title','description','notes','status','branch-error','left-title','zoom-title','zoom-area'].forEach(x => add(x));
 const controls = add('controls');
-const f1Control = add('f1-control','label'); controls.appendChild(f1Control);
-f1Control.appendChild(add('f1-signal','select')); add('f1-result'); add('rank-label'); add('rank-metric-control','label').appendChild(add('rank-metric','select'));
+add('rank-metric','select'); add('f1-result');
+for (const group of ['gene', 'module', 'identity']) {
+  add(group+'-search', 'input');
+  add(group+'-options').hidden = true;
+}
+function filter(group, query) {
+  const input = selected(group+'-search');
+  assert.ok(!input.disabled);
+  input.value = query; input.emit('input');
+  return selected(group+'-options').children;
+}
+function key(group, value) {
+  selected(group+'-search').emit('keydown', {key:value}); drain();
+}
+function choose(group, query) {
+  filter(group, query);
+  key(group, 'Enter');
+}
 const label = new Element('label'); controls.appendChild(label); label.appendChild(add('embedding','select'));
 controls.appendChild(add('mode','div'));
 const modeButton = value => selected('mode').children.find(b => b.value === value);
@@ -109,64 +127,105 @@ if (data.celltypes) {
     press(selected('left-prev'));
     assert.equal(selected('left-image').src, r2.views.tSNE.module[gap-1].path);
   }
-  change('f1-signal', 'gene:Shared');
+  choose('gene', 'hArE');
   assert.equal(selected('left-image').src, r2.views.tSNE.gene[1].path);
   assert.equal(selected('right-image').src, r2.views.tSNE.cluster[1].path);
   change('rank-metric', 'knn');
-  change('f1-signal', 'module:AT2_program');
+  choose('module', 'MATUR');
   for (const embedding of ['tSNE', 'UMAP']) {
     change('embedding', embedding);
     const typed = r1.views[embedding].module.find(p => p.celltypes.includes('AT2'));
     assert.equal(selected('left-image').src, typed.path);
     assert.equal(selected('right-image').src, r1.views[embedding].cluster[0].path);
   }
-  console.log('PASS identity visibility, navigation, per-type missing evidence and ranked pages');
+  assert.equal(selected('gene-search').value, '');
+  const before = selected('left-image').src;
+  const dupes = filter('identity', 'shared_id');
+  assert.equal(dupes.length, multi ? 2 : 1);
+  assert.equal(selected('left-image').src, before);
+  key('identity', 'Escape');
+  assert.equal(selected('identity-search').value, '');
+  assert.ok(selected('identity-options').hidden);
+  choose('identity', 'stRoMal');
+  assert.equal(selected('module-search').value, '');
+  assert.equal(selected('axis-0').value, 'PCA');
+  assert.ok(selected('f1-result').textContent.includes('仅展示'));
+  assert.equal(selected('left-image').src, r1.views.UMAP.cellclass_identity[1].path);
+  change('embedding', 'tSNE');
+  assert.equal(selected('left-image').src, r1.views.tSNE.cellclass_identity[0].path);
+  choose('identity', 'one_view');
+  assert.equal(selected('left-image').getAttribute('src'), null);
+  assert.ok(selected('left-error').textContent.includes('未登记'));
+  assert.equal(selected('right-image').src, r1.views.tSNE.cluster[0].path);
+  const options = filter('identity', 'shared identity');
+  press(options.find(row => row.textContent.startsWith('cellclass')));
+  change('rank-metric', 'f1');
+  assert.equal(selected('left-image').src, r2.views.tSNE.cellclass_identity[1].path);
+  assert.equal(selected('right-image').src, r2.views.tSNE.cluster[1].path);
+  assert.ok(selected('f1-result').textContent.includes('0.750'));
+  if (multi) {
+    filter('identity', 'shared_id');
+    key('identity', 'ArrowDown'); key('identity', 'Enter');
+    assert.ok(selected('identity-search').value.startsWith('celltype'));
+    assert.equal(selected('axis-0').value, 'RPCA');
+    change('rank-metric', 'knn');
+    assert.equal(selected('axis-0').value, 'PCA');
+    assert.ok(selected('f1-result').textContent.includes('0.800'));
+    assert.equal(selected('left-image').src, r1.views.tSNE.celltype_identity.find(p=>p.signals.includes('shared_id')).path);
+  }
+  const committed = selected('identity-search').value;
+  assert.equal(filter('identity','abcdefg')[0].textContent, '无匹配项');
+  key('identity','Enter');
+  selected('identity-search').emit('blur');
+  assert.equal(selected('identity-search').value, committed);
+  console.log('PASS identity ranking and browsing, keyboard search, missing evidence and shared labels');
   return;
 }
 assert.ok(modeButton('celltype_identity').hidden && modeButton('cellclass_identity').hidden);
 assert.equal(selected('left-image').src, r1.views.UMAP.gene[0].path);
 assert.equal(selected('right-image').src, r1.views.UMAP.cluster[0].path);
-assert.equal(selected('f1-control').hidden,!(data.f1_targets || data.knn_targets));
-assert.equal(selected('rank-metric-control').hidden,!(data.f1_targets && data.knn_targets));
+assert.equal(selected('gene-search').disabled,!(data.f1_targets || data.knn_targets));
+assert.ok(selected('identity-search').disabled);
+assert.equal(selected('rank-metric').disabled,!(data.f1_targets && data.knn_targets));
 if (data.knn_targets) {
-  const chooser=selected('f1-signal'), note=selected('f1-result');
+  const note=selected('f1-result');
   if(data.f1_targets) {
-    change('f1-signal','gene:Ager');change('rank-metric','knn');
-  } else {change('f1-signal','gene:Ager');}
-  assert.equal(chooser.value,'gene:Ager');assert.equal(selected('axis-1').value,'25');
+    choose('gene','Ager');change('rank-metric','knn');
+  } else {choose('gene','Ager');}
+  assert.equal(selected('gene-search').value,'Ager');assert.equal(selected('axis-1').value,'25');
   assert.equal(selected('left-image').src,r2.views.UMAP.gene[0].path);
   assert.ok(note.textContent.includes('局部纯度 0.600') && note.textContent.includes('随机基线 0.110') && !note.textContent.includes('resolution'));
   if(data.f1_targets) {
     change('rank-metric','f1');assert.equal(selected('axis-1').value,'15');
-    change('f1-signal','module:AT1_mature');
+    choose('module','AT1_mature');
     const left=selected('left-image').src,right=selected('right-image').src;
     change('rank-metric','knn');assert.ok(note.textContent.includes('高信号细胞不足'));
     assert.equal(selected('left-image').src,left);assert.equal(selected('right-image').src,right);
-    change('rank-metric','f1');assert.equal(chooser.value,'module:AT1_mature');
+    change('rank-metric','f1');assert.equal(selected('module-search').value,'Mature AT1 (AT1_mature)');
   }
   press(selected('reset'));assert.equal(selected('rank-metric').value,data.f1_targets ? 'f1':'knn');
 }
 if (data.f1_targets) {
-  const chooser=selected('f1-signal'), note=selected('f1-result');
-  assert.ok(chooser.children.flatMap(g=>g.children).find(o=>o.value==='gene:Absent').disabled);
-  change('f1-signal','gene:Ager');
+  const chooser=selected('module-search'), note=selected('f1-result');
+  assert.equal(filter('gene','Absent')[0].getAttribute('aria-disabled'),'true');
+  choose('gene','AgEr');
   assert.equal(selected('left-image').src,r1.views.UMAP.gene[1].path);
   assert.ok(!note.hidden && note.textContent.includes('簇 3 · F1 0.625') && note.textContent.includes('2 个分支'));
   change('embedding','tSNE');
   assert.equal(selected('left-image').src,r1.views.tSNE.gene[0].path);
-  assert.equal(chooser.value,'gene:Ager');
-  change('f1-signal','module:AT1_mature');
+  assert.equal(selected('gene-search').value,'Ager');
+  choose('module','Mature AT1');
   assert.equal(selected('embedding').value,'UMAP');
   assert.equal(selected('axis-1').value,'25');
   assert.equal(selected('left-image').src,r2.views.UMAP.module[1].path);
   assert.equal(selected('right-image').src,r2.views.UMAP.cluster[0].path);
   press(selected('left-prev'));assert.ok(note.hidden);assert.equal(chooser.value,'');
-  change('f1-signal','module:AT1_mature');change('f1-signal','');
+  choose('module','AT1_mature');choose('module','');
   assert.ok(note.hidden);assert.equal(selected('left-page').value,'1');
-  change('f1-signal','gene:Ager');pickMode('technical');assert.ok(note.hidden);
-  change('f1-signal','gene:Ager');change('left-page','0');assert.ok(note.hidden);
-  change('f1-signal','gene:Ager');change('axis-1','25');assert.ok(note.hidden);
-  change('f1-signal','module:AT1_mature');press(selected('reset'));
+  choose('gene','Ager');pickMode('technical');assert.ok(note.hidden);
+  choose('gene','Ager');change('left-page','0');assert.ok(note.hidden);
+  choose('gene','Ager');change('axis-1','25');assert.ok(note.hidden);
+  choose('module','AT1_mature');press(selected('reset'));
   assert.ok(note.hidden);assert.equal(chooser.value,'');
 }
 assert.equal(selected('left-image').hidden, false);

@@ -34,8 +34,8 @@
             {"path": "figures/ln_none_pc15/at1_modules.png", "celltypes": ["AT1"], "signals": ["mature_AT1"], "caption": "AT1 · mature AT1，RNA UCell 0–1"},
             {"path": "figures/ln_none_pc15/at2_modules.png", "celltypes": ["AT2"], "signals": ["homeo_AT2"], "caption": "AT2 · homeo AT2，RNA UCell 0–1"}
           ],
-          "cellclass_identity": [{"path": "figures/ln_none_pc15/classes.png", "caption": "小鼠肺各大类，RNA UCell 0–1"}],
-          "celltype_identity": [{"path": "figures/ln_none_pc15/types.png", "celltypes": ["AT1", "AT2"], "caption": "AT1 和 AT2，两幅连续 RNA 身份评分图，跨分支固定色阶"}],
+          "cellclass_identity": [{"path": "figures/ln_none_pc15/classes.png", "signals": ["Epithelial_pan", "Immune_pan"], "signal_labels": {"Epithelial_pan": "Epithelial", "Immune_pan": "Immune"}, "caption": "上皮及免疫大类，RNA UCell 0–1"}],
+          "celltype_identity": [{"path": "figures/ln_none_pc15/types.png", "celltypes": ["AT1", "AT2"], "signals": ["identity_AT1", "identity_AT2"], "signal_labels": {"identity_AT1": "AT1", "identity_AT2": "AT2"}, "caption": "AT1 和 AT2，两幅连续 RNA 身份评分图，跨分支固定色阶"}],
           "technical": [{"path": "figures/ln_none_pc15/technical.png", "caption": "QC 原单位，固定色阶"}],
           "metadata": [{"path": "figures/ln_none_pc15/metadata.png", "caption": "样本属性，固定颜色"}],
           "cluster": [{"path": "figures/ln_none_pc15/clusters.png", "resolutions": [0.2, 0.4], "caption": "resolution 0.2、0.4"}]
@@ -65,6 +65,14 @@
 - 完成态路径不存在／空文件时构建失败。文件在页面生成后被移动或服务器无法读取时，页面清除旧图并提示失败路径，避免左右配错。
 - `caption` 与 `notes` 填实际表达层、分数尺度、坐标来源和关键限制；例如 PATS/ADI 用相同面板必须注明。标题与说明以文本渲染，避免把用户字符解释为 HTML。
 
+## 评估指标和信号搜索
+
+系统评价下方独立一行显示**评估指标、Gene、UCell score、Identity**。点击后三个框可展开列表，输入 ID 或展示名可忽略大小写匹配部分文字。用鼠标点击或方向键和 Enter 确认，Esc 取消输入。切换评估指标时保留已选信号。
+
+- Gene 和 UCell score 的候选来自 F1 与 kNN 排名记录。当前指标可排名的项定位到最佳分支、嵌入和对应页，缺项显示原因。
+- Identity 将两个身份图栏合并搜索，候选名标注 cellclass 或 celltype。新身份页用 `signals` 列出本页稳定 ID，可用 `signal_labels` 给这些 ID 设置展示名。同一层级同一 ID 的展示名须一致，两层级允许重名。缺少索引的历史图仍可用下方图层按钮浏览。
+- 若身份有实算的第一名，在对应排名条目中将 `signal_type` 填为实际的 `cellclass_identity` 或 `celltype_identity`，保留排名表的信号 ID。生成器按层级和 ID 核对最佳分支各嵌入的原图页。仅有图的身份在当前分支和嵌入内定位，显示“仅展示”。若当前嵌入缺图，页面显示缺项原因。
+
 ## 按信号的最高 F1 定位
 
 完整排名在清单顶层提供 `f1_targets` 数组。共同整合的对象使用全体固定细胞上的排名，页面的 celltype 表示面板归属。分别拟合的细胞集、主扫描和补充投射各自关联本范围内的 `rank=1`。核对胜出 branch 的参数、原始 resolution、簇号、F1 和 `same_f1_branches`。并列时沿用排名脚本的次序。没有排名数据的旧清单沿用手动选择。
@@ -73,6 +81,7 @@
 "f1_targets": [
   {"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.48,"same_f1_branches":1},
   {"signal_type":"module","signal":"mature_AT1","label":"mature AT1","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
+  {"signal_type":"celltype_identity","signal":"identity_AT1","label":"AT1","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.45},
   {"signal_type":"gene","signal":"Absent","reason":"无高信号细胞"}
 ]
 ```
@@ -89,7 +98,7 @@
 {"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15_k20","k":20,"purity":0.42,"baseline":0.10,"same_purity_branches":1}
 ```
 
-数值使用实际结果。若手动参数含 k，其值须与该记录一致。kNN 条目省略 resolution 和 cluster。两种指标齐全时默认 F1，切换指标会带入同一信号；没有可用第一名时显示原因并保留参数。只提供一套索引时使用相应指标，均未提供时保留手动模式。
+数值使用实际结果。若手动参数含 k，其值须与该记录一致。kNN 条目省略 resolution 和 cluster。两种指标齐全时默认 F1，只有一种时显示该指标。没有排名记录时仍可检索已登记的身份图，并可手动选择分支参数。
 
 ## 生成与更新
 
@@ -103,7 +112,7 @@ python3 <skill>/scripts/build_viewer.py <task>/results/viewer_manifest.json \
 
 `--check` 只检查清单和文件；新输出默认拒绝覆盖。用户授权更新该可再生成页面时加 `--replace`。已有关键结果版本按目标项目约定保留，不用本脚本移动分析数据。
 
-样式与交互随 HTML 保存，图片仍为相对路径，不嵌入图片。文件可以直接从本地打开；若需 HTTP，以交付 HTML 所在目录为根启动 `python3 -m http.server --bind 127.0.0.1`，具体端口与访问方式按用户环境处理。只管理本次启动的测试进程，不停止用户已有服务。
+生成器将 `assets/signal_picker.js` 内联到 `assets/viewer.html` 的输出中。图片以相对路径引用，交付目录支持本地文件和 HTTP 两种打开方式。可在该目录运行 `python3 -m http.server --bind 127.0.0.1`。
 
 ## 验证
 

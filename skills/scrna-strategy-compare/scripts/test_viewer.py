@@ -20,11 +20,21 @@ class Scripts(HTMLParser):
         super().__init__()
         self.blocks = {}
         self.modes = []
+        self.section = None
+        self.rank_fields = []
+        self.rank_lists = []
         self.current = None
         self.feed(page)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "section":
+            self.section = attrs.get("id")
+        if self.section == "rank-controls":
+            if tag in ("input", "select"):
+                self.rank_fields.append((tag, attrs))
+            if attrs.get("role") == "listbox":
+                self.rank_lists.append(attrs["id"])
         if tag == "script":
             self.current = attrs.get("id")
             self.blocks[self.current] = ""
@@ -38,6 +48,8 @@ class Scripts(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self.current = None
+        if tag == "section":
+            self.section = None
 
 
 class ViewerTests(unittest.TestCase):
@@ -101,7 +113,10 @@ class ViewerTests(unittest.TestCase):
             for embedding in ("UMAP", "tSNE"):
                 order = celltypes if embedding == "UMAP" else celltypes[1:] + celltypes[:1]
                 view = {
-                    "cellclass_identity": [self.image()],
+                    "cellclass_identity": [
+                        {**self.image(), "signals": ["shared_id"], "signal_labels": {"shared_id": "Shared identity"}},
+                        {**self.image(), "signals": ["stroma"], "signal_labels": {"stroma": "Stromal program"}},
+                    ],
                     "gene": [{**self.image(), "signals": ["Pan"]}],
                     "module": [],
                     "cluster": [{**self.image(), "resolutions": [0.2]}, {**self.image(), "resolutions": [0.4]}],
@@ -114,7 +129,16 @@ class ViewerTests(unittest.TestCase):
                         module = {**self.image(), "signals": [name + "_program"]}
                     view["module"].append({**module, "celltypes": [name]})
                 if len(celltypes) > 1:
-                    view["celltype_identity"] = [{**self.image(), "celltypes": [name]} for name in order]
+                    view["celltype_identity"] = []
+                    for name in order:
+                        signal = "shared_id" if name == "AT2" else name
+                        label = "Shared identity" if name == "AT2" else name
+                        view["celltype_identity"].append({**self.image(), "celltypes": [name],
+                                                          "signals": [signal], "signal_labels": {signal: label}})
+                if embedding == "tSNE":
+                    view["cellclass_identity"].reverse()
+                if method == "RPCA" and embedding == "UMAP":
+                    view["cellclass_identity"][0]["signals"].append("one_view")
                 views[embedding] = view
             records.append({"id": method, "params": {"method": method}, "views": views})
         self.data = {
@@ -126,6 +150,45 @@ class ViewerTests(unittest.TestCase):
             "knn_targets": [dict(signal_type="module", signal="AT2_program", label="Maturation", branch="PCA",
                                  k=20, purity=.7, baseline=.1)],
         }
+        self.data["f1_targets"].append(dict(signal_type="cellclass_identity", signal="shared_id", branch="RPCA",
+                                            resolution=.4, cluster="2", f1=.75))
+        if len(celltypes) > 1:
+            self.data["knn_targets"].append(dict(signal_type="celltype_identity", signal="shared_id",
+                                                 branch="PCA", k=20, purity=.8, baseline=.1))
+
+    def test_identity_search_metadata_and_ranked_pages(self):
+        self.use_celltypes(["AT1", "AT2", "Club"])
+        self.write()
+        data, _ = prepare_manifest(self.source, self.output)
+        self.assertEqual(data["identity_labels"]["cellclass_identity"]["stroma"], "Stromal program")
+        self.assertEqual(data["records"][0]["views"]["tSNE"]["cellclass_identity"][0]["signals"], ["stroma"])
+        self.assertEqual(data["f1_targets"][-1]["pages"], {"UMAP": 0, "tSNE": 1})
+        self.assertEqual(data["knn_targets"][-1]["pages"], {"UMAP": 1, "tSNE": 0})
+        page = self.data["records"][1]["views"]["UMAP"]["cellclass_identity"][0]
+        page["signal_labels"] = {"shared_id": "Conflicting label"}
+        self.write()
+        with self.assertRaisesRegex(ValueError, "conflicting identity labels"):
+            prepare_manifest(self.source, self.output)
+        page["signal_labels"] = {"other": "Absent from page"}
+        self.write()
+        with self.assertRaisesRegex(ValueError, "IDs on this page"):
+            prepare_manifest(self.source, self.output)
+        page.pop("signal_labels")
+        page["signals"].remove("shared_id")
+        self.write()
+        with self.assertRaisesRegex(ValueError, "missing cellclass_identity page"):
+            prepare_manifest(self.source, self.output)
+
+    def test_search_fields_in_their_own_row(self):
+        self.write()
+        build(self.source, self.output)
+        page = Scripts(self.output.read_text())
+        fields = [(tag, attrs["id"]) for tag, attrs in page.rank_fields]
+        self.assertEqual(fields, [("select", "rank-metric"), ("input", "gene-search"),
+                                  ("input", "module-search"), ("input", "identity-search")])
+        for _, attrs in page.rank_fields[1:]:
+            self.assertEqual(attrs["role"], "combobox")
+            self.assertIn(attrs["aria-controls"], page.rank_lists)
 
     def test_scope_pages_and_rank_targets(self):
         self.use_celltypes(["AT1", "AT2", "Club"])

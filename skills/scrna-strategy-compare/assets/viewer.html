@@ -9,15 +9,24 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 5px}h2{font-size:19px;margin:0}p{margin:6px 0}.muted{color:var(--muted);font-size:14px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
-label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
-button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button,.signal-field input{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
+button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
 .mode-control{max-width:100%;min-width:0}.control-label{display:block;color:var(--muted);font-size:13px;margin-bottom:3px}
 .mode-buttons,.page-buttons{display:flex;align-items:center;gap:4px}.mode-buttons{flex-wrap:wrap}
 .mode-buttons button,.page-buttons button{align-self:center;min-height:34px;font-size:14px;line-height:1.3}
 .mode-buttons button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}
 .mode-buttons button:not(:disabled):not([aria-pressed="true"]):hover,.page-buttons button:not(:disabled):hover{background:#e9f3f2;border-color:var(--accent)}
 #left-page-label{min-width:0;max-width:100%}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;font-size:14px;text-overflow:ellipsis}.page-buttons button{white-space:nowrap;flex:none}
-.f1-control{width:13rem;max-width:100%;min-width:0}.f1-control select{width:100%;min-width:0}
+.rank-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.rank-row label,.signal-field{min-width:0}.rank-row select,.signal-field input{width:100%;height:36px;font-size:14px}
+.signal-field{position:relative}.signal-field label{margin-bottom:3px}.signal-field input{padding-right:30px}
+.signal-field::after{content:"";position:absolute;right:13px;bottom:16px;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.signal-field input:disabled{background:#f3f6f7}.signal-options{position:absolute;z-index:5;top:100%;left:0;right:0;max-height:min(18rem,42vh);overflow-y:auto;overscroll-behavior:contain;margin-top:3px;padding:4px;background:white;border:1px solid #b6c8ce;border-radius:6px;box-shadow:0 4px 14px #20354020}
+.signal-options [role=option]{padding:5px 8px;border-radius:3px;overflow-wrap:anywhere;font-size:14px;cursor:pointer}
+.signal-options [aria-selected=true],.signal-options [role=option]:not([aria-disabled=true]):hover{background:#dbefec;color:#064c47}
+.signal-options [aria-disabled=true]{color:var(--muted);cursor:default}
+@media(max-width:760px){.rank-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.rank-row{grid-template-columns:minmax(0,1fr)}}
 .f1-result{margin:3px 0 0;color:var(--accent);font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .status{overflow-wrap:anywhere;font-size:14px;margin:8px 0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
@@ -38,9 +47,19 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 <p class="muted" id="evaluation-coverage"></p><p id="evaluation-note"></p><div id="evaluation-rows"></div>
 <details id="evaluation-more" hidden><summary>其他候选</summary><div id="evaluation-rest"></div></details>
 <details><summary>数据范围与评价表</summary><ul id="evaluation-notes"></ul><p class="eval-links" id="evaluation-links"></p></details></section>
+<section class="controls rank-row" id="rank-controls" aria-label="按指标和信号定位">
+<label>评估指标<select id="rank-metric"></select></label>
+<div class="signal-field"><label id="gene-label" for="gene-search">Gene</label>
+<input id="gene-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gene-options" autocomplete="off" spellcheck="false">
+<div id="gene-options" class="signal-options" role="listbox" aria-labelledby="gene-label" hidden></div></div>
+<div class="signal-field"><label id="module-label" for="module-search">UCell score</label>
+<input id="module-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="module-options" autocomplete="off" spellcheck="false">
+<div id="module-options" class="signal-options" role="listbox" aria-labelledby="module-label" hidden></div></div>
+<div class="signal-field"><label id="identity-label" for="identity-search">Identity</label>
+<input id="identity-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="identity-options" autocomplete="off" spellcheck="false">
+<div id="identity-options" class="signal-options" role="listbox" aria-labelledby="identity-label" hidden></div></div>
+</section>
 <section id="controls" class="controls" aria-label="策略与展示选择">
-<label id="rank-metric-control" hidden>评估指标<select id="rank-metric"></select></label>
-<label id="f1-control" class="f1-control" hidden><span id="rank-label">按最高 F1 定位</span><select id="f1-signal"><option value="">手动选择参数</option></select></label>
 <label>嵌入<select id="embedding"></select></label>
 <div class="mode-control"><span class="control-label" id="mode-label">左侧内容</span>
 <div id="mode" class="mode-buttons" role="group" aria-labelledby="mode-label">
@@ -81,18 +100,17 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 <script id="viewer-runtime">
 (() => {
   'use strict';
+  /*__SIGNAL_PICKER__*/
   const data = JSON.parse(document.getElementById('viewer-data').textContent);
   const byId = id => document.getElementById(id);
   const controls = byId('controls');
   const embedding = byId('embedding');
-  const f1Select = byId('f1-signal');
   const f1Result = byId('f1-result');
-  const targets = new Map();
   const metricSelect = byId('rank-metric');
   const metricNames = {f1:'F1 score', knn:'kNN Marker Purity'};
   const metrics = Object.keys(metricNames).filter(m => (data[m+'_targets'] || []).length);
-  let metric = metrics[0] || 'f1';
-  let targetKey = '';
+  let metric = metrics[0] || '';
+  let selectedSignal = null;
   const recordsById = new Map(data.records.map(record => [record.id, record]));
   let activeTarget = null;
   let evaluationTarget = null;
@@ -112,80 +130,111 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   let current = null;
   let view = null;
 
+  const identityKinds = ['cellclass_identity', 'celltype_identity'];
+  const catalog = new Map();
+  function register(kind, id, label = id) {
+    const key = kind + ':' + id;
+    if (!catalog.has(key)) {
+      const group = identityKinds.includes(kind) ? 'identity' : kind;
+      catalog.set(key, {kind, group, signal:id, label, aliases:new Set(), ranks:{}});
+    }
+    const signal = catalog.get(key);
+    signal.aliases.add(label);
+    if (signal.label === id) signal.label = label;
+    return signal;
+  }
+  for (const record of data.records) {
+    for (const v of Object.values(record.views)) {
+      for (const kind of identityKinds) {
+        const labels = data.identity_labels?.[kind] || {};
+        for (const page of v[kind]) {
+          for (const id of page.signals || []) register(kind, id, Object.hasOwn(labels, id) ? labels[id] : id);
+        }
+      }
+    }
+  }
+  for (const method of metrics) {
+    for (const target of data[method+'_targets']) {
+      register(target.signal_type, target.signal, target.label).ranks[method] = target;
+    }
+  }
+  for (const signal of catalog.values()) {
+    const name = signal.label === signal.signal ? signal.signal : signal.label + ' (' + signal.signal + ')';
+    signal.title = signal.group === 'identity' ? signal.kind.split('_')[0] + ' · ' + name : name;
+    signal.searchText = [signal.title, ...signal.aliases].join(' ').toLowerCase();
+  }
+  function optionState(signal) {
+    const rank = signal.ranks[metric];
+    if (rank?.branch) return {enabled:true, note:''};
+    if (signal.group === 'identity') {
+      const hasImage = view?.[signal.kind].some(page => page.path && page.signals?.includes(signal.signal));
+      return {enabled:true, note:hasImage ? '仅展示' : '当前嵌入缺图'};
+    }
+    return {enabled:false, note:rank?.reason || '当前指标无排名'};
+  }
+  const emptyHints = {gene:'未登记基因排名', module:'未登记 UCell 排名', identity:'未登记可搜索的身份信号'};
+  const pickers = Object.entries(emptyHints).map(([group, hint]) => {
+    const choices = [...catalog.values()].filter(signal => signal.group === group);
+    choices.sort((a, b) => a.title.localeCompare(b.title));
+    return createSignalPicker(byId(group+'-search'), byId(group+'-options'), choices, optionState, applySignal, hint);
+  });
+
+  function showResult(message) {
+    f1Result.textContent = message;
+    f1Result.hidden = !message;
+  }
+
   function clearTarget() {
     activeTarget = null;
     evaluationTarget = null;
-    targetKey = '';
-    f1Select.value = '';
-    f1Result.textContent = '';
-    f1Result.hidden = true;
+    selectedSignal = null;
+    pickers.forEach(sync => sync(null));
+    showResult('');
   }
 
-  function signalOptions() {
-    targets.clear();
-    f1Select.replaceChildren();
-    const manual = document.createElement('option');
-    manual.value = ''; manual.textContent = '手动选择参数'; f1Select.appendChild(manual);
-    byId('rank-label').textContent = metric === 'f1' ? '按最高 F1 定位' : '按最高局部纯度定位';
-    for (const [kind, groupName] of [['gene','Gene'], ['module','UCell']]) {
-      const group = document.createElement('optgroup');
-      group.label = groupName;
-      for (const target of data[metric+'_targets'] || []) {
-        if (target.signal_type !== kind) continue;
-        const option = document.createElement('option');
-        option.value = kind + ':' + target.signal;
-        option.textContent = target.label === target.signal ? target.signal : target.label + ' (' + target.signal + ')';
-        if (target.reason) {
-          option.textContent += ' · ' + target.reason;
-          option.disabled = true;
-        }
-        group.appendChild(option);
-        targets.set(option.value, target);
-      }
-      if (group.children.length) f1Select.appendChild(group);
+  function applySignal(signal) {
+    if (!signal) {
+      const restoreView = selectedSignal?.group === 'identity' && !byId('left-image').getAttribute('src');
+      clearTarget();
+      if (restoreView) renderEmbedding();
+      return;
     }
-    byId('f1-control').hidden = targets.size === 0;
-  }
-
-  function applyTarget(key) {
-    if (!key) { clearTarget(); return; }
-    targetKey = key;
-    const target = targets.get(key);
-    if (!target || target.reason) {
-      activeTarget = null;
-      f1Select.value = target ? key : '';
-      const name = target ? target.signal : key.substring(key.indexOf(':')+1);
-      f1Result.textContent = name+' · '+metricNames[metric]+' · '+(target?.reason || '无可用排名')+'；保留当前参数';
-    } else {
-      activeTarget = target;
-      f1Select.value = key;
-      selectedMode = target.signal_type;
-      chooseRecord(recordsById.get(target.branch).params);
-      let note, ties;
-      if (metric === 'f1') {
-        note = target.signal+' · resolution '+target.resolution+' · 簇 '+target.cluster+' · F1 '+target.f1.toFixed(3);
-        if(Object.keys(target.cluster_pages||{}).length<Object.keys(target.pages).length) note+=' · 未登记页码的嵌入请按分辨率选图';
-        ties = target.same_f1_branches;
+    selectedSignal = signal;
+    evaluationTarget = null;
+    const target = signal.ranks[metric];
+    activeTarget = target?.branch ? target : null;
+    pickers.forEach(sync => sync(signal));
+    if (!activeTarget) {
+      if (signal.group === 'identity') {
+        selectedMode = signal.kind;
+        renderLeft();
       } else {
-        note = target.signal+' · k = '+target.k+' · 局部纯度 '+target.purity.toFixed(3)+' · 随机基线 '+target.baseline.toFixed(3);
-        ties = target.same_purity_branches;
+        showResult(signal.title+' · '+metricNames[metric]+' · '+(target?.reason || '无可用排名'));
       }
-      if (ties > 1) note += '（'+ties+' 个分支并列最高）';
-      f1Result.textContent = note;
+      return;
     }
-    f1Result.hidden = false;
+    selectedMode = target.signal_type;
+    chooseRecord(recordsById.get(target.branch).params);
+    let note, ties;
+    if (metric === 'f1') {
+      note = signal.title+' · resolution '+target.resolution+' · 簇 '+target.cluster+' · F1 '+target.f1.toFixed(3);
+      if (Object.keys(target.cluster_pages).length < Object.keys(target.pages).length) note+=' · 未登记页码的嵌入请按分辨率选图';
+      ties = target.same_f1_branches;
+    } else {
+      note = signal.title+' · k = '+target.k+' · 局部纯度 '+target.purity.toFixed(3)+' · 随机基线 '+target.baseline.toFixed(3);
+      ties = target.same_purity_branches;
+    }
+    if (ties > 1) note += '（'+ties+' 个分支并列最高）';
+    showResult(note);
   }
 
-  setOptions(metricSelect, metrics, metric);
-  for (const option of metricSelect.options) option.textContent = metricNames[option.value];
-  byId('rank-metric-control').hidden = metrics.length < 2;
-  signalOptions();
+  setOptions(metricSelect, metrics.length ? metrics : [''], metric);
+  for (const option of metricSelect.options) option.textContent = metricNames[option.value] || '暂无排名指标';
+  metricSelect.disabled = metrics.length < 2;
   metricSelect.addEventListener('change', () => {
     metric = metricSelect.value;
-    signalOptions();
-    applyTarget(targetKey);
+    applySignal(selectedSignal);
   });
-  f1Select.addEventListener('change', () => applyTarget(f1Select.value));
 
   function setOptions(select, values, preferred) {
     select.replaceChildren();
@@ -267,6 +316,22 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
       button.setAttribute('aria-pressed', String(!button.disabled && selectedMode === button.value));
     }
     byId('left-title').textContent = modeTitles[selectedMode];
+    if (selectedSignal?.group === 'identity' && !activeTarget) {
+      const pages = view?.[selectedMode] || [];
+      const hasSignal = page => page.signals?.includes(selectedSignal.signal);
+      const index = pages.findIndex(page => page.path && hasSignal(page));
+      const missingRank = selectedSignal.ranks[metric]?.reason || (metric ? metricNames[metric]+' 无排名' : '');
+      const note = [selectedSignal.title, '仅展示', missingRank].filter(Boolean).join(' · ');
+      if (index < 0) {
+        const reason = pages.find(hasSignal)?.reason || current?.reason || '当前分支与嵌入未登记该身份图。';
+        clearPanel('left', reason);
+        showResult([selectedSignal.title, missingRank, reason].filter(Boolean).join(' · '));
+      } else {
+        updatePanel('left', pages, selectedMode, String(index));
+        showResult(note);
+      }
+      return;
+    }
     if (!view) { clearPanel('left', '此分支没有可用组图。'); return; }
     const preferred = activeTarget ? String(activeTarget.pages[embedding.value])
                                    : (keepPage ? byId('left-page').value : '0');
@@ -275,7 +340,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 
   function renderEmbedding() {
     view = current && current.views[embedding.value];
-    if (view && !view[selectedMode].length) {
+    if (view && !view[selectedMode].length && selectedSignal?.group !== 'identity') {
       selectedMode = modeButtons.find(button => view[button.value].length).value;
     }
     renderLeft();
@@ -382,7 +447,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   byId('reset').addEventListener('click', () => {
     clearTarget();
     if (metrics.length && metric !== metrics[0]) {
-      metric = metrics[0]; metricSelect.value = metric; signalOptions();
+      metric = metrics[0]; metricSelect.value = metric;
     }
     selectedMode = 'gene'; chooseRecord(data.records[0].params);
   });

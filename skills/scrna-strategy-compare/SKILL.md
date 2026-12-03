@@ -53,9 +53,11 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 ## 6. 生成左右对比 HTML
 
-读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。完整比较将实算的 `evaluation.json` 通过 `--evaluation` 接入展示。调用随附的 `scripts/build_viewer.py`，以 `assets/viewer.html` 为模板生成本地链接 HTML。
+读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。完整比较将实算的 `evaluation.json` 通过 `--evaluation` 接入展示。随附的 `scripts/build_viewer.py` 将模板和搜索控件打包为离线 HTML。
 
 新比较把基础类型清单写入 manifest 的 `celltypes`。完整多类型比较同时传入解析后的 `by_celltype`，供生成器核对每个类型下实际展示或列为缺项的基因与模块 ID。每个可用嵌入登记适用的左栏和右侧聚类图，支持切换、分页与放大。完整比较登记每个 Gene 和 UCell 信号的 F1 和 kNN 第一名，分别定位目标簇或最佳邻域分支。输出普通 HTML 及本地资源目录，可一起移动。
+
+在身份图页登记实际画出的信号 ID 和展示名，身份排名标明对应的 cellclass 或 celltype 图栏。分支参数上方单独排列“评估指标、Gene、UCell score、Identity”。后三框可输入 ID 或名称筛选。选中有排名的信号定位最佳分支，仅有图的身份在当前分支查看。
 
 ## 7. 验证并交付
 
