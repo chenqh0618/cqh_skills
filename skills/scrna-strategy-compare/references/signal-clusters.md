@@ -5,7 +5,7 @@
 1. 在固定细胞集上按 cell ID 对齐聚类标签及一套公共信号。基因使用同一 RNA 对数归一化层，模块使用同一完整 RNA 表达层、基因全集和面板参数的 UCell 原值。按归一化分别计算的绘图分数可继续用于展示。记录排名输入来源、覆盖和细胞集合。
 2. 对每个信号独立计算全体细胞第 90 百分位数（线性插值），高信号定义为值为正且大于等于阈值。保留并列，记录实际数量；用户指定阈值时记录实际口径。缺失基因、评分不可用、全零、全体都属高信号或没有多簇分区时在交付说明中逐信号注明。相同面板可复用计算，输出保留每个请求名称。
 3. 每个信号和每个成功分区导出全部簇的一行一簇计数。为每个 **resolution 之前的建图分支** 分配稳定 branch ID，包含归一化、整合、建图 reduction、HVG、PC、k 及本次其他实际建图参数。UMAP/tSNE 展示同一分区时复用这组行。簇号取原始标签。
-4. 运行 `python3 <skill>/scripts/rank_signal_clusters.py counts.tsv.gz signal_cluster_top3.tsv`。输入表可用 TSV 或 TSV.GZ，每次调用使用一种高信号定义，额外建图参数列原样输出。必填列如下。
+4. 运行 `python3 "$SCRNA_COMPARE_DIR/scripts/rank_signal_clusters.py" counts.tsv.gz signal_cluster_top3.tsv`。输入表可用 TSV 或 TSV.GZ，每次调用使用一种高信号定义，额外建图参数列原样输出。必填列如下。
 
 | 字段 | 口径 |
 |---|---|

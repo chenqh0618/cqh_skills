@@ -1,6 +1,14 @@
-# E96 小鼠肺上皮面板索引
+# 小鼠肺上皮面板
 
-六个基础类型共用 6 个基因和 12 项状态程序。下表计数包含共有项和各类型附录。完整有序成员、负向解释基因、原始来源和 E96 匹配记录见[内置字典](../assets/mouse_lung.json)。
+`mouse_lung` 覆盖下表六类小鼠肺上皮细胞，共 98 个基因、45 个可评分的 UCell 模块和 6 个单基因表达项。六类共用 6 个基因和 12 项程序。各行计数包含共有项和该类型的附录。另有 7 组技能内整理的大类 marker，可用 UCell 描述上皮、内皮、免疫和不同基质身份的连续信号。[内置字典](../assets/mouse_lung.json)
+
+例如，已确认对象为共同拟合的 AT2 和 Club，且当前项目需要这两类的面板时，从任务目录导出定义。
+
+```bash
+python3 "$SCRNA_COMPARE_DIR/scripts/select_mouse_lung_panels.py" AT2 Club > panel_definitions.json
+```
+
+选择器返回所选类型的有序并集和逐类型归属。`genes` 给出请求的正向成员，`negative_context` 仅供解释，`expression_only` 项按各自的单基因表达展示。`sources` 可追溯到原始证据和适用模型，身份代理分数的解释范围见各模块的 `interpretation`。在当前对象上另行核验实际成员并保存匹配表。[成员匹配与评分](panels-and-plots.md)
 
 | Celltype | Gene | UCell | 身份代理程序 |
 |---|---:|---:|---|
@@ -54,6 +62,6 @@
 - 类型相关 UCell　PNEC_NP, PNEC_granule, PNEC_peptides, PNEC_Notch
 - 单基因表达项　PNEC_Tubb3（Tubb3）, PNEC_mech（Piezo2）
 
-原 E96 的 PATS 为 Cldn4、Krt19、Sfn，ADI 为 Krt8、Plaur、Areg、Hbegf、Itgb6。六项单基因表达项均已收录在对应的 Gene 清单中。投射分析使用相应基础类型的同一份面板。
+本预设的 PATS 成员为 Cldn4、Krt19、Sfn，ADI 成员为 Krt8、Plaur、Areg、Hbegf、Itgb6，两组各有自己的定义。六项单基因表达项均已收录在对应的 Gene 清单中。投射分析使用相应基础类型的同一份面板。
 
-十项 Hallmark 使用 Mouse MSigDB 2026.1.Mm MH 原请求成员，并另存 E96 的匹配情况。来源为 Broad Institute、Massachusetts Institute of Technology 和 Regents of the University of California。引用见 Subramanian 等（2005）、Liberzon 等（2015）和 Castanza 等（2023）。[MH 来源](https://www.gsea-msigdb.org/gsea/msigdb/mouse/collection_details.jsp) · [MSigDB 条款](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+十项 Hallmark 收录 Mouse MSigDB 2026.1.Mm MH 对应集合的成员。字典保留了发行版本和 GMT 文件校验值。来源为 Broad Institute、Massachusetts Institute of Technology 和 Regents of the University of California。引用见 Subramanian 等（2005）、Liberzon 等（2015）和 Castanza 等（2023）。[MH 来源](https://www.gsea-msigdb.org/gsea/msigdb/mouse/collection_details.jsp) · [MSigDB 条款](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

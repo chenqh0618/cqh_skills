@@ -31,15 +31,15 @@
 - 坐标 TSV 有 `cell_id` 和有序数值列，`dimensions` 可选用实际列名列表。NPY 形式使用二维数值矩阵和行 ID 表，`dimensions` 可选用前 d 维。每个唯一的“表示 × 有效维数”登记一次，可挂多张图和多档分区。比较不同预处理时，以同一归一化/HVG/维度下的未校正空间为基线分别运行，记录各范围。失败空间可登记 `status: failed` 和 `reason`，下载覆盖表保留失败原因。
 - `condition` 是受保护的分层字段。在同一参考身份和生物条件内重求高维近邻，跨单位的期望为 1−(本单位在层内的细胞数−1)/(层内总细胞数−1)。观察与期望的差保留正负方向。缺少交叉技术重复时只能解释单位混合；缺少分层设计时不估计该项。
 - `markers` 指向预先留出的单基因表达或身份面板分数，来自共同的未整合表达层。簇映射用训练单位的簇内标签比例等权投票，在留出单位和同一上级身份内计算 marker AP、阳性率及 AP 增量。记录定义标签、拟合 HVG、选参面板与所用基因的重叠。
-- 默认在每个固定参考身份内分别建邻域。可用 `state_type_column` 指定类型列，或对已按身份切片的对象用 `state_population` 声明其成员身份（如 AT2）。后者只适用于确实同一身份的输入。每个类型及程序的共同可评分独立单位至少达到 `min_units` 才能参与推荐。类型内恒定的程序保留缺项原因。提供 `states`（固定程序列名列表）。有处理对比时提供如 `"contrast":{"group":"treatment","test":"cs","control":"control","strata":["time"]}`。独立单位的条件归属需明确，两臂各至少两个单位。配对或纵向设计需按其设计另建对比；此入口计算独立两组均值差。跨单位近邻预测只使用坐标。比较每单位 Spearman ρ、同单位相对基线的近邻 Jaccard、每个程序和条件的 RNA 与重构效应及偏移。
+- 默认在每个固定参考身份内分别建邻域。可用 `state_type_column` 指定类型列，或对已按单一身份切片的对象用 `state_population` 声明其成员身份。每个类型及程序的共同可评分独立单位至少达到 `min_units` 才能参与推荐。类型内恒定的程序保留缺项原因。提供 `states`（固定程序列名列表）。有处理对比时按实际分组填写，例如 `"contrast":{"group":"treatment","test":"treated","control":"control","strata":["time"]}`。独立单位的条件归属需明确，两臂各至少两个单位。此入口计算独立两组均值差，配对或纵向设计需按其设计另建对比。跨单位近邻预测只使用坐标。比较每单位 Spearman ρ、同单位相对基线的近邻 Jaccard、每个程序和条件的 RNA 与重构效应及偏移。
 - `record` 是原图 manifest 的准确 ID。缺少对应图时省略它；分区可以显式设为 null。相同父空间可在各分区指定不同的 record。参数与 viewer 重叠的字段逐项核对。分辨率不在 viewer 轴上时，为各嵌入的聚类页附上实际包含的 `resolutions` 数组，便于准确定位。
 - `panel_ids` 可指定预先冻结的唯一细胞 ID 子集。可用 `asw_panel_ids` 提供该面板内经核实且有标签的固定 ASW 子集。否则常规面板按单位及 `sample_strata` 无放回抽样，每层默认上限 200，总上限 20,000。ASW 共同子样本默认最多 4,000。默认身份宏平均门槛为 20 个细胞、3 个独立单位，均可在清单覆盖。先对各有该身份的独立单位求 F1、再按身份和上级类型等权。参考覆盖与每单位 TP、调用及阳性数随表保存。空间在全样本上拟合时，这些读数评估已拟合图谱的跨样本可读性。
 
 ## 运行与复用
 
 ```bash
-python scripts/evaluate_strategies.py evaluation_input.json --out evaluation_run
-python scripts/build_viewer.py compare_manifest.json --evaluation evaluation_run/evaluation.json --output compare_evaluated.html
+python3 "$SCRNA_COMPARE_DIR/scripts/evaluate_strategies.py" evaluation_input.json --out evaluation_run
+python3 "$SCRNA_COMPARE_DIR/scripts/build_viewer.py" compare_manifest.json --evaluation evaluation_run/evaluation.json --output compare_evaluated.html
 ```
 
 计算入口使用 NumPy、pandas、SciPy 与 scikit-learn。生成网页只需要 Python 标准库。评价写入新的输出目录，失败时丢弃本次未完成的临时目录。项目适配器保存源文件、版本、RNA 层、实际面板和映射的来源。相同输入与参数直接使用已核验的评价产物。

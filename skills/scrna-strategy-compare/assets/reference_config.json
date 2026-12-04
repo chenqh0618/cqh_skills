@@ -1,11 +1,12 @@
 {
-  "profile": "e10_reference",
-  "note": "Reference choices, not mandatory algorithms or a full-grid requirement. Resolve paths, sample fields and biological applicability before running.",
+  "profile": "strategy_compare_reference",
+  "note": "Choose applicable parameters for the current object. Resolve paths, sample fields and biological scope in the task configuration.",
   "input": {
     "object": null,
     "cells_file": null,
     "celltypes": null,
     "species": null,
+    "tissue": null,
     "feature_id_type": null,
     "normalization_unit": "sample",
     "batch_column": "sample",
@@ -36,7 +37,7 @@
   },
   "clustering": {"method": "Leiden", "objective": "modularity"},
   "panels": {
-    "preset": "mouse_lung",
+    "preset": null,
     "cellclass_identity": null,
     "by_celltype": {},
     "genes": null,

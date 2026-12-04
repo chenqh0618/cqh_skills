@@ -22,9 +22,9 @@
 在具备 NumPy、pandas、SciPy、Matplotlib 和 Pillow 的 Python 环境调用 `scripts/plot_cell_context.py`。输入为 TSV 或 TSV.GZ；坐标与属性表可有不同顺序，必须具有相同的一组唯一 ID。命令行中每个嵌入指定各自的输出目录：
 
 ```bash
-python3 scripts/plot_cell_context.py --coordinates coords.tsv.gz --xy UMAP_1 UMAP_2 \
+python3 "$SCRNA_COMPARE_DIR/scripts/plot_cell_context.py" --coordinates coords.tsv.gz --xy UMAP_1 UMAP_2 \
   --attributes cell_attributes.tsv.gz --config resolved_context.json \
-  --output figures/branch/UMAP --title "AT2 | Harmony" --subtitle "2,000 HVGs · 20 PCs · UMAP"
+  --output figures/branch/UMAP --title "Harmony" --subtitle "2,000 HVGs · 20 PCs · UMAP"
 ```
 
 脚本返回两组页面记录，路径相对于该输出目录。将路径换算至 viewer manifest 所在目录，并在图注登记校正口径、显示端点或分类色表来源。批量计算也可调用 `render(coordinates, attributes, config, output_dir, title, subtitle)`，两个 DataFrame 均以 cell ID 为索引，其中坐标只含两列。实际坐标、细胞值、样式或渲染代码变化时更新相应的组图；同一嵌入跨 k、resolution 共用一份图。QC 和样本分类用于读图，逐信号 F1 的输入仍为基因与模块。

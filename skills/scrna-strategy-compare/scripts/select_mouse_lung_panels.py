@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Resolve the E96 mouse lung preset for the celltypes integrated together."""
+"""Select ordered panel definitions for jointly analyzed mouse lung epithelial cell types."""
 import argparse
 import json
 from pathlib import Path
@@ -14,7 +14,9 @@ def select_panels(celltypes):
         raise ValueError("Specify one or more distinct base celltypes")
     unknown = set(celltypes) - preset["by_celltype"].keys()
     if unknown:
-        raise ValueError("No E96 panel for: " + ", ".join(sorted(unknown)))
+        missing = ", ".join(sorted(unknown))
+        supported = ", ".join(preset["by_celltype"])
+        raise ValueError(f"No mouse lung panel is defined for {missing}. Available cell types are {supported}.")
     subset = {name: preset["by_celltype"][name] for name in celltypes}
     result = {**preset, "celltypes": list(celltypes), "by_celltype": subset}
     for field in ("genes", "modules", "expression_only"):

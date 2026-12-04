@@ -12,11 +12,11 @@
 {
   "title": "某细胞集的策略比较",
   "description": "固定细胞集，共用整合参数，两框独立选择内容。",
-  "celltypes": ["AT1", "AT2"],
+  "celltypes": ["TypeA", "TypeB"],
   "signal_panels_per_page": 6,
   "by_celltype": {
-    "AT1": {"genes": ["Ager"], "modules": ["AT1_mature"]},
-    "AT2": {"genes": ["Sftpc"], "modules": ["AT2_surfactant"]}
+    "TypeA": {"genes": ["GeneA"], "modules": ["program_A"]},
+    "TypeB": {"genes": ["GeneB"], "modules": ["program_B"]}
   },
   "notes": ["每个模块使用的 assay/layer 和面板来源见评分表。"],
   "axes": [
@@ -32,15 +32,15 @@
       "views": {
         "UMAP": {
           "gene": [
-            {"path": "figures/ln_none_pc15/at1_genes.png", "celltypes": ["AT1"], "signals": ["Ager"], "caption": "AT1 · Ager，RNA/data"},
-            {"path": "figures/ln_none_pc15/at2_genes.png", "celltypes": ["AT2"], "signals": ["Sftpc"], "caption": "AT2 · Sftpc，RNA/data"}
+            {"path": "figures/ln_none_pc15/type_a_genes.png", "celltypes": ["TypeA"], "signals": ["GeneA"], "caption": "TypeA · GeneA，RNA/data"},
+            {"path": "figures/ln_none_pc15/type_b_genes.png", "celltypes": ["TypeB"], "signals": ["GeneB"], "caption": "TypeB · GeneB，RNA/data"}
           ],
           "module": [
-            {"path": "figures/ln_none_pc15/at1_modules.png", "celltypes": ["AT1"], "signals": ["AT1_mature"], "caption": "AT1 · mature AT1，RNA UCell 0–1"},
-            {"path": "figures/ln_none_pc15/at2_modules.png", "celltypes": ["AT2"], "signals": ["AT2_surfactant"], "caption": "AT2 · AT2 surfactant，RNA UCell 0–1"}
+            {"path": "figures/ln_none_pc15/type_a_modules.png", "celltypes": ["TypeA"], "signals": ["program_A"], "caption": "TypeA · Program A，RNA UCell 0–1"},
+            {"path": "figures/ln_none_pc15/type_b_modules.png", "celltypes": ["TypeB"], "signals": ["program_B"], "caption": "TypeB · Program B，RNA UCell 0–1"}
           ],
-          "cellclass_identity": [{"path": "figures/ln_none_pc15/classes.png", "signals": ["Epithelial_pan", "Immune_pan"], "signal_labels": {"Epithelial_pan": "Epithelial", "Immune_pan": "Immune"}, "caption": "上皮及免疫大类，RNA UCell 0–1"}],
-          "celltype_identity": [{"path": "figures/ln_none_pc15/types.png", "celltypes": ["AT1", "AT2"], "signals": ["identity_AT1", "identity_AT2"], "signal_labels": {"identity_AT1": "AT1", "identity_AT2": "AT2"}, "caption": "AT1 和 AT2，两幅连续 RNA 身份评分图，跨分支固定色阶"}],
+          "cellclass_identity": [{"path": "figures/ln_none_pc15/classes.png", "signals": ["class_A", "class_B"], "signal_labels": {"class_A": "Class A", "class_B": "Class B"}, "caption": "大类身份，RNA UCell 0–1"}],
+          "celltype_identity": [{"path": "figures/ln_none_pc15/types.png", "celltypes": ["TypeA", "TypeB"], "signals": ["identity_A", "identity_B"], "signal_labels": {"identity_A": "TypeA", "identity_B": "TypeB"}, "caption": "两类的连续 RNA 身份评分，跨分支固定色阶"}],
           "technical": [{"path": "figures/ln_none_pc15/technical.png", "caption": "QC 原单位，固定色阶"}],
           "metadata": [{"path": "figures/ln_none_pc15/metadata.png", "caption": "样本属性，固定颜色"}],
           "cluster": [{"path": "figures/ln_none_pc15/clusters.png", "resolutions": [0.2, 0.4], "caption": "resolution 0.2、0.4"}]
@@ -58,7 +58,7 @@
 }
 ```
 
-- `axes` 是实际参数轴，顺序也是下拉框顺序；可添加 HVG、SNN k、UMAP min.dist 等任意轴，名称不限定为 E10 的五个参数。单一固定结果可用空轴列表。
+- `axes` 按下拉框的展示顺序列出本次登记的参数轴，例如 HVG、SNN k 或 UMAP min.dist。单一固定结果可用空轴列表。
 - `values` 为字符串或有限数值，按给定顺序显示。`params` 必须包含且仅包含所有轴，每个组合唯一；相同组合有多个 run 时添加 run/version 轴。
 - 不要求笛卡尔积齐全。选择器从左到右约束后续可选值，前序参数改变后，后序保留仍有效的选择，否则选第一个实际存在值。清单中的 failed 组合仍可选并显示原因；默认选择第一条记录。
 - `views` 按真实嵌入命名，例如 UMAP、tSNE；后端 reduction 作为轴、caption 或 notes 明确记录。同一 view 的左右图必须使用同一坐标。缺少某嵌入就不提供该选项。
@@ -66,7 +66,7 @@
 - 新比较在清单顶层登记本次共同拟合的 `celltypes`。每个完成的嵌入均需 `cellclass_identity`。多个基础类型时另需 `celltype_identity`，单个类型时省略。两栏都接受分好页的连续身份评分组图。若基础类型清单确实未定，传 `[]` 并在 notes 说明来源限制。旧清单可直接重建，省略顶层 `celltypes` 时沿用原有校验口径。
 - 多类型清单的 `gene`、`module` 和 `celltype_identity` 各自覆盖所有纳入类型。每页的 `celltypes` 列出该页信号所属类型，公共页可省略此字段，逐信号归属保存在解析配置。图注写明内容与评分口径。页码选择框展示类型名称，切换类别从第一页开始。根据用户显式范围关闭 Gene 或 UCell 时，该键传空列表。
 - 完整多类型比较从解析配置取 `panels.by_celltype` 写入清单顶层 `by_celltype`。生成器将每个类型的 `genes`、`modules` 与各嵌入该类型页及公共页的信号 ID 核对。若某个类型的所有信号共用一页，在该页列出对应类型名。
-- 查找或匹配后仍缺少适用面板时，保留文字页，如 `{"celltypes":["AT2"],"signals":["AT2_surfactant"],"reason":"该模块只匹配到一个基因，无法计算 UCell。"}`。已有 ID 的缺项计入清单核对，仅有类型、尚无可靠定义时可省略 `signals`。原因页省略 `path`，可与有图页一起翻页。排名跳转只定位实图。
+- 查找或匹配后仍缺少适用面板时，保留文字页，如 `{"celltypes":["TypeB"],"signals":["program_B"],"reason":"该模块只匹配到一个基因，无法计算 UCell。"}`。已有 ID 的缺项计入清单核对，仅有类型、尚无可靠定义时可省略 `signals`。原因页省略 `path`，可与有图页一起翻页。排名跳转只定位实图。
 - completed 记录至少有一个 view，每个 view 需要 cluster 图和至少一种信号或背景图层。内容选择器只列整份清单登记过的类别，个别嵌入缺少的类别标为不可用。failed 记录需要 reason 且 views 为空。
 - 完成态路径不存在／空文件时构建失败。文件在页面生成后被移动或服务器无法读取时，页面清除旧图并提示失败路径，避免左右配错。
 - `caption` 与 `notes` 填实际表达层、分数尺度、坐标来源和关键限制。同名程序采用不同来源时注明实际成员和定义。标题与说明以文本渲染，避免把用户字符解释为 HTML。
@@ -85,9 +85,9 @@
 
 ```json
 "f1_targets": [
-  {"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.48,"same_f1_branches":1},
-  {"signal_type":"module","signal":"AT1_mature","label":"mature AT1","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
-  {"signal_type":"celltype_identity","signal":"identity_AT1","label":"AT1","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.45},
+  {"signal_type":"gene","signal":"GeneB","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.48,"same_f1_branches":1},
+  {"signal_type":"module","signal":"program_A","label":"Program A","branch":"ln_none_pc15","resolution":0.2,"cluster":"0","f1":0.37},
+  {"signal_type":"celltype_identity","signal":"identity_A","label":"TypeA","branch":"ln_none_pc15","resolution":0.4,"cluster":"2","f1":0.45},
   {"signal_type":"gene","signal":"Absent","reason":"无高信号细胞"}
 ]
 ```
@@ -101,7 +101,7 @@
 可另行提供顶层 `knn_targets` 数组；信号类型、ID、展示标签、branch ID、页定位和不可排名原因与 `f1_targets` 相同。一个 kNN 第一名记录示例：
 
 ```json
-{"signal_type":"gene","signal":"Sftpc","branch":"ln_none_pc15_k20","k":20,"purity":0.42,"baseline":0.10,"same_purity_branches":1}
+{"signal_type":"gene","signal":"GeneB","branch":"ln_none_pc15","k":20,"purity":0.42,"baseline":0.10,"same_purity_branches":1}
 ```
 
 数值使用实际结果。若手动参数含 k，其值须与该记录一致。kNN 条目省略 resolution 和 cluster。两种指标齐全时默认 F1，只有一种时显示该指标。没有排名记录时仍可检索已登记的身份图，并可手动选择分支参数。
@@ -109,11 +109,11 @@
 ## 生成与更新
 
 ```bash
-python3 <skill>/scripts/build_viewer.py <task>/results/viewer_manifest.json \
-  --output <task>/strategy_comparison_local.html --check
+python3 "$SCRNA_COMPARE_DIR/scripts/build_viewer.py" results/viewer_manifest.json \
+  --output strategy_comparison_local.html --check
 
-python3 <skill>/scripts/build_viewer.py <task>/results/viewer_manifest.json \
-  --output <task>/strategy_comparison_local.html
+python3 "$SCRNA_COMPARE_DIR/scripts/build_viewer.py" results/viewer_manifest.json \
+  --output strategy_comparison_local.html
 ```
 
 `--check` 只检查清单和文件；新输出默认拒绝覆盖。用户授权更新该可再生成页面时加 `--replace`。已有关键结果版本按目标项目约定保留，不用本脚本移动分析数据。
@@ -123,7 +123,7 @@ python3 <skill>/scripts/build_viewer.py <task>/results/viewer_manifest.json \
 ## 验证
 
 ```bash
-python3 <skill>/scripts/test_viewer.py
+python3 "$SCRNA_COMPARE_DIR/scripts/test_viewer.py"
 ```
 
 测试使用临时素材，覆盖多类型比较、单类型细分、旧清单、逐类型信号缺项、共享信号排名跳转及文件路径。Node 可用时执行生成页面的 JS，检查参数、嵌入、图层和分页切换后的左右图片。
