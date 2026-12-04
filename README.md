@@ -10,6 +10,7 @@
 | `create-calendar-dida` | 以滴答远端项目清单作为白名单，按内容归类日程、添加三维标签、判断优先级并安排日期。 | [SKILL.md](skills/create-calendar-dida/SKILL.md) |
 | `clarify-report` | 生成通俗易读的 Markdown 报告，包含图表解读、证据链接和术语表。 | [SKILL.md](skills/clarify-report/SKILL.md) |
 | `report-ppt` | 生成正式 PPTX，包含图表解读、逐页讲稿、证据来源和成品检查。 | [SKILL.md](skills/report-ppt/SKILL.md) |
+| `weekly-research-ppt` | 点名使用。按自然周或指定时段盘点本人在服务器上的研究工作，使用内置广州医科大学模板生成分章组会 PPTX。 | [SKILL.md](skills/weekly-research-ppt/SKILL.md) |
 | `analysis-pipeline-html` | 按步骤解释分析目的、方法与参数、结果和关键图表，生成离线单文件 HTML；默认展开本单元，可选完整上游流程。 | [SKILL.md](skills/analysis-pipeline-html/SKILL.md) |
 | `scrna-integration-delivery` | 仅用户指名时组织 scRNA 整合注释交付；内置人／小鼠肺上皮 subtype、state 与 marker 候选，按指定范围整理或补图。 | [SKILL.md](skills/scrna-integration-delivery/SKILL.md) |
 | `ccs-cell-barcode` | 仅用户指名时，从 CCS、HMF 参考和细胞白名单获取匹配 reads 与细胞共识序列，附可执行流程和证据。 | [SKILL.md](skills/ccs-cell-barcode/SKILL.md) |
@@ -67,6 +68,7 @@ $ablesci-fulltext 求助支持材料，DOI：10.1126/science.ael0508
 $create-calendar-dida 把 proj_HMFmmu_scRNA 的结果报告整理安排在明天，全天完成。
 $clarify-report 根据指定分析任务的结果目录生成中文 Markdown 报告，面向非本领域读者。
 $report-ppt 根据指定分析任务的结果目录制作中文 PPTX，面向初级专业人员，汇报时长 15 分钟。
+$weekly-research-ppt 汇总本周研究工作。也可指定上周、过去十天或起止日期。
 $analysis-pipeline-html 为 E01 生成分析流程解读 HTML。
 $analysis-pipeline-html 使用模式 2，从项目原始数据到 E01 结论讲解完整流程。
 $scrna-integration-delivery 整理指定分析单元的整合注释结果，并补齐组成图。

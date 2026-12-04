@@ -1,0 +1,6 @@
+interface:
+  display_name: "科研工作周报"
+  short_description: "按自然周或指定时段盘点本机研究，生成带图表和证据来源的组会汇报"
+  default_prompt: "用 $weekly-research-ppt 汇总本周在服务器上开展的研究工作，生成中文组会 PPTX。"
+policy:
+  allow_implicit_invocation: false
