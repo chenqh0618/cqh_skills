@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scientific Literature</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span>Scientific Literature</span>
+      <h1 id="title">正在读取研究结果…</h1>
+    </header>
+    <main>
+      <div id="error" role="status"></div>
+      <nav id="tabs" aria-label="查看内容"></nav>
+      <section id="controls"></section>
+      <section id="results"></section>
+    </main>
+    <dialog id="source">
+      <div class="dialoghead">
+        <h2 id="filename">来源</h2>
+        <button id="close" aria-label="关闭来源">关闭</button>
+      </div>
+      <div id="evidence"></div>
+    </dialog>
+  </body>
+</html>
