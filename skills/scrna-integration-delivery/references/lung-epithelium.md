@@ -25,7 +25,8 @@
 ## 物种和背景差异
 
 - 人 basal 使用 `TP63`，小鼠为 `Trp63`；人 Club 的 `CYP2F1` 与鼠 `Cyp2f2` 分开列出。人 `SFTPA1/SFTPA2` 不能机械变成两个小鼠同名基因。
-- 人气道 tuft-like 面板使用 `POU2F3;ASCL2;LRMP`；原研究中未检出一些经典鼠 tuft marker，故人面板不强求 `TRPM5/GNAT3`。同时注意部分人 tuft-like 细胞可表达 FOXI1，联合 CFTR 和 tuft 证据区分 ionocyte。[Goldfarbmuren 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7237663/)
+- 人气道 tuft-like 面板使用 `POU2F3;ASCL2;LRMP`。原研究中未检出一些经典鼠 tuft marker，部分人 tuft-like 细胞可表达 FOXI1，判读时结合 ASCL3、V-ATPase 及 tuft 证据。[Goldfarbmuren 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7237663/)
+- Tuft 默认身份面板排除 Dclk1/DCLK1，Ionocyte 默认身份面板排除 Cftr/CFTR。修订依据为小鼠远端肺中两个基因各自主导旧分数、并在 AT2 区域检出的观察。人类面板同步采用此默认设置，既有的人气道 tuft-like 三基因组合已符合该口径。具体人类队列仍需核对多基因共表达。
 - 人 RAS 面板的 `SCGB3A2/CEACAM6` 来自远端气道研究；孤立的 SCGB3A2 不足以区分 Club、RAS 或 AT2 相关状态。[Basil 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9297319/)
 - 人 basaloid-like 候选需联合 `KRT17/TP63/LAMB3/LAMC2/MMP7` 与 KRT5/KRT15 相对缺少的证据，仍需确认上皮身份与疾病背景；KRT17 单独表达不能诊断该状态。[Adams 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7439502/)
 - DATP、PATS、ADI 的鼠面板与人类 transitional-like 面板分开保存；KRT8/CLDN4 与损伤有关，但不是所有组织／细胞中的特异过渡标志。原文的谱系或功能结论不能由面板分数迁移到新数据。[Choi 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7487779/) · [Kobayashi 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461628/) · [Strunz 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7366678/)

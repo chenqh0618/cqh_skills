@@ -13,10 +13,10 @@ basal	mmu	identity	Epithelial	Basal	identity_Basal	Krt5;Trp63;Krt15			proximal_a
 basal	hsa	identity	Epithelial	Basal	identity_Basal	KRT5;TP63;KRT15			airway_basal	marker_panel_only		GOLDFARB2020;PLASSCHAERT2018	KRT17/TP63 高而 KRT5 相对缺少时需考虑其他候选
 pnec	mmu	identity	Epithelial	PNEC	identity_PNEC	Ascl1;Calca;Chga;Chgb			airway_neuroendocrine	marker_panel_only		MONTORO2018	稀有细胞需同细胞多基因支持；避免仅凭单一分泌肽
 pnec	hsa	identity	Epithelial	PNEC	identity_PNEC	ASCL1;GRP;CHGA			airway_neuroendocrine	marker_panel_only		GOLDFARB2020;TRAVAGLINI2020	GRP/ASCL1 支持联合神经内分泌程序；不同解剖部位可异质
-tuft	mmu	identity	Epithelial	Tuft	identity_Tuft	Pou2f3;Trpm5;Gnat3;Dclk1			tracheal_tuft	marker_panel_only		MONTORO2018	tuft 亚群 marker 不完全相同；单个 marker 缺失不排除
+tuft	mmu	identity	Epithelial	Tuft	identity_Tuft	Pou2f3;Trpm5;Gnat3			tracheal_tuft	marker_panel_only		MONTORO2018	tuft 亚群的 marker 可有差异，结合多基因共检出
 tuft_like	hsa	identity	Epithelial	Tuft_like	identity_Tuft_like	POU2F3;ASCL2;LRMP			human_tracheal_tuft_like	marker_panel_only		GOLDFARB2020	不强求 TRPM5/GNAT3；FOXI1 可共表达，需和 ionocyte 联合区分
-ionocyte	mmu	identity	Epithelial	Ionocyte	identity_Ionocyte	Foxi1;Cftr;Ascl3;Atp6v1b1			airway_rare	marker_panel_only		MONTORO2018;PLASSCHAERT2018	Cftr 单独不是专有 marker
-ionocyte	hsa	identity	Epithelial	Ionocyte	identity_Ionocyte	FOXI1;CFTR;ASCL3;ATP6V1B1			airway_rare	marker_panel_only		PLASSCHAERT2018;GOLDFARB2020	FOXI1 可见于 tuft-like；联合 CFTR/V-ATPase 与 POU2F3 背景
+ionocyte	mmu	identity	Epithelial	Ionocyte	identity_Ionocyte	Foxi1;Ascl3;Atp6v1b1			airway_rare	marker_panel_only		MONTORO2018;PLASSCHAERT2018	结合 Foxi1、Ascl3 及 V-ATPase 支持
+ionocyte	hsa	identity	Epithelial	Ionocyte	identity_Ionocyte	FOXI1;ASCL3;ATP6V1B1			airway_rare	marker_panel_only		PLASSCHAERT2018;GOLDFARB2020	FOXI1 亦可见于 tuft-like，结合 ASCL3、V-ATPase 与 POU2F3 背景
 hillock_like	mmu	subtype_candidate	Basal/Secretory	Hillock-like	airway_squamous	Krt4;Krt13;Ecm1	Krt5;Trp63		mouse_tracheal_hillocks	marker_panel_only		MONTORO2018	Krt4/Krt13 可提示鳞状分化；需空间结构才能确认 hillock
 suprabasal_squamous	hsa	subtype_candidate	Basal/Secretory	Suprabasal / squamous-associated	airway_squamous	KRT13;SCEL;SPRR1A;SPRR1B	KRT5;TP63		healthy_human_airway	marker_panel_only		DEPREZ2020	不将全部 KRT13-high 细胞都称为 hillock；结合增殖和位置
 ras_associated	hsa	subtype_candidate	Distal_secretory	RAS-associated	distal_secretory	SCGB3A2;CEACAM6	SFTPB	SCGB1A1;SFTPC	human_distal_respiratory_bronchioles	coexpression_only		BASIL2022	负向列是典型分离背景而非绝对阴性；人远端候选不能直接映射小鼠
