@@ -1,8 +1,6 @@
 ---
 name: scrna-strategy-compare
 description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固定细胞集比较 scRNA 整合、降维与聚类策略，绘制连续身份评分、基因、UCell、技术及样本组图，提供逐信号排名、分用途参数建议和离线对比 HTML。"
-compatibility: "Codex 或 Claude Code。沿用项目的 scRNA 计算环境。排名、评价及绘图脚本使用 Python。"
-disable-model-invocation: true
 ---
 
 # scRNA 多策略比较
@@ -31,7 +29,7 @@ disable-model-invocation: true
 
 先取用户指定和当前项目已有的定义。多类型对象为**每个纳入类型**准备 Gene 和 UCell 面板，连同公共面板及适用的连续身份评分，在全部固定细胞上展示。模板的 `panels.preset` 默认为 `null`。只有已确认物种、组织和目标类型属于内置字典的适用范围时，才用它补齐对应类型的缺项。其余缺项按当前对象查找适用来源，并记录依据。[面板选择与评分](references/panels-and-plots.md) · [小鼠肺上皮预设](references/mouse-lung-panels.md)
 
-Gene、UCell、cellclass 身份、celltype 身份统一按 2 行 × 3 列绘图，每页最多 6 项，尾页保留空位。用 `scripts/plot_signal_panels.py` 或等效实现从冻结的细胞值和坐标生成实际图片、色阶、信号 ID 和页码。技术、元数据和簇图使用其专用布局。
+预设 Gene、UCell、cellclass 身份、celltype 身份组图统一按 2 行 × 3 列绘图，每页最多 6 项，尾页保留空位。用 `scripts/plot_signal_panels.py` 或等效实现从冻结的细胞值和坐标生成实际图片、色阶、信号 ID 和页码。技术、元数据和簇图使用其专用布局。
 
 逐类型核对 Gene、UCell 及适用身份栏的来源、成员、实际匹配和评分口径。将查找后仍缺的面板及原因列在对应栏。缺失 feature 与实测零表达分别登记。
 
@@ -57,7 +55,9 @@ Gene、UCell、cellclass 身份、celltype 身份统一按 2 行 × 3 列绘图�
 
 ## 6. 生成左右对比 HTML
 
-读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。完整比较将实算的 `evaluation.json` 通过 `--evaluation` 接入展示。随附的 `scripts/build_viewer.py` 将模板和搜索控件打包为离线 HTML。
+读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。新建包含 Gene 的完整比较时，默认从固定细胞集的全基因 RNA 和实际嵌入运行 `scripts/prepare_gene_expression.R`，将输出索引登记在 `gene_expression`。两框选择 Gene 时均可直接输入基因独立着色。只取得历史组图时沿用静态浏览并说明数据范围。[准备全基因查询数据](references/viewer.md#面板内的全基因查询)
+
+完整比较将实算的 `evaluation.json` 通过 `--evaluation` 接入展示。`scripts/build_viewer.py` 将模板、搜索控件和本地资源打包为离线 HTML。
 
 新比较把基础类型清单和六格规则写入 manifest 的 `celltypes`、`signal_panels_per_page: 6`。完整多类型比较传入解析后的 `by_celltype`。每个可用嵌入登记各类别的实际图页。两框共用策略、参数和嵌入，初始左侧显示 Cluster，右侧显示 Gene，可独立切换图层和页码。完整比较登记 Gene 和 UCell 的 F1 与 kNN 第一名。输出普通 HTML 及可一起移动的本地资源目录。
 

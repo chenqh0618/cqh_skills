@@ -1,5 +1,5 @@
 // Bundled into the offline viewer. Typing edits the query; only a confirmed choice changes the figure.
-function createSignalPicker(input, list, choices, optionState, commit, emptyHint) {
+function createSignalPicker(input, list, choices, optionState, commit, emptyHint, search = {}) {
   let selected = null;
   let matches = [];
   let active = -1;
@@ -34,7 +34,7 @@ function createSignalPicker(input, list, choices, optionState, commit, emptyHint
 
   function open(query, suggest = false) {
     const needle = query.trim().toLowerCase();
-    matches = choices.filter(choice => choice.searchText.includes(needle));
+    matches = search.match ? search.match(needle, query.trim()) : choices.filter(choice => choice.searchText.includes(needle));
     list.replaceChildren();
     active = -1;
     input.removeAttribute('aria-activedescendant');
@@ -59,7 +59,7 @@ function createSignalPicker(input, list, choices, optionState, commit, emptyHint
       const empty = document.createElement('div');
       empty.setAttribute('role', 'option');
       empty.setAttribute('aria-disabled', 'true');
-      empty.textContent = '无匹配项';
+      empty.textContent = search.missingText || '无匹配项';
       list.appendChild(empty);
     }
     list.hidden = false;
@@ -75,7 +75,10 @@ function createSignalPicker(input, list, choices, optionState, commit, emptyHint
   }
   input.addEventListener('focus', browse);
   input.addEventListener('click', browse);
-  input.addEventListener('input', () => open(input.value, true));
+  input.addEventListener('input', () => {
+    if (!input.value.trim() && search.clearOnEmpty) commit(null);
+    else open(input.value, true);
+  });
   input.addEventListener('blur', close);
   list.addEventListener('mousedown', event => event.preventDefault());
   input.addEventListener('keydown', event => {
@@ -98,11 +101,13 @@ function createSignalPicker(input, list, choices, optionState, commit, emptyHint
       event.preventDefault();
       if (list.hidden) browse();
       else if (active >= 0) confirm(matches[active]);
+      else if (!matches.length && input.value.trim() && search.missingText)
+        commit({title:input.value.trim(), missing:true});
       else if (selected && !input.value.trim()) commit(null);
     }
   });
   return function syncSelection(choice) {
-    selected = choices.includes(choice) ? choice : null;
+    selected = choices.includes(choice) || (search.missingText && choice?.missing) ? choice : null;
     close();
   };
 }

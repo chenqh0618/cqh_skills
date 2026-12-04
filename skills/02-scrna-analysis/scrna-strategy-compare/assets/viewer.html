@@ -29,6 +29,10 @@ button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}b
 .panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
 figure{margin:0}figure img{width:100%;height:auto;display:block;max-height:calc(100vh - 260px);min-height:80px;object-fit:contain;cursor:zoom-in}figcaption{margin-top:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .error{color:#953e2c;background:#fff4f0;border:1px solid #eac2b7;padding:10px;overflow-wrap:anywhere}.loading{color:var(--muted);font-size:13px}
+.pane-gene{flex:1 1 150px;max-width:270px}.pane-gene input{min-width:0;padding-right:8px}.pane-gene::after{display:none}
+figure canvas{display:block;width:100%;height:auto;max-height:calc(100vh - 260px);object-fit:contain;cursor:zoom-in}
+canvas:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+@media(max-width:900px){figure canvas{max-height:none}}
 details{margin-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer}li{margin:5px 0}.path{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}[hidden]{display:none!important}
 dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96vw;max-height:95vh}dialog::backdrop{background:#12232bd9}.zoom-tools{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.zoom-area{overflow:auto;max-width:92vw;max-height:80vh}.zoom-area img{display:block;max-width:100%;height:auto}.zoom-area.full img{max-width:none}
 @media(max-width:900px){main{padding:12px}.viewer{grid-template-columns:1fr}figure img{max-height:none}.controls{gap:8px}.panel-head{flex-wrap:wrap}}
@@ -66,24 +70,34 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 <section class="viewer" aria-label="同一分支双图对比">
 <article class="panel" aria-label="左框">
 <div class="panel-head"><label class="pane-mode">左框内容<select id="left-mode" aria-controls="left-image"></select></label>
+<div id="left-gene-field" class="signal-field pane-gene" hidden><label for="left-gene-search">查询基因</label>
+<input id="left-gene-search" type="search" role="combobox" aria-label="左框查询基因" aria-autocomplete="list" aria-expanded="false" aria-controls="left-gene-options" autocomplete="off" spellcheck="false">
+<div id="left-gene-options" class="signal-options" role="listbox" aria-label="左框基因候选" hidden></div></div>
 <div id="left-page-label" class="page-control" hidden><label for="left-page">组图页</label>
 <div class="page-buttons"><button id="left-prev" type="button" aria-controls="left-image" disabled>上一页</button>
 <select id="left-page"></select><button id="left-next" type="button" aria-controls="left-image" disabled>下一页</button></div></div></div>
 <figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p>
-<img id="left-image" alt="左框组图" tabindex="0" role="button" hidden><figcaption id="left-caption"></figcaption></figure>
+<img id="left-image" alt="左框组图" tabindex="0" role="button" hidden>
+<canvas id="left-canvas" width="1024" height="1110" tabindex="0" role="button" aria-describedby="left-caption" hidden></canvas>
+<figcaption id="left-caption"></figcaption></figure>
 <a id="left-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
 <article class="panel" aria-label="右框">
 <div class="panel-head"><label class="pane-mode">右框内容<select id="right-mode" aria-controls="right-image"></select></label>
+<div id="right-gene-field" class="signal-field pane-gene" hidden><label for="right-gene-search">查询基因</label>
+<input id="right-gene-search" type="search" role="combobox" aria-label="右框查询基因" aria-autocomplete="list" aria-expanded="false" aria-controls="right-gene-options" autocomplete="off" spellcheck="false">
+<div id="right-gene-options" class="signal-options" role="listbox" aria-label="右框基因候选" hidden></div></div>
 <div id="right-page-label" class="page-control" hidden><label for="right-page">组图页</label>
 <div class="page-buttons"><button id="right-prev" type="button" aria-controls="right-image" disabled>上一页</button>
 <select id="right-page"></select><button id="right-next" type="button" aria-controls="right-image" disabled>下一页</button></div></div></div>
 <figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p>
-<img id="right-image" alt="右框组图" tabindex="0" role="button" hidden><figcaption id="right-caption"></figcaption></figure>
+<img id="right-image" alt="右框组图" tabindex="0" role="button" hidden>
+<canvas id="right-canvas" width="1024" height="1110" tabindex="0" role="button" aria-describedby="right-caption" hidden></canvas>
+<figcaption id="right-caption"></figcaption></figure>
 <a id="right-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
 </article>
 </section>
-<details><summary>数据说明与使用方式</summary><ul id="notes"></ul><p>图片由本地相对链接加载，HTML 与图片目录需保持相对关系。可直接打开 HTML，或在包含 HTML 和图片的目录启动本地 HTTP 服务。本页不依赖网络、外部脚本或技能安装路径。</p></details>
+<details><summary>数据说明与使用方式</summary><ul id="notes"></ul><p>移动报告时请一并保留 HTML 与配套资源的相对位置。可双击 HTML，也可从交付目录启动本地 HTTP 服务。</p></details>
 <noscript><p class="error">本页参数切换需要启用 JavaScript。</p></noscript>
 </main>
 <dialog id="zoom"><div class="zoom-tools"><span id="zoom-title">查看组图</span><div><button id="zoom-size" type="button">原始尺寸</button> <button id="zoom-close" type="button">关闭</button></div></div><div id="zoom-area" class="zoom-area"><img id="zoom-image" alt="放大的组图"></div></dialog>
@@ -92,6 +106,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 (() => {
   'use strict';
   /*__SIGNAL_PICKER__*/
+  /*__GENE_EXPRESSION__*/
   const data = JSON.parse(document.getElementById('viewer-data').textContent);
   const byId = id => document.getElementById(id);
   const controls = byId('controls');
@@ -110,6 +125,9 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     data.records.some(record => Object.values(record.views).some(v => v[kind].length)));
   const initialRight = modes.includes('gene') ? 'gene' : modes.find(kind => kind !== 'cluster') || 'gene';
   const panes = {left:{mode:'cluster', page:0}, right:{mode:initialRight, page:0}};
+  const explorer = data.gene_expression ? createGeneExplorer(data.gene_expression) : null;
+  const genePickers = {};
+  const renderVersion = {left:0, right:0};
   const selectors = new Map();
   let current = null;
   let view = null;
@@ -199,6 +217,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     }
     panes.left.mode = 'cluster';
     panes.right.mode = target.signal_type;
+    delete panes.right.gene;
     chooseRecord(recordsById.get(target.branch).params);
     let note, ties;
     if (metric === 'f1') {
@@ -292,6 +311,27 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     showImage(side, pages[pageIndex], kind);
   }
 
+  async function showGene(side, choice, coordinateURL, version) {
+    clearPanel(side, '');
+    if (choice.missing) {
+      clearImage(side, '未找到该基因 · '+choice.title);
+      return;
+    }
+    byId(side+'-loading').hidden = false;
+    try {
+      const plot = await explorer.getPlot(choice, coordinateURL);
+      if (version !== renderVersion[side]) return;
+      const canvas = byId(side+'-canvas');
+      const caption = drawGenePlot(canvas, choice.signal, embedding.value, plot);
+      canvas.setAttribute('aria-label', '放大 '+caption);
+      byId(side+'-caption').textContent = current.id+' · '+caption;
+      byId(side+'-loading').hidden = true;
+      canvas.hidden = false;
+    } catch (error) {
+      if (version === renderVersion[side]) clearImage(side, String(error.message));
+    }
+  }
+
   function renderPane(side) {
     const pane = panes[side];
     const mode = byId(side + '-mode');
@@ -299,6 +339,17 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     mode.disabled = !view;
     for (const option of mode.options) option.disabled = !view?.[option.value].length;
     const pages = view?.[pane.mode] || [];
+    if (explorer) {
+      const version = ++renderVersion[side];
+      const available = pane.mode === 'gene' && pages.length > 0;
+      byId(side+'-gene-field').hidden = !available;
+      byId(side+'-canvas').hidden = true;
+      genePickers[side](pane.gene || null);
+      if (available && pane.gene) {
+        showGene(side, pane.gene, data.gene_expression.coordinates[current.id][embedding.value], version);
+        return;
+      }
+    }
     if (side === 'right' && selectedSignal?.group === 'identity' && !activeTarget) {
       const hasSignal = page => page.signals?.includes(selectedSignal.signal);
       const index = pages.findIndex(page => page.path && hasSignal(page));
@@ -421,11 +472,21 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   embedding.addEventListener('change', renderEmbedding);
   for (const side of Object.keys(panes)) {
     const mode = byId(side + '-mode'), page = byId(side + '-page');
+    if (explorer) {
+      const input = byId(side+'-gene-search');
+      genePickers[side] = createSignalPicker(input, byId(side+'-gene-options'), explorer.choices,
+        () => ({enabled:true}), choice => {
+          clearTarget();
+          panes[side].gene = choice;
+          renderPane(side);
+        }, '', explorer.search);
+      input.placeholder = '输入基因名';
+    }
     setOptions(mode, modes, panes[side].mode);
     for (const option of mode.options) option.textContent = modeTitles[option.value];
     function choosePane(kind, index) {
       clearTarget();
-      panes[side] = {mode:kind, page:index};
+      Object.assign(panes[side], {mode:kind, page:index});
       renderPane(side);
     }
     mode.addEventListener('change', () => choosePane(mode.value, 0));
@@ -450,15 +511,22 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   const zoom = byId('zoom');
   ['left', 'right'].forEach(side => {
     const image = byId(side + '-image');
-    const open = () => {
-      if (image.hidden || !image.getAttribute('src')) return;
-      byId('zoom-image').src = image.src; byId('zoom-image').alt = image.alt;
-      byId('zoom-title').textContent = image.alt;
+    const open = (source, title) => {
+      byId('zoom-image').src = source; byId('zoom-image').alt = title;
+      byId('zoom-title').textContent = title;
       byId('zoom-area').classList.remove('full'); byId('zoom-size').textContent = '原始尺寸';
       zoom.showModal();
     };
-    image.addEventListener('click', open);
-    image.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+    for (const figure of explorer ? [image, byId(side+'-canvas')] : [image]) {
+      const activate = () => {
+        if (figure.hidden) return;
+        if (figure === image) {
+          if (image.getAttribute('src')) open(image.src, image.alt);
+        } else open(figure.toDataURL(), byId(side+'-caption').textContent);
+      };
+      figure.addEventListener('click', activate);
+      figure.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+    }
   });
   byId('zoom-close').addEventListener('click', () => zoom.close());
   byId('zoom-size').addEventListener('click', () => {

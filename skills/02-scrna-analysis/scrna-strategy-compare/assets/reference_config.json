@@ -79,5 +79,5 @@
   },
   "seed": 1234,
   "output_dir": null,
-  "html": {"image_mode": "relative_local_links", "layout": "side_by_side", "initial_left": "cluster", "initial_right": "gene"}
+  "html": {"image_mode": "relative_local_links", "layout": "side_by_side", "initial_left": "cluster", "initial_right": "gene", "gene_expression": true}
 }

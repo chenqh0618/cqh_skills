@@ -14,6 +14,8 @@ import sys
 import tempfile
 from urllib.parse import quote, urlsplit
 
+from gene_expression import package_binary, read_expression
+
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets/viewer.html"
 PICKER_SCRIPT = TEMPLATE.with_name("signal_picker.js")
 IDENTITY_KINDS = ("cellclass_identity", "celltype_identity")
@@ -89,6 +91,18 @@ class DeliveryFiles:
         self.assets = self.root / (output.stem + "_assets")
         self.hashes = {}
         self.copies = {}
+        self.gene_scripts = {}
+
+    def gene_script(self, source):
+        path = source.resolve(strict=True)
+        if path not in self.hashes:
+            self.hashes[path] = file_hash(path)
+        sha = self.hashes[path]
+        require(sha == source.stem, f"Expression asset checksum mismatch: {source}")
+        target = self.assets / "gene" / sha[:2] / (sha + ".js")
+        require(target.resolve() == target, f"unexpected symlink in delivery asset path: {target}")
+        self.gene_scripts[target] = path
+        return quote(target.relative_to(self.root).as_posix(), safe="/")
 
     def url(self, source, *, download=False):
         path = source.resolve(strict=True)
@@ -108,6 +122,8 @@ class DeliveryFiles:
         return quote(target.relative_to(self.root).as_posix(), safe="/")
 
     def materialize(self):
+        for dest, src in self.gene_scripts.items():
+            package_binary(src, dest, self.hashes[src])
         for dest, (src, sha) in self.copies.items():
             if dest.exists() and file_hash(dest) == sha:
                 continue
@@ -383,6 +399,8 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
         clean.append({"id": ident, "params": params, "status": status, "reason": reason, "views": cleaned_views})
     payload = {"title": title, "description": description, "notes": notes,
                "axes": normalized_axes, "records": clean}
+    if "gene_expression" in data:
+        payload["gene_expression"] = read_expression(source, data["gene_expression"], clean, delivery)
     if any(identity_labels.values()):
         payload["identity_labels"] = identity_labels
     if celltypes is not None:
@@ -410,6 +428,8 @@ def build(source, output, replace=False, evaluation=None):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*__SIGNAL_PICKER__*/", PICKER_SCRIPT.read_text(encoding="utf-8"))
+    gene_script = TEMPLATE.with_name("gene_expression.js").read_text(encoding="utf-8") if "gene_expression" in data else ""
+    page = page.replace("/*__GENE_EXPRESSION__*/", gene_script)
     page = page.replace("__TITLE__", html.escape(data["title"]))
     page = page.replace("__DATA__", payload)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -427,6 +447,7 @@ def build(source, output, replace=False, evaluation=None):
             os.unlink(tmp_name)
     return {"status": "passed", "output": str(output), "records": len(data["records"]),
             "image_references": file_count, "external_assets_collected": len(delivery.copies),
+            "gene_data_assets": len(delivery.gene_scripts),
             "image_mode": "relative_local_links", "bytes": output.stat().st_size}
 
 

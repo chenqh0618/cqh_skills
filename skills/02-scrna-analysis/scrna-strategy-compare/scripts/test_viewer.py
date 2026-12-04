@@ -3,10 +3,13 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import base64
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
@@ -59,6 +62,44 @@ class Scripts(HTMLParser):
 
 
 class ViewerTests(unittest.TestCase):
+    def test_portable_expression_blocks_and_integrity(self):
+        def binary(raw):
+            name = hashlib.sha256(raw).hexdigest() + ".bin"
+            (self.root / name).write_bytes(raw)
+            return name
+
+        raw = struct.pack("<If", 1, 1.5)
+        block = binary(raw)
+        xy = binary(struct.pack("<4d", 2, 3, 4, 1))
+        index = dict(format=1, n_cells=2, genes=["Outside", "Zero"], unit="RNA/data",
+                     quantiles=[.01,.99], chunks=[dict(file=block, offsets=[0,1,1])],
+                     coordinates={r["id"]: {name:xy for name,v in r["views"].items() if v.get("gene")}
+                                  for r in self.data["records"] if any(v.get("gene") for v in r["views"].values())})
+        path = self.root / "index.json"
+        path.write_text(json.dumps(index))
+        self.data["gene_expression"] = path.name
+        self.write()
+        data, _ = prepare_manifest(self.source, self.output)
+        self.assertFalse(self.output.exists())
+        report = build(self.source, self.output)
+        self.assertEqual(report["gene_data_assets"], 2)
+        packed = self.output.parent / data["gene_expression"]["chunks"][0]["url"]
+        self.assertEqual(packed.read_bytes(), b'document.currentScript.geneBytes="'+base64.b64encode(raw)+b'";\n')
+        original = self.output.read_bytes()
+        del index["coordinates"]["r1"]["UMAP"]
+        path.write_text(json.dumps(index))
+        with self.assertRaisesRegex(ValueError, "match the Gene embeddings"):
+            build(self.source, self.output, replace=True)
+        index["coordinates"]["r1"]["UMAP"] = xy
+        path.write_text(json.dumps(index))
+        (self.root / block).write_bytes(b"X"*len(raw))
+        with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+            build(self.source, self.output, replace=True)
+        (self.root / block).unlink()
+        with self.assertRaisesRegex(ValueError, "Missing or wrong-sized"):
+            build(self.source, self.output, replace=True)
+        self.assertEqual(self.output.read_bytes(), original)
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="scrna-viewer-test-")
         self.addCleanup(self.temporary.cleanup)

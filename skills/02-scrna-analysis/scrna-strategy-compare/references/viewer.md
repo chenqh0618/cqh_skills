@@ -4,9 +4,40 @@
 
 共用的整合策略、参数和嵌入位于两框上方。初始显示左 Cluster、右 Gene，旧清单全无 Gene 时右框显示首个已有的信号或背景类别。在每个框内选择内容和页码，可以并排比较不同图层，也可以选同类的不同页。更改共享参数时保留选择，页数减少时定位最后一页，缺图时在对应框显示原因。重置恢复首个分支和默认视图。
 
+## 面板内的全基因查询
+
+新建完整比较时，参考配置 `html.gene_expression` 默认为 `true`。已启用 Gene 的左右面板各有一个查询框，初始显示预设组图。输入基因名后按 Enter 或点击候选，在该面板显示单基因大图。清空输入可回到原页。切换嵌入或策略保留两侧基因，点图可放大。上方排名搜索继续按实算 F1／kNN 定位原图。
+
+以下示例给两个 SNN k 登记共享的 UMAP 和 t-SNE 坐标。
+
+```json
+{
+  "matrix": "inputs/rna.rds",
+  "assay": "RNA",
+  "layer": "counts",
+  "features": "inputs/feature_map.tsv.gz",
+  "scale_factor": 10000,
+  "embeddings": [
+    {"records": ["pca_k15", "pca_k30"], "name": "UMAP", "path": "inputs/pca.tsv.gz", "xy": ["UMAP_1", "UMAP_2"]},
+    {"records": ["pca_k15", "pca_k30"], "name": "tSNE", "path": "inputs/pca.tsv.gz", "xy": ["tSNE_1", "tSNE_2"]}
+  ]
+}
+```
+
+- `matrix` 接受有行列名的 feature × cell 矩阵 RDS 或 Seurat 对象。优先使用已核验、覆盖全部合格基因的 `RNA/data`，明确 `layer`、`unit`。Seurat 的分样本层先在任务内按实际细胞和 feature 核对并合并。可选 `cells` TSV 用 `cell_id` 指定固定细胞及顺序。
+- 行名已是唯一的目标基因名时可省略 `features`。需要映射或排除时，TSV 的 `feature_id` 逐一覆盖矩阵行名，`gene` 给出可搜索名称，留空表示排除。多个 feature 归到同一基因时用 counts 合并，再以每细胞完整文库为分母按 `scale_factor` 归一化并取 log1p。完整文库包含后来排除的行。已有 data 层应先核实每个可查基因只有一行。
+- `embeddings` 将所有有 Gene 页的已完成记录及嵌入名明确关联到实际坐标。坐标 TSV 的 `cell_id` 与固定细胞集须唯一且集合相同，导出器会对齐行序。共享坐标的记录可并列写在 `records`。输入路径相对于该 JSON，支持 gzip TSV。
+- 默认用全体固定细胞的 P1–P99 着色，计算时计入零值。两端重合时使用实际范围。若预设页另有色阶，在输入说明中传入相同的 `quantiles` 或逐基因 `limits`（如 `{"Sftpc":[0,8]}`）。两框共用色阶和表达单位。全零基因在索引中保留。
+
+```bash
+Rscript "$SCRNA_COMPARE_DIR/scripts/prepare_gene_expression.R" gene_input.json work/gene_expression
+```
+
+导出需要 Matrix、data.table、jsonlite 和 digest，读取 Seurat 时还需要 SeuratObject。将 `"gene_expression": "../work/gene_expression/index.json"` 写入展示清单顶层，路径按清单位置换算。生成器会把按基因分块的稀疏表达与每套唯一坐标写到页面的本地资源目录。浏览器仅按当前选择载入，表达值使用 float32，原始坐标使用 float64。HTML 与配套资源一起移动即可双击打开。历史清单可省略此字段。
+
 ## 结果清单接口
 
-生成器只消费已经画好的组图，不读取 Seurat、不计算分数。用任务内 JSON 清单连接实际产物。清单中的图片路径相对于清单文件，评价表路径相对于评价摘要。生成器直接链接 HTML 目录内的文件，将目录外的图片和下载表收集到同级 `<页面名>_assets/`，再生成目录内的相对 URL。相同内容的外部图片可供多个分支复用。支持 PNG/JPEG/WebP/SVG，不接受远程或 data URL。
+生成器读取组图及可选的全基因查询索引。用任务内 JSON 清单连接实际产物。清单中的图片路径相对于清单文件，评价表路径相对于评价摘要。生成器直接链接 HTML 目录内的文件，将目录外的图片和下载表收集到同级 `<页面名>_assets/`，再生成目录内的相对 URL。相同内容的外部图片可供多个分支复用。支持 PNG/JPEG/WebP/SVG，不接受远程或 data URL。
 
 ```json
 {
@@ -118,7 +149,7 @@ python3 "$SCRNA_COMPARE_DIR/scripts/build_viewer.py" results/viewer_manifest.jso
 
 `--check` 只检查清单和文件；新输出默认拒绝覆盖。用户授权更新该可再生成页面时加 `--replace`。已有关键结果版本按目标项目约定保留，不用本脚本移动分析数据。
 
-生成器将 `assets/signal_picker.js` 内联到 `assets/viewer.html` 的输出中。图片以相对路径引用，交付目录支持本地文件和 HTTP 两种打开方式。可在该目录运行 `python3 -m http.server --bind 127.0.0.1`。
+生成器内联搜索和绘图逻辑，图片和查询数据块使用本地相对路径。交付目录支持本地文件和 HTTP 两种打开方式。可在该目录运行 `python3 -m http.server --bind 127.0.0.1`。
 
 ## 验证
 
@@ -127,6 +158,8 @@ python3 "$SCRNA_COMPARE_DIR/scripts/test_viewer.py"
 ```
 
 测试使用临时素材，覆盖多类型比较、单类型细分、旧清单、逐类型信号缺项、共享信号排名跳转及文件路径。Node 可用时执行生成页面的 JS，检查参数、嵌入、图层和分页切换后的左右图片。
+
+修改全基因查询时，用 `Rscript "$SCRNA_COMPARE_DIR/scripts/test_prepare_gene_expression.R"` 验证 RNA 导出及细胞顺序。在具备两个不同策略坐标、两种嵌入的测试页运行 `node "$SCRNA_COMPARE_DIR/scripts/test_gene_browser.cjs" compare.html GeneA GeneB ZeroGene`，三个参数分别替换为两个有表达的基因和一个已收录的全零基因。浏览器测试使用本机可加载的 playwright-core 和 Chromium，可用 `CHROMIUM_PATH` 指定浏览器。它会在 file 和本机 HTTP 模式下检查双侧绘图、切换、清空、放大、快速查询和资源加载失败后的恢复。
 
 浏览器验收时分别从本地文件和以交付目录为根的 HTTP 服务打开页面。检查实际适用的身份栏与其他图层、左右图解码、参数切换、分页、放大、窄屏和下载表，确认缺项页显示原因并清除上一页的图片。
 
