@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "scientific-literature",
+  "version": "1.1.0-codex.1",
+  "description": "Search scientific literature, curate evidence and audit citations with live local viewers.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/chenqh0618/cqh_skills",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scientific Literature",
+        "shortDescription": "文献检索、引用核查与科学数据整理",
+        "developerName": "cqh_skills",
+        "category": "Research",
+        "logo": "./assets/logo.svg",
+        "defaultPrompt": [
+          "在 PubMed 检索与这个问题有关的论文。",
+          "核查这份稿件的引文并打开证据查看器。",
+          "从这些开放文献整理带来源的数据表。"
+        ]
+      }
+    }
+  }
+}

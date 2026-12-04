@@ -22,6 +22,15 @@
 | `codex-statusline` | 配置 Codex CLI 原生状态栏，支持字段选择、实用预设、预览与配置备份。 | [SKILL.md](skills/codex-statusline/SKILL.md) |
 | `claude-statusline` | 生成并安装 Claude Code 状态栏，支持列选择、主题及上下文和推理强度颜色提示。 | [SKILL.md](skills/claude-statusline/SKILL.md) |
 
+## Scientific Literature 插件
+
+Scientific Literature 将文献检索、开放全文获取、引用核查和有出处的数据整理组合为一个 Codex 插件，内含 19 个 skills 及两个实时浏览器查看器。完整目录、配置和调用示例见 [插件使用说明](plugins/scientific-literature/README.md)。
+
+```bash
+codex plugin marketplace add chenqh0618/cqh_skills --ref main
+codex plugin add scientific-literature@cqh-skills
+```
+
 ## 论文解读技能的关系与选择
 
 - `biomedical-paper-detail-reader`：逐主图及关键补图精读，适合系统核查证据链。
@@ -34,7 +43,7 @@
 
 ## 维护与本地入口
 
-源码、工作流、模板和测试统一维护在 `skills/<名称>/`。`adapters/claude/` 保留两个报告 skill 已有的 Claude 手动调用配置，并通过仓库内相对软链共享资源。
+独立 skills 的源码、工作流、模板和测试维护在 `skills/<名称>/`。Scientific Literature 的源码随插件打包，顶层的 19 个同名入口通过相对链接共享这些目录。`adapters/claude/` 保留两个报告 skill 已有的 Claude 手动调用配置，并通过仓库内相对软链共享资源。
 
 本地宿主的 skills 目录链接到此仓库，修改后在此仓库提交与推送。以下命令中的仓库路径需替换为实际克隆位置；已有同名入口时先核对并移至 skills 目录之外备份，再建立链接。
 
