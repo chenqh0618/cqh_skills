@@ -1,6 +1,6 @@
 # cqh_skills
 
-31 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+29 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -89,8 +89,6 @@ fi
 |---|---|
 | [create-calendar-dida](skills/08-utilities/create-calendar-dida/SKILL.md) | 将用户指定的事项安排到滴答清单，设置日期、标签和优先级。 |
 | [claude-statusline](skills/08-utilities/claude-statusline/SKILL.md) | 配置 Claude Code 终端状态栏的显示字段、主题和颜色。 |
-| [credentials](skills/08-utilities/credentials/SKILL.md) | 检查文献服务的可选凭据，指导在本机设置密钥。 |
-| [uv](skills/08-utilities/uv/SKILL.md) | 检查并配置 uv，以运行带内联依赖的 Python 脚本。 |
 | [workflow-skill-creator](skills/08-utilities/workflow-skill-creator/SKILL.md) | 将已经完成的工作流提炼成可复用的 skill。 |
 
 ## 文献运行环境与来源
@@ -99,7 +97,7 @@ fi
 
 两个查看器均支持从结果文件启动本地浏览器页面，也支持单独注册 stdio MCP。打开、注册和刷新方式见[引用核查查看器](skills/04-paper-reading/citation-check-viewer/SKILL.md)和[文献数据查看器](skills/04-paper-reading/curated-dataset-viewer/SKILL.md)。已有审阅标记使用原任务目录识别。迁移旧插件时，可以将 `PLUGIN_DATA` 指向存有原 `reviews.sqlite3` 的目录。默认状态目录为 `$XDG_STATE_HOME/scientific-literature` 或 `~/.local/state/scientific-literature`。
 
-来自 Scientific Literature 的 18 个 skill 分别随附 `LICENSE` 和 `SOURCE.md`。后者记录上游项目、Codex 移植版本和适用的数据服务说明。
+来自 Scientific Literature 的 16 个 skill 分别随附 `LICENSE` 和 `SOURCE.md`。后者记录上游项目、Codex 移植版本和适用的数据服务说明。
 
 ## 维护检查
 
