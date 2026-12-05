@@ -1,0 +1,4 @@
+# Preserve the released bytes for SHA256 checks on every platform.
+v1.0/** -text
+# An empty last field is meaningful in the published TSVs.
+v1.0/*.tsv whitespace=-blank-at-eol

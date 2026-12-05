@@ -1,0 +1,49 @@
+UNI_C05	糖酵解三碳产能阶段	Gapdh	Pgk1	Pgam1	Eno1	Pkm
+UNI_C10	糖原合成	Pgm1	Ugp2	Gyg1	Gys1	Gbe1
+UNI_C11	胞质糖原分解	Pygb	Pygl	Pygm	Agl	Pgm1
+UNI_T02	丙酮酸氧化脱羧	Pdha1	Pdhb	Dlat	Dld	Pdhx
+UNI_E01	呼吸链复合物I NADH氧化	Ndufs1	Ndufs2	Ndufs3	Ndufs7	Ndufs8	Ndufv1	Ndufv2	mt-Nd1	mt-Nd2	mt-Nd3	mt-Nd4	mt-Nd4l	mt-Nd5	mt-Nd6
+UNI_E02	呼吸链复合物III泛醇氧化	mt-Cytb	Cyc1	Uqcrfs1	Uqcrc1	Uqcrc2	Uqcrb	Uqcrh	Uqcrq	Uqcr10	Uqcr11
+UNI_E03	呼吸链复合物IV氧还原	mt-Co1	mt-Co2	mt-Co3	Cox4i1	Cox4i2	Cox5a	Cox5b	Cox6a1	Cox6b1	Cox6c	Cox7a2	Cox7b	Cox7c	Cox8a	Ndufa4
+UNI_E04	线粒体ATP合酶质子驱动合成	Atp5f1a	Atp5f1b	Atp5f1c	Atp5f1d	Atp5f1e	Atp5po	Atp5pb	Atp5pd	Atp5pf	Atp5mc1	Atp5mc2	Atp5mc3	Atp5me	Atp5mf	Atp5mg	mt-Atp6	mt-Atp8	Atp5mj	Atp5mk
+UNI_E06	苹果酸-天冬氨酸还原当量穿梭	Mdh1	Mdh2	Got1	Got2	Slc25a11	Slc25a12	Slc25a13
+UNI_F01	长链脂肪酸摄取与载入	Cd36	Slc27a1	Slc27a2	Slc27a4	Slc27a6
+UNI_F02	长链脂肪酸活化	Acsl1	Acsl3	Acsl4	Acsl5	Acsl6
+UNI_F04	线粒体饱和脂酰CoA首步脱氢	Acadvl	Acadl	Acadm	Acads	Etfa	Etfb
+UNI_F05	线粒体脂肪酸β氧化螺旋后半程	Echs1	Hadh	Hadha	Hadhb	Acaa2
+UNI_F15	长链脂肪酸延长	Elovl1	Elovl2	Elovl3	Elovl4	Elovl5	Elovl6	Elovl7	Hsd17b12	Hacd1	Hacd2	Hacd3	Hacd4	Tecr
+UNI_P02	甘油骨架初始酰化形成PA	Gpam	Gpat3	Gpat4	Agpat1	Agpat2	Agpat3	Agpat4	Agpat5
+UNI_P06	胆碱Kennedy途径合成PC	Chka	Chkb	Pcyt1a	Pcyt1b	Chpt1	Cept1
+UNI_P07	乙醇胺Kennedy途径合成PE	Etnk1	Etnk2	Pcyt2	Selenoi	Cept1
+UNI_H02	甲羟戊酸到异戊二烯前体	Mvk	Pmvk	Mvd	Idi1	Fdps	Ggps1
+UNI_H04	羊毛甾醇到胆固醇后段	Cyp51	Msmo1	Nsdhl	Hsd17b7	Tm7sf2	Lbr	Ebp	Sc5d	Dhcr7	Dhcr24
+UNI_S01	鞘脂长链碱基从头合成	Sptlc1	Sptlc2	Sptlc3	Sptssa	Sptssb	Kdsr
+UNI_S02	神经酰胺酰化与去饱和生成	Cers1	Cers2	Cers3	Cers4	Cers5	Cers6	Degs1	Degs2
+UNI_S05	神经酰胺脱酰回收鞘氨醇	Asah1	Asah2	Acer1	Acer2	Acer3
+UNI_A19	亮氨酸后段分解	Ivd	Mccc1	Mccc2	Auh	Hmgcl
+UNI_A20	缬氨酸后段分解	Acad8	Echs1	Hibch	Hibadh	Aldh6a1
+UNI_A26	酪氨酸降解至延胡索酸/乙酰乙酸	Tat	Hpd	Hgd	Gstz1	Fah
+UNI_O06	MTA补救至甲硫氨酸酮酸前体	Mtap	Mri1	Apip	Enoph1	Adi1
+UNI_N02	嘌呤从头合成至IMP	Ppat	Gart	Pfas	Paics	Adsl	Atic
+UNI_N11	嘧啶核苷补救	Uck1	Uck2	Tk1	Tk2	Dck
+UNI_V02	烟酸Preiss-Handler途径	Naprt	Nmnat1	Nmnat2	Nmnat3	Nadsyn1
+UNI_V03	喹啉酸进入NAD从头合成	Qprt	Nmnat1	Nmnat2	Nmnat3	Nadsyn1
+UNI_V04	烟酰胺核糖补救	Nmrk1	Nmrk2	Nmnat1	Nmnat2	Nmnat3
+UNI_V07	泛酸到辅酶A合成	Pank1	Pank2	Pank3	Ppcs	Ppcdc	Coasy
+UNI_V11	线粒体FAS-II生成辛酰基载体	Mcat	Oxsm	Hsd17b8	Cbr4	Rpp14	Mecr	Ndufab1
+UNI_V12	血红素从头合成	Alas1	Alad	Hmbs	Uros	Urod	Cpox	Ppox	Fech
+UNI_V14	辅酶Q头基修饰与合成	Pdss1	Pdss2	Coq2	Coq3	Coq4	Coq5	Coq6	Coq7	Coq8a	Coq8b	Coq9
+UNI_V15	线粒体铁硫簇初始组装	Nfs1	Lyrm4	Iscu	Fxn	Fdx2	Fdxr	Hspa9	Hscb	Glrx5
+UNI_R07	过氧化物还原蛋白清除过氧化物	Prdx1	Prdx2	Prdx3	Prdx4	Prdx5	Prdx6
+UNI_G01	己糖胺UDP-GlcNAc合成	Gfpt1	Gfpt2	Gnpnat1	Pgm3	Uap1
+UNI_G05	N-糖基化脂质连接寡糖起始	Dpagt1	Alg13	Alg14	Alg1	Alg2	Alg11
+UNI_G06	寡糖转移至蛋白N位点	Stt3a	Stt3b	Rpn1	Rpn2	Ddost	Dad1	Ost4	Tmem258
+UNI_X01	谷胱甘肽结合解毒	Gsta1	Gsta2	Gsta5	Gsta3	Gsta4	Gstm1	Gstm2	Gstm3	Gstm6	Gstm7	Gstm5	Gstm4	Gstp1	Gstp2	Gstp3	Gstt1	Gstt2	Mgst1	Mgst2	Mgst3
+UNI_X02	葡萄糖醛酸结合	Ugt1a1	Ugt1a2	Ugt1a5	Ugt1a6a	Ugt1a6b	Ugt1a7c	Ugt1a10	Ugt1a8	Ugt1a9	Ugt2b1	Ugt2b34	Ugt2b35	Ugt2b36	Ugt2b37	Ugt2b38
+UNI_X03	硫酸化结合	Sult1a1	Sult1b1	Sult1c2	Sult1c1	Sult1e1	Sult2a1	Sult2a2	Sult2a3	Sult2a4	Sult2a5	Sult2a6	Sult2a7	Sult2a8
+EPI_015	气道分化相关线粒体脂酰链beta氧化循环	Acadvl	Acadm	Echs1	Hadha	Hadhb	Hadh	Acaa2
+EPI_023	气道NADPH依赖羰基还原	Akr1b10	Akr1b7	Akr1b8	Akr1c20	Akr1c6	Akr1c18	Cbr3
+EPI_026	分泌上皮O-GalNAc糖基化起始	Galnt3	Galnt5	Galnt6	Galnt7	Galnt12
+STE_009	胶原赖氨酸氧化脱氨与交联前体生成	Lox	Loxl1	Loxl2	Loxl3	Loxl4
+STE_012	蛋白聚糖四糖连接区合成	Xylt1	Xylt2	B4galt7	B3galt6	B3gat3
+IMM_014	吞噬细胞NOX2生成超氧阴离子	Cybb	Cyba	Ncf1	Ncf2	Ncf4	Rac2

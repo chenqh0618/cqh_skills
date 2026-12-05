@@ -1,0 +1,6 @@
+RESP_001	NRF2相关抗氧化与解毒代谢输出	Nqo1	Gclc	Gclm	Gsr	Txnrd1	Txn1	Srxn1	Prdx1	Slc7a11	Gsta1	Gsta2	Gsta5
+RESP_002	HIF1相关糖酵解与丙酮酸去路适应输出	Aldoa	Pfkl	Pgk1	Eno1	Ldha	Pdk1
+RESP_003	SREBF1偏重的脂肪酸与甘油脂合成输出	Acaca	Fasn	Scd1	Scd2	Scd3	Scd4	Elovl6	Gpam
+RESP_004	SREBF2偏重的甲羟戊酸与胆固醇合成输出	Hmgcs1	Hmgcr	Mvk	Pmvk	Mvd	Idi1	Fdps	Fdft1	Sqle	Lss	Cyp51	Sc5d	Dhcr7
+RESP_005	PPARA相关脂肪酸氧化与燃料选择输出	Acox1	Acsl1	Cpt1a	Cpt2	Slc25a20	Pdk4
+RESP_007	ATF4相关氨基酸合成与线粒体一碳输出	Asns	Phgdh	Psat1	Shmt2	Mthfd2	Mthfd1l

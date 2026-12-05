@@ -1,0 +1,16 @@
+﻿file	url	status	bytes	sha256	error
+human_mouse_hcop.tsv.gz	https://storage.googleapis.com/public-download-files/hgnc/hcop/human_mouse_hcop_fifteen_column.txt.gz	failed			HTTP Error 404: Not Found
+hgnc_complete.tsv	https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt	downloaded	17067523	e6f1e245ac6bf195bb71f5b7f0f19f0eff29aebb566efa93a75caae8d0d90526	
+Human-GEM.yml	https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/main/model/Human-GEM.yml	downloaded	7514158	daee00ca38930ffbfd2739b6c3be5e58dde4c11dd36b192b0b30ff7ee2c5a904	
+Human-GEM-genes.tsv	https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/main/model/genes.tsv	downloaded	1092372	3d56ce634b26f7d327702e0bee2b309533e9e4b75435b9d2b063af8238ccf0e4	
+Human-GEM-reactions.tsv	https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/main/model/reactions.tsv	downloaded	953268	fc24110e552538a88a0c40fbdcae4be4adc00485824b0d6c8773a08a3420405e	
+ReactomePathways.txt	https://download.reactome.org/current/ReactomePathways.txt	failed			HTTP Error 403: Forbidden
+Ensembl2Reactome.txt	https://download.reactome.org/current/Ensembl2Reactome.txt	failed			HTTP Error 403: Forbidden
+KEGG_hsa_pathways.tsv	https://rest.kegg.jp/list/pathway/hsa	downloaded	22213	9f7233e5aeb75087a33a265905992ca580f83f263985e5d289559aa089851c3a	
+KEGG_hsa_genes.tsv	https://rest.kegg.jp/list/hsa	downloaded	2622690	ec3c5896ed611b526b681d40a95ac593b802954574a36e357bf1827e70db94e3	
+KEGG_hsa_gene_pathway.tsv	https://rest.kegg.jp/link/pathway/hsa	downloaded	935917	18e0612ca926d9a8cc9a3051f9c4e0178f1b4bea673977afb5c5bbb69814bebf	
+MSigDB_reactome_2026.2.Hs.json	https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c2.cp.reactome.v2026.2.Hs.json	downloaded	1628532	07d619fc55f8b5343927acb8d0d377284ad399bafc1ee2cce6bfdbf10a4a6f86	
+MSigDB_hallmark_2026.2.Hs.json	https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.json	downloaded	73090	eb967473e7e77c80f6d12731ff92ef2eccb2e2af82bc4ddd475a155f9a18b594	
+Human-GEM-version.txt	https://raw.githubusercontent.com/SysBioChalmers/Human-GEM/main/version.txt	downloaded	5	35a46a442defa82ca36265889ecde77d189d9040e80c746aff175e34f91a735c	
+gcs_hcop_listing.json	https://storage.googleapis.com/storage/v1/b/public-download-files/o?prefix=hgnc/hcop&maxResults=30	downloaded	32	c3388ed74e1296bcc7f0f38033f2bf7f9ac2798c6c003f0df4d1f37d31e16057	
+human_mouse_hcop.tsv.gz	https://storage.googleapis.com/public-download-files/hcop/human_mouse_hcop_fifteen_column.txt.gz	downloaded	3454647	0cfb78e4eb273751e0557e8230445a60e844bfaf958e32740d4a266fb41cdb35	

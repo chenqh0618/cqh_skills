@@ -1,6 +1,6 @@
 # cqh_skills
 
-29 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+30 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -82,6 +82,7 @@ fi
 |---|---|
 | [map-ncbi-taxonomy](skills/07-ontology-mapping/map-ncbi-taxonomy/SKILL.md) | 把自由文本中的物种名称映射为标准分类名称和 Taxonomy ID。 |
 | [map-uberon](skills/07-ontology-mapping/map-uberon/SKILL.md) | 将解剖部位等自由文本映射至 Uberon 本体术语。 |
+| [lung-metabolic-gene-sets](skills/07-ontology-mapping/lung-metabolic-gene-sets/SKILL.md) | 按肺细胞类型、代谢通路或人鼠基因查询代谢模块，追溯成员角色和文献证据。 |
 
 ## 辅助工具
 
