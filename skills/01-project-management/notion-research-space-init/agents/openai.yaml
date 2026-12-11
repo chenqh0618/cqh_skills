@@ -1,0 +1,4 @@
+interface:
+  display_name: "新增 Notion 科研协作空间"
+  short_description: "依照实时样板创建科研项目或主题知识库，并接入团队通用总览"
+  default_prompt: "请用 $notion-research-space-init 按我指定的 Notion 样板建立新空间并接入通用总览。"
