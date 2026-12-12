@@ -27,7 +27,7 @@ fi
 | Skill | 用途 |
 |---|---|
 | [program-init](skills/01-project-management/program-init/SKILL.md) | 初始化按分析单元组织的项目，管理探索、发表和归档。 |
-| [notion-research-space-init](skills/01-project-management/notion-research-space-init/SKILL.md) | 建立项目执行与知识入口，用三个看台接入独立主题库，按来源、复用或执行关联显示同一条资料。 |
+| [notion-research-space-init](skills/01-project-management/notion-research-space-init/SKILL.md) | 按现有样板或内置规范搭建 Notion 科研项目和主题知识库，管理课题与任务，分空间积累假说和证据，共享文献与技术方法。 |
 | [weekly-research-ppt](skills/01-project-management/weekly-research-ppt/SKILL.md) | 从指定时段的研究记录和产物制作组会周报 PPTX。 |
 
 ## scRNA 分析
