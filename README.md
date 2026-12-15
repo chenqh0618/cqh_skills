@@ -1,6 +1,6 @@
 # cqh_skills
 
-31 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+32 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -28,6 +28,7 @@ fi
 |---|---|
 | [program-init](skills/01-project-management/program-init/SKILL.md) | 初始化按分析单元组织的项目，管理探索、发表和归档。 |
 | [notion-research-space-init](skills/01-project-management/notion-research-space-init/SKILL.md) | 按现有样板或内置规范搭建 Notion 科研项目和主题知识库，管理课题与任务，分空间积累假说和证据，共享文献与技术方法。 |
+| [notion-analysis-publish](skills/01-project-management/notion-analysis-publish/SKILL.md) | 将分析结果、图表和附件发布到 Notion 研究任务，自动匹配项目与课题，更新时保留人工补充和复核意见。 |
 | [weekly-research-ppt](skills/01-project-management/weekly-research-ppt/SKILL.md) | 从指定时段的研究记录和产物制作组会周报 PPTX。 |
 
 ## scRNA 分析

@@ -1,0 +1,4 @@
+interface:
+  display_name: "发布分析结果到 Notion"
+  short_description: "将科研分析整理为图表为主的 Notion 任务，匹配项目、课题并保护复核记录"
+  default_prompt: "请用 $notion-analysis-publish 将当前分析发布到 Notion，自动识别项目和课题，突出关键图表。"
