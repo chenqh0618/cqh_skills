@@ -1,0 +1,44 @@
+name: Sync Cubox
+
+on:
+  schedule:
+    - cron: '17 22 * * *' # 06:17 Asia/Shanghai
+  workflow_dispatch:
+
+concurrency:
+  group: sync-cubox
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository == 'chenqh0618/cqh_skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the latest official Cubox release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B scripts/sync_cubox.py
+      - name: Verify the mirror and skill catalog
+        run: |
+          python3 -B -m unittest discover -s tests -p test_sync_cubox.py
+          python3 -B -m unittest discover -s tests -p test_catalog.py
+      - name: Commit only the Cubox directory when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=skills/08-utilities/cubox
+          git add -- "$path"
+          if git diff --cached --quiet -- "$path"; then
+            echo "Already up to date. No commit needed."
+            exit 0
+          fi
+          release=$(head -n 1 "$path/SOURCE.md")
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(cubox): sync ${release#\# }" -- "$path"
+          git push origin HEAD:refs/heads/main

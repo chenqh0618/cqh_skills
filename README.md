@@ -1,6 +1,6 @@
 # cqh_skills
 
-32 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+33 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -92,7 +92,14 @@ fi
 |---|---|
 | [create-calendar-dida](skills/08-utilities/create-calendar-dida/SKILL.md) | 将用户指定的事项安排到滴答清单，设置日期、标签和优先级。 |
 | [claude-statusline](skills/08-utilities/claude-statusline/SKILL.md) | 配置 Claude Code 终端状态栏的显示字段、主题和颜色。 |
+| [cubox](skills/08-utilities/cubox/SKILL.md) | Cubox 官方 Skill，检索和阅读收藏、导出划线笔记、保存网页及整理标签。需安装 `cubox-cli`。 |
 | [workflow-skill-creator](skills/08-utilities/workflow-skill-creator/SKILL.md) | 将已经完成的工作流提炼成可复用的 skill。 |
+
+### Cubox 官方版本同步
+
+[同步工作流](https://github.com/chenqh0618/cqh_skills/actions/workflows/sync-cubox.yml) 每天北京时间 06:17 检查 [Cubox 官方正式版](https://github.com/OLCUBO/cubox-cli/releases/latest)，也可在 Actions 页面选择 **Run workflow** 手动检查。通过校验后，工作流只将 Cubox 目录的变化提交到 `main`。当前版本、上游提交及许可见 [SOURCE.md](skills/08-utilities/cubox/SOURCE.md)。
+
+复制安装的 Skill 和本机 CLI 需要另行更新。按 [Cubox 指南](https://help.cubox.pro/ai/agents) 配置登录，凭据只保存在本机。若工作流因上游文件结构、许可证或版本异常而停止，请先核对上游差异，再调整同步规则。
 
 ## 文献运行环境与来源
 
@@ -108,5 +115,6 @@ fi
 
 ```bash
 python3 -B -m unittest discover -s tests -p test_catalog.py
+python3 -B -m unittest discover -s tests -p test_sync_cubox.py
 uv run --script tests/test_literature.py
 ```
