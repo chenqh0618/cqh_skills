@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小鼠肺单细胞参考库 · Mouse Lung Reference</title>
+<style>
+:root{--ink:#172b38;--sea:#006f6a;--light:#e2f2ee;--line:#d7e2e3;--muted:#546c77;--paper:white;--wash:#f2f6f5;font:15px/1.55 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--wash);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}h1,h2,h3,p,figure{margin:0}a{color:var(--sea);text-underline-offset:3px}input,select,button{font:inherit;border:1px solid #c3d5d4;border-radius:7px;background:white;padding:8px 11px;color:inherit;min-width:0}input:focus,button:focus-visible,select:focus{outline:3px solid #64c7bd;outline-offset:1px}button{cursor:pointer}button:hover{border-color:var(--sea);color:var(--sea)}button.primary{background:var(--sea);border-color:var(--sea);color:white}small,.small{font-size:13px;color:var(--muted)}header{background:#103139;color:white}header>div{max-width:1760px;margin:auto;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{color:#9bded0;font-weight:700;letter-spacing:.14em;font-size:12px}h1{font-size:26px;letter-spacing:.02em}h2{font-size:23px;line-height:1.32;overflow-wrap:anywhere}h3{font-size:16px;margin:18px 0 7px}header .stats{display:flex;gap:28px}.stats b{font-size:24px;display:block;color:white}.stats span{font-size:13px;color:#c6dedd}
+main{max-width:1760px;margin:auto;padding:16px 22px 12px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input{flex:1;min-width:190px;height:43px}.toolbar label{font-size:14px}.layout{display:grid;grid-template-columns:minmax(210px,240px) minmax(275px,.85fr) minmax(415px,1.5fr);gap:14px}.card{border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0}.col{height:calc(100vh - 198px);min-height:520px;overflow:auto;scrollbar-width:thin}.side{padding:14px 13px}.side label{display:block;font-size:13px;color:var(--muted);font-weight:650;margin:10px 0 5px}.side label:first-child{margin-top:0}.side select{width:100%;font-size:14px}.tip{margin:16px 0 4px;padding:12px;background:#f1f8f6;color:#305955;border-radius:8px;font-size:13px}.listhead{background:#fcfefd;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-weight:650;position:sticky;top:0;z-index:2}.listhead button{padding:4px 9px;font-weight:400;font-size:13px}.row{display:block;text-align:left;width:100%;padding:11px 13px;border:0;border-radius:0;border-bottom:1px solid #e3ebea;border-left:4px solid transparent;overflow-wrap:anywhere}.row.active{background:var(--light);border-left-color:var(--sea)}.row strong{display:block;font-size:16px;margin:3px 0}.row .meta,.line{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}.row .small{font-size:12px}.tag{font:600 12px/1.6 system-ui;padding:1px 7px;border-radius:5px;background:#e7eff8;color:#174f74;display:inline-block}.candidate{background:#fff2db;color:#995109}.atlas{background:#ebe8fb;color:#514083}.paper{background:#e3f3ec;color:#146347}.detail{padding:18px 21px 32px;overflow-wrap:anywhere}.crumb{font-size:13px;font-weight:650;color:var(--sea);margin-bottom:6px}.subhead{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0 11px;color:var(--muted);font-size:13px}.subhead a{font-weight:600}.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}.counts div{border-radius:7px;background:#f0f5f5;padding:9px}.counts b{font-size:19px;display:block}.hint{margin:9px 0 3px;padding:8px 11px;border-left:3px solid #d89543;color:#854515;background:#fff6e9;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}.chips button{padding:3px 6px;color:#006b67;background:#eff9f6;border:1px solid #d0ebe4;font:14px ui-monospace,monospace}.chips.minus button{color:#824827;background:#fbf3ea;border-color:#efe1cd}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 5px;text-align:left;border-bottom:1px solid #e2ebea;vertical-align:top}th{font-weight:600;color:var(--muted);white-space:nowrap}td.num{text-align:right;font-family:ui-monospace,monospace}.bar{height:7px;background:#acdcd3;border-radius:3px;margin-top:4px}.spacer{height:9px}details{margin-top:12px}summary{font-size:14px;color:var(--sea);cursor:pointer}summary:hover{text-decoration:underline}.links{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.links button{font-size:13px}.narrow{max-height:250px;overflow:auto}.probe{display:flex;gap:6px}.probe input{min-width:80px;flex:1}.mini{font-size:12px;color:var(--muted);margin-top:4px}.empty{padding:24px;color:var(--muted)}.separator{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}#compare{background:#f4f9fc;border:1px solid #c1d9ee;margin:9px 0;padding:10px;border-radius:8px}#compare:empty{display:none}button.link{padding:0;border:none;max-width:100%;text-align:left;color:var(--sea);background:none;overflow-wrap:anywhere}
+@media(max-width:1040px){.layout{grid-template-columns:220px 1fr}.detail{grid-column:1/3;height:auto}.col:not(.detail){height:480px;min-height:0}.toolbar input{flex-basis:100%}}
+@media(max-width:640px){.layout{display:block}.card{margin:10px 0}.side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side .tip{grid-column:1/3}.col.side{height:auto}.col:not(.side):not(.detail){height:310px}main{padding:10px}.detail{padding:14px}.counts b{font-size:16px}h1{font-size:23px}header>div{padding:16px}header .stats{gap:16px}.toolbar button{font-size:13px}.stats b{font-size:20px}}
+.conditions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.conditions>div{min-width:0;overflow-wrap:anywhere}.conditions table{table-layout:fixed}.conditions td,.conditions th{white-space:normal;overflow-wrap:anywhere;font-size:13px}.conditions h4{font-size:14px;margin:6px 0}.catalog-table{overflow-x:auto}.catalog-table td{overflow-wrap:anywhere}.catalog-table th{white-space:normal}.tax-row{font-size:13px}.tag.status{background:#edf4f7;color:#355265;white-space:normal}.row{scroll-margin-top:72px}.line strong{overflow-wrap:anywhere}
+@media(max-width:700px){.conditions{grid-template-columns:minmax(0,1fr)}}
+#credits{color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0;width:min(850px,94vw);max-height:88vh}
+#credits::backdrop{background:#102e35a6}
+#credits form{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:white;border-bottom:1px solid var(--line)}
+#credits form button{flex:none;white-space:nowrap}#credits-title{min-width:0;overflow-wrap:anywhere}
+#credits p{font-size:15px;margin:8px 0 14px;overflow-wrap:anywhere}
+#credits h3{font-size:18px}#credits h4{font-size:16px;margin:20px 0 6px}
+#credits-copy{padding:0 20px 18px}#credits pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+</style></head>
+<body><header><div><div><div class="brand">MOUSE LUNG REFERENCE　<span id="version"></span></div><h1>小鼠肺单细胞参考库</h1></div><div id="stats" class="stats"></div></div></header>
+<main><section class="toolbar"><input id="q" type="search" placeholder="检索类型、原始标签、基因、研究编号或别名" aria-label="检索参考条目"><button id="reset">重置</button><button id="taxonomy">谱系与类型</button><button id="calibration">校准结果</button><button id="show-credits" hidden>来源与引用</button><button id="gmt">基因集 GMT</button><button class="primary" id="tsv">导出筛选 TSV</button></section>
+<div class="layout"><aside class="card col side" id="filters"></aside><section class="card col" id="list"><div class="listhead"><span id="count"></span><button id="next">下一条 →</button></div><div id="rows"></div></section>
+<section class="card col detail" id="detail" aria-live="polite"></section></div><datalist id="genelist"></datalist>
+</main>
+<dialog id="credits" aria-labelledby="credits-title">
+<form method="dialog"><strong id="credits-title">来源与引用</strong><button autofocus>关闭</button></form>
+<div id="credits-copy"></div>
+</dialog>
+<script id="payload" type="application/json">__REFERENCE_DATA__</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id);
+if (D.notices) {
+  const trigger = $('show-credits'), body = $('credits-copy');
+  trigger.hidden = false;
+  // The bundled notice has headings, short paragraphs and HTTPS links only.
+  for (const line of D.notices.trim().split('\n')) {
+    if (!line.trim()) continue;
+    if (line.startsWith('# ')) { $('credits-title').textContent = line.slice(2); continue; }
+    const item = document.createElement(line.startsWith('### ') ? 'h4' : line.startsWith('## ') ? 'h3' : 'p');
+    const value = line.replace(/^#{2,3} /,'');
+    let start = 0;
+    for (const m of value.matchAll(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g)) {
+      const a = document.createElement('a');
+      a.href = m[2]; a.textContent = m[1]; a.rel = 'noopener noreferrer'; a.target = '_blank';
+      item.append(value.slice(start,m.index),a);
+      start = m.index + m[0].length;
+    }
+    item.append(value.slice(start));
+    body.append(item);
+  }
+  const details = document.createElement('details'), summary = document.createElement('summary'), pre = document.createElement('pre');
+  summary.textContent = 'AltAnalyze3 · Apache License 2.0 原文';
+  pre.textContent = D.upstream_license;
+  details.append(summary,pre); body.append(details);
+  trigger.onclick = () => { $('credits').showModal(); $('credits').scrollTop = 0; };
+}
+const txt=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n===null||n===undefined?'—':Number(n).toLocaleString('en-US'),percent=v=>v!==''&&v!=null?(100*+v).toFixed(1)+'%':'—';
+const GR={author:'作者分群',candidate:'重建候选',paper:'文献签名',atlas:'综合图谱'},K={state:'状态',subtype:'亚型或身份',transition:'过渡',program:'程序'};
+const E=D.entries,S=Object.fromEntries(D.studies.map(v=>[v.study,v])),by=Object.fromEntries(E.map(r=>[r.id,r])),support={};
+for(let v of D.support)(support[v.id]??=[]).push(v);
+let id=(by[location.hash.slice(1)]||E.find(r=>r.original==='AT2'&&r.study==='GSE168299')||E[0]).id, pinned='',items=[],mu,probe='Sftpc';
+const defs=[['model','处理模型',D.models],['study','具体研究',{}],['cellclass','L1 · 谱系与未归类',{Other:'其他来源细胞',Unresolved:'无法归类'}],['parents','L2 · 类型',{}],['kind','L3 · 类别',K],['grade','证据来源',GR]];
+const seq=(r,k)=>Array.isArray(r[k])?r[k]:[r[k]];
+$('filters').innerHTML=defs.map(([k,n])=>'<div><label for="'+k+'">'+n+'</label><select id="'+k+'"></select></div>').join('')+'<div class="tip">同名状态保留各研究的独立定义。样本支持按来源记录，分选组、文库和混样不能直接算作独立动物。<br><br>各研究的得分用于描述 RNA 相似性，不能据此确定细胞谱系或因果关系。</div>';
+$('version').textContent='v'+D.version;$('stats').innerHTML=[[D.studies.length,'来源'],[E.length,'参考条目'],[D.keys.length,'表达谱'],[D.genes.length,'特征基因']].map(([n,t])=>'<span><b>'+fmt(n)+'</b>'+t+'</span>').join('');
+$('genelist').innerHTML=D.genes.map(g=>'<option value="'+txt(g)+'">').join('');
+const lookup=E.map(r=>[r, [r.id,r.name,r.original,r.cellclass,r.model,D.models[r.model],r.study,r.dataset,r.aliases.join(' '),r.parents.join(' '),r.positive.join(' '),r.negative.join(' '),S[r.study].citation].join(' ').toLowerCase()]);
+function filter(scroll=true){
+ let candidates=E;
+ for(const [k,n,d] of defs){
+  const prev=$(k).value,all=Array.from(new Set(candidates.flatMap(r=>seq(r,k)))).sort();
+  $(k).innerHTML='<option value="">全部 · '+all.length+'</option>'+all.map(t=>'<option value="'+txt(t)+'">'+txt(d[t]||t)+'</option>').join('');
+  if(all.includes(prev))$(k).value=prev;
+  if($(k).value)candidates=candidates.filter(r=>seq(r,k).includes($(k).value));
+ }
+ const words=$('q').value.trim().toLowerCase().split(/\s+/),selected=new Set(candidates);
+ items=lookup.filter(([r,t])=>selected.has(r)&&words.every(s=>t.includes(s))).map(v=>v[0]);
+ if(!items.some(r=>r.id===id))id=items[0]?.id||'';
+ $('count').textContent=fmt(items.length)+' 个条目';$('next').disabled=items.length<2;
+ $('rows').innerHTML=items.map(r=>'<button data-id="'+r.id+'" class="row '+(r.id===id?'active':'')+'"><span class="meta"><span class="small">'+txt(r.study)+'</span><span class="tag '+r.grade+'">'+GR[r.grade]+'</span></span><strong>'+txt(r.name)+'</strong><span class="small">'+txt(D.models[r.model]+' · '+(r.parents.join(' / ')||r.cellclass))+'</span></button>').join('')||'<p class="empty">没有匹配项，请放宽筛选。</p>';
+ if(scroll)$('list').scrollTop=0;
+ detail();
+}
+function focusOn(key){
+ if(!by[key])return;
+ id=key;
+ document.querySelectorAll('.row').forEach(n=>n.classList.toggle('active',n.dataset.id===id));
+ detail();
+}
+function genes(xs,cl=''){return '<div class="chips '+cl+'">'+xs.map(v=>'<button data-gene="'+txt(v)+'">'+txt(v)+'</button>').join('')+'</div>'}
+function table(cols,rows){return '<table><thead><tr>'+cols.map(t=>'<th>'+txt(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(t=>'<tr>'+t.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function download(name,lines){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function val(r,g){
+ let a=D.keys.indexOf(r.id),j=D.genes.indexOf(g);
+ if(a<0||j<0)return null;
+ if(!mu){const bin=atob(D.mu),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));mu=new DataView(bytes.buffer)}
+ const n=mu.getFloat32((a*D.genes.length+j)*4,true);
+ return Number.isFinite(n)?n:null
+}
+function profile(){
+ const r=by[id];if(!r)return;
+ probe=$('probe').value.trim();let g=D.genes.find(x=>x.toLowerCase()===probe.toLowerCase());
+ if(!g){$('result').textContent='此基因未纳入精简矩阵。';return}
+ const matches=items.filter(t=>t.id!==id&&t.id!==pinned&&t.grade!=='atlas'&&r.grade!=='atlas'&&t.cellclass===r.cellclass&&t.parents.some(p=>r.parents.includes(p))&&val(t,g)!==null).sort((a,b)=>val(b,g)-val(a,g)).slice(0,6);
+ const hits=[r,...(pinned&&pinned!==id?[by[pinned]]:[]),...matches];
+ $('result').innerHTML=table(['来源','条目',g],hits.map(t=>[txt(t.study),'<button class="link" data-id="'+t.id+'">'+txt(t.name)+'</button>',val(t,g)==null?'—':val(t,g).toFixed(3)]))+'<p class="mini">显示当前条目、固定对照和筛选范围内同一父类的最高表达参考。不同测序平台与图谱尺度需分别解读。</p>'
+}
+const evidence={cross_study:'跨研究',within_source_only:'单研究暂定',unresolved:'拒识',weak_transfer:'迁移不足'};
+function conditionTable(r){
+ const rows=support[r.id]||[];
+ if(!rows.length)return '<p class="small">只有来源定义，未指定成员细胞。</p>';
+ return '<div class="narrow">'+table(['处理组','时间','细胞','分组'],rows.map(t=>[txt(t.arm)+'<div class="mini">'+txt(t.tissue)+'</div>',txt(t.time),fmt(t.cells)+'<div class="bar" style="width:'+Math.max(2,100*t.cells/r.cells)+'%"></div>',fmt(t.blocks)+'<div class="mini">'+txt(t.unit_kind)+'</div>']))+'</div>';
+}
+function detail(){
+ const r=by[id];let panel=$('detail');panel.scrollTop=0;
+ if(!r){panel.innerHTML='<p class="empty">请重新选择参考条目。</p>';return}
+ const s=S[r.study],supportRows=support[id]||[],full=D.markers[id]||[[],[]];
+ const rec=D.cal.filter(row=>r.parents.includes(row.label)||row.label===r.cellclass);
+ const contrast=pinned&&pinned!==id?by[pinned]:null;
+ const checked=D.sub.filter(t=>t.id===id);
+ panel.innerHTML='<div class="line"><div class="crumb">'+txt(D.models[r.model]+'　/　'+s.citation)+'</div><span class="tag '+r.grade+'">'+GR[r.grade]+'</span></div><h2>'+txt(r.name)+'</h2><div class="subhead"><span>'+txt([r.cellclass,...r.parents,K[r.kind]].join(' · '))+'</span><a target="_blank" rel="noopener" href="'+txt(s.paper)+'">原始研究</a><a target="_blank" rel="noopener" href="'+txt(s.data_url)+'">'+txt(r.study)+'</a></div>'+
+ '<div class="line"><span class="small">'+txt(r.dataset+' · '+r.id)+'</span><button id="pin">'+(pinned===id?'取消固定':'固定为对照')+'</button></div>'+
+ '<div id="compare">'+(contrast?'<div class="line"><strong>'+txt(contrast.study+' · '+contrast.name)+'</strong><button id="clear">移除</button></div>'+table(['对照项','当前','已固定'],[['模型',txt(D.models[r.model]),txt(D.models[contrast.model])],['细胞数',fmt(r.cells),fmt(contrast.cells)],['来源组数',fmt(r.blocks),fmt(contrast.blocks)],['正向基因',r.positive.length,contrast.positive.length]])+'<div class="mini">共同正向基因　'+txt(contrast.positive.filter(g=>r.positive.includes(g)).join(' · ')||'无')+'</div>':'')+'</div>'+
+ '<div class="counts">'+[[fmt(r.cells),'来源细胞'],[fmt(r.blocks),'来源分组'],[r.positive.length+' / '+r.negative.length,'正向 / 负向基因']].map(v=>'<div><b>'+v[0]+'</b><small>'+v[1]+'</small></div>').join('')+'</div>'+
+ (r.limit?'<div class="hint">仅供查阅 · '+txt(r.limit)+'</div>':'')+
+ '<h3>处理条件与时间</h3>'+(contrast?'<div class="conditions">'+[r,contrast].map(v=>'<div><h4>'+txt(v.study+' · '+v.name)+'</h4>'+conditionTable(v)+'</div>').join('')+'</div>':conditionTable(r))+
+ (r.aliases.length?'<div class="mini">检索别名或相关术语　'+txt(r.aliases.join(' · '))+'</div>':'')+
+ '<h3>正向基因 <small>　'+txt(r.method)+'</small></h3>'+genes(r.positive)+(r.negative.length?'<h3>负向基因</h3>'+genes(r.negative,'minus'):'')+
+ '<div class="mini">点击基因查询表达。保留的候选基因共 '+fmt(full[0].length+full[1].length)+' 个。</div>'+
+ '<h3>参考表达谱</h3><div class="probe"><input id="probe" list="genelist" aria-label="查询表达" value="'+txt(probe)+'"><button id="show">查表达</button></div><div id="result"></div>'+
+ '<h3>校准与适用范围</h3>'+(rec.length?table(['身份','校准精确率','留研究召回'],rec.map(t=>[txt(t.label),percent(t.precision),percent(t.transfer_recall)])):'<p class="small">无适用的稳定身份分类器</p>')+
+ (checked.length?'<p class="mini">研究内亚型　'+checked.map(t=>t.calibrated==='True'?'参考分组留出精确率 '+percent(t.precision):'未通过分组校准').join('，')+'。签名来自相同研究，供描述性比较。</p>':'')+
+ '<div class="separator"><b>'+txt(r.source)+'</b><p class="small">'+txt(r.detail)+'</p><p class="small">'+txt(r.note)+'</p><p class="mini">'+txt(s.data_note)+'</p></div>'+
+ '<div class="links"><button id="entry">条目 JSON</button><button id="markers">完整候选基因</button><button id="expr" '+(r.has_profile?'':'disabled')+'>表达谱 TSV</button></div>';
+ $('pin').onclick=()=>{pinned=pinned===id?'':id;detail()};if($('clear'))$('clear').onclick=()=>{pinned='';detail()};
+ $('entry').onclick=()=>download(id+'.json',[JSON.stringify({...r,support:supportRows},null,2)]);
+ $('markers').onclick=()=>download(id+'_markers.tsv',['direction\tgene',...full.flatMap((x,i)=>x.map(g=>(i?'-':'+')+'\t'+g))]);
+ $('expr').onclick=()=>download(id+'_profile.tsv',['gene\t'+id,...D.genes.map(g=>g+'\t'+(val(r,g)??'NA'))]);
+ $('show').onclick=profile;$('probe').onchange=profile;profile()
+}
+$('q').oninput=()=>filter();for(const [k] of defs)$(k).onchange=()=>filter();
+$('reset').onclick=()=>{$('q').value='';for(let [k] of defs)$(k).value='';filter()};
+$('next').onclick=()=>{focusOn(items[(items.findIndex(r=>r.id===id)+1)%items.length].id);document.querySelector('.row.active')?.scrollIntoView({block:'nearest'})};
+document.addEventListener('click',ev=>{let t=ev.target.closest('[data-id],[data-gene]');if(!t)return;if(t.dataset.id)focusOn(t.dataset.id);else{$('probe').value=t.dataset.gene;profile();$('probe').scrollIntoView({block:'nearest'})}});
+$('taxonomy').onclick=()=>{
+ const out=$('detail');
+ const labels=Object.fromEntries(D.cal.filter(t=>t.level==='l2').map(t=>[t.label,t]));
+ out.innerHTML='<div class="line"><h2>四大谱系与类型词表</h2><button id="return">返回条目</button></div>'+
+ '<p class="tip">L2 词表同时收录上位类型、稀有标签和适用范围。主评价只采用跨研究校准的类别。单击类型可查看对应的研究和状态。</p>'+
+ '<div class="catalog-table">'+table(['L1','L2','身份判定','L3 条目','留出基因'], D.taxonomy.map(v=>{
+   const n=E.filter(t=>t.parents.includes(v.l2)).length;
+   const label=labels[v.l2];
+   return [txt(v.l1),n?'<button class="link tax-row" data-type="'+txt(v.l2)+'">'+txt(v.l2)+'</button>':txt(v.l2),
+           label?txt(evidence[label.evidence]):'仅词表',String(n),txt(v.heldout)]}))+'</div>';
+ out.scrollTop=0;$('return').onclick=detail;
+ out.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{$('reset').click();$('parents').value=b.dataset.type;filter()});
+};
+$('calibration').onclick=()=>{const x=$('detail');x.innerHTML='<div class="line"><h2>身份分类校准</h2><button id="return">返回条目</button></div><p class="tip">在留出参考分组上选择阈值，目标精确率为 90%。留研究召回只计算其他来源可学的标签。未达到跨研究支持的细分身份仅供查阅。数值用于模型选择，不能作为独立终验。</p>'+'<div class="catalog-table">'+table(['标签','证据','组数','精确率','召回率','留研究召回'],D.cal.map(t=>[txt(t.label),txt(evidence[t.evidence]),t.units,percent(t.precision),percent(t.recall),percent(t.transfer_recall)]))+'</div>';x.scrollTop=0;$('return').onclick=detail};
+$('gmt').onclick=()=>download('mouse_lung_v'+D.version+'.gmt',items.flatMap(t=>['positive','negative'].filter(d=>t[d].length).map(d=>[t.id+'_'+d,t.study+' '+t.name,...t[d]].join('\t'))));
+$('tsv').onclick=()=>download('reference.tsv',['id\tmodel\tstudy\tclass\tparent\tlabel\tgrade\tcells\tblocks\tpositive\tnegative',...items.map(r=>[r.id,r.model,r.study,r.cellclass,r.parents.join('|'),r.original,r.grade,r.cells,r.blocks,r.positive.join(','),r.negative.join(',')].join('\t'))]);
+filter();document.querySelector('.row.active')?.scrollIntoView({block:'nearest'});
+</script></body></html>

@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "version": "1.0",
+  "species": "Mus musculus",
+  "tissue": "Lung and airways",
+  "studies": 14,
+  "records": 607,
+  "profiles": 521,
+  "reference_genes": 3984,
+  "orientation": "NPZ = profiles by genes. TSV.GZ = genes by profiles. Missing means unavailable.",
+  "expression": "log1p per 10,000 for count-based resources; LungMAP Adult as supplied. Do not pool incompatible scales.",
+  "classification": "Mean centered cosine by sample-balanced study prototypes; EC-specific model when ec_coef is present. Cross-study evidence for primary use.",
+  "files": {
+    "atlas_origins.tsv": {
+      "bytes": 5608,
+      "sha256": "6351f0fb08842a1402865496197f8b3a01c34789cc033e6d051536b4b400b9da"
+    },
+    "calibration.tsv": {
+      "bytes": 6922,
+      "sha256": "847a55d281c8e6ead0720ab7d48d526d422fd510f61dd0ed59dde6ccceb9f1bd"
+    },
+    "centroids.npz": {
+      "bytes": 19483886,
+      "sha256": "2410c87c2c682ed165816466b4a9eb49ae0dc10d8b6b1cba07486a1c927a76f9"
+    },
+    "centroids.tsv.gz": {
+      "bytes": 5880804,
+      "sha256": "11b2765c692c6c0140e0cede48e6689998117693c10f58aabcd818237415f2aa"
+    },
+    "exclusions.tsv": {
+      "bytes": 1247,
+      "sha256": "7020ec59aa59bb41d97af27b3f80971d63efec076f9ef7e0e0fa13f0b4e0b4c8"
+    },
+    "identity.npz": {
+      "bytes": 499286,
+      "sha256": "c77d137206098bb43f22eaa5f8cf901c2c2eccad878eceed8eca0c5844d10b32"
+    },
+    "markers.tsv.gz": {
+      "bytes": 552152,
+      "sha256": "e463fe69e28807f613994128fa48fa56c8843e8848e13d46ec38d0fe64c53be3"
+    },
+    "models.json": {
+      "bytes": 467,
+      "sha256": "a2dc536138e85ec120a301b18f075a4489e82fe5386125585712f36407be888d"
+    },
+    "registry.json": {
+      "bytes": 747628,
+      "sha256": "fcc491229914950b8f5b2c4a858652c75cc2506c909558c36e77d4b6890bd17c"
+    },
+    "registry.tsv.gz": {
+      "bytes": 73639,
+      "sha256": "0fbac4dfa1dac7832a7380621491c7e08e12f15381e46e4f1285729e7cbaf039"
+    },
+    "sources.tsv": {
+      "bytes": 14070,
+      "sha256": "b5a7f76b221f045dbf96e9da98d09d727756287bf20d8e84dc7c340e6b643512"
+    },
+    "studies.tsv": {
+      "bytes": 4357,
+      "sha256": "fa23641a3f3dff7aa2b8dca7ebda36d98ed31e28e722d6898a8cb6e3c7b796c0"
+    },
+    "subtype_calibration.tsv": {
+      "bytes": 22056,
+      "sha256": "f2846e05ba0430614d9bbe2d9be35be125b54baf738381e6dfff2878849f8420"
+    },
+    "subtypes.json": {
+      "bytes": 22596,
+      "sha256": "7a48bd59b4554b19e02cf0fb76b3772c5fded35d7d8fb89016aeefde80a4843b"
+    },
+    "supplements.tsv": {
+      "bytes": 9860,
+      "sha256": "ee9097c0f25a5c67c20e0a3efc4eea196dbda31d8d7c8f2cfba4e18c66012d71"
+    },
+    "support.tsv.gz": {
+      "bytes": 36634,
+      "sha256": "bd066248424befbfa4944584dd27ce71e963bd0cb0ca587811a726054e88c228"
+    },
+    "taxonomy.tsv": {
+      "bytes": 2337,
+      "sha256": "9ef71a5c2bf0e9cec661b5f43846aebcc29c0be4b681dbcdf4ad2316080d2e9f"
+    },
+    "training_blocks.tsv.gz": {
+      "bytes": 2410,
+      "sha256": "f7fab5078553741e93a5e0a0c53b44279cc334ff5b7b9745d3a351fc612879a4"
+    },
+    "transfer.tsv": {
+      "bytes": 18236,
+      "sha256": "77091f13e6a4d886958dd113093e7b59cdf0e266fc746d3bcb73be6024f52161"
+    }
+  }
+}

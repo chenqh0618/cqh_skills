@@ -1,0 +1,16 @@
+dataset	branch	model	label	cells	reason
+GSE103354_PulseSeq	original	Tracheal_homeostasis	unassigned	5115	quality or no linked label
+GSE103354_PulseSeq	candidate	Tracheal_homeostasis	excluded_qc	564	quality or no linked label
+GSE104154	original	Bleomycin	unassigned	5050	quality or no linked label
+GSE124872	original	Healthy_aging	low_quality_cells	495	quality or no linked label
+GSE124872	original	Healthy_aging	unassigned	2	quality or no linked label
+GSE128944	candidate	Influenza	excluded_qc	166	quality or no linked label
+GSE141259_WholeLung	original	Bleomycin	Low quality cells	126	quality or no linked label
+GSE141259_WholeLung	original	Bleomycin	unassigned	29	quality or no linked label
+GSE168299	original	Cigarette_smoke	Multiplet	1025	quality or no linked label
+GSE210341	candidate	Bleomycin	excluded_qc	2201	quality or no linked label
+GSE262927_Tracing	candidate	Influenza	excluded_qc	3164	quality or no linked label
+GSE303713	original	Cigarette_smoke	unassigned	21175	quality or no linked label
+GSE303713	original	Smoking_cessation	unassigned	38192	quality or no linked label
+GSE303713	candidate	Cigarette_smoke	excluded_qc	345	quality or no linked label
+GSE303713	candidate	Smoking_cessation	excluded_qc	1560	quality or no linked label

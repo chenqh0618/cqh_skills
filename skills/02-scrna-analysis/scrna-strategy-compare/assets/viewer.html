@@ -38,6 +38,15 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
 @media(max-width:900px){main{padding:12px}.viewer{grid-template-columns:1fr}figure img{max-height:none}.controls{gap:8px}.panel-head{flex-wrap:wrap}}
 @media print{@page{size:A4 landscape;margin:10mm}body{background:white}.controls,button,.page-control,details{display:none}main{padding:0}figure img{max-height:145mm}.viewer{gap:10px}.panel{break-inside:avoid}h1{font-size:17px}}
 .evaluation{background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}.eval-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eval-head select{max-width:100%}.eval-row{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:14px;overflow-wrap:anywhere}.eval-row strong{display:block}.eval-row small{display:block;color:var(--muted)}.evaluation details{margin-top:6px}.eval-links a{margin-right:14px;color:var(--accent)}@media(max-width:700px){.eval-row{grid-template-columns:1fr}.eval-row button{justify-self:start}.evaluation{padding:10px}.eval-head{align-items:flex-start}}
+.ref-tools{margin:8px 0;display:grid;gap:6px 9px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.ref-tools label,.ref-tools select,.ref-tools input{width:100%;min-width:0;font-size:14px}.ref-tools input{padding:6px 8px;border:1px solid #b6c8ce;border-radius:6px;height:36px}
+.ref-wide{grid-column:1/-1}.ref-note,.ref-tools details{font-size:13px;overflow-wrap:anywhere;color:#46616c;margin:0}
+.ref-note{padding:6px 9px;background:#edf6f4;border-radius:5px}.ref-tools table{border-collapse:collapse;width:100%}
+.ref-tools td,.ref-tools th{border-bottom:1px solid #d5e4e1;text-align:left;padding:3px 5px;overflow-wrap:anywhere}
+.ref-tools .ref-best{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.ref-best button{font-size:13px;padding:4px 8px;color:#096e67}
+.ref-tools a{color:#096e67}.ref-tools [hidden],.ref-tools[hidden]{display:none!important}
+.ref-key{display:flex;flex-wrap:wrap;gap:3px 10px;line-height:1.4;margin-top:6px}.ref-key span{font-size:13px;overflow-wrap:anywhere}.ref-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+@media(max-width:540px){.ref-tools{grid-template-columns:minmax(0,1fr)}.eval-head select{width:100%;min-width:0}}
 </style>
 </head>
 <body>
@@ -107,6 +116,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   'use strict';
   /*__SIGNAL_PICKER__*/
   /*__GENE_EXPRESSION__*/
+  /*__REFERENCE_PANEL__*/
   const data = JSON.parse(document.getElementById('viewer-data').textContent);
   const byId = id => document.getElementById(id);
   const controls = byId('controls');
@@ -123,7 +133,8 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   const modeTitles = {cluster:'Cluster / resolution', gene:'Gene', module:'UCell score', cellclass_identity:'cellclass 身份', celltype_identity:'celltype 身份', technical:'Technical', metadata:'Metadata'};
   const modes = Object.keys(modeTitles).filter(kind =>
     data.records.some(record => Object.values(record.views).some(v => v[kind].length)));
-  const initialRight = modes.includes('gene') ? 'gene' : modes.find(kind => kind !== 'cluster') || 'gene';
+  if (data.reference_panel) { modeTitles.reference = 'Reference · 统一参考'; modes.push('reference'); }
+  const initialRight = data.reference_panel ? 'reference' : modes.includes('gene') ? 'gene' : modes.find(kind => kind !== 'cluster') || 'gene';
   const panes = {left:{mode:'cluster', page:0}, right:{mode:initialRight, page:0}};
   const explorer = data.gene_expression ? createGeneExplorer(data.gene_expression) : null;
   const genePickers = {};
@@ -132,6 +143,11 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   let current = null;
   let view = null;
 
+  byId('description').textContent = data.description;
+  const reference = data.reference_panel ? createReferencePanel(data.reference_panel,
+    explorer || createGeneExplorer({chunks:[], n_cells:data.reference_panel.n_cells}),
+    side => { clearTarget(); renderPane(side); },
+    id => { clearTarget(); chooseRecord(recordsById.get(id).params); }) : null;
   const identityKinds = ['cellclass_identity', 'celltype_identity'];
   const catalog = new Map();
   function register(kind, id, label = id) {
@@ -337,10 +353,14 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     const mode = byId(side + '-mode');
     mode.value = pane.mode;
     mode.disabled = !view;
-    for (const option of mode.options) option.disabled = !view?.[option.value].length;
+    for (const option of mode.options) option.disabled = option.value === 'reference' ? !view : !view?.[option.value]?.length;
     const pages = view?.[pane.mode] || [];
+    const version = ++renderVersion[side];
+    if (reference) {
+      reference.visible(side, pane.mode === 'reference' && !!view);
+      byId(side+'-canvas').hidden = true;
+    }
     if (explorer) {
-      const version = ++renderVersion[side];
       const available = pane.mode === 'gene' && pages.length > 0;
       byId(side+'-gene-field').hidden = !available;
       byId(side+'-canvas').hidden = true;
@@ -349,6 +369,13 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
         showGene(side, pane.gene, data.gene_expression.coordinates[current.id][embedding.value], version);
         return;
       }
+    }
+    if (reference && pane.mode === 'reference' && view) {
+      clearPanel(side, '');
+      byId(side+'-loading').hidden = false;
+      reference.draw(side,current.id,embedding.value,() => version === renderVersion[side])
+        .catch(e => { if (version === renderVersion[side]) clearImage(side, e.message); });
+      return;
     }
     if (side === 'right' && selectedSignal?.group === 'identity' && !activeTarget) {
       const hasSignal = page => page.signals?.includes(selectedSignal.signal);
@@ -443,7 +470,10 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
             clearTarget();
             evaluationTarget = row;
             panes.left.mode = 'cluster';
-            panes.right = {mode: task.purpose === 'state' ? 'module' : initialRight, page:0};
+            if (reference && (row.reference_id || task.purpose !== 'state')) {
+              reference.select('right',row.reference_id || 'L2',row.reference_population);
+              panes.right = {mode:'reference',page:0};
+            } else panes.right = {mode: task.purpose === 'state' ? 'module' : initialRight, page:0};
             chooseRecord(recordsById.get(row.record).params);
             f1Result.textContent=task.title+' · '+row.candidate;f1Result.hidden=false;
             byId('controls').scrollIntoView({block:'start'});embedding.focus({preventScroll:true});
@@ -457,7 +487,6 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
   }
   if(data.evaluation) initEvaluation(data.evaluation);
   byId('title').textContent = data.title;
-  byId('description').textContent = data.description;
   data.notes.forEach(note => { const li = document.createElement('li'); li.textContent = note; byId('notes').appendChild(li); });
   data.axes.forEach((axis, i) => {
     const label = document.createElement('label');
@@ -505,6 +534,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
     }
     panes.left = {mode:'cluster', page:0};
     panes.right = {mode:initialRight, page:0};
+    if (reference) { reference.select('left','L2');reference.select('right','L2'); }
     embedding.value = '';
     chooseRecord(data.records[0].params);
   });
@@ -517,7 +547,7 @@ dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96
       byId('zoom-area').classList.remove('full'); byId('zoom-size').textContent = '原始尺寸';
       zoom.showModal();
     };
-    for (const figure of explorer ? [image, byId(side+'-canvas')] : [image]) {
+    for (const figure of (explorer || reference) ? [image, byId(side+'-canvas')] : [image]) {
       const activate = () => {
         if (figure.hidden) return;
         if (figure === image) {

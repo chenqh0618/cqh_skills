@@ -1,0 +1,6 @@
+# These release files are verified by SHA-256, including their line endings.
+references/v1.0/* -text
+references/*.tsv -text
+references/licenses/* -text
+# The upstream final field has terminal spaces. Preserve the input and its sealed copy.
+references/**/atlas_origins.tsv -text whitespace=-blank-at-eol

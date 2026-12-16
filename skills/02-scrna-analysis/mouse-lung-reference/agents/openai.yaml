@@ -1,0 +1,4 @@
+interface:
+  display_name: "小鼠肺单细胞参考库"
+  short_description: "按处理模型和研究检索小鼠肺身份与状态，导出参考并映射单细胞 RNA"
+  default_prompt: "使用 $mouse-lung-reference 查询小鼠肺参考，区分稳定身份、研究内亚型和连续状态，并给出来源与拒识依据。"

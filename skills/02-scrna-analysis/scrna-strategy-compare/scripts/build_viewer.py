@@ -241,6 +241,10 @@ def evaluation_report(path, output, records, delivery=None):
             details = row.get("details",[])
             require(isinstance(details,list) and all(isinstance(d,str) for d in details),"invalid evaluation detail")
             result["details"] = details
+            if row.get("reference_id"):
+                result["reference_id"] = text_field(row["reference_id"], "reference track ID")
+            if row.get("reference_population"):
+                result["reference_population"] = text_field(row["reference_population"], "reference population")
             params = row.get("params")
             require(isinstance(params,dict), "evaluation params must be an object")
             result["params"] = {k:scalar_key(v) for k,v in params.items()}
@@ -401,6 +405,11 @@ def prepare_manifest(source, output, evaluation=None, *, delivery=None):
                "axes": normalized_axes, "records": clean}
     if "gene_expression" in data:
         payload["gene_expression"] = read_expression(source, data["gene_expression"], clean, delivery)
+    if "reference_panel" in data:
+        from reference_assets import from_manifest
+        payload["reference_panel"] = from_manifest(source, data["reference_panel"], clean, delivery)
+        if "gene_expression" in payload:
+            require(payload["reference_panel"]["n_cells"] == payload["gene_expression"]["n_cells"], "Reference and RNA cell counts differ")
     if any(identity_labels.values()):
         payload["identity_labels"] = identity_labels
     if celltypes is not None:
@@ -424,12 +433,25 @@ def build(source, output, replace=False, evaluation=None):
     require(replace or not output.exists(), f"output exists: {output}; use --replace for an intentional update")
     delivery = DeliveryFiles(output)
     data, file_count = prepare_manifest(source, output, evaluation, delivery=delivery)
+    return write_viewer(data, output, delivery, file_count)
+
+
+def write_viewer(data, output, delivery, file_count):
+    """Write a validated payload and its local data. Also accepts audited historical deliveries."""
+    if "reference_panel" in data:
+        identifiers = {r["id"] for r in data["reference_panel"]["tracks"]}
+        for task in data.get("evaluation", {}).get("tasks", []):
+            for row in task["rows"]:
+                require(not row.get("reference_id") or row["reference_id"] in identifiers,
+                        "Evaluation refers to a missing reference track")
     # JSON inside a script must not contain an HTML closing tag from user text.
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     page = TEMPLATE.read_text(encoding="utf-8").replace("/*__SIGNAL_PICKER__*/", PICKER_SCRIPT.read_text(encoding="utf-8"))
-    gene_script = TEMPLATE.with_name("gene_expression.js").read_text(encoding="utf-8") if "gene_expression" in data else ""
+    gene_script = TEMPLATE.with_name("gene_expression.js").read_text(encoding="utf-8") if "gene_expression" in data or "reference_panel" in data else ""
     page = page.replace("/*__GENE_EXPRESSION__*/", gene_script)
+    reference_script = TEMPLATE.with_name("reference_panel.js").read_text(encoding="utf-8") if "reference_panel" in data else ""
+    page = page.replace("/*__REFERENCE_PANEL__*/", reference_script)
     page = page.replace("__TITLE__", html.escape(data["title"]))
     page = page.replace("__DATA__", payload)
     output.parent.mkdir(parents=True, exist_ok=True)

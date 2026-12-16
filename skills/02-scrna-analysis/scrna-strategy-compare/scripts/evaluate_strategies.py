@@ -64,6 +64,10 @@ class Input:
         require(all(isinstance(cfg[k],int) and cfg[k]>0 for k in ("k","panel_cap","panel_limit","full_partition_limit","full_space_limit","asw_cap","min_cells","min_units")),"positive integer limits required")
         require(all(np.isfinite(cfg[k]) and cfg[k]>=0 for k in ("f1_tolerance","rho_tolerance")),"invalid practical tolerance")
         raw=indexed(self.base/cfg["cells"])
+        self.reference=None
+        if "mouse_lung_reference" in cfg:
+            from reference_bridge import attach
+            self.reference=attach(cfg,self.base,raw)
         self.ids=raw.index.copy()
         self.md=raw.reset_index()
         md=self.md
@@ -309,6 +313,9 @@ def run(manifest,out,screen=False):
     report=summarize(metrics,info,selected if not screen else set(),cfg,panel,len(md))
     if screen:report["notes"]=["本次仅运行初筛，入围项见覆盖表，尚未复核换种子和条件效应。",*report["notes"]]
     report["links"]=[{"label":"评价指标与逐样本数值","path":"metrics.tsv.gz"},{"label":"按用途建议","path":"recommendations.tsv"},{"label":"候选覆盖","path":"coverage.tsv"},{"label":"固定评价面板","path":"evaluation_cells.tsv.gz"}]
+    if inp.reference and not screen:
+        from reference_report import assess
+        assess(inp,panel,report,info,out)
     write_json(out/"evaluation.json",report)
     rec=[]
     for task in report["tasks"]:

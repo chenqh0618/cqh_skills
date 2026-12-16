@@ -1,0 +1,36 @@
+gsm	accession	title	source	characteristics
+GSM6910703	GSE203233	ConvR_S2, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: ConvR
+GSM6910704	GSE203233	GF_S3, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: GF
+GSM6910705	GSE203233	GF_S4, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: GF
+GSM6165058	GSE203233	ConvR, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: ConvR
+GSM6910702	GSE203233	ConvR_S1, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: ConvR
+GSM6165059	GSE203233	GF, larynx, scRNAseq	larynx	tissue: larynx age: 8-10 week cell type: multiple genotype: wildtype treatment: GF
+GSM6499596	GSE211713	Ctrl_4	Lung	tissue: Lung strain: C57BL/6 Sex: female treatment: Non-Irradiated Control time point_after_ir: NI genotype: WT
+GSM6499597	GSE211713	Ctrl_5	Lung	tissue: Lung strain: C57BL/6 Sex: female treatment: Non-Irradiated Control time point_after_ir: NI genotype: WT
+GSM6758160	GSE218884	Homeostasis CD45+ replicate 2	lung	strain: CX3CR1-ERT2 x R26-stopfl/fl-TdTomato (C57BL6/J background) tissue: lung Sex: male flow sorting: CD45 days a
+GSM6758159	GSE218884	Homeostasis CD45+ replicate 1	lung	strain: CX3CR1-ERT2 x R26-stopfl/fl-TdTomato (C57BL6/J background) tissue: lung Sex: male flow sorting: CD45 days a
+GSM6758165	GSE218884	Homeostasis resident IM replicate 1	lung	strain: CX3CR1-ERT2 x R26-stopfl/fl-TdTomato (C57BL6/J background) tissue: lung Sex: male flow sorting: IMres days 
+GSM6499594	GSE211713	Ctrl_2	Lung	tissue: Lung strain: C57BL/6 Sex: female treatment: Non-Irradiated Control time point_after_ir: NI genotype: WT
+GSM6499593	GSE211713	Ctrl_1	Lung	tissue: Lung strain: C57BL/6 Sex: female treatment: Non-Irradiated Control time point_after_ir: NI genotype: WT
+GSM6758161	GSE218884	Homeostasis CD45+ replicate 3	lung	strain: CX3CR1-ERT2 x R26-stopfl/fl-TdTomato (C57BL6/J background) tissue: lung Sex: male flow sorting: CD45 days a
+GSM6499595	GSE211713	Ctrl_3	Lung	tissue: Lung strain: C57BL/6 Sex: female treatment: Non-Irradiated Control time point_after_ir: NI genotype: WT
+GSM5471473	GSE180822	Wildtype scRNAseq - P20	Whole lung	cell type: mesenchymal cells age: P20 genotype: wildtype
+GSM5471474	GSE180822	Wildtype scRNAseq - P70	Whole lung	cell type: mesenchymal cells age: P70 genotype: wildtype
+GSM2858342	GSE106960	AT2_P60	alveolar type II (AT2)	cell type: GFP+CD45- cells from tamoxifen treated Sftpc-CreER; Rosa26-Zsgreen; Hopx-RFP mice age: postnatal day 60 
+GSM6153514	GSE203079	Lung, OVA challenged, replicate 1, scRNAseq, WT_PBS	 whole lung	tissue:  whole lung Sex: female age: 6-12 weeks old genotype: Wild type treatment: PBS challenged
+GSM6153515	GSE203079	Lung, OVA challenged, replicate 1, scRNAseq, WT_OVA	 whole lung	tissue:  whole lung Sex: female age: 6-12 weeks old genotype: Wild type treatment: OVA challenged
+GSM2858341	GSE106960	AT1_P60	alveolar type I (AT1)	cell type: RFP+Pdpn+GFP-CD45- cells from tamoxifen treated Sftpc-CreER; Rosa26-Zsgreen; Hopx-RFP mice age: postnata
+GSM6758167	GSE218884	Homeostasis resident IM replicate 3	lung	strain: CX3CR1-ERT2 x R26-stopfl/fl-TdTomato (C57BL6/J background) tissue: lung Sex: male flow sorting: IMres days 
+GSM4667058	GSE154218	nRnY	Non_lineage labelled cells collected at day 28 post injury	strain: C57BL/6 tissue: Lung cell type: lung pogenitor cells
+GSM6998037	GSE223860	Mesenchymal cells, PBS group, sample 2, pooled from 3 mice	Lung	cell type: Mesenchymal cells tissue: Lung strain: C57BL/6 age: 6-8 weeks old treatment: PBS
+GSM6998036	GSE223860	Mesenchymal cells, PBS group, sample 1, pooled from 3 mice	Lung	cell type: Mesenchymal cells tissue: Lung strain: C57BL/6 age: 6-8 weeks old treatment: PBS
+GSM7511745	GSE235904 GSE235906	lung, sorted Schwann cells, replicate3, scRNAseq	lung	tissue: lung age: 12-16 weeks Sex: female genotype: GFAP-cre;ROSA26.CAG.LSL.tdTomato time: NA treatment: none
+GSM7511743	GSE235904 GSE235906	lung, sorted Schwann cells, replicate1, scRNAseq	lung	tissue: lung age: 12-16 weeks Sex: female genotype: GFAP-cre;ROSA26.CAG.LSL.tdTomato time: NA treatment: none
+GSM4667057	GSE154218	YFP	Lineage labelled YFP+ cells collected at day 28 post injury	strain: C57BL/6 tissue: Lung cell type: lung pogenitor cells
+GSM7053958	GSE225665 GSE225668	Mouse PLF, Naive, rep3, scRNAseq, CJ46	Peritoneal lavage fluid	cell type: PLF cells tissue: Peritoneal lavage fluid strain: C57BL/6 age: 6-8 weeks old
+GSM7053957	GSE225665 GSE225668	Mouse PLF, Naive, rep2, scRNAseq, CJ44	Peritoneal lavage fluid	cell type: PLF cells tissue: Peritoneal lavage fluid strain: C57BL/6 age: 6-8 weeks old
+GSM7053956	GSE225665 GSE225668	Mouse PLF, Naive, rep1, scRNAseq, CJ42	Peritoneal lavage fluid	cell type: PLF cells tissue: Peritoneal lavage fluid strain: C57BL/6 age: 6-8 weeks old
+GSM5587058	GSE184405	Naive-AT2-Ki67(-)	Mouse primary AT2 cells	cell type: Primary non-proliferative alveolar epithelial type 2 cells age: 6-10 weeks of age treatment: 4 days afte
+GSM5587059	GSE184405	Naive-AT2-Ki67(+)	Mouse primary AT2 cells	cell type: Primary proliferative alveolar epithelial type 2 cells age: 6-10 weeks of age treatment: 4 days after PB
+GSM4667056	GSE154218	RFP	Lineage labelled RFP+ cells collected at day 28 post injury	strain: C57BL/6 tissue: Lung cell type: lung pogenitor cells
+GSM7017034	GSE224178	Adult, replicate 1-2, scRNAseq	Lung	cell type: Dendritic cells tissue: Lung strain: zbtb46-yfp age: 8 weeks

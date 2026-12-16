@@ -1,0 +1,1133 @@
+[
+  {
+    "key": "Bleomycin|GSE104154|author|Alveolar_fibroblast",
+    "model": "Bleomycin",
+    "dataset": "GSE104154",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "ml_65ccba3885a1e7",
+      "ml_f77aa0d7e104a7"
+    ],
+    "location": [
+      -0.10260763181050732,
+      -0.10640723572068947
+    ],
+    "scale": [
+      0.7864903883662935,
+      0.7606853721304762
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.3248195489922882,
+      -0.09133138026423397
+    ],
+    "min_gap": [
+      0.5769898928125282,
+      0.19210347953317508
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|Blood_EC",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "Blood_EC",
+    "grade": "author",
+    "ids": [
+      "ml_569b9d5441ee5e",
+      "ml_6f3ba57a3e1074",
+      "ml_5c1a5cdc7cf359"
+    ],
+    "location": [
+      0.26494079837292595,
+      0.3938274809537346,
+      0.3276626282296154
+    ],
+    "scale": [
+      0.14530024266323577,
+      0.1412207779966432,
+      0.12567632178767968
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8362450131219195,
+      -1.695745770984617,
+      -1.5819553853854755
+    ],
+    "min_gap": [
+      0.8716277421163942,
+      0.001025243986984975,
+      0.676023077050632
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|Dendritic_cell",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "Dendritic_cell",
+    "grade": "author",
+    "ids": [
+      "ml_8dc294017890bc",
+      "ml_aa262beaa2f8b0"
+    ],
+    "location": [
+      0.13001659133259785,
+      0.36102488527069854
+    ],
+    "scale": [
+      0.12771312181757002,
+      0.15309592391144214
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.22858116705942147,
+      -1.0067553238277904
+    ],
+    "min_gap": [
+      0.1595317189054542,
+      0.00025216917193449095
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|IM",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "IM",
+    "grade": "author",
+    "ids": [
+      "ml_75ca6189691d35",
+      "ml_8d8ae6fb5bbdba"
+    ],
+    "location": [
+      0.32428736630397176,
+      0.40755447285430807
+    ],
+    "scale": [
+      0.14740280390625837,
+      0.1291407572481125
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.3637201071554886,
+      -1.928522062133575
+    ],
+    "min_gap": [
+      0.20571154046905596,
+      0.0004101808728265155
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|Ciliated",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "ml_8db38486afc229",
+      "ml_fd9c2030e94e6d"
+    ],
+    "location": [
+      0.2882933728713307,
+      0.4316404681132296
+    ],
+    "scale": [
+      0.13907534533377736,
+      0.18427388311268547
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8693576128896736,
+      -1.8259155551442208
+    ],
+    "min_gap": [
+      1.5065193825365488,
+      0.004339698041276485
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|Macrophage",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "ml_0868b25760fa4d",
+      "ml_4405c98f422cee"
+    ],
+    "location": [
+      0.15707453409649408,
+      0.4891657270822557
+    ],
+    "scale": [
+      0.12267859230223314,
+      0.1731680437050562
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.06823341380469065,
+      -1.1983020168590213
+    ],
+    "min_gap": [
+      0.32532278897140293,
+      0.0041946650373057
+    ]
+  },
+  {
+    "key": "Bleomycin|GSE141259_WholeLung|author|T_cell",
+    "model": "Bleomycin",
+    "dataset": "GSE141259_WholeLung",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "ml_faf6b923753aa8",
+      "ml_417c557290bfd1",
+      "ml_4b3ed33869f4f4"
+    ],
+    "location": [
+      0.08831147162656076,
+      0.20985112624693905,
+      0.11104505429562259
+    ],
+    "scale": [
+      0.08422642220727519,
+      0.10751985719730012,
+      0.08958786151933354
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.8535865937697404,
+      -0.8595857689581277,
+      -0.9312694725550859
+    ],
+    "min_gap": [
+      2.421720398859099,
+      0.0013111111118769142,
+      1.3618748777391014
+    ]
+  },
+  {
+    "key": "Cigarette_smoke|GSE303713|author|AM",
+    "model": "Cigarette_smoke",
+    "dataset": "GSE303713",
+    "parent": "AM",
+    "grade": "author",
+    "ids": [
+      "ml_737bb42db9be56",
+      "ml_9909cfbfaa624e",
+      "ml_0fff7bb51fd1ec"
+    ],
+    "location": [
+      0.5333760782375474,
+      0.5437127559468534,
+      0.33618322573116943
+    ],
+    "scale": [
+      0.1324061044028383,
+      0.13614912354923986,
+      0.141123292112454
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -0.2509557637253923,
+      -1.8916062561826752
+    ],
+    "min_gap": [
+      0.0,
+      0.04721639645790613,
+      1.1209767792857168
+    ]
+  },
+  {
+    "key": "Cigarette_smoke|GSE303713|author|Dendritic_cell",
+    "model": "Cigarette_smoke",
+    "dataset": "GSE303713",
+    "parent": "Dendritic_cell",
+    "grade": "author",
+    "ids": [
+      "ml_f517e5d0827c99",
+      "ml_134540315eee80"
+    ],
+    "location": [
+      0.42093533392403926,
+      0.3755526496722284
+    ],
+    "scale": [
+      0.16231306434204068,
+      0.23236375889305758
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.1221737021795632,
+      -0.6742966463315455
+    ],
+    "min_gap": [
+      0.0022811833176668017,
+      0.004484642832410568
+    ]
+  },
+  {
+    "key": "Cigarette_smoke|GSE303713|candidate|NK_cell",
+    "model": "Cigarette_smoke",
+    "dataset": "GSE303713",
+    "parent": "NK_cell",
+    "grade": "candidate",
+    "ids": [
+      "ml_ffc94537e005ec",
+      "ml_86181afdd60a30",
+      "ml_efc97e8dcdfde0"
+    ],
+    "location": [
+      -0.5225966524420882,
+      -0.09718493042587646,
+      -0.5473917088809562
+    ],
+    "scale": [
+      0.19187805196649033,
+      0.14246583300735,
+      0.17893218641654127
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.7009687635832568,
+      -0.7751146416550363,
+      1.4726027775344008
+    ],
+    "min_gap": [
+      1.1561677082597284,
+      1.3268976242195891,
+      0.05753100241461924
+    ]
+  },
+  {
+    "key": "Cigarette_smoke|GSE303713|candidate|Dendritic_cell",
+    "model": "Cigarette_smoke",
+    "dataset": "GSE303713",
+    "parent": "Dendritic_cell",
+    "grade": "candidate",
+    "ids": [
+      "ml_8b278733a71784",
+      "ml_339a47187d43b8",
+      "ml_db58b6f947842f"
+    ],
+    "location": [
+      -0.4029261702560803,
+      -0.12020206772269611,
+      -0.34693640110075774
+    ],
+    "scale": [
+      0.40387717191565137,
+      0.3890667787312839,
+      0.4733088043244129
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.014387274906574534,
+      0.021072795515244477,
+      -0.4093335311090227
+    ],
+    "min_gap": [
+      0.21514740008998673,
+      0.003830459523276153,
+      0.004114278114352277
+    ]
+  },
+  {
+    "key": "Cigarette_smoke|GSE303713|candidate|AM",
+    "model": "Cigarette_smoke",
+    "dataset": "GSE303713",
+    "parent": "AM",
+    "grade": "candidate",
+    "ids": [
+      "ml_792331615ac085",
+      "ml_8855c1347328e3"
+    ],
+    "location": [
+      -0.6580892745200859,
+      -0.09844037783252726
+    ],
+    "scale": [
+      0.2623964173828103,
+      0.20297882088162006
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.00047190530820775554,
+      -0.550878486036249
+    ],
+    "min_gap": [
+      1.1203227575788024,
+      0.008483480622413608
+    ]
+  },
+  {
+    "key": "Smoking_cessation|GSE303713|author|AM",
+    "model": "Smoking_cessation",
+    "dataset": "GSE303713",
+    "parent": "AM",
+    "grade": "author",
+    "ids": [
+      "ml_bb09985fd745e8",
+      "ml_cf703d4e18abc0",
+      "ml_b4bd69fa8a7fb0"
+    ],
+    "location": [
+      0.4947332958277185,
+      0.48953946426013445,
+      0.37315329572661987
+    ],
+    "scale": [
+      0.13708414403474017,
+      0.14779044778170694,
+      0.16270623890426864
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      0.6177672653605263,
+      -2.5987443254605735
+    ],
+    "min_gap": [
+      0.0,
+      0.07981960497031647,
+      0.2774222219325665
+    ]
+  },
+  {
+    "key": "Smoking_cessation|GSE303713|author|Dendritic_cell",
+    "model": "Smoking_cessation",
+    "dataset": "GSE303713",
+    "parent": "Dendritic_cell",
+    "grade": "author",
+    "ids": [
+      "ml_5345117bc20dea",
+      "ml_2f7acb3aca8f40"
+    ],
+    "location": [
+      0.4203780593356461,
+      0.3686017045181402
+    ],
+    "scale": [
+      0.17595238564265153,
+      0.23830712750722483
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3813984896130103,
+      -0.5135446228958844
+    ],
+    "min_gap": [
+      0.009709604191519894,
+      0.011009357974102185
+    ]
+  },
+  {
+    "key": "Smoking_cessation|GSE303713|candidate|NK_cell",
+    "model": "Smoking_cessation",
+    "dataset": "GSE303713",
+    "parent": "NK_cell",
+    "grade": "candidate",
+    "ids": [
+      "ml_e01ccd4f882c3a",
+      "ml_893c1eff1506fd",
+      "ml_ac01d21a510c97"
+    ],
+    "location": [
+      -0.3792812943944546,
+      -0.17798008409989113,
+      -0.5789536439694826
+    ],
+    "scale": [
+      0.1499788579337227,
+      0.14183286111448198,
+      0.12701945498552922
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.2202445632655956,
+      -0.6094987092686327,
+      1.6534698435515798
+    ],
+    "min_gap": [
+      0.47514759240080545,
+      1.9585618217699527,
+      0.002662365171944899
+    ]
+  },
+  {
+    "key": "Smoking_cessation|GSE303713|candidate|Dendritic_cell",
+    "model": "Smoking_cessation",
+    "dataset": "GSE303713",
+    "parent": "Dendritic_cell",
+    "grade": "candidate",
+    "ids": [
+      "ml_29e91be7e4319d",
+      "ml_9a327c324109d1",
+      "ml_5140e9e21865cd"
+    ],
+    "location": [
+      -0.44971345755153186,
+      -0.2137433041532168,
+      -0.4509916726710204
+    ],
+    "scale": [
+      0.31660194994266366,
+      0.33396251584466136,
+      0.4481227045611327
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.27755541316074983,
+      0.09409512233052456,
+      -0.31662268595520116
+    ],
+    "min_gap": [
+      0.3261517416530129,
+      0.01859973151487959,
+      0.31647393805079554
+    ]
+  },
+  {
+    "key": "Smoking_cessation|GSE303713|candidate|AM",
+    "model": "Smoking_cessation",
+    "dataset": "GSE303713",
+    "parent": "AM",
+    "grade": "candidate",
+    "ids": [
+      "ml_8e953899c1a449",
+      "ml_909d703a496da6"
+    ],
+    "location": [
+      -0.5619560358594464,
+      -0.0929117270001995
+    ],
+    "scale": [
+      0.34274230208194895,
+      0.24100497458893674
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.06815720080703029,
+      -0.589592754360796
+    ],
+    "min_gap": [
+      0.13680207788605467,
+      0.2899801696575171
+    ]
+  },
+  {
+    "key": "Development|LungMAP_CellRef|author|Smooth_muscle",
+    "model": "Development",
+    "dataset": "LungMAP_CellRef",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "ml_d2061f0934eaed",
+      "ml_3796f3b5016a4a"
+    ],
+    "location": [
+      0.3473406502545442,
+      0.5564151806372621
+    ],
+    "scale": [
+      0.15272560286496645,
+      0.19245615557341608
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.4981115925167796,
+      -2.0030571081434285
+    ],
+    "min_gap": [
+      0.3066503979285012,
+      0.003224031001971328
+    ]
+  },
+  {
+    "key": "Development|LungMAP_CellRef|author|T_cell",
+    "model": "Development",
+    "dataset": "LungMAP_CellRef",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "ml_0ea9e91233f0a7",
+      "ml_7bc06793b71664",
+      "ml_25e4f67fb4888a"
+    ],
+    "location": [
+      0.46211784919915716,
+      0.4382470061918826,
+      0.19568237641872815
+    ],
+    "scale": [
+      0.149399687531044,
+      0.15129492646578863,
+      0.11439654632001638
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.4617085557580287,
+      -0.6607997011373083,
+      0.6115170452894715
+    ],
+    "min_gap": [
+      0.0004471226795083605,
+      0.17072561765946026,
+      1.2784976566644566
+    ]
+  },
+  {
+    "key": "Elastase|GSE218813|author|AT2",
+    "model": "Elastase",
+    "dataset": "GSE218813",
+    "parent": "AT2",
+    "grade": "author",
+    "ids": [
+      "ml_ffcd951dd375fa",
+      "ml_da930b4e12fcf5",
+      "ml_036deed6a01d38",
+      "ml_2f3ab874819b4d",
+      "ml_a323e2cbe35f58",
+      "ml_b91c2c2ce06f15"
+    ],
+    "location": [
+      0.7722780346580977,
+      0.877895391465305,
+      0.35183368050842995,
+      0.8017731771075319,
+      0.6942398411759968,
+      0.7148663322606398
+    ],
+    "scale": [
+      0.11011165904077551,
+      0.09239913034598393,
+      0.04440466279854464,
+      0.10265265483254396,
+      0.09913655814776634,
+      0.10219791244475153
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.40302767619278107,
+      0.0,
+      -4.962480592562895,
+      1.0622943533652764,
+      -2.9136754772667377,
+      1.29576641870434
+    ],
+    "min_gap": [
+      0.645895814201728,
+      0.0,
+      3.5014589929298494,
+      0.1252965787641525,
+      1.256142456170008,
+      0.11265643033714771
+    ]
+  },
+  {
+    "key": "Endothelial_ablation|GSE211335|author|gCap",
+    "model": "Endothelial_ablation",
+    "dataset": "GSE211335",
+    "parent": "gCap",
+    "grade": "author",
+    "ids": [
+      "ml_2718485f5fba10",
+      "ml_e74bf45feea6b9",
+      "ml_bf730d0aba7660"
+    ],
+    "location": [
+      0.08933004635219205,
+      -0.20819962323852612,
+      -0.5609379054151774
+    ],
+    "scale": [
+      0.22490956764577083,
+      0.20728204523754468,
+      0.19070768531090931
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3423551332084205,
+      1.2264072806285973,
+      2.289629838112062
+    ],
+    "min_gap": [
+      0.5759259371458068,
+      1.182482566101018,
+      2.79451035234045
+    ]
+  },
+  {
+    "key": "Healthy_aging|GSE124872|author|T_cell",
+    "model": "Healthy_aging",
+    "dataset": "GSE124872",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "ml_46fe4b4cb54777",
+      "ml_8b0532cb1db1ef"
+    ],
+    "location": [
+      0.24919416038933137,
+      0.24175851539765825
+    ],
+    "scale": [
+      0.13388275679763392,
+      0.1179129124300349
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.9713070838834865,
+      -1.7690976731088266
+    ],
+    "min_gap": [
+      0.26119839326090905,
+      0.1788296675932304
+    ]
+  },
+  {
+    "key": "Healthy_aging|GSE124872|author|Blood_EC",
+    "model": "Healthy_aging",
+    "dataset": "GSE124872",
+    "parent": "Blood_EC",
+    "grade": "author",
+    "ids": [
+      "ml_0b2ba13ee7cff1",
+      "ml_63aa68453b5dcf",
+      "ml_a121397db98239"
+    ],
+    "location": [
+      0.2818038445155706,
+      0.29527933362239495,
+      0.4167788105742115
+    ],
+    "scale": [
+      0.1712837264644062,
+      0.12223194227327759,
+      0.1492764353562069
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.9296238387873472,
+      -1.4254443902835645,
+      -1.16800090463719
+    ],
+    "min_gap": [
+      0.5433061824439643,
+      0.6305366384690364,
+      0.0015645658654196426
+    ]
+  },
+  {
+    "key": "Influenza|GSE128944|candidate|gCap",
+    "model": "Influenza",
+    "dataset": "GSE128944",
+    "parent": "gCap",
+    "grade": "candidate",
+    "ids": [
+      "ml_f3d187e99ba5b3",
+      "ml_9b5ce2b2dffa80"
+    ],
+    "location": [
+      -0.07399218480713592,
+      -0.3587243687554607
+    ],
+    "scale": [
+      0.17537069141012743,
+      0.1956597674885378
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.06137788192419091,
+      -0.8533798494636115
+    ],
+    "min_gap": [
+      0.783755636471363,
+      1.6809591455166477
+    ]
+  },
+  {
+    "key": "Influenza|GSE128944|candidate|aCap",
+    "model": "Influenza",
+    "dataset": "GSE128944",
+    "parent": "aCap",
+    "grade": "candidate",
+    "ids": [
+      "ml_8ecfbd512bfef6",
+      "ml_487d71a384d2ad"
+    ],
+    "location": [
+      -0.30772858019651567,
+      -0.37501359302693865
+    ],
+    "scale": [
+      0.1519297206035536,
+      0.1268912157844734
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.289570540824368,
+      -1.4461274592934643
+    ],
+    "min_gap": [
+      0.08024940044542468,
+      2.14304508238817
+    ]
+  },
+  {
+    "key": "Influenza|GSE128944|candidate|Alveolar_fibroblast",
+    "model": "Influenza",
+    "dataset": "GSE128944",
+    "parent": "Alveolar_fibroblast",
+    "grade": "candidate",
+    "ids": [
+      "ml_c79e9f3fe1b6f9",
+      "ml_2d70c3443b5e8c"
+    ],
+    "location": [
+      0.041814331943816875,
+      -0.54826259872007
+    ],
+    "scale": [
+      0.4559023081163837,
+      0.35849602675243514
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.17302249047649051,
+      -0.300365243835537
+    ],
+    "min_gap": [
+      0.003972849035725562,
+      0.04118258442228857
+    ]
+  },
+  {
+    "key": "Influenza|GSE262927_Tracing|candidate|gCap",
+    "model": "Influenza",
+    "dataset": "GSE262927_Tracing",
+    "parent": "gCap",
+    "grade": "candidate",
+    "ids": [
+      "ml_938a8d87b3d943",
+      "ml_7a182b98ca0277"
+    ],
+    "location": [
+      0.07952701022439582,
+      -0.4071709251761236
+    ],
+    "scale": [
+      0.23477476754579496,
+      0.3139333824348443
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.2777192910351885,
+      -0.566846218821944
+    ],
+    "min_gap": [
+      0.32916427473783433,
+      1.2532805421540913
+    ]
+  },
+  {
+    "key": "Influenza|GSE262927_Tracing|candidate|Alveolar_fibroblast",
+    "model": "Influenza",
+    "dataset": "GSE262927_Tracing",
+    "parent": "Alveolar_fibroblast",
+    "grade": "candidate",
+    "ids": [
+      "ml_1aaf5203e0d7f9",
+      "ml_8e28f8ebdb4467",
+      "ml_ab0c9836b55547"
+    ],
+    "location": [
+      0.10073052570041602,
+      -0.5843679511366073,
+      -0.1629270034934299
+    ],
+    "scale": [
+      0.5289765750629906,
+      0.47778903475558027,
+      0.321438973244651
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.3610582789950758,
+      -0.30302290639542634,
+      -0.09690793976934016
+    ],
+    "min_gap": [
+      0.0007886829051692579,
+      0.0028567832033915552,
+      0.0005800370022805978
+    ]
+  },
+  {
+    "key": "Tracheal_homeostasis|GSE103354_PulseSeq|author|Club",
+    "model": "Tracheal_homeostasis",
+    "dataset": "GSE103354_PulseSeq",
+    "parent": "Club",
+    "grade": "author",
+    "ids": [
+      "ml_5b2d4ae55c3b6d",
+      "ml_93e4369cf2cfe4"
+    ],
+    "location": [
+      -0.5226180967723321,
+      -0.2665209468162178
+    ],
+    "scale": [
+      0.23484796941006145,
+      0.27067332330070104
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.47580554230057887,
+      -0.3716615547937612
+    ],
+    "min_gap": [
+      0.0004261128381314594,
+      0.004983777850877544
+    ]
+  },
+  {
+    "key": "Tracheal_homeostasis|GSE103354_PulseSeq|author|Tuft",
+    "model": "Tracheal_homeostasis",
+    "dataset": "GSE103354_PulseSeq",
+    "parent": "Tuft",
+    "grade": "author",
+    "ids": [
+      "ml_835d232c5c1560",
+      "ml_94984f4763fc3b"
+    ],
+    "location": [
+      0.44751198896533967,
+      0.3605788418151587
+    ],
+    "scale": [
+      0.17434378479660126,
+      0.14809985963989705
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.4779912083123603,
+      -1.7868491154856379
+    ],
+    "min_gap": [
+      0.0033579663487928457,
+      0.4456026512755266
+    ]
+  },
+  {
+    "key": "Tracheal_homeostasis|GSE103354_PulseSeq|candidate|Basal",
+    "model": "Tracheal_homeostasis",
+    "dataset": "GSE103354_PulseSeq",
+    "parent": "Basal",
+    "grade": "candidate",
+    "ids": [
+      "ml_d73a6ab91801ce",
+      "ml_2d591bd569c0fa",
+      "ml_b008f93f61ca39",
+      "ml_7c55b635cfb382"
+    ],
+    "location": [
+      -0.3724148886173951,
+      -0.13996852220136324,
+      -0.3181697450484534,
+      -0.2578209268677023
+    ],
+    "scale": [
+      0.257302732631056,
+      0.25308590374012807,
+      0.34071496478851176,
+      0.3219422144970864
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.34413771406652693,
+      0.37186573710796494,
+      0.7581384578004728,
+      1.3985876964433352
+    ],
+    "min_gap": [
+      0.13978448318782183,
+      0.21434929875239464,
+      0.9172562977890867,
+      0.34389857926492123
+    ]
+  },
+  {
+    "key": "Tracheal_homeostasis|GSE103354_PulseSeq|candidate|Club",
+    "model": "Tracheal_homeostasis",
+    "dataset": "GSE103354_PulseSeq",
+    "parent": "Club",
+    "grade": "candidate",
+    "ids": [
+      "ml_0e78bf29a8f883",
+      "ml_5a6b6146475ced"
+    ],
+    "location": [
+      -0.39735394837255916,
+      -0.3155909563133161
+    ],
+    "scale": [
+      0.37932345885686686,
+      0.37774130186342514
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.5211593344603694,
+      -0.4467718938951735
+    ],
+    "min_gap": [
+      0.011776609193664578,
+      0.002133596705638008
+    ]
+  },
+  {
+    "key": "Tracheal_homeostasis|GSE103354_PulseSeq|candidate|Ciliated",
+    "model": "Tracheal_homeostasis",
+    "dataset": "GSE103354_PulseSeq",
+    "parent": "Ciliated",
+    "grade": "candidate",
+    "ids": [
+      "ml_11426c6f8d7700",
+      "ml_39294919280efa"
+    ],
+    "location": [
+      0.10886232863666381,
+      -0.7752878549585858
+    ],
+    "scale": [
+      0.28863660926428525,
+      0.26292765707042354
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.539956036217233,
+      -0.628756969008083
+    ],
+    "min_gap": [
+      0.001784971477606867,
+      4.099468843482045
+    ]
+  }
+]

@@ -114,7 +114,7 @@ function createGeneExplorer(index) {
     const [points, block] = await Promise.all([load(url), load(choice.chunk.url)]);
     return {xy:positions(points), row:expression(block, choice), n, unit:index.unit};
   }
-  return {choices, search, getPlot};
+  return {choices, search, getPlot, load, positions};
 }
 
 function drawGenePlot(canvas, gene, embedding, plot) {

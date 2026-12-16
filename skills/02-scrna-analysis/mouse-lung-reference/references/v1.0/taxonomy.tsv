@@ -1,0 +1,53 @@
+l1	l2	family	alias	heldout	coarse
+Epithelial	AT1		AEC1 ATI alveolar type 1	Ager Aqp5	0
+Epithelial	AT2		AEC2 ATII alveolar type 2	Sftpc Abca3	0
+Epithelial	Club	Secretory	Clara	Scgb1a1 Cyp2f2	0
+Epithelial	Ciliated			Foxj1 Tmem212	0
+Epithelial	Goblet	Secretory		Muc5b Agr2	0
+Epithelial	Basal			Krt5 Trp63	0
+Epithelial	PNEC		pulmonary neuroendocrine	Chga Ascl1	0
+Epithelial	Tuft		Brush	Trpm5 Pou2f3	0
+Epithelial	Ionocyte			Foxi1 Cftr	0
+Epithelial	Secretory			Scgb1a1 Muc5b	1
+Endothelial	gCap		CAP1 General_capillary_EC general capillary	Gpihbp1 Aplnr	0
+Endothelial	aCap		CAP2 Aerocyte_capillary_EC aerocyte	Car4 Ednrb	0
+Endothelial	Arterial_EC			Gja5 Efnb2	0
+Endothelial	Pulmonary_venous_EC	Venous_EC		Slc6a2 Prss23	0
+Endothelial	Systemic_venous_EC	Venous_EC		Col15a1 Vwa1	0
+Endothelial	Lymphatic_EC		LEC Lymphatic	Prox1 Flt4	0
+Endothelial	Venous_EC			Slc6a2 Nr2f2	1
+Endothelial	Blood_EC			Cdh5 Pecam1	1
+Stromal	Alveolar_fibroblast	Fibroblast		Npnt Col13a1	0
+Stromal	Adventitial_fibroblast	Fibroblast		Pi16 Col14a1	0
+Stromal	Peribronchial_fibroblast	Fibroblast		Hhip Aspn	0
+Stromal	Myofibroblast	Fibroblast		Postn Cthrc1	0
+Stromal	Pericyte			Rgs5 Higd1b	0
+Stromal	Airway_SMC	Smooth_muscle	ASMC Airway_smooth_muscle	Actg2 Tagln	0
+Stromal	Vascular_SMC	Smooth_muscle	VSMC Vascular_smooth_muscle	Cnn1 Myh11	0
+Stromal	Mesothelial			Msln Upk3b	0
+Stromal	Fibroblast			Dcn Pdgfra	1
+Stromal	Smooth_muscle			Acta2 Myh11	1
+Immune	AM	Macrophage	Alveolar_macrophage	Marco Plet1	0
+Immune	IM	Macrophage	Interstitial_macrophage	C1qa C1qb	0
+Immune	Classical_monocyte	Monocyte		Ly6c2 Ccr2	0
+Immune	Nonclassical_monocyte	Monocyte		Nr4a1 Treml4	0
+Immune	cDC1	Dendritic_cell		Xcr1 Clec9a	0
+Immune	cDC2	Dendritic_cell		Cd209a Clec10a	0
+Immune	pDC	Dendritic_cell		Siglech Tcf4	0
+Immune	CD4_T	T_cell		Cd4 Il7r	0
+Immune	CD8_T	T_cell		Cd8a Cd8b1	0
+Immune	Treg	T_cell		Foxp3 Il2ra	0
+Immune	GammaDelta_T	T_cell	γδ T	Trdc Trgc1	0
+Immune	NK_cell			Ncr1 Klrb1c	0
+Immune	NKT_like			Cd3d Nkg7	0
+Immune	ILC			Il7r Rora	0
+Immune	B_cell		B lymphocyte	Cd79a Ms4a1	0
+Immune	Plasma_cell			Mzb1 Jchain	0
+Immune	Neutrophil			Retnlg Csf3r	0
+Immune	Eosinophil			Epx Prg2	0
+Immune	Basophil			Mcpt8 Cd200r3	0
+Immune	Mast_cell			Kit Cpa3	0
+Immune	Macrophage			Fcgr1 Adgre1	1
+Immune	Monocyte			Csf1r Ly6c2	1
+Immune	Dendritic_cell			Flt3 Zbtb46	1
+Immune	T_cell		T lymphocyte	Cd3d Cd3e	1

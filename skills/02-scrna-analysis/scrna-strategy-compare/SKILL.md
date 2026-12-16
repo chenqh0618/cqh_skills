@@ -1,6 +1,6 @@
 ---
 name: scrna-strategy-compare
-description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固定细胞集比较 scRNA 整合、降维与聚类策略，绘制连续身份评分、基因、UCell、技术及样本组图，提供逐信号排名、分用途参数建议和离线对比 HTML。"
+description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固定细胞集比较 scRNA 整合、降维与聚类策略，绘制连续身份评分、基因、UCell、技术及样本组图，提供逐信号排名、分用途参数建议和离线对比 HTML。新建小鼠肺任务可接入分层参考。"
 ---
 
 # scRNA 多策略比较
@@ -24,6 +24,8 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 完成条件：输入细胞集、批次字段、所需策略／参数轴、表达／评分层和输出位置明确；请求值与任何实际调整分别记录。
 
 ## 2. 按对象范围准备面板
+
+**新建且已确认的小鼠肺或气道完整比较**默认调用独立安装的 `mouse-lung-reference`。按[统一参考流程](references/unified-reference.md)在固定 RNA 上映射一次，把跨研究 L1/L2 身份、拒识明细与逐研究 L3 分开保存。单谱系只核对 L1 一致性。L3 的状态可同时计分，互斥亚型只在对应研究内判定。显式指定其他参照或关闭时沿用用户选择。其他物种、组织和历史清单继续原流程。若参考技能或数据缺失，报告实际缺项，继续不依赖它的分析。
 
 从用户指定的对象、筛选记录和上游注释确定此次**共同整合**的基础 celltype，按展示顺序写入配置。单个基础类型内再分状态、亚簇或精细亚型时，省略 celltype 身份栏。分别整合多个独立子集时对每个对象单独判定。
 
@@ -55,6 +57,8 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 按[系统评价与输入接口](references/evaluation.md)准备同一细胞集的原始 RNA 分数、参照、独立样本、实际高维表示和原生分区。各候选共用按 cell ID 冻结的未经整合 RNA 表达和程序分数，图形各自采用的展示层单独登记。运行 `scripts/evaluate_strategies.py`，按身份图谱、聚类分辨率、类型内状态分别交付建议、备选和逐样本证据。对大网格先初筛，再对入围分区评价留出 marker 和种子稳定性。结果注明参照来源、可比范围与缺项原因。仅补图、重建网页或用户明确限定评价范围时按该范围复用数表。
 
+启用统一参考时，在评价清单中填写 `mouse_lung_reference`。系统评价自动接入主身份，并按处理模型、研究、证据层与父类型保存 L3 排名。避免把候选重建与作者证据混成总分。再评价历史结果时另建输出目录，保留旧标签、数表和网页。
+
 ## 6. 生成左右对比 HTML
 
 读取 [展示清单与生成器](references/viewer.md)，将组图登记为 manifest。新建包含 Gene 的完整比较时，默认从固定细胞集的全基因 RNA 和实际嵌入运行 `scripts/prepare_gene_expression.R`，将输出索引登记在 `gene_expression`。两框选择 Gene 时均可直接输入基因独立着色。只取得历史组图时沿用静态浏览并说明数据范围。[准备全基因查询数据](references/viewer.md#面板内的全基因查询)
@@ -64,6 +68,8 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 新比较把基础类型清单和六格规则写入 manifest 的 `celltypes`、`signal_panels_per_page: 6`。完整多类型比较传入解析后的 `by_celltype`。每个可用嵌入登记各类别的实际图页。两框共用策略、参数和嵌入，初始左侧显示 Cluster，右侧显示 Gene，可独立切换图层和页码。完整比较登记 Gene 和 UCell 的 F1 与 kNN 第一名。输出普通 HTML 及可一起移动的本地资源目录。
 
 身份图页登记实际信号 ID 和展示名。分支参数上方单列“评估指标、Gene、UCell score、Identity”。选择有排名的信号时，两框进入最佳分支，左框显示簇图，右框定位信号页。仅有图的身份在当前分支的右框查看。
+
+有统一参考时，按[双栏 Reference 面板](references/unified-reference.md#连接比较页)生成 `reference_panel` 索引。检验按模型与研究筛选、别名查询、同一签名跨策略固定色阶、左右独立选择和排名跳转。图谱来源证据与当前查询得分分开解释。
 
 ## 7. 验证并交付
 
