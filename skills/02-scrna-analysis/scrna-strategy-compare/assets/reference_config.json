@@ -61,7 +61,7 @@
   },
   "plots": {
     "cell_context": {
-      "technical_roles": ["nCount", "nFeature", "mitochondrial_percent", "ribosomal_percent"],
+      "technical_roles": ["nCount", "nFeature", "mitochondrial_percent", "ribosomal_percent", "soupx_removed_percent", "scrublet"],
       "metadata_roles": ["time", "treatment", "batch", "group", "sample"],
       "quantiles": [0.01, 0.99],
       "sample_view": "categorical_overview"

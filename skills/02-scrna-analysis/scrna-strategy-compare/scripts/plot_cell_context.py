@@ -125,7 +125,7 @@ def continuous_page(fields, data, pos, title, subtitle, cols, rows, *, label_siz
 
 
 def technical_page(fields, data, pos, title, subtitle):
-    cols = min(2, len(fields))
+    cols = 3 if len(fields) > 4 else min(2, len(fields))
     return continuous_page(fields, data, pos, title, subtitle, cols, math.ceil(len(fields) / cols))
 
 
@@ -181,7 +181,7 @@ def render(coordinates, attributes, config, output_dir, title, subtitle):
     pos = screen_positions(coordinates)
     order = np.random.default_rng(config.get("seed", 1234)).permutation(len(attributes))
     result = {}
-    for kind, per_page in [("technical", 4), ("metadata", 5)]:
+    for kind, per_page in [("technical", 6), ("metadata", 5)]:
         fields = config.get(kind, [])
         pages = []
         for start in range(0, len(fields), per_page):

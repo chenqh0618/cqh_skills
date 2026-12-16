@@ -33,7 +33,7 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 逐类型核对 Gene、UCell 及适用身份栏的来源、成员、实际匹配和评分口径。将查找后仍缺的面板及原因列在对应栏。缺失 feature 与实测零表达分别登记。
 
-补画或新建技术指标、样本元数据时，读取[Technical 与 Metadata 组图](references/cell-context.md)，将实际字段、单位、类别顺序和配色写入配置，用随附绘图脚本生成同一嵌入上的连续或分类图。
+补画或新建技术指标、样本元数据时，读取[Technical 与 Metadata 组图](references/cell-context.md)，将实际字段、单位、类别顺序和配色写入配置。Technical 默认两行三列展示 nCount、nFeature、线粒体比例、核糖体比例、SoupX 去除百分比和 Scrublet 原始连续评分。优先复用可核实的逐细胞分数，缺失时仅在有完整分库 filtered 原始计数及必要参数的情况下按捕获库补算。缺项写明原因，保留固定成员和原有筛选。用随附绘图脚本在同一嵌入上生成连续或分类图。
 
 ## 3. 组织计算与结果
 
