@@ -35,10 +35,12 @@ python3 .project/units.py finish E03 --status completed    # 或 failed
 
 1. **`ABSTRACT.md`**：问题、当前结论、关键数字与产物入口、范围与限制，一页以内。这是其他 agent 判断相关性的唯一低成本入口，结论变了就更新；顶部 TOML 块只通过工具或按原格式修改。
 2. **`AS_RUN.md`**：最终实际执行的命令、输入、环境与影响结果的变更。只记最终事实，不记过程流水和纯样式调整。
-3. **`reports/method.html`、`reports/results.html`**：模板已给出各节要求，把黄色提示块替换成正文。面向没读过代码的合作者：先说为什么，再说做了什么；图用相对路径引用 `../outputs/…`，放图前实际看过；数字写明对象、分母和方向。`results.html` 的「下游」一节必须给出可复用产物和对下一步方向的判断。
+3. **`reports/method.html`、`reports/results.html`** 按模板将黄色提示块替换成正文。面向没读过代码的合作者，先说为什么，再说做了什么。放图前实际看过，数字写明对象、分母和方向。`results.html` 的「下游」一节必须给出可复用产物和对下一步方向的判断。
 4. **`hypotheses.toml`**（有假说时）：填 `verdict`、证据条目与 `next`。`reports/hypothesis.html` 由 `index` 生成，不手写。后补假说时复制 `.project/templates/unit/hypotheses.toml`。
 5. 运行 `python3 .project/units.py check E03` 与 `index`。
 6. **给出裁决建议**：发表、归档或继续，各附一句依据，然后等用户决定。
+
+**HTML 资源链接**　独立预览可能只开放 `reports/`，指向目录外的链接会失效。在 `reports/` 下为图表等资源建立相对软链接，HTML 用目录内的相对路径引用，避免复制文件。交付前以 `reports/` 为根目录验证资源可访问。
 
 ## 发表、归档与恢复
 
