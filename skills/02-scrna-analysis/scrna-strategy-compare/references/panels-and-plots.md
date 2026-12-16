@@ -20,7 +20,11 @@
 
 ## 按当前对象选择面板
 
-根据样本表、对象元数据或筛选记录填写 `input.species`、`input.tissue` 和 `input.celltypes`。通用模板将 `panels.preset` 留空。用户和项目定义仍有缺项，且有证据确认相应细胞为小鼠肺上皮时，按需从 `mouse_lung` 提取字典覆盖的基础类型。未覆盖类型按各自适用的来源补齐。组织或物种未明时保留未知值，沿用已有且适用的项目定义，记录待补项。解析后的配置登记实际使用的预设、补入的信号及类型归属。[小鼠肺上皮预设与提取示例](mouse-lung-panels.md)
+根据样本表、对象元数据或筛选记录填写 `input.species`、`input.tissue` 和 `input.celltypes`。通用模板将 `panels.preset` 留空。用户和项目定义仍有缺项，且有证据确认相应细胞为小鼠肺细胞时，按需提取 [上皮 mouse_lung_epithelial](mouse-lung-panels.md)、[免疫 mouse_lung_immune](mouse-lung-immune-panels.md)、[基质 mouse_lung_stromal](mouse-lung-stromal-panels.md) 或 [内皮 mouse_lung_endothelial](mouse-lung-endothelial-panels.md)。未覆盖类型按各自适用的来源补齐。组织或物种未明时保留未知值，沿用已有且适用的项目定义，记录待补项。解析后的配置登记实际使用的预设、补入的信号及类型归属。
+
+小鼠肺选择器 `scripts/select_mouse_lung_panels.py` 的 `--list` 列出四套基础类型、细分入口对应的父类和别名。可组合整类参数（如 `--stromal --endothelial`），或只提供有序类型名（如 `AT2 AM ASMC VSMC aCap gCap`）。两种输入方式分开使用。先展开别名再检查重复，输出保留规范类型名与请求顺序。筛选不改变细胞集合。只选子入口时继承父类的逐基因依据，按子入口独立的清单提取，不带入其他子入口的全部程序。
+
+混选结果用 `preset=mouse_lung` 并保存 `components`、`provenance.by_component` 和合并的来源表。旧版未分组的 `assets/mouse_lung.json` 仍指向上皮，不能用它替代混选输出。四套面板复用 7 组大类身份参考，定义相同的信号只计一次。整类参数只表示选择所有基础入口。用户未指定细分层级时，不把状态或子入口另计为基础类型。父子群同时展示须注明非互斥。
 
 显式指定的范围优先。全局 `panels.genes` 列表整体替换默认 Gene 集，`modules_file` 为 `{模块名: [基因,...]}`，`modules_mode=replace` 整套替换，`merge` 按名合并，然后应用 `module_overrides` 和 `module_remove`。在用户保留的范围内标注逐类型归属，记录显式排除造成的缺项。明确给出空集合时关闭对应栏。null 表示使用上述默认解析流程。
 

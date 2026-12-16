@@ -1,10 +1,13 @@
 # 小鼠肺上皮面板
 
-`mouse_lung` 覆盖下表六类小鼠肺上皮细胞，共 98 个基因、45 个可评分的 UCell 模块和 6 个单基因表达项。六类共用 6 个基因和 12 项程序。各行计数包含共有项和该类型的附录。另有 7 组技能内整理的大类 marker，可用 UCell 描述上皮、内皮、免疫和不同基质身份的连续信号。[内置字典](../assets/mouse_lung.json)
+与[免疫](mouse-lung-immune-panels.md)、[基质](mouse-lung-stromal-panels.md)和[内皮](mouse-lung-endothelial-panels.md)共用选择器。下列统计只含上皮。旧文件名 `assets/mouse_lung.json` 仍可读取相同的上皮字典。新配置以 `mouse_lung_epithelial` 标识单独的上皮预设。
+
+`mouse_lung_epithelial` 覆盖下表六类小鼠肺上皮细胞，共 98 个基因、45 个可评分的 UCell 模块和 6 个单基因表达项。六类共用 6 个基因和 12 项程序。各行计数包含共有项和该类型的附录。另有 7 组技能内整理的大类 marker，可用 UCell 描述上皮、内皮、免疫和不同基质身份的连续信号。[内置字典](../assets/mouse_lung_epithelial.json)
 
 例如，已确认对象为共同拟合的 AT2 和 Club，且当前项目需要这两类的面板时，从任务目录导出定义。
 
 ```bash
+python3 "$SCRNA_COMPARE_DIR/scripts/select_mouse_lung_panels.py" --epithelial > epithelial_definitions.json
 python3 "$SCRNA_COMPARE_DIR/scripts/select_mouse_lung_panels.py" AT2 Club > panel_definitions.json
 ```
 
