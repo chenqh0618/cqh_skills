@@ -1,0 +1,6 @@
+interface:
+  display_name: "Google Drive 文件上传"
+  short_description: "用 rclone 上传单个本地文件到 Google Drive 并核对内容"
+  default_prompt: "使用 $gdrive-upload 将我指定的本地文件上传到指定 Google Drive 文件夹并校验。"
+policy:
+  allow_implicit_invocation: false

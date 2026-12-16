@@ -1,6 +1,6 @@
 # cqh_skills
 
-33 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+34 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -93,6 +93,7 @@ fi
 | [create-calendar-dida](skills/08-utilities/create-calendar-dida/SKILL.md) | 将用户指定的事项安排到滴答清单，设置日期、标签和优先级。 |
 | [claude-statusline](skills/08-utilities/claude-statusline/SKILL.md) | 配置 Claude Code 终端状态栏的显示字段、主题和颜色。 |
 | [cubox](skills/08-utilities/cubox/SKILL.md) | Cubox 官方 Skill，检索和阅读收藏、导出划线笔记、保存网页及整理标签。需安装 `cubox-cli`。 |
+| [gdrive-upload](skills/08-utilities/gdrive-upload/SKILL.md) | 仅点名时使用。通过 rclone 将本地文件分块上传到 Google Drive，检查同名文件并核对校验值。 |
 | [workflow-skill-creator](skills/08-utilities/workflow-skill-creator/SKILL.md) | 将已经完成的工作流提炼成可复用的 skill。 |
 
 ### Cubox 官方版本同步
