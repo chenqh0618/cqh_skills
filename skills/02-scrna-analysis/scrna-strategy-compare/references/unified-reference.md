@@ -4,7 +4,7 @@
 
 新建完整比较且已核实为小鼠肺或气道时，解析 `assets/reference_config.json` 的 `reference_policy`，默认选用独立的 `mouse-lung-reference`。显式任务设置优先。仅重做历史页面时保持原清单。若需用新包复核已有网格，将新映射、数表与 HTML 写入独立目录。不得凭文件名猜物种、组织、细胞范围或基因符号。
 
-两个技能可以并列安装，也可以把 `MOUSE_LUNG_REFERENCE_SKILL` 指向参考技能目录。数据位置按 `--reference`、`MOUSE_LUNG_REFERENCE_DIR`、内置包依次解析，版本可用 `--version` 绑定。不同的显式版本或清单摘要不得混用。未启用此功能时，通用比较和旧网页均无额外运行依赖。
+两个技能可以并列安装，也可以把 `MOUSE_LUNG_REFERENCE_SKILL` 指向参考技能目录。需要完整参考时，在每台服务器执行一次 `python3 "$MLR/scripts/configure_reference.py" set /path/to/ref/mouse_lung_reference/v1.0 --full`，其中 `MLR` 为参考技能目录。数据位置按 `--reference`、`MOUSE_LUNG_REFERENCE_DIR`、本机配置、内置精简包依次解析。已绑定目录失效时会报错。用 `--version` 核对版本。不同的显式版本或清单摘要不得混用。未启用此功能时，通用比较和旧网页均无额外运行依赖。
 
 导出或公开共享时，在独立参考技能的 `references/NOTICE.md` 或相应离线目录中查阅来源条款。保留数据集编号、原研究署名和衍生步骤。对外部指定版本沿用实际版本自身的来源说明。
 

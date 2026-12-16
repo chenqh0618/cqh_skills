@@ -7,7 +7,7 @@ from scipy import sparse
 import anndata as ad
 from map_reference import input_matrix
 from taxonomy import CLASSES,PARENT,FAMILY
-from ref_store import resolve,read,dump,digest,verify
+from ref_store import resolve,read,dump,digest,verify,protect_outputs
 
 def ranked_block(x,k):
     # Ranks for observed entries. Zeros are all beyond maxRank for a complete transcriptome.
@@ -42,6 +42,7 @@ def component_set(g,records,k):
     return sparse.csr_matrix((1/denom[col],(np.concatenate(matrix),col)),shape=(len(g),len(matrix))),pd.DataFrame(audit)
 
 def score(x,g,ids,pack,out,scope='',k=1500):
+    protect_outputs(out)
     verify(pack)
     out=Path(out);out.mkdir(exist_ok=True,parents=True)
     if len(g)<2*k:raise ValueError('Complete unintegrated RNA required, not HVG-only input')
@@ -82,6 +83,7 @@ def eligible(parent,labels):
     return np.isin(labels,list(allowed))
 
 def call_subtypes(scored,pack,assignments,out):
+    protect_outputs(out)
     groups=read(pack/'subtypes.json')
     qc=read(Path(assignments).parent/'mapping.json')
     if qc.get('manifest_sha256')!=digest(pack/'manifest.json'):raise ValueError('mapping and reference versions do not match')

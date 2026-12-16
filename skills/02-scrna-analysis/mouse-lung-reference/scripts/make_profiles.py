@@ -7,8 +7,10 @@ from scipy import sparse
 import anndata as ad, h5py
 from taxonomy import *
 from reconstruct import read_norm
+from ref_store import protect_outputs
 
 def verify_overlap(root):
+    protect_outputs(root/'provenance')
     a,ga,ma=read_norm(root/'processed/GSE124872.h5ad')
     b,gb,mb=read_norm(root/'processed/GSE141259_WholeLung.h5ad')
     key=lambda m:pd.Index(m.source_block.astype(str)+'|'+m.origin_bc.astype(str))
@@ -30,6 +32,7 @@ def verify_overlap(root):
 
 def make(task):
     root,ds,br=task
+    protect_outputs(root/'provenance', root/'sample_profiles')
     key=source_key(ds,br)
     m=source_frame(root,ds,br)
     dest=root/'sample_profiles'/f'{key}.h5ad'
@@ -65,6 +68,7 @@ if __name__=='__main__':
     p.add_argument('root',type=Path);p.add_argument('--workers',type=int,default=2)
     p.add_argument('--only',nargs='*')
     a=p.parse_args();root=a.root
+    protect_outputs(root/'sample_profiles')
     verify_overlap(root)
     (root/'sample_profiles').mkdir(exist_ok=True)
     with ProcessPoolExecutor(a.workers) as pool:

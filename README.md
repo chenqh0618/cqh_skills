@@ -35,7 +35,7 @@ fi
 
 | Skill | 用途 |
 |---|---|
-| [mouse-lung-reference](skills/02-scrna-analysis/mouse-lung-reference/SKILL.md) | 独立查询和映射小鼠肺分层参考，含离线目录与精简数据包。搭配多策略比较时把两个技能并列安装。[来源与再使用说明](skills/02-scrna-analysis/mouse-lung-reference/references/NOTICE.md) |
+| [mouse-lung-reference](skills/02-scrna-analysis/mouse-lung-reference/SKILL.md) | 独立查询和映射小鼠肺分层参考，含离线目录与精简数据包。可[按服务器绑定完整参考](skills/02-scrna-analysis/mouse-lung-reference/references/interface.md)。搭配多策略比较时把两个技能并列安装。[来源与再使用说明](skills/02-scrna-analysis/mouse-lung-reference/references/NOTICE.md) |
 | [scrna-strategy-compare](skills/02-scrna-analysis/scrna-strategy-compare/SKILL.md) | 在固定细胞集上比较整合、降维和聚类策略，生成评价表和离线对比页面。 |
 | [scrna-integration-delivery](skills/02-scrna-analysis/scrna-integration-delivery/SKILL.md) | 组织 scRNA 整合与注释结果，整理身份面板、组成图和交付文件。 |
 

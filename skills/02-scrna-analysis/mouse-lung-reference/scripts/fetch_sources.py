@@ -1,6 +1,7 @@
 """Fetch versioned public inputs only. Never send query data or overwrite source files."""
 import argparse, csv, hashlib, subprocess, time, concurrent.futures
 from pathlib import Path
+from ref_store import protect_outputs
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -10,6 +11,7 @@ def digest(p):
 
 def download(row,cache,dest_dir=None):
     target=(dest_dir or cache/'raw'/row['study'])/row['filename']
+    protect_outputs(target, target.with_suffix(target.suffix + '.partial'))
     target.parent.mkdir(parents=True,exist_ok=True)
     size=int(row['bytes'])
     if not target.exists():
@@ -36,6 +38,7 @@ def download(row,cache,dest_dir=None):
 
 def fetch(cache,workers=3):
     out=cache/'provenance'/'source_files.tsv'
+    protect_outputs(out, cache/'raw')
     out.parent.mkdir(parents=True,exist_ok=True)
     with (ROOT/'references/sources.tsv').open() as f:
         rows=list(csv.DictReader(f,delimiter='\t'))

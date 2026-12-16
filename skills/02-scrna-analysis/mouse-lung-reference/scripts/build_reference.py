@@ -1,7 +1,7 @@
 """Build a fresh versioned portable pack from cached, checksummed public input matrices."""
 import os,sys,argparse,shutil,subprocess,csv
 from pathlib import Path
-from ref_store import BUILTIN,DEFAULT,digest,dump,read
+from ref_store import BUILTIN,DEFAULT,FULL_DIRS,digest,dump,read,protect_outputs
 from fetch_sources import fetch,download
 
 BASE=Path(__file__).resolve().parent
@@ -31,10 +31,20 @@ def main():
     parser.add_argument('--stage',choices=['all','sources','profiles','compile','seal'],default='all')
     a=parser.parse_args()
     root=a.cache.resolve();out=a.out.resolve()
-    if out.is_relative_to(BUILTIN.resolve()):raise ValueError('build to a fresh output, not to a bundled version')
+    # Staged compilation may use linked read-only inputs, but writes its own calibration.
+    writes = []
+    if a.stage in ('all', 'sources'):
+        writes.extend(['processed', 'reconstructed', 'provenance', 'provenance/literature'])
+        if a.download:
+            writes.append('raw')
+    if a.stage in ('all', 'profiles'):
+        writes.extend(['provenance', 'sample_profiles'])
+    if a.stage in ('all', 'compile'):
+        writes.append('calibration')
+    protect_outputs(root, out, *(root / name for name in writes))
     if (out/'manifest.json').exists():raise FileExistsError('refusing to change a sealed version')
     root.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    for part in ['raw','provenance','reconstructed','processed','calibration','sample_profiles']:
+    for part in FULL_DIRS:
         (root/part).mkdir(exist_ok=True)
     def py(script,*args):subprocess.run([sys.executable,str(BASE/script),*map(str,args)],check=True)
     def run_r(script):subprocess.run([a.rscript,str(BASE/script),str(root)],check=True)

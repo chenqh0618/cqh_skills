@@ -1,8 +1,22 @@
 # 版本、数据模型与调用接口
 
-## 选择版本
+## 按主机配置完整参考
 
-`scripts/ref_store.py` 的 `resolve(reference, version)` 按显式路径、`MOUSE_LUNG_REFERENCE_DIR`、技能内置目录的顺序选择。传入版本父目录时默认选择 `v1.0`。传入一个现有版本目录或其 `manifest.json` 时直接读取它，并检查显式版本。找不到、版本不符或文件摘要不符时失败。使用者记录清单的 SHA-256。两个包即使版本字符串相同，只要摘要不同就需要分别管理。所有数据使用小鼠基因符号。
+技能内置可离线使用的精简包。完整 v1.0 约 10.76 GiB，需另行提供现有本机版本目录或已挂载的共享目录。可将同一份参考作为多个项目的只读输入。不要把用户配置或大矩阵放入技能目录。`configure_reference.py` 使用 Python 3.11 以上的标准库。
+
+```bash
+export MLR="$HOME/.agents/skills/mouse-lung-reference"
+python3 "$MLR/scripts/configure_reference.py" set /path/to/ref/mouse_lung_reference/v1.0 --version 1.0 --full
+python3 "$MLR/scripts/configure_reference.py" show
+python3 "$MLR/scripts/configure_reference.py" check
+python3 "$MLR/scripts/configure_reference.py" check --full
+```
+
+- `set` 核对精简包、来源表、矩阵索引及完整目录文件列表，保存解析后的版本目录、主机名、版本，以及 `manifest.json`、`SHA256SUMS`、`matrices.tsv` 的 SHA-256。检查失败时保留原配置。`set --full` 额外逐文件计算校验和。完整目录中应保留校验表列出的原始结构，避免添加输出文件。
+- `show` 显示当前使用的路径、来源、版本、精简或完整类型和配置位置。`check` 复核精简模型及签名。`check --full` 需要完整目录，逐文件验证大矩阵及其他来源。日常读取只核对所绑定的三个清单摘要、矩阵路径和所用参考文件，无需每次扫描全部表达数据。
+- 配置位于 `$XDG_CONFIG_HOME/mouse-lung-reference/hosts/<主机名>.json`，默认根目录为 `~/.config`。按用户和主机名区分，换服务器后重新执行一次 `set`。移动已绑定目录或切换版本后也要重新执行 `set`。`python3 "$MLR/scripts/configure_reference.py" unset` 仅移除本机绑定。
+- 路径优先级从高到低为命令行 `--reference` 或 API 的显式路径、环境变量 `MOUSE_LUNG_REFERENCE_DIR`、当前主机配置、内置精简包。若环境变量仍存在，修改主机配置不会覆盖它。显式路径和环境变量可指向精简包或完整包。可传版本目录、其中的 `manifest.json` 或包含 `v1.0/` 的父目录。传父目录时以 `--version` 选择版本，省略时使用 `1.0`。
+- 当前选中的参考不存在、版本不符、清单被替换或挂载失效时停止。可检查挂载、明确指定其他参考或解除绑定。记录实际 `manifest.json` 的 SHA-256，同版本号且摘要不同的包需分别管理。完整检查只能核对当前校验表，获取新版本时还应核对可信来源。所有数据使用小鼠基因符号。
 
 ## 文件约定
 
@@ -19,6 +33,8 @@
 | `subtypes.json` 与 `subtype_calibration.tsv` | 研究内互斥组、标准化和拒识规则、各标签校准支持与局限。 |
 | `sources.tsv`、`supplements.tsv`、`atlas_origins.tsv`、`exclusions.tsv` | 原始文件、补充材料及摘要，混合图谱来源，数值构建中排除的未分配或低质量群。 |
 
+完整版本另有 `matrices.tsv`。其中 `processed/` 的 17 份 H5AD 按细胞保存表达，`sample_profiles/` 的 19 份 H5AD 按来源单位和标签保存均值与检出率。按 `study`、`dataset` 和 `branch` 选取数据，区分原始与候选分支。各分支之间可能复用细胞。`input_layer` 记录实际输入尺度。`raw/` 下的原始 H5AD 不计入上述加工矩阵。
+
 ## Python
 
 ```python
@@ -31,23 +47,36 @@ rows = list(ref.query(celltype="AT2", study="GSE168299", arm="RA", time="10mo"))
 support = ref.support(rows[0]["id"])
 ids = [r["id"] for r in rows if r["has_profile"]]
 ids, genes, means = ref.matrix(ids, genes=["Sftpc", "Ager"])
-print(ref.version, ref.manifest_sha256, means.shape)
+print(ref.path, ref.version, ref.manifest_sha256, means.shape)
 ```
 
 先 `export MLR=/实际路径/mouse-lung-reference`。`query` 还支持自由词、`model`、`cellclass`、`kind`、`grade` 和 `gene`。`matrix` 保留请求顺序。缺少整条表达谱或精简包没有的基因会报错。单个来源没测到该基因时返回 NaN。
+
+使用已配置的完整参考时，可按需读取单个来源的分组矩阵。
+
+```python
+import csv
+import anndata as ad
+
+with (ref.path / "matrices.tsv").open(encoding="utf8") as f:
+    row, = [r for r in csv.DictReader(f, delimiter="\t")
+            if r["dataset"] == "GSE168299" and r["branch"] == "original"]
+profiles = ad.read_h5ad(ref.path / row["path"])
+print(profiles.shape, profiles.layers["fraction"].shape)
+```
 
 ## R
 
 ```r
 root <- Sys.getenv("MLR")
 source(file.path(root, "scripts/read_reference.R"))
-ref <- read_mouse_lung_reference(path=file.path(root, "references"), version="1.0",
+ref <- read_mouse_lung_reference(version="1.0",
     celltype="AT2", study="GSE168299", matrices=TRUE)
 ref$centroids["Sftpc", , drop=FALSE]
 ref$support
 ```
 
-R 读取需要 `jsonlite` 和 `digest`。表达矩阵按列只返回有实测代表谱的条目。`registry` 保留符合条件的无谱条目。
+R 读取需要 `jsonlite` 和 `digest`。`ref$path` 和 `ref$manifest_sha256` 记录实际目录和版本摘要。`path=` 可显式覆盖默认选择。表达矩阵按列只返回有实测代表谱的条目。`registry` 保留符合条件的无谱条目。
 
 ## 命令行
 

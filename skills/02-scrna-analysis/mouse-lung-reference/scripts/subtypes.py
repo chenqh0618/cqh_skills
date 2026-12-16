@@ -7,7 +7,7 @@ import numpy as np
 from taxonomy import source_frame,source_key,CLASS
 from reconstruct import read_norm
 from score_states import component_set,ranked_block
-from ref_store import dump,read
+from ref_store import dump,read,protect_outputs
 from concurrent.futures import ProcessPoolExecutor
 
 def choose(k,y,score,gap,guess,units):
@@ -70,6 +70,7 @@ def one(job):
     return cfg,audit
 
 def fit(root,out,workers=3):
+    protect_outputs(out)
     groups=defaultdict(lambda:defaultdict(list))
     for r in read(out/'registry.json'):
         if r['grade'] not in ['author','candidate'] or r['kind']!='subtype' or len(r['parents'])!=1 or not r['rankable']:continue

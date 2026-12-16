@@ -1,6 +1,10 @@
 # Angelidis matrix market file omits names. Its companion RData is gzip-compressed twice.
 suppressPackageStartupMessages(library(Matrix))
-root <- commandArgs(TRUE)[1]
+root <- normalizePath(commandArgs(TRUE)[1], mustWork=TRUE)
+dest <- file.path(root, "provenance")
+if (file.exists(file.path(root, "manifest.json")) ||
+    (dir.exists(dest) && file.exists(file.path(dirname(normalizePath(dest)), "manifest.json"))))
+  stop("Read-only reference. Use a separate work directory.")
 dir.create(file.path(root,"provenance"),showWarnings=FALSE)
 inner <- tempfile(fileext=".RData")
 tryCatch({

@@ -1,6 +1,7 @@
 """Per-study candidate subclusters. Never treated as ground truth or fresh identities."""
 import argparse, json, random
 from pathlib import Path
+from ref_store import protect_outputs
 import numpy as np
 import pandas as pd
 import anndata as ad
@@ -50,6 +51,7 @@ def read_norm(p):
     a.file.close()
     return x,genes,obs
 def reconstruct(root,study):
+    protect_outputs(root/'reconstructed')
     x,genes,m=read_norm(root/'processed'/f'{study}.h5ad')
     dest=root/'reconstructed';dest.mkdir(exist_ok=True)
     if study=="GSE210341":

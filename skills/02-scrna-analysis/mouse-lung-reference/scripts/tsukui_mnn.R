@@ -4,7 +4,11 @@
 suppressPackageStartupMessages({library(Seurat);library(data.table);library(Matrix);library(batchelor)})
 setDTthreads(1)
 set.seed(31415)
-root <- commandArgs(TRUE)[1]
+root <- normalizePath(commandArgs(TRUE)[1], mustWork=TRUE)
+dest <- file.path(root, "reconstructed")
+if (file.exists(file.path(root, "manifest.json")) ||
+    (dir.exists(dest) && file.exists(file.path(dirname(normalizePath(dest)), "manifest.json"))))
+  stop("Read-only reference. Use a separate work directory.")
 input <- file.path(root,"raw/GSE210341")
 out <- file.path(root,"reconstructed")
 loadtab <- function(glob)fread(file.path(input,paste0('GSM6428697_',glob)),header=FALSE)

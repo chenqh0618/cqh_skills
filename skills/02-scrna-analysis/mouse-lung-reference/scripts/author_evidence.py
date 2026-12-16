@@ -1,6 +1,7 @@
 """Verified links between author worksheets and raw deposited mouse barcodes."""
 import json, os, re, argparse
 from pathlib import Path
+from ref_store import protect_outputs
 import numpy as np
 import pandas as pd
 import openpyxl
@@ -12,6 +13,7 @@ def sheet(p,n,start,cols):
         return pd.DataFrame(list(rows))
     finally:wb.close()
 def link(root):
+    protect_outputs(root/'provenance')
     p=root/'provenance'; lit=p/'literature'
     def data(name):return pd.read_csv(p/(name+'.cells.tsv.gz'),sep='\t').set_index('cell_id')
     d=sheet(next(lit.glob('*Sup_Table_9.xlsx')),'Individual cell lineage labels',3,6)

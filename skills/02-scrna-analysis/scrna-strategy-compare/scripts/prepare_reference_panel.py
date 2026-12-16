@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, hashlib, json
 import pandas as pd
 import numpy as np
-from reference_bridge import reference,verified_mapping,digest
+from reference_bridge import reference,verified_mapping,digest,protect_output
 
 def read(path,**kw):return pd.read_csv(path,sep='\t',keep_default_na=False,low_memory=False,**kw)
 
@@ -35,6 +35,7 @@ def coordinates(view_table,cells,out):
 
 def prepare(folder,pack,out,scope='',views=None,rankings=None,space_map=None):
     import anndata as ad
+    protect_output(pack,out)
     qc=verified_mapping(folder,pack)
     if qc.get('scope') and scope!=qc['scope']:raise ValueError('Panel scope differs from mapping')
     out.mkdir(parents=True,exist_ok=True)

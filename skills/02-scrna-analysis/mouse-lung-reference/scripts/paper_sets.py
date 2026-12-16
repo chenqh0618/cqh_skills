@@ -2,6 +2,7 @@
 from collections import defaultdict
 import os,sys,json,re
 from pathlib import Path
+from ref_store import protect_outputs
 import pandas as pd
 import numpy as np
 from taxonomy import CROSS,PARENT,CLASSES,study_key
@@ -9,6 +10,7 @@ import openpyxl
 def clean(v):
     return list(dict.fromkeys(x.strip() for x in v if isinstance(x,str) and x.strip() and x not in ['NA','NaN','-','null']))
 def extract(root):
+    protect_outputs(root/'provenance')
     p=root/'provenance';lit=p/'literature'
     catalogue={};extra=[]
     def sheet(glob,name=0):

@@ -2,7 +2,7 @@
 
 ## 使用与重建分离
 
-查询和映射直接使用 `references/v1.0`。重建时使用独立缓存和全新输出目录。保留下载清单、环境、来源授权和结果摘要。重新分发前核对各数据集的许可。未将原始单细胞矩阵或用户细胞装入技能。
+查询和映射使用[当前绑定的参考或内置精简包](interface.md)。重建时将 `CACHE` 和 `BUILD` 设为项目工作区中的独立目录。构建、下载、校准和导出入口会检查解析后的路径，拒绝在已封装的参考目录中写入。软链接沿用目标目录的文件系统权限，部署时建议用只读挂载。保留下载清单、环境、来源授权和结果摘要。重新分发前核对各数据集的许可。未将原始单细胞矩阵或用户细胞装入技能。
 
 ```bash
 python3 "$MLR/scripts/build_reference.py" --cache "$CACHE" --out "$BUILD/v1.0" \
@@ -13,6 +13,7 @@ python3 "$MLR/scripts/build_explorer.py" --reference "$BUILD/v1.0" --out "$BUILD
 
 - `--download` 仅请求来源清单内的公开文件。已有缓存会校验 SHA-256。使用固定缓存时可省略下载选项。默认 Rscript 需能运行 Seurat、Matrix、data.table 和 batchelor。
 - 可分段使用 `--stage sources`、`--stage profiles`、`--stage compile`。第三步自动写入清单及校验，`--stage seal` 仅供按组件构建的未封装目录使用。请勿在开启 Python 优化、禁用 assert 的环境中重建。版本清单是可复核的文件记录，算法或条目发生变动需另发版本。
+- 复用现有来源重新编译时，可在独立的 `CACHE` 下把 `raw`、`provenance`、`processed`、`reconstructed` 和 `sample_profiles` 链接到完整版本的同名目录。将 `calibration` 保留为独立可写目录，执行 `--stage compile`。从原始数据重新构建时请使用独立的可写工作缓存。
 - 原始输入在 `raw`，补充材料在 `provenance/literature`。`processed/*.h5ad` 按细胞保存表达和元数据。X 为 log 表达，`layers` 留存实际提供的输入层。`sample_profiles/*.h5ad` 保存来源分组的均值和检出率，`reconstructed` 保存候选成员、marker 及特征，`calibration` 保存留出明细。项目实测完整缓存约 11 GiB，重建时还需预留临时空间。
 
 ## 处理方法
@@ -28,7 +29,7 @@ python3 "$MLR/scripts/build_explorer.py" --reference "$BUILD/v1.0" --out "$BUILD
 ## 检查
 
 ```bash
-python3 -B "$MLR/tests/test_reference.py"
+python3 -B -m unittest discover -s "$MLR/tests" -p 'test_*.py'
 Rscript "$MLR/tests/test_reader.R" "$MLR"
 ```
 

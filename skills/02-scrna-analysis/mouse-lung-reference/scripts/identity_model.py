@@ -1,5 +1,6 @@
 """Study-balanced identity templates. Labels and features do not depend on query conditions or clusters."""
 from pathlib import Path
+from ref_store import protect_outputs
 import argparse, json, re
 import numpy as np
 import pandas as pd
@@ -227,6 +228,7 @@ def build_training(root):
     return np.stack(arrays),meta,genes,sparse.vstack(xm,format='csr'),val
 
 def train(root,out,refine='logistic'):
+    protect_outputs(root/'calibration', out)
     out.mkdir(exist_ok=True,parents=True)
     mu,m,g,x,val=build_training(root)
     m.to_csv(out/'training_blocks.tsv.gz',index=False,sep='\t',compression={'method':'gzip','mtime':0})

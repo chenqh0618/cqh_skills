@@ -76,10 +76,19 @@ def attach(cfg,base,raw):
             cfg['markers'][lab]='mlr_'+k
     return dict(folder=folder,pack=pack,qc=qc,scope=scope)
 
+def protect_output(pack,out):
+    # Older standalone readers support explicit packs but have no host-level guard.
+    import ref_store
+    if hasattr(ref_store,'protect_outputs'):
+        ref_store.protect_outputs(out)
+    elif out.resolve().is_relative_to(pack.resolve()):
+        raise ValueError('Choose a working directory outside the read-only reference')
+
 def map_query(path,layer,pack,out,scope):
     from map_reference import input_matrix,run
     from score_states import score,call_subtypes
     from ref_store import dump
+    protect_output(pack,out)
     if out.exists():raise FileExistsError(f'Choose a new mapping directory: {out}')
     out.parent.mkdir(parents=True,exist_ok=True)
     tmp=Path(tempfile.mkdtemp(prefix='.'+out.name+'.',dir=out.parent))

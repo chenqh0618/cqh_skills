@@ -2,12 +2,13 @@
 import argparse,base64,csv,gzip,json
 from pathlib import Path
 import numpy as np
-from ref_store import BUILTIN,read,resolve,verify
+from ref_store import BUILTIN,read,resolve,verify,protect_outputs
 
 def table(path):
     with (gzip.open(path,'rt',encoding='utf8') if path.suffix=='.gz' else path.open(encoding='utf8')) as f:
         return list(csv.DictReader(f,delimiter='\t'))
 def build(path,output):
+    protect_outputs(output)
     manifest=verify(path)
     h=np.load(path/'centroids.npz',allow_pickle=False)
     full={}

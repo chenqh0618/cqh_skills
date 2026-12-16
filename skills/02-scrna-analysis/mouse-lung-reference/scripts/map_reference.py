@@ -29,7 +29,8 @@ def input_matrix(path,layer='counts'):
     finally:a.file.close()
 
 def run(x,g,ids,pack,out):
-    from ref_store import verify
+    from ref_store import verify, protect_outputs
+    protect_outputs(out)
     verify(pack)
     out=Path(out);out.mkdir(exist_ok=True,parents=True)
     rules=pd.read_csv(pack/'calibration.tsv',sep='\t')

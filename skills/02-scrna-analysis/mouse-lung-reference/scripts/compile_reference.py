@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import anndata as ad
 from taxonomy import *
-from ref_store import dump, digest
+from ref_store import dump, digest, protect_outputs
 from identity_model import norm,BLOCK_RE
 
 def ts(d,path):
@@ -45,6 +45,7 @@ def aliases(label,targets):
 
 class Builder:
     def __init__(self,root,out):
+        protect_outputs(out)
         self.root=root;self.out=out
         out.mkdir(exist_ok=True,parents=True)
         self.paper=json.loads((root/'provenance/paper_sets.json').read_text())

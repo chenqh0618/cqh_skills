@@ -2,6 +2,7 @@
 import argparse, gc, gzip, io, json, os, re, tarfile, tempfile, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from ref_store import protect_outputs
 import numpy as np
 import pandas as pd
 import h5py, anndata as ad
@@ -111,6 +112,7 @@ def pool(inputs):
 
 class Adapter:
     def __init__(self,root,study):
+        protect_outputs(root/'processed', root/'provenance')
         self.root=root;self.study=study;self.d=root/'raw'/study;self.log=[]
     def file(self,pat):return one(self.d,pat)
     def save(self,part,x,genes,m,layer='counts',note='',already_log=False):

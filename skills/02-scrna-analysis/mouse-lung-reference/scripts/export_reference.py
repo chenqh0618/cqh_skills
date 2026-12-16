@@ -1,9 +1,10 @@
 """Export selected signatures, markers, support or expression centroids. No extra packages for TSV and GMT."""
 import argparse,csv,gzip,json
 from pathlib import Path
-from ref_store import resolve
+from ref_store import resolve, protect_outputs
 from lookup import choose,parse_args
 def export(pack,a):
+    protect_outputs(a.out)
     rows=choose(pack,a)
     if not rows:raise ValueError('No matching entries')
     ids={t['id'] for t in rows}
