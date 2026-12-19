@@ -19,8 +19,8 @@ from run_storage import check_space, write_json
 SCHEMA = '''CREATE TABLE seen (read_key TEXT PRIMARY KEY);
 CREATE TABLE reads (read_key TEXT PRIMARY KEY, input_id TEXT, read_id TEXT,
 sample TEXT, qstart INTEGER, qend INTEGER, ref_start INTEGER, ref_end INTEGER,
-mapq INTEGER, coverage TEXT, variants TEXT);'''
-CHUNK_FILES = ('evidence.sqlite', 'normalized.fastq.gz', 'heads.fastq.gz', 'audit.tsv.gz')
+mapq INTEGER, coverage TEXT, variants TEXT, qualities BLOB NOT NULL);'''
+CHUNK_FILES = ('evidence.sqlite', 'normalized.fastq.gz', 'audit.tsv.gz')
 
 
 def record(path):
@@ -87,7 +87,6 @@ def process_chunk(task, reference, filters, run_signature):
     try:
         with pysam.AlignmentFile(task['bam'], 'rb', check_sq=False) as bam, \
              gzip.open(directory/'normalized.fastq.gz', 'wt') as full, \
-             gzip.open(directory/'heads.fastq.gz', 'wt') as heads, \
              gzip.open(directory/'audit.tsv.gz', 'wt') as audit:
             aw = csv.writer(audit, delimiter='\t', lineterminator='\n')
             bam.seek(task['start'])
@@ -123,19 +122,16 @@ def process_chunk(task, reference, filters, run_signature):
                     continue
                 seq = aln.query_sequence.upper()
                 qual = ''.join(chr(q+33) for q in aln.query_qualities)
-                coverage, variants = cigar_evidence(aln, reference, filters['min_base_quality'])
+                coverage, variants, qualities = cigar_evidence(aln, reference, filters['min_base_quality'])
                 rows.append((key, task['input_id'], read_id, task['sample'], aln.query_alignment_start,
                              aln.query_alignment_end, aln.reference_start, aln.reference_end,
-                             aln.mapping_quality, json.dumps(coverage), json.dumps(variants)))
+                             aln.mapping_quality, json.dumps(coverage), json.dumps(variants), qualities))
                 full.write(f'@{key}\n{seq}\n+\n{qual}\n')
-                if task['sample'] is None:
-                    n = filters['sample_search_bases']
-                    heads.write(f'@{key}\n{seq[:n]}\n+\n{qual[:n]}\n')
         if records_read != task['records']:
             raise ValueError(f'Chunk record count differs: {records_read} != {task["records"]}')
         try:
             db.executemany('INSERT INTO seen VALUES (?)', seen)
-            db.executemany('INSERT INTO reads VALUES (?,?,?,?,?,?,?,?,?,?,?)', rows)
+            db.executemany('INSERT INTO reads VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', rows)
         except sqlite3.IntegrityError:
             raise ValueError('Duplicate primary read ID within chunk') from None
         close_writer(db)
@@ -190,7 +186,6 @@ def merge_chunks(tasks, work, out, run_signature, progress):
     counts = Counter()
     try:
         with (work/'normalized.fastq.gz').open('wb') as full, \
-             (work/'heads.fastq.gz').open('wb') as heads, \
              (out/'alignment_audit.tsv.gz').open('wb') as audit:
             audit.write(gzip.compress(b'input_id\tread_id\treason\n', mtime=0))
             for i, task in enumerate(tasks):
@@ -202,11 +197,11 @@ def merge_chunks(tasks, work, out, run_signature, progress):
                 with closing(sqlite3.connect(uri, uri=True)) as source:
                     try:
                         db.executemany('INSERT INTO seen VALUES (?)', source.execute('SELECT read_key FROM seen ORDER BY rowid'))
-                        db.executemany('INSERT INTO reads VALUES (?,?,?,?,?,?,?,?,?,?,?)', source.execute('SELECT * FROM reads ORDER BY rowid'))
+                        db.executemany('INSERT INTO reads VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', source.execute('SELECT * FROM reads ORDER BY rowid'))
                     except sqlite3.IntegrityError:
                         raise ValueError('Duplicate primary read ID across chunks') from None
                 db.commit()
-                for filename, dest in [('normalized.fastq.gz', full), ('heads.fastq.gz', heads), ('audit.tsv.gz', audit)]:
+                for filename, dest in [('normalized.fastq.gz', full), ('audit.tsv.gz', audit)]:
                     with (directory/filename).open('rb') as src:
                         shutil.copyfileobj(src, dest, 4*1024*1024)
                 counts.update(saved['counts'])
@@ -214,7 +209,6 @@ def merge_chunks(tasks, work, out, run_signature, progress):
                                       'primary_reads': counts['primary_reads'], 'updated_at_epoch': time.time()})
             if not tasks:
                 full.write(gzip.compress(b'', mtime=0))
-                heads.write(gzip.compress(b'', mtime=0))
         n_seen = db.execute('SELECT count(*) FROM seen').fetchone()[0]
         n_reads = db.execute('SELECT count(*) FROM reads').fetchone()[0]
         if n_seen != counts['primary_reads'] or n_reads != counts['retained']:
@@ -271,5 +265,5 @@ def extract(cfg, reference, run_signature):
     write_json(out/'state/alignment_counts.json', dict(counts))
     write_json(progress, {'phase': 'complete', 'completed_chunks': len(tasks), 'total_chunks': len(tasks),
                           'primary_reads': counts['primary_reads'], 'updated_at_epoch': time.time()})
-    return ['work/aligned.sqlite', 'work/normalized.fastq.gz', 'work/heads.fastq.gz',
+    return ['work/aligned.sqlite', 'work/normalized.fastq.gz',
             'alignment_audit.tsv.gz', 'state/alignment_counts.json', 'work/chunks/index.json']

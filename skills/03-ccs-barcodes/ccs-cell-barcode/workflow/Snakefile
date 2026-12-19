@@ -5,11 +5,12 @@ import sys
 
 ROOT = Path(workflow.basedir).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
+from consensus_io import PRODUCTS as CONSENSUS_PRODUCTS
 from ccs_cell_barcode import inspect_inputs, load_config, signature, versions
 
 CONFIG = str(Path(config["run_config"]).resolve())
 CFG = load_config(CONFIG)
-inspect_inputs(CFG)
+_, WHITELIST, _ = inspect_inputs(CFG)
 if workflow.cores < CFG["threads"]:
     raise ValueError("Set --cores at least config.threads")
 OUT = CFG["output_dir"]
@@ -19,7 +20,7 @@ if state.exists():
     if previous["signature"] != signature(CFG)[0] or previous["versions"] != versions(CFG):
         raise ValueError("Input/config/code/software changed; choose a new output_dir")
 elif Path(OUT).exists() and any(p.is_file() or p.is_symlink() for p in Path(OUT).rglob("*")):
-    raise ValueError("Unrecognized or legacy output; choose a new output_dir")
+    raise ValueError("Output directory contains unrecognized files. Choose a new output_dir")
 
 SCRIPT = str(ROOT / "scripts/ccs_cell_barcode.py")
 PYTHON = sys.executable
@@ -27,11 +28,22 @@ SOURCE = [i["path"] for i in CFG["inputs"]] + [CFG["reference"]["fasta"], CFG["w
 if CFG["sample_tags"]:
     SOURCE.append(CFG["sample_tags"])
 PRODUCTS = [str(Path(OUT) / name) for name in (
-    "matched_reads.fastq.gz", "read_cell_map.tsv.gz", "cell_consensus.fasta.gz",
-    "alignment_audit.tsv.gz", "matching_audit.tsv.gz", "cell_consensus.aligned.tsv.gz",
-    "read_evidence.tsv.gz", "umi_stats.tsv.gz", "umi_variants.tsv.gz", "cell_variants.tsv.gz", "cell_stats.tsv",
+    "matched_reads.fastq.gz", "read_cell_map.tsv.gz", *CONSENSUS_PRODUCTS,
+    "sample_assignment.tsv.gz", "sample_assignment_summary.tsv", "cell_matching_summary.tsv",
+    "alignment_audit.tsv.gz", "matching_audit.tsv.gz",
     "config.resolved.json", "qc_summary.tsv", "run_manifest.json", "state/report.done.json",
     "state/cleanup.done.json")]
+if CFG.get("sample_reference"):
+    REF_OUT = Path(OUT) / "sample_reference"
+    PRODUCTS.extend(str(Path(OUT) / "state" / name) for name in
+                    ("reference_votes.json", "sample_reference.done.json"))
+    PRODUCTS.append(str(REF_OUT / "references/index.tsv"))
+    PRODUCTS.extend(str(REF_OUT / "references" / sample / (CFG["reference"]["target"] + ".fa"))
+                    for sample in sorted({row["sample"] for row in WHITELIST.values()}))
+    PRODUCTS.extend(str(REF_OUT / "calls" / name) for name in
+                    (*CONSENSUS_PRODUCTS, "reference_counts.tsv.gz", "change_support.tsv",
+                     "reference.done.json", "recall.done.json"))
+del WHITELIST
 
 rule all:
     input: PRODUCTS

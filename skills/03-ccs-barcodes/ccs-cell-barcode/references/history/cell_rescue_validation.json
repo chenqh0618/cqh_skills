@@ -1,0 +1,410 @@
+{
+  "date": "2026-12-17",
+  "versions": {
+    "python": "3.13.18",
+    "pysam": "0.24.1",
+    "pbmm2": "26.2.99",
+    "seqkit": "v2.14.0",
+    "snakemake": "9.27.2"
+  },
+  "tests": {
+    "unittest_passed": 69,
+    "snakemake_included": true,
+    "catalog_passed": 2
+  },
+  "full_identity_replay": {
+    "sample_assignment": "Fixed E02 sample assignments",
+    "assigned": 57562216,
+    "scope": "E02 exact map barcode+UMI windows and E47 original misses. Excludes the short control. No whole-library realignment or consensus.",
+    "total": {
+      "exact": 33829068,
+      "rescued": 6245857,
+      "same_identity_multiple_lengths": 2943,
+      "not_in_sample_whitelist": 13872849,
+      "ambiguous_umi": 353109,
+      "ambiguous_cell_barcode": 55310,
+      "short_rejected": 1
+    },
+    "matched": 40074925,
+    "by_library": {
+      "m2_hmf10": {
+        "exact": 4194169,
+        "rescued": 890840,
+        "same_identity_multiple_lengths": 140,
+        "not_in_sample_whitelist": 1953809,
+        "ambiguous_umi": 47668,
+        "ambiguous_cell_barcode": 7418,
+        "short_rejected": 1
+      },
+      "m2_hmf9": {
+        "exact": 4027991,
+        "not_in_sample_whitelist": 1832975,
+        "rescued": 916868,
+        "same_identity_multiple_lengths": 200,
+        "ambiguous_umi": 49128,
+        "ambiguous_cell_barcode": 8004
+      },
+      "m46_hmf10_1": {
+        "exact": 5608144,
+        "not_in_sample_whitelist": 926033,
+        "rescued": 397125,
+        "same_identity_multiple_lengths": 82,
+        "ambiguous_umi": 20575,
+        "ambiguous_cell_barcode": 4595
+      },
+      "m46_hmf10_2": {
+        "exact": 3427721,
+        "not_in_sample_whitelist": 1693577,
+        "rescued": 860496,
+        "same_identity_multiple_lengths": 233,
+        "ambiguous_umi": 46951,
+        "ambiguous_cell_barcode": 7685
+      },
+      "m46_hmf9_1": {
+        "exact": 4263794,
+        "not_in_sample_whitelist": 2197122,
+        "rescued": 1080213,
+        "same_identity_multiple_lengths": 189,
+        "ambiguous_umi": 59126,
+        "ambiguous_cell_barcode": 10481
+      },
+      "m46_hmf9_2": {
+        "exact": 4063647,
+        "rescued": 1009045,
+        "same_identity_multiple_lengths": 202,
+        "not_in_sample_whitelist": 1996544,
+        "ambiguous_umi": 55582,
+        "ambiguous_cell_barcode": 9194
+      },
+      "m8_hmf10": {
+        "exact": 4675477,
+        "not_in_sample_whitelist": 1846681,
+        "rescued": 576648,
+        "same_identity_multiple_lengths": 1018,
+        "ambiguous_umi": 38775,
+        "ambiguous_cell_barcode": 3754
+      },
+      "m8_hmf9": {
+        "exact": 3568125,
+        "not_in_sample_whitelist": 1426108,
+        "rescued": 514622,
+        "same_identity_multiple_lengths": 879,
+        "ambiguous_umi": 35304,
+        "ambiguous_cell_barcode": 4179
+      }
+    },
+    "e47_receipt_sha256": "c1d37caee3ae93e24fe3aa93177e0ced7816269f6e08dc765b7e2c7ac5f3e1b4",
+    "status": "passed"
+  },
+  "pilot": {
+    "scope": "8 E02 BAM prefixes of 10000 primary reads each, two_step + one_edit, compared with exact-only and prior two_step runs",
+    "labels": "exact_1 / exact_2: full sample tag by cell grade. primer_suffix_1 / primer_suffix_2: suffix sample assignment by cell grade. Type combinations count once.",
+    "scratch_cleaned": true,
+    "resume_reused": true,
+    "checked": "All old matched identities and FASTQ, new windows and UMI groups, read audit, and five-column read evidence",
+    "sample_reference_m2_hmf9": {
+      "reads": 3322,
+      "umis": 704,
+      "pass_cells": 154
+    },
+    "status": "passed",
+    "total": {
+      "primary": 80000,
+      "retained": 31891,
+      "grade1": 20229,
+      "grade2": 2321,
+      "matched": 22550,
+      "umi_groups": 6444,
+      "pass_cell_target": 3110,
+      "exact_1": 19274,
+      "exact_2": 2221,
+      "primer_suffix_1": 955,
+      "primer_suffix_2": 100,
+      "exact": 20229,
+      "deletion": 1048,
+      "insertion": 842,
+      "substitution": 430,
+      "deletion,substitution": 1
+    },
+    "by_library": {
+      "m2_hmf10": {
+        "primary": 10000,
+        "retained": 7586,
+        "grade1": 4145,
+        "grade2": 602,
+        "matched": 4747,
+        "umi_groups": 2150,
+        "pass_cell_target": 1530,
+        "exact_1": 3980,
+        "exact_2": 585,
+        "primer_suffix_1": 165,
+        "primer_suffix_2": 17,
+        "exact": 4145,
+        "deletion": 187,
+        "insertion": 293,
+        "substitution": 122
+      },
+      "m2_hmf9": {
+        "primary": 10000,
+        "retained": 4594,
+        "grade1": 3046,
+        "grade2": 276,
+        "matched": 3322,
+        "umi_groups": 704,
+        "pass_cell_target": 154,
+        "exact_1": 2891,
+        "exact_2": 262,
+        "primer_suffix_1": 155,
+        "primer_suffix_2": 14,
+        "exact": 3046,
+        "substitution": 44,
+        "insertion": 85,
+        "deletion": 146,
+        "deletion,substitution": 1
+      },
+      "m46_hmf10_1": {
+        "primary": 10000,
+        "retained": 1674,
+        "grade1": 1378,
+        "grade2": 58,
+        "matched": 1436,
+        "umi_groups": 233,
+        "pass_cell_target": 47,
+        "primer_suffix_2": 3,
+        "exact_1": 1321,
+        "exact_2": 55,
+        "primer_suffix_1": 57,
+        "substitution": 10,
+        "exact": 1378,
+        "insertion": 28,
+        "deletion": 20
+      },
+      "m46_hmf10_2": {
+        "primary": 10000,
+        "retained": 4509,
+        "grade1": 2708,
+        "grade2": 419,
+        "matched": 3127,
+        "umi_groups": 1166,
+        "pass_cell_target": 670,
+        "exact_1": 2586,
+        "exact_2": 398,
+        "primer_suffix_2": 21,
+        "primer_suffix_1": 122,
+        "exact": 2708,
+        "insertion": 142,
+        "substitution": 84,
+        "deletion": 193
+      },
+      "m46_hmf9_1": {
+        "primary": 10000,
+        "retained": 4889,
+        "grade1": 3256,
+        "grade2": 463,
+        "matched": 3719,
+        "umi_groups": 764,
+        "pass_cell_target": 150,
+        "primer_suffix_2": 26,
+        "exact_1": 3088,
+        "primer_suffix_1": 168,
+        "exact_2": 437,
+        "substitution": 71,
+        "exact": 3256,
+        "insertion": 93,
+        "deletion": 299
+      },
+      "m46_hmf9_2": {
+        "primary": 10000,
+        "retained": 3558,
+        "grade1": 2382,
+        "grade2": 228,
+        "matched": 2610,
+        "umi_groups": 560,
+        "pass_cell_target": 140,
+        "exact_1": 2259,
+        "exact_2": 216,
+        "primer_suffix_1": 123,
+        "primer_suffix_2": 12,
+        "exact": 2382,
+        "substitution": 36,
+        "deletion": 102,
+        "insertion": 90
+      },
+      "m8_hmf10": {
+        "primary": 10000,
+        "retained": 3275,
+        "grade1": 2200,
+        "grade2": 155,
+        "matched": 2355,
+        "umi_groups": 603,
+        "pass_cell_target": 349,
+        "exact_1": 2094,
+        "exact_2": 151,
+        "primer_suffix_1": 106,
+        "primer_suffix_2": 4,
+        "exact": 2200,
+        "deletion": 46,
+        "insertion": 74,
+        "substitution": 35
+      },
+      "m8_hmf9": {
+        "primary": 10000,
+        "retained": 1806,
+        "grade1": 1114,
+        "grade2": 120,
+        "matched": 1234,
+        "umi_groups": 264,
+        "pass_cell_target": 70,
+        "exact_1": 1055,
+        "exact_2": 117,
+        "primer_suffix_1": 59,
+        "primer_suffix_2": 3,
+        "exact": 1114,
+        "insertion": 37,
+        "substitution": 28,
+        "deletion": 55
+      }
+    }
+  },
+  "compatibility": {
+    "two_step_exact": {
+      "m2_hmf10": {
+        "previous_schema_files": 13,
+        "matched": 4145,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m2_hmf9": {
+        "previous_schema_files": 13,
+        "matched": 3046,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m46_hmf10_1": {
+        "previous_schema_files": 13,
+        "matched": 1378,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m46_hmf10_2": {
+        "previous_schema_files": 13,
+        "matched": 2708,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m46_hmf9_1": {
+        "previous_schema_files": 13,
+        "matched": 3256,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m46_hmf9_2": {
+        "previous_schema_files": 13,
+        "matched": 2382,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m8_hmf10": {
+        "previous_schema_files": 13,
+        "matched": 2200,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      },
+      "m8_hmf9": {
+        "previous_schema_files": 13,
+        "matched": 1114,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz",
+          "sample_assignment.tsv.gz"
+        ]
+      }
+    },
+    "fish_full_exact": {
+      "m2_hmf9": {
+        "previous_schema_files": 11,
+        "matched": 2891,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_replayed": true
+      },
+      "m2_hmf10": {
+        "previous_schema_files": 11,
+        "matched": 3980,
+        "order_only": [
+          "matched_reads.fastq.gz",
+          "read_cell_map.tsv.gz",
+          "alignment_audit.tsv.gz",
+          "matching_audit.tsv.gz"
+        ],
+        "fixed_bam_replayed": true
+      }
+    }
+  },
+  "sha256": {
+    "assets/config.example.json": "cf079085f7b138c48cb04dd70ba678c7f88e2f81f201ce4d766c2f18b156260d",
+    "scripts/analysis_interval.py": "28dc445a800c5368d94e55b6065d13ba09de729e0f57a04a0823c2a52cfb5db1",
+    "scripts/barcode_core.py": "386b4f746235168e0ddd2257ef893e8efd05d66c10e9a359b5a059926b75b938",
+    "scripts/ccs_cell_barcode.py": "e978be203f4ec025174d9810c63c949eddf0fa761b57b9dfa19b4745c36723f4",
+    "scripts/cell_matching.py": "5215f616d2df90e233b10dfc5b40f5b98484a0645e6333ed50e7ba3e5ef0ce86",
+    "scripts/evidence_parallel.py": "4473280b91c8951f4446d1dc64a0c38c3c1bf27a70d772dbfc8d8ff814b2cf14",
+    "scripts/parallel_fish.py": "edbf68ffa02a006198feeb1a9df457c1d6b159e10cdc82000b0463b6d2323b25",
+    "scripts/run_storage.py": "6a994a5a6d43851c4b4cdd4877ed684173dec3d2fe64b6677297da4454926443",
+    "scripts/sample_assignment.py": "a73d7a7ea03aad4329618d2e5a9271c5f3a8b0b0f459af7432cad3b180650caf",
+    "scripts/sample_recall.py": "4898e91209187311226744314d2f45550ac7ecb60a7388f9c8c9e71d35e9c22c",
+    "scripts/sample_reference.py": "edd93d6082b13abc162f990e5453f69e28aa59fec185641771643abdeb2e5670",
+    "tests/compare_pilots.py": "91af3a5dd4ef0386d09d245a1839244e0a7358c28a2f677eecd7ebb37f151c0c",
+    "tests/test_cell_matching.py": "3b37ff44a56727db5597c24b1bbeacbac4932c2f029997cd4faf11444455a0aa",
+    "tests/test_chunks.py": "33d0db67a960f1af7886722ee4de254424bc35f428e61f30f3c3574ba4eaa1d3",
+    "tests/test_core.py": "83ed2999ca611e011b81eb885aee3938bba7b7a207c97d21d3d4aad1d4d10a71",
+    "tests/test_pipeline.py": "0730bfe4b0dbfe6aa1cfd10146581dd9aa83e686ed65bc944c707f65f91f6330",
+    "tests/test_references.py": "592a15fa2b6174dd53dc2f4b3306186e760850c778fc6d62dece4212379baf36",
+    "tests/test_sample_assignment.py": "183c4138868cd8cc8c0a869d9209de35b5bc1e99d6d26dd6db355b12a9d60647",
+    "tests/test_sample_reference.py": "5b5e6c370f2f62639c7c6b8aaa755485b667602687d8c8cbcd5fa35b6d278df8",
+    "tests/test_storage.py": "1b0d046887ce4ff13ea413833a2127444371b4d834e36d09c2c2b60d645cb403",
+    "tests/validate_cell_rescue.py": "989171fac814529518ce07c1bf62479fc532c8a05fceffe54582ed008b8159fb",
+    "tests/validate_project.py": "eda8b5cad08274bbd4c51632e34937d6816f0bef85b352881e717d1ca54aea1e",
+    "workflow/Snakefile": "bd364bd0996fea2a58d9d36ab3791ad1b6f1025397ecf86f9dc9ac67e309df11"
+  }
+}

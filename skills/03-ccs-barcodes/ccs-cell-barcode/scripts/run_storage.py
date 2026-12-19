@@ -82,7 +82,7 @@ def open_run(cfg, signature, versions, resume):
         return run
     # Snakemake may create empty parent directories before launching its rule.
     if any(p.is_file() or p.is_symlink() for p in out.rglob("*")):
-        raise ValueError("Unrecognized or legacy output; use a new output_dir")
+        raise ValueError("Output directory contains unrecognized files. Use a new output_dir")
     (out / "state").mkdir(exist_ok=True)
     run = {"owner": uuid.uuid4().hex, "signature": signature, "versions": versions,
            "scratch_state": "pending", "work_dir": str(work_path(cfg))}

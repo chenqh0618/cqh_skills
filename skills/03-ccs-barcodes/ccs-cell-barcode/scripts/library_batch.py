@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from ccs_cell_barcode import completed, inspect_inputs, load_config, utc_now
+from ccs_cell_barcode import inspect_inputs, load_config, matching_algorithms, reusable_report, utc_now
 from run_storage import check_root, space_required, write_json
 
 
@@ -40,6 +40,9 @@ def read_batch(path, dry_run):
             if prev.is_relative_to(out) or out.is_relative_to(prev):
                 raise ValueError(f"Overlapping library output directories: {prev}, {out}")
         jobs.append({"config": str(config), "output": str(out), "work": cfg["work_dir"],
+                     "sample_assignment": cfg["sample_assignment"],
+                     "sample_reference_config": cfg["sample_reference_config"] if cfg.get("sample_reference") else None,
+                     "algorithms": matching_algorithms(cfg),
                      "scratch_root": str(root), "device": root.stat().st_dev, "threads": cfg["threads"],
                      "reserve": cfg["execution"]["ssd_reserve_bytes"], "estimate": space_required(cfg),
                      "evidence_workers": cfg["execution"]["evidence_workers"]})
@@ -76,7 +79,7 @@ def schedule(status_path, jobs, status, resume):
         job["verified"] = False
         job["remaining"] = job["estimate"]
         if resume:
-            if completed(Path(job["output"]), "report"):
+            if reusable_report(Path(job["output"]), job["sample_reference_config"] is not None):
                 job["verified"] = True
                 job["remaining"] = 0
             else:

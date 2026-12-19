@@ -7,7 +7,7 @@
 | hmf9 | [hmf9.fa](../assets/references/hmf9.fa) | HMF9 | 1170 bp | `4-19 HMF9.dna`：8325–9494，正链 |
 | hmf10 | [hmf10.fa](../assets/references/hmf10.fa) | HMF10 | 1170 bp | `4-19 HMF10.dna`：11107–12276，正链 |
 
-来源载体位于归档项目 `proj_HMFmmu/data_scRNA_v1/temp/载体/`。完整原始路径、文件 SHA256、序列 SHA256、cDNA 有效区间、软件版本与交叉核验记录保存于 [manifest.json](../assets/references/manifest.json)。运行只依赖包内 FASTA，不读取原项目或载体文件，也不需要 Biopython。
+来源载体位于归档项目 `proj_HMFmmu/data_scRNA_v1/temp/载体/`。完整原始路径、文件 SHA256、序列 SHA256、cDNA 有效区间、项目正向引物靶特异段、软件版本与交叉核验记录保存于 [manifest.json](../assets/references/manifest.json)。运行只依赖包内 FASTA 和清单，不读取原项目或载体文件，也不需要 Biopython。引物来自 E02 的 48 条生效登记，坐标和适用条件见[样本分配](workflow.md#样本分配)。
 
 ## 边界依据与交叉核验
 

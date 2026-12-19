@@ -3,6 +3,16 @@
   "reference": {"builtin": "hmf10"},
   "whitelist": "data/cell_whitelist.tsv",
   "sample_tags": "data/sample_tags.fa",
+  "sample_reference": false,
+  "sample_reference_config": {
+    "min_valid_umis": 100,
+    "min_valid_fraction": 0.5,
+    "alt_frequency": 0.9
+  },
+  "sample_assignment": {
+    "primer": null,
+    "min_suffix_length": 4
+  },
   "output_dir": "results/ccs_cell_barcode_run01",
   "threads": 4,
   "scratch_root": "/home/data/cqh/analysis_cache",
@@ -22,16 +32,22 @@
     "max_read_length": 1600,
     "min_aligned_bases": 700,
     "sample_search_bases": 100,
-    "sample_min_score": 50,
     "adapter_min_score": 5,
     "min_base_quality": 20
   },
   "consensus": {
-    "lineage_weight": 10,
-    "lineage_min_frac": 0.3,
-    "other_min_frac": 0.7,
-    "strong_umi_min_reads": 4,
-    "weak_min_umis": 3,
-    "min_covered_frac": 0.5
+    "min_covered_frac": 0.8,
+    "min_complete_frac": 0.8,
+    "dominant_frac": 0.6666666666666666,
+    "dominant_ratio": 4,
+    "secondary_reads": 2,
+    "secondary_frac": 0.1,
+    "min_cell_umis": 3,
+    "min_base_frac": 0.7,
+    "rescued_weight": 0.75,
+    "molecule_error": 0.01,
+    "rna_rate": 0.05,
+    "rna_high_rate": 0.5,
+    "min_likelihood_ratio": 10
   }
 }

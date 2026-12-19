@@ -5,14 +5,18 @@ import json
 from pathlib import Path
 
 
+def bundled_entry(target, sequence):
+    """Use project-specific defaults only for a verified target and sequence."""
+    catalog = Path(__file__).resolve().parents[1] / 'assets/references/manifest.json'
+    entry = json.loads(catalog.read_text())['references'].get(target.lower(), {})
+    if entry.get('sequence_sha256') == hashlib.sha256(sequence.encode()).hexdigest():
+        return entry
+    return {}
+
+
 def resolve_interval(value, target, sequence):
     if value is None:
-        catalog = Path(__file__).resolve().parents[1] / 'assets/references/manifest.json'
-        entry = json.loads(catalog.read_text())['references'].get(target.lower(), {})
-        if entry.get('sequence_sha256') == hashlib.sha256(sequence.encode()).hexdigest():
-            value = entry['cdna_analysis_interval']
-        else:
-            value = 'full'
+        value = bundled_entry(target, sequence).get('cdna_analysis_interval', 'full')
     if value == 'full':
         return [1, len(sequence)]
     if not (isinstance(value, list) and len(value) == 2 and all(type(x) is int for x in value)

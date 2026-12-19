@@ -52,6 +52,42 @@ class ReferenceTests(unittest.TestCase):
         cfg = self.load()
         self.assertEqual(cfg["reference"], {"fasta": str(self.work / "data/other.fa"), "target": "custom"})
 
+    def test_unsupported_keys_and_invalid_lengths_are_rejected(self):
+        base = self.cfg.copy()
+        for section, values, message in (
+                ("sample_assignment", {"mode": "fish"}, "mode"),
+                ("sample_assignment", {"mode": "two_step"}, "mode"),
+                ("cell_matching", {"mode": "exact"}, "cell_matching"),
+                ("cell_matching", {"mode": "one_edit"}, "cell_matching"),
+                ("cell_matching", {}, "cell_matching"),
+                ("filters", {"sample_min_score": 50}, "sample_min_score"),
+                ("filters", {"min_base_quality": 0}, "min_base_quality"),
+                ("consensus", {"lineage_weight": 10}, "lineage_weight"),
+                ("consensus", {"strong_umi_min_reads": 4}, "strong_umi_min_reads"),
+                ("layout", {"cell_length": 1}, "cell_length"),
+                ("layout", {"umi_length": 0}, "umi_length")):
+            self.cfg = {**base, section: values}
+            with self.subTest(section=section, values=values), self.assertRaisesRegex(ValueError, message):
+                self.load()
+        self.assertFalse((self.work / "out").exists())
+
+    def test_consensus_template_matches_defaults(self):
+        example = pipeline.load_config(ROOT / "assets/config.example.json")
+        self.assertEqual(example["consensus"], pipeline.DEFAULTS["consensus"])
+
+    def test_current_config_can_be_read_again_without_algorithm_switches(self):
+        (self.work / "input.fastq").touch()
+        (self.work / "cells.txt").write_text("S1_ACCCTCACAGGTGTTT-1\n")
+        cfg = self.load()
+        pipeline.inspect_inputs(cfg, require_tools=False)
+        self.assertNotIn("mode", cfg["sample_assignment"])
+        self.assertNotIn("cell_matching", cfg)
+        self.assertNotIn("sample_min_score", cfg["filters"])
+        self.cfg = cfg
+        again = self.load()
+        pipeline.inspect_inputs(again, require_tools=False)
+        self.assertEqual(again, cfg)
+
     def test_unknown_or_conflicting_choices_fail(self):
         for ref in ({}, {"builtin": "hmf11"}, {"builtin": "hmf9", "fasta": "x.fa"},
                     {"builtin": "hmf9", "target": "HMF10"}):

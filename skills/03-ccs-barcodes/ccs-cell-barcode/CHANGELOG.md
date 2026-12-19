@@ -2,6 +2,47 @@
 
 按日期倒序保存各版本的改动要点和当时的验证证据。执行任务不需要读取本文件；当前的测试方法和已验证范围见 [references/validation.md](references/validation.md)。各条目的数字只描述当次验证使用的数据。
 
+## 2026-12-18 · 样本参考按可信 UMI 单倍型校正
+
+- `sample_reference` 仍默认关闭。启用时每个有见证的可信簇逐位点计 1 票，仅校正 C→T 和 G→A。覆盖和有效深度按原始细胞–UMI 去重。默认有效 UMI ≥100、有效比例 ≥50%、ALT 票占比 >90%。
+- 新增 `sample_reference_config`，原生流程复用首轮簇，独立入口按相同规则回放匹配证据。保留原始读数和支持表，追加判定依据。已有运行保持原口径，升级后使用新目录。
+- [样本参考](references/sample-reference.md) · [验证范围](references/validation.md)
+
+## 2026-12-18 · 双层单倍型共识
+
+- 统一原参考与样本参考的分簇和调用。保留 CIGAR 对齐的 Phred 和细胞匹配等级，定向谱系只接受 C→T、G→A。
+- UMI 层按完整判别串分簇、按质量和匹配等级生成簇内共识。cell 层每个 UMI 至多一次，按含 RNA 表观回复的条件似然比较有原始见证的完整候选，强竞争型单独保留。
+- 增加 `haplotypes.tsv.gz`、联合支持和冲突字段。单型 FASTA 使用固定参考长度，严格覆盖按确定碱基计算。移除旧逐位点投票接口及参数。新的匹配数据库需要等级与质量列，旧运行须从带质量的 CCS 重新启动。
+- [算法及参数](references/consensus.md) · [预检和验证范围](references/validation.md)
+
+## 2026-12-17 统一匹配流程与独立窗口
+
+- 混样统一用完整 11 bp 标签和引物前完整后缀两步分配，已指定样本的输入直接分配。删除样本标签评分、前端 FASTQ 分块和旧版匹配路径。SeqKit fish 只定位尾接头。
+- 细胞统一先精确再尝试一次编辑。每个条码窗口独立检查长度和 A/C/G/T，按实际长度提取 UMI。标准布局下接头前有 27 bp 即可检查缺失候选。分级、冲突排除和投票规则不变。
+- 配置移除 `sample_assignment.mode`、`cell_matching` 和 `filters.sample_min_score`。预检及运行清单通过 `algorithms` 展示算法。样本参考要求显式的来源区间，按实际指纹和相对路径复用检查点。
+- 71 项测试通过。8 库真实预检共匹配 22,550 条 reads。固定 E02 分样的细胞匹配回归共 40,074,926 条，含一条 27 bp 短窗口。见[验证记录](tests/validation.json)。
+
+## 2026-12-17 细胞条码一次编辑补救与逐 read 分级
+
+- 新增 `cell_matching.mode`。默认 `auto` 对已核验的 HMF9/HMF10、16 bp 反向互补条码和 12 bp UMI 启用 `one_edit`，其他布局保留 `exact`。配置、单库和批次预检均显示生效值，代码和模式纳入恢复检查。
+- 在已分配样本内优先精确匹配。未命中时同时尝试 15、16、17 bp 三种窗口，对应一次缺失、替换或插入。按各自窗口向前截取 UMI。细胞或 UMI 有冲突则排除，多种解释给出相同身份只计一次。
+- 逐 read 映射和匹配审计末尾新增 `cell_match_grade`、`cell_match_type`、`cell_match_lengths`。1 级为细胞精确匹配，2 级为细胞补救。两级共同投票。新增 `cell_matching_summary.tsv` 及 QC 分级统计。保留样本分配、FASTQ 标题、质量值、五列变异证据和共识门槛。
+- 69 项自动化测试均通过，包括 Snakemake。8 个 10,000 条 CCS 预检使用两步分样，保留 20,229 条 1 级匹配，新增 2,321 条 2 级匹配。固定 E02 分样后单独回放细胞匹配，33,829,068 条 1 级、6,245,857 条 2 级与既有证据一致。未进行新版联合流程的全量共识计算。[验证范围](references/validation.md) · [逐库记录](references/history/cell_rescue_validation.json)
+
+## 2026-12-16 完整标签优先与截短后缀补救
+
+- 本项目混样 HMF9/HMF10 默认采用两步分配。先在定向 read 前 100 bp 查找最左完整 11 bp 标签或反向互补。仅无完整命中时用全 read 唯一的正向引物定位，要求它完整落在前端窗口内，严格核对引物前全部 4–10 bp。反向或歧义不补救。不增加单碱基容错。
+- 已拆样输入保留文件指定样本。原 SeqKit 样本分配可显式用 `sample_assignment.mode=fish`。自动选择、外部引物及较严格长度设置见[配置说明](references/workflow.md#样本分配)。
+- 两步模式省去前端 FASTQ、样本 fish 比对及其命中表。尾接头仍由 SeqKit 定位。定向 FASTQ 和 SQLite 证据按相同块顺序流式读取，逐条核对 read_key。新增 `sample_assignment.tsv.gz`、`sample_assignment_summary.tsv` 和 QC 来源统计。保留旧映射及审计列、细胞白名单、UMI 和共识规则。更新批次预检、Snakemake 产物和恢复签名。
+- 58 项自动化测试全部通过，包含 Snakemake 9.27.2。8 个预检文库从 BAM 到共识均完成并清理缓存，再次运行均复用完成阶段。m2_hmf9 同时执行了样本参考重新调用。2 个旧口径预检另行用 fish 兼容模式复核。
+
+| 验证范围 | 比对保留 | 完整标签 | 后缀补救 | 未分配 |
+| --- | ---: | ---: | ---: | ---: |
+| 8 库各前 10,000 条原始 CCS，全流程 | 31,891 | 27,195 | 1,328 | 3,368 |
+| 8 库已有定向 reads，仅样本分配 | 66,695,105 | 57,562,216 | 2,783,249 | 6,349,640 |
+
+预检中 19,274 条原有细胞匹配记录保持不变，新增 955 条，合计 20,229 条。全库只验证了样本分配，未重新计算全部细胞共识。逐库核对结果见[验证记录](references/history/two_step_validation.json)。新旧配置及代码的结果请分目录保留。
+
 ## 2026-11-24 有效区间与样本参考二次调用
 
 改动：
@@ -39,7 +80,7 @@
 
 每库比较 11 份持久产物。细胞 FASTA、对齐共识、UMI/细胞统计与变异、QC 共 7 份解压内容逐字节一致。匹配 read FASTQ、read 映射及两份审计表按完整记录比较一致，包含每条序列的质量值。新比对 BAM 的差异仅限相同坐标内的 read 顺序。再用历史同一份比对 BAM 重放分块提取，四库的定向 FASTQ、样本匹配用的 reads 前端和比对审计表均按原序逐字节一致。预检采用非随机前缀抽样，此次升级没有重跑全量文库。
 
-36 项自动化测试全部通过，包含 Snakemake 9.27.2 实际执行、单核和多进程等价、缺失产物重建、核验失败续跑、CPU/SSD 限额和中断清理。机器可读的哈希与逐库耗时见 [validation_summary.json](tests/validation_summary.json)。
+36 项自动化测试全部通过，包含 Snakemake 9.27.2 实际执行、单核和多进程等价、缺失产物重建、核验失败续跑、CPU/SSD 限额和中断清理。机器可读的哈希与逐库耗时见 [validation_summary.json](references/history/validation_summary.json)。
 
 ## 2026-11-19 基线（`fb9da93`）
 
@@ -90,7 +131,7 @@ HMF9/HMF10 均从已有 SnapGene 载体的 HMF 注释片段核对，长度均为
 
 这 116 个 pass 细胞不意味着有 116 个可靠突变细胞；小抽样下许多细胞只覆盖单个分子，序列是参考投影。不能用此结果推断全量数据性能或生物学结论。
 
-原始运行证据位于 `/tmp/ccs-cell-barcode-real-validation-v2/`，精简结果另存 [validation_summary.json](tests/validation_summary.json)。临时目录可能被系统清理；复现以脚本和明确数据来源为准。
+原始运行证据位于 `/tmp/ccs-cell-barcode-real-validation-v2/`，精简结果另存 [validation_summary.json](references/history/validation_summary.json)。临时目录可能被系统清理；复现以脚本和明确数据来源为准。
 
 ### 环境与限制
 

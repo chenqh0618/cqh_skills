@@ -10,7 +10,7 @@
 
 参考有两种互斥配置：内置 `"reference": {"builtin": "hmf9"}`（或 `hmf10`，名称不区分大小写），外部 `"reference": {"fasta": "data/custom.fa", "target": "custom_target"}`。内置参考无需额外路径，随 skill 搬迁仍可用，加载时核对文件与序列 SHA256；来源见 [内置参考说明](builtin-references.md)。外部 FASTA 可含多个记录，但必须指定本次唯一目标；单记录可省略 target。不能同时指定 builtin 和 fasta，也不能给内置参考指定冲突的 target。
 
-生效配置会将内置名称解析为包内 FASTA 的实际路径和 target；运行记录保留实际参考的 SHA256。比对索引写入本次运行的 SSD 子目录。HMF9/HMF10 分别运行。比对、read 长度过滤和 sample-tag 搜索使用原参考与原始 read。
+生效配置会将内置名称解析为包内 FASTA 的实际路径和 target，运行记录保留实际参考的 SHA256。比对索引写入本次运行的 SSD 子目录。HMF9/HMF10 分别运行。样本分配使用按原参考统一方向的完整 read，保留前端未对齐序列。
 
 ### 生物学有效区间
 
@@ -18,9 +18,41 @@ E02 的 `config/sample_tag.effective.tsv` 中，去掉样本标签后，24 条 H
 
 顶层参数 `analysis_interval` 接受原参考坐标上的闭区间，如 `[91,1170]`；设置为 `"full"` 可按全长调用。省略时，靶标名和碱基序列 SHA256 均匹配内置 HMF9/HMF10 即采用本项目 cDNA 区间，其他参考用全长。同一参考用于不同引物设计时应显式填写实际区间。解析后的起止坐标写入 `config.resolved.json` 和运行记录。
 
-`covered_bases` 为区间内可用位点并集长度，`covered_fraction` 的分母为区间长度。项目默认分母 1,080 bp，覆盖门槛 0.5 对应至少 540 bp。每条匹配 read 及其 UMI 身份均保留，零有效覆盖的观察在逐位点分母中贡献零。固定坐标投影在区间外写 N；位置 745 仍对应原坐标 745。SNV、INS 以锚点判定，DEL 的锚点和全部被删碱基都必须在区间内。跨界 DEL 在该 read 区内涉及的被删碱基视为不可评估，其他有独立证据的碱基仍可计数。
+`covered_bases` 为区间内可用位点并集长度，`covered_fraction` 的分母为区间长度。项目默认分母 1,080 bp。严格细胞共识要求 `resolved_fraction` 即最终确定碱基比例 ≥0.8，对应至少 864 bp。每条匹配 read 及其 UMI 身份均保留。未测位点不参与碱基判定，缺测成员仍计入完整分簇比例的分母。固定坐标投影在区间外写 N；位置 745 仍对应原坐标 745。SNV、INS 以锚点判定，DEL 的锚点和全部被删碱基都必须在区间内。跨界 DEL 在该 read 区内涉及的被删碱基视为不可评估，其他有独立证据的碱基仍可计数。
 
-`sample_tags` 是 FASTA，标题为样本名、序列为实际标签，长度直接读取。原项目标签实际为 11 bp，旧配置中的 12 不是固定要求。同序列映射多个样本时报错。
+### 样本分配
+
+`sample_tags` 是 FASTA，标题为样本名，序列为 11 bp A/C/G/T 标签。同序列映射多个样本时报错。不同混池复用标签时，每库使用自己的 FASTA 和配置。已指定 sample 的输入直接按 `provided` 计数，包括混合使用已拆样与混样文件的情况。
+
+默认配置可省略，完整写法为
+
+```json
+{
+  "sample_assignment": {
+    "primer": null,
+    "min_suffix_length": 4
+  }
+}
+```
+
+对于混样文件，靶标名和序列 SHA256 与内置 HMF9/HMF10 一致时，可自动取得项目引物。其余参考须指定目标方向的 `primer`。标签长度、碱基、引物或窗口不满足要求时预检报错。已指定样本的文件不依赖引物或标签。
+
+**第一步，完整标签优先。** 在定向 read 的前 `filters.sample_search_bases` 个碱基内（默认 100）查找标签及其反向互补的完整 11 bp 序列。选择最左命中。同一位置若对应不同样本或方向，记为 `ambiguous_sample`。反向优先记为 `reverse_sample_tag`。已分配、反向和歧义都不进入第二步，即使后续未命中细胞白名单也不改分样本。
+
+**第二步，引物定位。** 仅当上述窗口内没有完整命中时，搜索完整正向引物靶特异段，序列不含 sample tag。引物必须完全落在搜索区内，且在整条 read 上只有一个正向命中。使用的项目引物如下。
+
+| 靶标 | 正向引物靶特异段 | 原参考坐标（1-based） |
+| --- | --- | --- |
+| HMF9 | `CATCGGCGATCGTGCCAAGGC` | 70–90 |
+| HMF10 | `ATCGCCGCCCAGACTGTTGC` | 71–90 |
+
+设引物前有 k 个碱基。只在 `min_suffix_length ≤ k ≤ 10` 时比较 read 的前 k 位和各样本标签的末 k 位。仅唯一精确匹配可以分配。以 `CGACTAACCTG` 为例，`ACCTG` 可匹配其 5 位后缀，`TCCTG` 不会缩为 `CCTG` 重试。样本标签只做精确比较，完整标签错配时不截短重试。
+
+`min_suffix_length` 可取 4–10 的整数。项目 6 个标签从末 4 位开始都可区分，但 4–6 位的最小汉明距离仅为 1。若需更保守的对照，设为 7 并使用新输出目录。换引物设计时显式填写目标方向的 `primer` 和实际 `analysis_interval`，两者独立生效。在其他数据上先验证方向、引物和标签集。不同样本共享同一后缀时，该长度的歧义命中不分配。
+
+单库 `--dry-run` 的 `effective_config.sample_assignment` 展示引物和最短后缀。单库和批次的 `algorithms.sample_assignment` 按输入 ID 报告 `two_step` 或 `provided`，`algorithms.cell_matching` 为 `exact_then_one_edit`。`algorithms` 写入运行清单，仅用于描述实际算法。配置只接受已定义的参数。
+
+### 细胞白名单
 
 白名单可用 `Ctrl6_ACCCTCACAGGTGTTT-1` 这样的单列列表，或带表头 TSV：
 
@@ -34,6 +66,26 @@ TSV 的 cell_id 可省略。只有 `AAAC…-1` 的列表需能确定唯一样本
 
 匹配键为 `(sample, whitelist_forward_barcode)`，导出唯一 `cell_key=sample_barcode`。同 barcode 在不同样本中独立。额外白名单细胞仍记录为 `no_matched_reads`。
 
+### 细胞匹配与分级
+
+样本确定后，用 SeqKit fish 在完整定向 read 上定位正向尾接头。只保留分数达到 `adapter_min_score` 的区间，重复的相同区间合并。无命中记为 `no_tail_adapter`，多个不同区间记为 `multiple_tail_adapters`。细胞匹配不会改变样本归属。
+
+设接头起点为 p，白名单条码长度为 C（至少 2），UMI 长度为 U（至少 1）。对每个候选长度 L 都检查 p ≥ L+U 且 `seq[p-L-U:p]` 全为 A/C/G/T。条码取 `seq[p-L:p]`，按 `cell_orientation` 转到白名单方向。UMI 取 `seq[p-L-U:p-L]`，方向保持不变。下标从 0 开始，右端不含。
+
+优先用长度 C 的合格窗口精确查本样本白名单，命中标 1 级。若该窗口不合格或未精确命中，对同一接头并列检查以下候选。每条 read 最多允许一次编辑。
+
+| 相对白名单的观测 | 条码长度 L | 标准布局最少上游长度 | 判定 |
+| --- | --- | ---: | --- |
+| `deletion` 缺失 | C−1 | 27 bp | 白名单条码去掉一位后与观测序列相同 |
+| `substitution` 替换 | C | 28 bp | 两个等长序列仅一位不同 |
+| `insertion` 插入 | C+1 | 29 bp | 观测序列去掉一位后与白名单条码相同 |
+
+较长窗口缺少上游碱基或额外包含 N 时，仍检查合格的较短窗口。所有窗口都过短记为 `short_barcode_region`。长度足够但所有可用窗口均含非 A/C/G/T 碱基时记为 `ambiguous_barcode_or_umi`。UMI 不做纠错，也不用已有分子深度打破并列。
+
+**合并判定。** 同聚物中的多个等效编辑位置先去重。无候选为 `not_in_sample_whitelist`，跨细胞冲突为 `ambiguous_cell_barcode`，细胞唯一而 UMI 不同为 `ambiguous_umi`。这些 reads 仅进审计。补救候选仅有一个细胞且所有可行解释的 UMI 相同时接受为 2 级，保留所有匹配长度和类型，输出和分组只计一次。
+
+**分级只反映细胞匹配方式。** 例如通过 `primer_suffix` 分样的 read，细胞精确命中为 1 级，细胞经过补救为 2 级。等级不代表 Phred 分数或真实来源置信概率。两级 reads 进入同一 UMI 组。2 级在簇内默认按 0.75 倍 Phred 支持，簇大小按条数计算，详见[两层共识](consensus.md)。
+
 ## 参数的实际含义
 
 | 参数 | 含义 |
@@ -44,12 +96,13 @@ TSV 的 cell_id 可省略。只有 `AAAC…-1` 的列表需能确定唯一样本
 | `min_mapq` | pbmm2 MAPQ，默认 ≥20 |
 | `min_read_length / max_read_length` | 完整 CCS 长度；默认 `null`，不限制 |
 | `min_aligned_bases` | aligned query 长度，含插入、不含 soft clips；默认 `null`，不限制 |
-| `sample_search_bases` | 定向 read 前端搜索区，默认 100 bp |
-| `sample_min_score` | seqkit fish MapQual 分数需严格大于该值，默认 >50；不是 pbmm2 MAPQ |
+| `sample_search_bases` | 定向 read 前端搜索区，默认 100 bp。混样输入要求能容纳完整标签以及完整引物加最短后缀。 |
 | `adapter_min_score` | 唯一正向尾接头的 fish 分数，默认 ≥5 |
-| `min_base_quality` | 默认 Q20；插入检查片段平均质量，缺失要求可用锚点 |
+| `min_base_quality` | 默认 Q20，允许 1–93 的整数。插入检查片段平均质量，缺失要求可用锚点 |
 
-样本分配取最高 fish 分数，再取最左起点；同等级仍指向不同样本/方向则标记歧义。最高命中为反向时不分配。多个不同正向尾接头不强行选取。细胞白名单只做精确匹配，不含默认 1 bp 纠错；UMI 也按精确序列分组。
+全部 `consensus` 设置、适用条件和判定顺序见[共识说明](consensus.md)。旧版逐位点投票参数会导致预检失败。请从[当前模板](../assets/config.example.json)填写。
+
+`sample_reference` 默认关闭。开启时，`sample_reference_config` 的 `min_valid_umis`、`min_valid_fraction` 和 `alt_frequency` 分别控制每个位置的最低去重有效 UMI 数、最低有效比例、必须严格超过的定向 ALT 单倍型票占比。默认值为 100、0.5 和 0.9。原参考的可信簇分别计票，细胞层仍按原始 UMI 计数。见[样本参考配置与输出](sample-reference.md)。
 
 ## 并行、SSD 与恢复
 
@@ -63,7 +116,7 @@ python "<skill目录>/scripts/ccs_cell_barcode.py" --batch "<项目>/batch.json"
 snakemake --snakefile "<skill目录>/workflow/Snakefile" --config run_config="<项目>/library.json" --cores 4
 ```
 
-`--dry-run` 检查输入、配置与缓存根目录并输出资源计划。原生入口和 Snakemake 共用检查点和清理逻辑。Snakemake 的 `--cores` 至少等于单库 `threads`。工具可在 `PATH` 或 `tools.pbmm2`、`tools.seqkit` 指定。Linux 环境需要 Python 3.11+ 和 pysam；入口在旧版本下直接退出。
+`--dry-run` 检查输入、配置与缓存根目录并输出资源计划。原生入口和 Snakemake 共用检查点和清理逻辑。Snakemake 的 `--cores` 至少等于单库 `threads`。工具可在 `PATH` 或 `tools.pbmm2`、`tools.seqkit` 指定。Linux 环境需要 Python 3.11+ 和 pysam。
 
 | 设置 | 生效方式 |
 | --- | --- |
@@ -72,32 +125,50 @@ snakemake --snakefile "<skill目录>/workflow/Snakefile" --config run_config="<�
 | `execution.chunk_records` | 默认 20,000。按 BAM 记录边界提取，按连续 FASTQ 记录分块执行 fish。两者均按输入块序合并，跨块重复主 read ID 导致该库失败。 |
 | `execution.expected_primary_reads` | 如有独立计数，可填预期主 read 数，合并后核验。 |
 | `scratch_root` | 默认为 `/home/data/cqh/analysis_cache`。目录须存在、可写且与输出目录分开。每个输出目录对应独立且有归属标记的缓存子目录。 |
-| `execution.estimated_scratch_bytes` | 可填该库预估峰值。默认取输入文件总字节数的 48 倍，基于 E01 的压缩 BAM 粗估。其他压缩率、未压缩 FASTQ 或已测得峰值时用实际估计覆盖。 |
+| `execution.estimated_scratch_bytes` | 可填该库预估峰值。默认取输入文件总字节数的 48 倍，基于 E01 的压缩 BAM 粗估。对齐质量新增了临时存储开销，优先检查小规模试跑的峰值。其他压缩率、未压缩 FASTQ 或已测得峰值时用实际估计覆盖。 |
 | `execution.ssd_reserve_bytes` | 保留空间，默认 1 GiB。批次按文件系统和在跑文库的估计占用安排启动，完成的文库释放预算。 |
 | 批次 `max_parallel_libraries`、`cpu_budget` | 默认最多 2 库。CPU 总预算受当前进程可用核心数限制，各库的 `threads` 之和须在预算内。 |
 
 批次在配置旁写入 `<批次文件名>.status.json`，记录各库的阶段、提取进度、磁盘余量和退出状态。目录需要可写。每库在持久输出目录保存 `logs/`、`state/`、生效配置、最终产物与运行清单。BAM、排序临时文件、SQLite、分块和 fish 命中表在 SSD 上。新生成的 BAM 按坐标排序；相同坐标内的 read 次序可随比对运行变化，FASTQ 和映射表仍逐行对应。
 
-`report` 检查保留数与匹配去向、匹配数与细胞总数、每条 FASTQ 与映射的 read key、通过细胞与 FASTA 标识符。核验记录落盘后自动清理该库的 SSD 子目录。`state/run.json` 记录清理状态和清理前文件字节总数。失败保留缓存；`--resume` 核对输入、参数、代码和软件，并复用完整阶段及提取块。清理中断也可用同一命令重试。已清理的完整结果按持久文件清单复核；持久产物损坏或丢失时可从原始输入重建。
+`report` 检查保留数与匹配去向、匹配数与细胞总数、每条 FASTQ 与映射的 read key、共识阶段匹配等级与分子总数、通过细胞与 FASTA 标识符、参考长度及确定碱基数。核验记录落盘后自动清理该库的 SSD 子目录。`state/run.json` 记录清理状态和清理前文件字节总数。失败保留缓存；`--resume` 核对输入、参数、代码和软件，并复用完整阶段及提取块。清理中断也可用同一命令重试。已清理的完整结果按持久文件清单复核；持久产物损坏或丢失时可从原始输入重建。
 
-旧版结果可继续读取。旧版未完成任务使用原版本恢复，或用新版选择新输出目录。小文件记录 SHA256，大型 CCS 记录路径、大小及纳秒修改时间。
+输入、配置、代码或软件变化时请使用新输出目录。小文件记录 SHA256，大型 CCS 记录路径、大小及纳秒修改时间。
 
 ## 输出接口
 
 | 文件 | 内容 |
 | --- | --- |
 | `matched_reads.fastq.gz` | 每条匹配 read 的 HMF 对齐 query 序列；目标方向，保留插入/质量，去掉 soft clips |
-| `read_cell_map.tsv.gz` | 与 FASTQ 同顺序一一对应；read_key、input_id、read_id、sample、cell_id、cell_key、标准/原始 cell barcode、UMI、target、ref_start/ref_end、mapq |
-| `cell_consensus.fasta.gz` | 仅 pass 细胞；标题主键为 cell_key，描述保留原 cell_id；移除缺失、纳入插入、未覆盖为 N |
-| `cell_consensus.aligned.tsv.gz` | 有匹配 reads 的所有细胞；长度等于参考，N 为不可用/歧义，`-` 为通过共识的缺失；插入见变异表 |
-| `read_evidence.tsv.gz` | 每条匹配 read 的 cell–UMI 身份、有效覆盖（0-based 半开区间）及有效变异（1-based 锚点），可直接统计 read 层热点 |
-| `umi_stats.tsv.gz` | 每 cell–UMI 的 read 数、singleton、可用覆盖区间、接受变异数 |
-| `umi_variants.tsv.gz`、`cell_variants.tsv.gz` | 全部候选及支持度；`accepted=True` 表示通过，cell 表另有 conflict |
-| `cell_stats.tsv` | 全部白名单细胞的 reads/UMI/覆盖/变异/冲突数量和状态 |
-| `alignment_audit.tsv.gz`、`matching_audit.tsv.gz` | 每条主 read 的比对筛选原因；每条保留 read 的样本/细胞匹配结果 |
-| `qc_summary.tsv` | 各阶段数量/淘汰原因；primary_reads 是总量，retained 与筛除原因是其分解，不能重复相加 |
+| `sample_assignment.tsv.gz` | 每条保留 read 的样本来源和判定。按 `read_key` 关联原审计和映射，详见表后说明。 |
+| `sample_assignment_summary.tsv` | 按 sample、method、reason、tag_length 统计分配阶段的 `reads` 与最终匹配细胞的 `matched_reads`。 |
+| `cell_matching_summary.tsv` | 按 sample、sample_method、tag_length、最终 reason 和匹配分级统计 reads，包含未匹配记录。 |
+| `read_cell_map.tsv.gz` | 与 FASTQ 同顺序一一对应。保留 read_key、input_id、read_id、sample、cell_id、cell_key、标准/原始 cell barcode、UMI、target、ref_start/ref_end、mapq，末尾追加分级列。 |
+| `cell_consensus.fasta.gz` | 仅严格 pass 细胞，标题主键为 cell_key，序列按原参考等长投影。 |
+| `cell_consensus.aligned.tsv.gz` | 所有有匹配 reads 的细胞，含状态与展示序列。未决、缺测或证据不足的位置用 N。 |
+| `read_evidence.tsv.gz` | 每条 read 的 cell–UMI 身份、有效覆盖、原始变异、等级、分簇、定向 ALT、屏蔽区间和参考坐标质量。 |
+| `umi_stats.tsv.gz` | 每个原始 UMI 一行，含两种匹配等级数、分组状态、次簇冲突、主次支持、序列、cell 层入簇结果及见证 read。 |
+| `haplotypes.tsv.gz` | 两层所有完整候选、判别位点、成员支持、排名、见证和簇序列。cell 层另有 DNA 对数似然比分数。 |
+| `umi_variants.tsv.gz`、`cell_variants.tsv.gz` | 定向候选位点与直接支持，分别提供主簇碱基权重或完整分子证据、RNA 背景与似然。 |
+| `cell_stats.tsv` | 全白名单的 reads、原始与完整 UMI、候选支持、多型、RNA 例外、覆盖、可判比例和状态。 |
+| `alignment_audit.tsv.gz`、`matching_audit.tsv.gz` | 前者记录每条主 read 的比对筛选原因，后者记录每条保留 read 的样本、最终匹配原因和分级。 |
+| `qc_summary.tsv` | `sample_assignment` 和 `matching` 分别按来源及最终去向分解 retained。`cell_match_grade` 和 `cell_match_type` 分别按等级和类型组合分解 matched。`consensus` 记录分子层状态、完整入簇、次簇冲突和 RNA 例外，`cell` 记录全白名单状态。各阶段不能相加。 |
 | `config.resolved.json`、`run_manifest.json` | 生效配置、输入、代码指纹、真实软件版本、完成时间和输出清单 |
 
-read 的 ref_start/ref_end 和 UMI coverage 是 **0-based、右端不含**；变异 pos 为 **1-based**。插入/缺失采用左锚点，插入 alt、缺失 ref 均包含锚点。FASTA 长度随 indel 改变。
+`sample_assignment.tsv.gz` 的 `method` 取 `exact`（完整标签）、`primer_suffix`（截短后缀）、`provided` 或 `unassigned`。`reason` 记录分配判定，`cell_result` 记录已分配样本的细胞匹配结果。混样输入的 `observed_tag` 和 `tag_length` 描述实际比较的序列，`tag_start_0based` 和 `primer_start_0based` 是定向 read 上的起点，未检查或不适用时留空。失败原因包括未找到前端引物、多个引物、后缀过短、上游长度至少 11、后缀不符及样本或方向歧义。
 
-状态优先级：`no_matched_reads` → `no_coverage` → `ambiguous` → `low_coverage` → `pass`。零匹配是可报告的空结果，仍输出表头、白名单细胞状态和 QC。
+`read_cell_map.tsv.gz` 和 `matching_audit.tsv.gz` 末尾有三个分级字段。匹配成功时匹配审计的 `reason` 和分样表的 `cell_result` 均为 `matched`。未匹配的审计记录中，三个分级字段留空。
+
+| 字段 | 取值 |
+| --- | --- |
+| `cell_match_grade` | 1 为精确匹配，2 为补救。 |
+| `cell_match_type` | `exact` 或所有支持同一身份的编辑类型，按长度从小到大以逗号分隔。 |
+| `cell_match_lengths` | 与类型一一对应的实际观测长度，如 `15,16`。 |
+
+`cell_barcode` 始终是最终白名单条码，`cell_barcode_raw` 保存定向 read 上未经反向互补的实测窗口。多解时后者按相同顺序用逗号分隔。例如 `deletion,substitution` 对应 `15,16`，并列两个原始条码窗口，但只对应一条 UMI 和一条 FASTQ 记录。类型统计中此组合单独计数，每条 read 只计一次。
+
+FASTQ 标题和 `read_evidence.tsv.gz` 按 `read_key` 连接映射表复核身份与等级。读取 TSV 时按列名解析。1 级数加 2 级数应等于 `matching.matched`，并与映射、FASTQ、全部细胞 reads 总数一致。单独筛除映射行不会改变已生成的共识。
+
+read 的 ref_start/ref_end 和 UMI coverage 是 **0-based、右端不含**；变异 pos 为 **1-based**。插入/缺失采用左锚点，插入 alt、缺失 ref 均包含锚点。谱系投影不保留 indel，FASTA 长度固定。
+
+细胞状态依次检查 `no_matched_reads`、`no_coverage`、`multiple_haplotypes`、`low_umi_depth`、`partial`、`ambiguous`、`low_coverage`、`pass`。详情与追溯方法见[两层共识](consensus.md)。零匹配是可报告的空结果，仍输出表头、白名单细胞状态和 QC。
