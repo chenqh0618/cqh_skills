@@ -13,6 +13,8 @@ def valid_annotations(cfg):
     """Allowed (grade, edit list, length list) tuples in the exported TSVs."""
     n = cfg["layout"]["cell_length"]
     allowed = {("1", "exact", str(n))}
+    if cfg.get("cell_rescue_max_edits", 1) == 0:
+        return allowed
     for size in range(1, len(EDIT_NAMES) + 1):
         for offsets in combinations(EDIT_NAMES, size):
             allowed.add(("2", ",".join(EDIT_NAMES[d] for d in offsets),
@@ -64,11 +66,16 @@ class _SampleIndex:
 class CellMatcher:
     """One set of indices per library. Barcodes are compared in whitelist orientation."""
 
-    def __init__(self, layout, whitelist):
+    def __init__(self, layout, whitelist, max_edits=1):
+        if type(max_edits) is not int or max_edits not in (0, 1):
+            raise ValueError("cell_rescue_max_edits must be 0 or 1")
+        self.max_edits = max_edits
         self.clen = layout["cell_length"]
         self.ulen = layout["umi_length"]
         self.rev = layout["cell_orientation"] == "reverse_complement"
         self.whitelist = whitelist
+        if not max_edits:
+            return
         samples = defaultdict(list)
         for sample, word in whitelist:
             samples[sample].append(word)
@@ -89,7 +96,7 @@ class CellMatcher:
         """Exact first, then resolve all eligible one-edit windows jointly."""
         if not 0 <= start <= len(sequence):
             raise ValueError("Tail start outside read")
-        if start < self.clen - 1 + self.ulen:
+        if start < self.clen - self.max_edits + self.ulen:
             return None, "short_barcode_region"
         nominal = self._window(sequence, start, self.clen)
         if nominal is not None:
@@ -98,6 +105,9 @@ class CellMatcher:
             if cell is not None:
                 return {**cell, "cell_barcode_raw": raw, "umi": umi, "cell_match_grade": 1,
                         "cell_match_type": "exact", "cell_match_lengths": str(self.clen)}, "matched"
+
+        if not self.max_edits:
+            return None, "not_in_sample_whitelist" if nominal else "ambiguous_barcode_or_umi"
 
         # All windows share their right edge. Only an invalid shortest window
         # makes every length invalid. A missing/invalid nominal UMI can still
@@ -136,3 +146,28 @@ class CellMatcher:
             "cell_match_type": ",".join(edits),
             "cell_match_lengths": ",".join(str(len(raw)) for raw in windows),
         }, "matched"
+
+
+def check_edit_distance(row, layout, max_edits):
+    """Verify every reported alignment of the physical barcode, independent of the index."""
+    expected = row["cell_barcode"]
+    distance = int(row["cell_match_grade"]) - 1
+    if not 0 <= distance <= max_edits or len(expected) != layout["cell_length"]:
+        raise ValueError("Invalid barcode grade or length")
+    for raw, kind, length in zip(row["cell_barcode_raw"].split(","), row["cell_match_type"].split(","),
+                                 row["cell_match_lengths"].split(","), strict=True):
+        word = reverse_complement(raw) if layout["cell_orientation"] == "reverse_complement" else raw
+        offset = len(word)-len(expected)
+        if len(word) != int(length) or abs(offset) > distance:
+            raise ValueError("Inconsistent observed barcode window")
+        if not distance:
+            valid = kind == "exact" and expected == word
+        elif not offset:
+            valid = kind == "substitution" and sum(x != y for x, y in zip(word, expected)) == 1
+        else:
+            short, long = sorted((word, expected), key=len)
+            cut = next((i for i,(a,b) in enumerate(zip(short, long)) if a != b), len(short))
+            valid = kind == EDIT_NAMES[offset] and short[cut:] == long[cut+1:]
+        if not valid:
+            raise ValueError(f"Cell barcode exceeds or contradicts the reported edit: {row.get('read_key')}")
+    return distance

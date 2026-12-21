@@ -5,12 +5,14 @@ import sys
 
 ROOT = Path(workflow.basedir).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from consensus_io import PRODUCTS as CONSENSUS_PRODUCTS
+from consensus_io import PRODUCTS as LEGACY_PRODUCTS
+from cluster_io import PRODUCTS as CLUSTER_PRODUCTS
 from ccs_cell_barcode import inspect_inputs, load_config, signature, versions
 
 CONFIG = str(Path(config["run_config"]).resolve())
 CFG = load_config(CONFIG)
 _, WHITELIST, _ = inspect_inputs(CFG)
+CONSENSUS_PRODUCTS = CLUSTER_PRODUCTS if CFG["consensus_method"] == "cluster_vote" else LEGACY_PRODUCTS
 if workflow.cores < CFG["threads"]:
     raise ValueError("Set --cores at least config.threads")
 OUT = CFG["output_dir"]
@@ -32,7 +34,8 @@ PRODUCTS = [str(Path(OUT) / name) for name in (
     "sample_assignment.tsv.gz", "sample_assignment_summary.tsv", "cell_matching_summary.tsv",
     "alignment_audit.tsv.gz", "matching_audit.tsv.gz",
     "config.resolved.json", "qc_summary.tsv", "run_manifest.json", "state/report.done.json",
-    "state/cleanup.done.json")]
+    "state/cleanup.done.json", "state/primary_manifest.json", "state/delivery.done.json",
+    "state/fastq_counts.json")]
 if CFG.get("sample_reference"):
     REF_OUT = Path(OUT) / "sample_reference"
     PRODUCTS.extend(str(Path(OUT) / "state" / name) for name in

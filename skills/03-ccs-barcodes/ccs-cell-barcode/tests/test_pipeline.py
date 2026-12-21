@@ -52,6 +52,7 @@ class PipelineTest(unittest.TestCase):
                     seq = reverse_complement(seq)
                 handle.write(f"@read{i}\n{seq}\n+\n{'I' * len(seq)}\n")
         self.cfg = {
+            "consensus_method": "legacy_haplotype",
             "inputs": [{"id": "in1", "path": "input.fastq", "sample": None}],
             "reference": {"fasta": "ref.fa", "target": "HMF_TEST"},
             "sample_assignment": {"primer": self.reference[:20]},
@@ -90,6 +91,12 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(stats[f"B_{self.bc}"]["status"], "no_matched_reads")
         manifest = json.loads((out / "run_manifest.json").read_text())
         self.assertEqual(manifest["qc"]["matching"], {"matched": 4})
+        self.assertEqual(manifest["qc"]["identity_windows"]["exact_tail_prefix_umi_cell_q20"],4)
+        self.assertTrue(all(r["umi_min_q"] == r["cell_min_q"] == r["tag_min_q"] == "40"
+                            and r["tail_prefix_exact"] == "1" for r in mapping))
+        self.assertTrue(all(any(row["path"].endswith(name) for row in manifest["code"])
+                            for name in ("manifest.json","Snakefile","library_batch.py",
+                                         "recurrence.py","molecular.py","lineage.py")))
         self.assertEqual(manifest["qc"]["sample_assignment"], {"exact": 4})
         self.assertFalse((out / "logs/sample_fish.stdout.log").exists())
         self.assertFalse((self.root / "ref.fa.fai").exists())
@@ -108,9 +115,10 @@ class PipelineTest(unittest.TestCase):
         self.cfg['sample_reference']=True
         self.config_path.write_text(json.dumps(self.cfg))
         dry = json.loads(self.run_cli("--dry-run").stdout)
-        self.assertEqual(dry["algorithms"]["sample_reference"], "directional_umi_haplotypes")
+        self.assertEqual(dry["algorithms"]["sample_reference"], "acgt_one_vote_per_umi_v2")
         self.assertEqual(dry["effective_config"]["sample_reference_config"],
-                         {"min_valid_umis":100,"min_valid_fraction":0.5,"alt_frequency":0.9})
+                         {"min_valid_umis":100,"min_valid_fraction":0.5,"alt_frequency":0.9,
+                          "min_trusted_umis":3,"min_support_cells":3})
         self.run_cli()
         dest=self.root/'out'/'sample_reference'
         with (dest/'references/index.tsv').open() as stream:
@@ -146,11 +154,18 @@ class PipelineTest(unittest.TestCase):
         self.run_cli()
         primary = self.root/"out"
         self.cfg.update(sample_reference=True, output_dir="adapted",
-                        sample_reference_config={"min_valid_umis":4})
+                        sample_reference_config={"min_valid_umis":4,"min_support_cells":1})
         self.config_path.write_text(json.dumps(self.cfg))
         cfg = pipeline.load_config(self.config_path)
         pipeline.inspect_inputs(cfg)
-        with patch.dict(os.environ), patch.object(pipeline, "clean_scratch"):
+        db = self.root / "saved.sqlite"
+        cleanup = pipeline.clean_scratch
+
+        def save_before_cleanup(config, run):
+            shutil.copyfile(Path(config["work_dir"]) / "matched.sqlite", db)
+            cleanup(config, run)
+
+        with patch.dict(os.environ), patch.object(pipeline, "clean_scratch", save_before_cleanup):
             pipeline.run_library(cfg, False)
         out = self.root/"adapted"
         def payload(p):
@@ -163,20 +178,20 @@ class PipelineTest(unittest.TestCase):
             support = list(csv.DictReader(stream, delimiter="\t"))
         self.assertEqual([(r["pos"], r["old_ref"],r["new_ref"],r["valid_umis"]) for r in support],
                          [(str(i + 1), "G", "A", "4")])
-        db = Path(cfg["work_dir"])/"matched.sqlite"
         job = {"library": "adapted", "target":"HMF_TEST", "source_run":"adapted",
                "matched_database":str(db), "database_sha256":pipeline.digest(db),
                "reference_fasta":"ref.fa", "output_dir":"recalled"}
         batch = self.root/"recalc.json"
         batch.write_text(json.dumps({"reference_dir":"refs", "libraries":[job],
-                                     "sample_reference_config":{"min_valid_umis":4}}))
+                                     "sample_reference_config":{"min_valid_umis":4,"min_support_cells":1}}))
         cmd = [sys.executable, "-B", str(ROOT/"scripts/ccs_cell_barcode.py"), "--sample-reference", str(batch)]
         self.assertIn('"min_valid_umis": 4', subprocess.check_output(cmd+["--dry-run"], text=True))
         subprocess.run(cmd, check=True, capture_output=True)
         for name in ["reference_counts.tsv.gz", "change_support.tsv", *pipeline.PRODUCTS]:
             self.assertEqual(payload(calls/name), payload(self.root/"recalled"/name), name)
         self.run_cli("--resume")
-        self.assertFalse(db.exists())
+        self.assertFalse(Path(cfg["work_dir"]).exists())
+        self.assertTrue(db.exists())
 
     def test_split_input_and_empty_matching(self):
         self.cfg["inputs"][0]["sample"] = "B"
@@ -379,7 +394,10 @@ class PipelineTest(unittest.TestCase):
         with gzip.open(out / "umi_stats.tsv.gz", "rt") as f:
             row, = csv.DictReader(f, delimiter="\t")
         self.assertEqual((row["grade1_reads"], row["grade2_reads"]), ("1", "3"))
-        self.assertEqual(row["aligned_sequence"], self.reference)
+        self.assertEqual(row["aligned_sequence"], self.reference[:499] + "N" + self.reference[500:])
+        self.assertEqual(row["blocked_positions"], "[500]")
+        # 3 rescued vs 1 exact gives 90 / 130 weighted support, below 70%.
+        self.assertEqual(row["observed_sequence"][499], "N")
         with (out / "cell_stats.tsv").open() as f:
             cell, = (r for r in csv.DictReader(f, delimiter="\t") if r["n_reads"] != "0")
         self.assertEqual((cell["status"], cell["n_umis"]), ("low_umi_depth", "1"))

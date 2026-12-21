@@ -1,50 +1,47 @@
 ---
 name: ccs-cell-barcode
-description: "仅在用户明确指名 ccs-cell-barcode 时使用。从 CCS、HMF9/HMF10 参考和细胞白名单获取逐 read 靶序列及细胞共识，支持截短样本标签补救、细胞条码一次编辑补救、UMI 边界调整和匹配分级。按完整单倍型分簇，以质量加权生成 UMI 共识并结合 RNA 编辑模型推断细胞 DNA 候选。"
-compatibility: "Codex 或 Claude Code。Python/pysam、pbmm2、seqkit，Snakemake 可选。"
+description: "仅在用户明确指名 ccs-cell-barcode 时使用。从原始 CCS、统一 HMF9/HMF10 参考和细胞白名单生成逐细胞 HMF 共识。细胞条码最多补救一次编辑，保留每个 UMI 的全部簇，按细胞层最大簇的原始读段数与两种占比筛选，最后标记样本高频与特异候选位点。"
+compatibility: "Codex 或 Claude Code。Python 3.11+、pysam、pbmm2、SeqKit，Snakemake 可选。"
 disable-model-invocation: true
 ---
 
-# CCS → 细胞匹配、UMI 与 HMF 共识
+# CCS 到细胞 HMF barcode
 
-交付匹配 reads 的 HMF 靶序列和质量值、每个 UMI 的共识、细胞 DNA 单倍型候选和支持证据。HMF barcode 是靶序列，cell barcode 标识细胞，UMI 用于分子分组。建树、注释和差异分析另按任务开展。
+cell barcode 是细胞标识，UMI 是原始分组键，最终序列来自 HMF 靶区。每个靶标只用一份统一参考。样本标记在共识完成后计算，不回写序列、分簇或参考。
 
-## 1. 核对输入
+## 1. 数据与预检
 
-先读[输入、参数和输出约定](references/workflow.md)，准备带质量值的 CCS BAM 或 FASTQ、参考、样本内细胞白名单和独立输出目录。输入和已有结果只读。
+读[输入约定](references/workflow.md)和[共识定义](references/consensus.md)。使用新输出目录，保留历史版本。按样本和 GEM 分区维护唯一键，HMF9 与 HMF10 分库。输入为带质量的 CCS BAM 或四行 FASTQ、细胞白名单及混样库 11 bp 标签 FASTA。已拆样输入指定 sample。
 
-- 内置 HMF9/HMF10 默认在原参考 91–1170 统计覆盖和变异。换构建体可提供外部 FASTA。核对实际引物及 [分析区间](references/workflow.md#生物学有效区间)。
-- 混样输入提供 11 bp 标签 FASTA。已核验的 HMF9/HMF10 自动取得引物，其他混样参考需指定 `sample_assignment.primer`。已拆样输入直接填写 `sample`。
-- 本项目的定向 read 结构为 `…HMF… → UMI(12) → cell barcode(16) → 尾接头`。细胞条码反向互补后查白名单，UMI 保持定向 read 上的序列。其他建库先用少量 reads 确认长度和方向。
-
-## 2. 匹配和分级
-
-1. [样本分配](references/workflow.md#样本分配)优先查找完整标签。无完整命中时，以唯一正向引物定位并精确核对全部残留标签后缀，默认 4–10 bp。反向或歧义命中不再补救。
-2. 定位唯一合格正向尾接头，在已分配样本内先精确匹配细胞，命中标 1 级。未命中时同时尝试一次缺失、替换或插入，按每个窗口独立检查长度和碱基、截取 UMI。标准布局下 15、16、17 bp 条码分别需要接头前至少 27、28、29 bp。
-3. 仅在细胞和 UMI 都唯一时接收补救结果，标 2 级。多种解释指向相同身份时保留全部解释，read 只计一次。[等级](references/workflow.md#细胞匹配与分级)只反映细胞匹配方式，与样本分配来源分开记录。
-4. [reads → UMI](references/consensus.md) 只保留定向 C→T、G→A。按完整判别串分簇，簇内用 Phred 和匹配等级加权，按原始 read 数选主簇并保留次簇冲突。
-5. [UMI → cell](references/consensus.md) 每个原始 UMI 至多贡献一个分子观察。候选必须可回查完整 read。结合 RNA 表观回复概率对完整 DNA 候选排序，多个型各有充分支持时保留全部，排除出单型 FASTA。
-
-## 3. 配置并执行
-
-复制[配置模板](assets/config.example.json)并填写实际路径。使用新的输出目录，从含质量的 CCS 启动。旧逐位点投票参数和缺少对齐质量、匹配等级的数据库不能用于本流程。模板中的读长与比对长度阈值来自 HMF10 示例。HMF9 或读长未知时先把三个长度阈值设为 `null`，检查预检样本的分布。优先复用已有环境，必要时使用[环境文件](assets/environment.yaml)。
+- 从[配置模板](assets/config.example.json)开始。默认 `consensus_method=cluster_vote` 且 `sample_reference=false`。该模式拒绝开启样本参考或传入旧版参考校正参数。核对引物、方向、读长和有效区。项目内置参考采用 91–1170，闭区间 1,080 bp。
+- 样本先查完整标签，未命中才用唯一正向引物及其前方实际剩余的 4–10 bp 完整后缀。分别报告完整、7–10 bp、4–6 bp 来源。
+- 定向结构为 HMF → 12 nt UMI → 16 nt cell barcode → 尾接头。cell barcode 反向互补后查本样本白名单，UMI 保持 read 方向。先精确匹配，再检查一次替换、缺失或插入，仅细胞和 UMI 均唯一才接受。多种单编辑解释落在同一身份时只计一条。设置 `cell_rescue_max_edits=0` 可做精确对照，最大值为 1。
 
 ```bash
-python "<skill目录>/scripts/ccs_cell_barcode.py" --config "<项目>/config.json" --dry-run
-python "<skill目录>/scripts/ccs_cell_barcode.py" --config "<项目>/config.json"
+python "<技能目录>/scripts/ccs_cell_barcode.py" --config "<项目>/config.json" --dry-run
+python "<技能目录>/scripts/ccs_cell_barcode.py" --config "<项目>/config.json" --resume
 ```
 
-检查预检中的 `algorithms`、引物、最短后缀、条码及转录方向、区间和 `consensus`。基础与高背景 RNA 回复率、补救权重是未校准的工作假设，换体系须复核。多个文库使用 `--batch "<项目>/batch.json"`（[示例](assets/batch.example.json)）。原生入口和 [Snakemake](workflow/Snakefile) 共用[资源预算、检查点与清理规则](references/workflow.md#并行ssd-与恢复)。同一输入、配置、代码与软件可加 `--resume` 续跑，有变化时使用新输出目录。
+批次改用 `--batch "<项目>/batch.json"`，见[批次示例](assets/batch.example.json)和 [Snakemake](workflow/Snakefile)。预检核对参考、`analysis_interval`、分样、`cell_rescue_max_edits`、`consensus`、`site_flags` 与 SSD 预算。仅相同输入、配置、代码和环境可续跑。
 
-按样本适配参考时，在库配置设置 `"sample_reference": true`。仅校正 C→T、G→A。每个有见证的可信 UMI 单倍型独立计票，同一原始 UMI 的覆盖仅计一次。默认每位有效 UMI ≥100、有效比例 ≥50%、ALT 票占比 >90% 才替换。持有完整来源运行与经核验的匹配数据库时，可用 `--sample-reference "<项目>/sample_reference.json"` 独立重算。参数和证据见[样本参考](references/sample-reference.md)。
+## 2. 两层聚类和共识
 
-## 4. 核验与交付
+1. 同靶标、同细胞、同原始 UMI 内先分簇。每条 read 只归一个簇。保留全部簇，包括次簇、单 read 簇和不可判簇。每簇按位点投票生成一条共识。
+2. 同细胞的所有 UMI 簇共识再分簇。按**共识序列条数**选择唯一最大簇，并列则保留候选、不给最终序列。默认要求这个簇有 **≥3 条原始 reads**，占该细胞全部匹配 reads 的 **≥40%**，且其一级共识条数占该细胞全部 UMI 内簇数的 **≥30%**。三项均含等号，未过线不改选次簇。
+3. 最终对获选簇的每条 UMI 簇共识等权逐位点投票。两层都取可测 A/C/G/T 的严格多数，缺测、平票或无严格多数写 N。HMF 默认仅用两种定向差异作为分簇依据，所有实测碱基均可进入投票。
+4. `cell_consensus.fasta.gz` 为主共识，至少一位可判。默认允许一个 UMI 提供 ≥3 条 reads。要复现旧双 60% 规则，在新目录显式指定 `min_raw_reads=1` 并把两个比例设为 0.60。按 `supported_pass` 查看复核子集，`cell_consensus.supported.fasta.gz` 仅保留每位获 ≥3 个不同原始 UMI 一致支持、合计 ≥80% 有效区可判的序列。这里额外遮蔽弱支持位点，绝不替换多数碱基。不同簇数不能直接当作不同分子数。
 
-- 核对 `run_manifest.json` 中 `status=complete`，以及 `state/run.json` 中 `scratch_state=cleaned`。
-- 用 `sample_assignment_summary.tsv`、`cell_matching_summary.tsv` 和 `qc_summary.tsv` 汇总样本来源、1 级和 2 级匹配数、细胞与 UMI 歧义数。两级之和应等于 `matched`。特别检查 4–6 bp 的短后缀。
-- 核对 FASTQ 与映射按 `read_key` 一一对应。抽查原始窗口、白名单细胞、UMI 和变异证据。
-- 启用样本参考时核对 `sample_reference/references/index.tsv`、`sample_reference/calls/reference_counts.tsv.gz` 与 `change_support.tsv`，区分单倍型票、去重 UMI 数和原始 read 支持。
-- 交付 `matched_reads.fastq.gz`、`read_cell_map.tsv.gz`、`umi_stats.tsv.gz`、`haplotypes.tsv.gz`、`cell_stats.tsv`、`cell_consensus.aligned.tsv.gz`、`cell_consensus.fasta.gz` 和运行记录入口。
-- 报告原始与完整入簇 UMI 数、次簇冲突、多型、RNA 例外、低深度和最终可判比例。默认严格输出至少需要 3 个独立完整 UMI、80% 可判碱基。`pass` 只代表满足筛选要求，不能证实 DNA 真值或单拷贝。
+## 3. 标记与交付
 
-[测试与验证范围](references/validation.md)列出回归依据。仅为创建或安装本技能时不启动项目全量分析。
+单库自动输出 `sample_sites.tsv.gz`，在两套最终序列内分别按细胞计票。凑齐所有动物后执行跨库比较。每个样本与靶标组合只输入一次，输出路径须为新文件。
+
+```bash
+python "<技能目录>/scripts/site_flags.py" --runs "<库1>" "<库2>" --output "<项目>/sample_site_flags.tsv.gz"
+python "<技能目录>/workflow/compare_tiers.py" --sites "<项目>/sample_site_flags.tsv.gz" --output-dir "<项目>/markers"
+```
+
+同一非参考碱基在可判细胞中超过 90% 且可判细胞 ≥100 时标为本样本高频。跨鼠分为共享、其他样本也有一定频率、样本富集候选或对照不足。优先查看两套序列一致的 `sample_specific_sites.tsv`，单版入选的 `sample_specific_review.tsv` 及逐样本 `sample_specific_by_sample.tsv`。输出目录必须新建。查看每个靶标的可比较鼠数和低覆盖动物中的同碱基读出，再解释标记。内置 HMF10 的 419、756 仅加复核标志。
+
+核对 `run_manifest.json` 的 `complete` 与 `state/run.json` 的 `cleaned`。交付 FASTQ、分样和匹配审计、逐 read 证据、原始 UMI 与全部簇、细胞统计与两份 FASTA、逐位点和样本标记、运行清单。按动物、靶标报告回收、并列、最大簇不足 3 条原始 reads 和达到数量要求后两种占比分别失败的数量、UMI 深度、极端扩增和阈值敏感性。[验证范围](references/validation.md)包括合成用例和项目回放。
+
+技术共识不能证实 DNA 型、完整相位、克隆数或祖先关系。单个 UMI 也可能贡献多个簇。以往的单倍型似然、样本参考和谱系导出仅供[显式旧版复现](references/legacy-consensus.md)，与当前文件不可混读。只维护技能时不启动项目全量原始 BAM 分析。

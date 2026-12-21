@@ -9,8 +9,15 @@ import re
 import zlib
 
 
+def safe_name(value, label):
+    if (not isinstance(value, str) or value in (".", "..") or
+            not re.fullmatch(r"[A-Za-z0-9_.-]+", value)):
+        raise ValueError(f"Invalid {label} identifier for output paths: {value!r}")
+    return value
+
+
 def open_text(path, mode="rt"):
-    return gzip.open(path, mode) if str(path).endswith(".gz") else open(path, mode)
+    return gzip.open(path, mode) if str(path).lower().endswith(".gz") else open(path, mode)
 
 
 def reverse_complement(seq):
@@ -46,7 +53,9 @@ def fastq_records(path):
             if not header:
                 return
             seq, plus, qual = (handle.readline().rstrip("\r\n") for _ in range(3))
-            if not header.startswith("@") or not plus.startswith("+") or len(seq) != len(qual):
+            if (not header.startswith("@") or not header[1:].split() or not seq
+                    or not plus.startswith("+") or len(seq) != len(qual)
+                    or not re.fullmatch(r"[!-~]+", qual) or not re.fullmatch(r"[A-Za-z]+", seq)):
                 raise ValueError(f"Malformed four-line FASTQ record: {header.strip()}")
             yield header[1:].split()[0], seq.upper(), qual
 
@@ -81,8 +90,7 @@ def load_whitelist(path, cell_length, known_samples):
     for row in rows:
         sample = row["sample"].strip()
         barcode = re.sub(r"-\d+$", "", row["cell_barcode"].strip()).upper()
-        if not sample or not re.fullmatch(r"[A-Za-z0-9_.-]+", sample):
-            raise ValueError(f"Invalid sample name: {sample!r}")
+        safe_name(sample, "sample")
         if not re.fullmatch(r"[ACGT]{%d}" % cell_length, barcode):
             raise ValueError(f"Invalid cell barcode: {barcode!r}")
         key = (sample, barcode)

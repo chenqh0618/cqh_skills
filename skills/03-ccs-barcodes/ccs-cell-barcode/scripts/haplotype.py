@@ -8,7 +8,8 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 import json
 import math
-import zlib
+from molecular import (DNA, CellBases, Depth, Molecule, allele_masks, bits,
+                       checked_quality, passes, ratio, secondary_minimum, span)
 
 
 DEFAULTS = {
@@ -52,17 +53,6 @@ def validate(params):
         raise ValueError("rna_high_rate must be >= rna_rate")
 
 
-def bits(mask):
-    while mask:
-        bit = mask & -mask
-        yield bit.bit_length() - 1
-        mask ^= bit
-
-
-def span(lo, hi):
-    return (1 << hi) - (1 << lo)
-
-
 def ranges(mask):
     while mask:
         start = (mask & -mask).bit_length() - 1
@@ -83,8 +73,16 @@ def coverage_mask(encoded):
 
 
 class Reference:
-    def __init__(self, original, sequence, interval):
-        self.seq = sequence
+    def __init__(self, original, sequence, interval, min_bq=20):
+        if (len(original) != len(sequence) or not 1 <= interval[0] <= interval[1] <= len(sequence)
+                or type(min_bq) is not int or not 1 <= min_bq <= 93):
+            raise ValueError("Invalid reference length, interval or quality threshold")
+        self.original, self.seq, self.min_bq = original, sequence, min_bq
+        self.changed = sum(1 << i for i, (a, b) in enumerate(zip(original, sequence)) if a != b)
+        self.masks = [sum(1 << i for i, b in enumerate(sequence) if b == a) for a in DNA]
+        self.known = sum(self.masks)
+        axis = {"A": (0,), "C": (1, 3), "G": (2, 0), "T": (3,), "N": ()}
+        self.axis = [axis[a] for a in sequence]
         self.start, self.stop = interval[0] - 1, interval[1]
         self.length = self.stop - self.start
         self.region = span(self.start, self.stop)
@@ -96,6 +94,13 @@ class Reference:
                 self.g |= 1 << i
             if sequence[i] in "CG":
                 self.targets |= 1 << i
+
+    def observed(self, masks):
+        seq = bytearray(self.render(sum(masks), 0), "ascii")
+        for j, mask in enumerate(masks):
+            for i in bits(mask & ~self.masks[j]):
+                seq[i] = ord(DNA[j])
+        return seq.decode()
 
     def render(self, direct, alt):
         if alt & ~direct or alt & ~self.targets or direct & ~self.region:
@@ -123,67 +128,67 @@ class Read:
     coverage_text: str
     variant_text: str
 
+    bases: tuple
+    q: bytes
+    tag_length: int | None = None
+
+    @property
+    def trusted(self):
+        return self.grade == 1 and self.tag_length in (0, 11)
+
     @classmethod
-    def decode(cls, ref, key, grade, coverage, variants, events, quality):
+    def decode(cls, ref, key, grade, coverage, variants, events, quality, tag_length=None):
         covered = coverage_mask(coverage)
-        if grade not in (1, 2) or covered & ~ref.region:
-            raise ValueError(f"Invalid grade or interval: {key}")
+        if (type(grade) is not int or grade not in (1, 2) or covered & ~(ref.region & ref.known)
+                or tag_length is not None and (type(tag_length) is not int or
+                                              tag_length != 0 and not 4 <= tag_length <= 11)):
+            raise ValueError(f"Invalid grade, tag or interval: {key}")
         direct, alt, ag, indel = covered, 0, 0, 0
+        snvs = anchors = deleted = deletion_ends = 0
+        substitutions = []
         for pos, a, b, kind in events:
+            if (type(pos) is not int or not 1 <= pos <= len(ref.seq) or not a or not b
+                    or not isinstance(a, str) or not isinstance(b, str) or set(b) - set(DNA)):
+                raise ValueError(f"Invalid variant: {key}")
             i = pos - 1
             bit = 1 << i
             if not covered & bit or ref.seq[i:i + len(a)] != a:
                 raise ValueError(f"Invalid variant anchor or REF: {key} at {pos}")
+            anchors |= bit
             if kind == "SNV":
+                if len(a) != 1 or len(b) != 1 or a == b or snvs & bit:
+                    raise ValueError(f"Invalid or duplicate SNV: {key} at {pos}")
+                snvs |= bit
+                substitutions.append((i, a, b))
                 if (a, b) in (("C", "T"), ("G", "A")):
                     alt |= bit
                 else:
                     if a == "A" and b == "G":
                         ag |= bit
-                    # The display projection masks this to REF. It is not
-                    # evidence against an edit.
                     direct &= ~bit
             elif kind in ("INS", "DEL"):
                 end = i + len(a)
                 indel |= span(max(0, i - 10), end + 10)
                 if kind == "DEL":
-                    direct &= ~span(pos, end)
+                    removed = span(pos, end)
+                    if (len(b) != 1 or not a.startswith(b) or not removed or
+                            removed & (~covered | deleted)):
+                        raise ValueError(f"Invalid deletion: {key} at {pos}")
+                    deleted |= removed
+                    deletion_ends |= 1 << (end - 1)
+                elif len(a) != 1 or not b.startswith(a) or len(b) < 2:
+                    raise ValueError(f"Invalid insertion: {key} at {pos}")
             else:
                 raise ValueError(f"Unknown variant type: {kind}")
-        if alt & ~direct:
-            raise ValueError(f"Overlapping SNV and masked position: {key}")
-        return cls(key, grade, covered, direct, alt, ag, indel, quality, coverage, variants)
-
-
-class Depth:
-    """Binary counter planes across all positions, independent of group depth."""
-    def __init__(self):
-        self.planes = []
-        self.any = 0
-
-    def add(self, mask):
-        self.any |= mask
-        i = 0
-        while mask:
-            if i == len(self.planes):
-                self.planes.append(mask)
-                break
-            self.planes[i], mask = self.planes[i] ^ mask, self.planes[i] & mask
-            i += 1
-
-    def at(self, i):
-        return sum(((plane >> i) & 1) << j for j, plane in enumerate(self.planes))
-
-    def at_least(self, n):
-        if n > (1 << len(self.planes)) - 1:
-            return 0
-        result = self.any
-        for j, plane in enumerate(self.planes):
-            if (n >> j) & 1:
-                result &= plane
-            else:
-                result |= plane
-        return result
+        # In D-I CIGAR runs an insertion may use the final deleted coordinate
+        # as its left anchor. This is notation, never an A/C/G/T observation.
+        if snvs & deleted or anchors & deleted & ~deletion_ends:
+            raise ValueError(f"Variant inside a deletion: {key}")
+        measured = covered & ~deleted
+        q = checked_quality(ref, key, quality, measured)
+        bases = allele_masks(ref, substitutions, measured)
+        return cls(key, grade, covered, direct & ~deleted, alt, ag, indel, quality,
+                   coverage, variants, bases, q, tag_length)
 
 
 class Tally:
@@ -191,12 +196,19 @@ class Tally:
         self.n = self.covered = self.refs = 0
         self.direct, self.alt = Depth(), Depth()
 
-    def add(self, obj):
+    def add(self, obj, exclude=0):
         self.n += 1
         self.covered |= obj.covered
-        self.refs |= obj.direct & ~obj.alt
-        self.direct.add(obj.direct)
-        self.alt.add(obj.alt)
+        self.refs |= obj.direct & ~obj.alt & ~exclude
+        self.direct.add(obj.direct & ~exclude)
+        self.alt.add(obj.alt & ~exclude)
+
+    def discard(self, mask):
+        if mask:
+            self.refs &= ~mask
+            for d in (self.direct, self.alt):
+                d.any &= ~mask
+                d.planes = [v & ~mask for v in d.planes]
 
     def markers(self, minimum):
         # Compare the whole recurrent haplotype, not percent identity or a
@@ -240,6 +252,10 @@ class Call:
     high: int = 0
     known: int = 0
     read_witness: str = ""
+    trusted_witness: str = ""
+    trusted_joint_reads: int = 0
+    molecule: Molecule | None = None
+    excluded: int = 0
 
     @property
     def covered(self):
@@ -268,7 +284,7 @@ def unanimous(tally, minimum):
 
 
 def dominant(n, best, runner, p):
-    return best >= n * p["dominant_frac"] and best >= runner * p["dominant_ratio"]
+    return passes(best, n, p["dominant_frac"]) and passes(best, runner, p["dominant_ratio"])
 
 
 class QualitySum:
@@ -289,7 +305,7 @@ class QualitySum:
     def add(self, read, size):
         if not self.sites:
             return
-        q = zlib.decompress(read.quality)
+        q = read.q
         if len(q) != size:
             raise ValueError(f"Invalid reference quality length: {read.key}")
         g = read.grade - 1
@@ -305,31 +321,39 @@ class QualitySum:
         for i in bits(self.sites & read.alt):
             self.alt[g][i] += self.cap[q[i]]
 
-    def get(self, i, rescue):
+    def scaled(self, i, rescue):
         if self.dense:
             q1, q2 = ((x >> (8 * 8 * i)) & ((1 << 64) - 1) for x in self.packed)
         else:
             q1, q2 = self.total[0][i], self.total[1][i]
-        return self.alt[0][i] + rescue * self.alt[1][i], q1 + rescue * q2
+        a, b = ratio(rescue)
+        return b * self.alt[0][i] + a * self.alt[1][i], b * q1 + a * q2, b
+
+    def get(self, i, rescue):
+        a, total, scale = self.scaled(i, rescue)
+        return a / scale, total / scale
 
 
-def read_pattern(read, markers):
-    if read.direct and read.direct & markers == markers:
+def read_pattern(read, markers, exclude=0):
+    if read.direct & ~exclude and read.direct & markers == markers:
         return read.alt & markers
     return None
 
 
-def secondary_minimum(n, p):
-    return max(p["secondary_reads"], math.ceil(n * p["secondary_frac"]))
-
-
-def call_umi(key, reads, ref, p, emit=None):
+def call_umi(key, reads, ref, p, emit=None, *, exclude=0, molecule=None):
     """Replayable group. Incomplete markers abstain from full-cluster counts."""
     root = Tally()
     exact = 0
+    evidence = molecule or Molecule()
     for r in reads:
         root.add(r)
+        if molecule is None:
+            evidence.add(r)
         exact += r.grade == 1
+    if molecule is None:
+        evidence.finish(reads, ref, p)
+    exclude |= evidence.blocked
+    root.discard(exclude)
     k = secondary_minimum(root.n, p)
     markers = root.markers(k) if root.n > 2 else root.alt.any
     groups, sums = {}, {}
@@ -337,7 +361,7 @@ def call_umi(key, reads, ref, p, emit=None):
     # single allele and therefore a quality fraction of one.
     variable = root.alt.any & root.refs
     for r in reads:
-        h = read_pattern(r, markers)
+        h = read_pattern(r, markers, exclude)
         if emit:
             emit(r, h)
         if h is None:
@@ -346,7 +370,7 @@ def call_umi(key, reads, ref, p, emit=None):
             groups[h] = Cluster(h)
             sums[h] = QualitySum(variable)
         c = groups[h]
-        c.tally.add(r)
+        c.tally.add(r, exclude)
         c.exact += r.grade == 1
         sums[h].add(r, len(ref.seq))
         if not c.witness:
@@ -359,9 +383,9 @@ def call_umi(key, reads, ref, p, emit=None):
         c.alt = c.tally.alt.any
         for i in bits(variable & c.direct):
             bit = 1 << i
-            a, total = sums[c.pattern].get(i, p["rescued_weight"])
-            c.weights[i] = (a, total)
-            if not total or max(a, total - a) < p["min_base_frac"] * total:
+            a, total, scale = sums[c.pattern].scaled(i, p["rescued_weight"])
+            c.weights[i] = (a / scale, total / scale)
+            if not total or not passes(max(a, total - a), total, p["min_base_frac"]):
                 c.direct &= ~bit
                 c.alt &= ~bit
             elif total - a > a:
@@ -373,7 +397,7 @@ def call_umi(key, reads, ref, p, emit=None):
     # one real read. Never synthesize a haplotype by stitching columns.
     if verify:
         for r in reads:
-            h = read_pattern(r, markers)
+            h = read_pattern(r, markers, exclude)
             if h in verify and r.alt & groups[h].alt == groups[h].alt:
                 groups[h].witness = r.key
                 verify.remove(h)
@@ -388,7 +412,7 @@ def call_umi(key, reads, ref, p, emit=None):
     runner = clusters[1].n if len(clusters) > 1 else 0
     if not root.direct.any:
         status = "no_coverage"
-    elif not best or sum(c.n for c in clusters) < p["min_complete_frac"] * root.n:
+    elif not best or not passes(sum(c.n for c in clusters), root.n, p["min_complete_frac"]):
         status = "partial"
     elif not dominant(root.n, best.n, runner, p):
         status = "ambiguous"
@@ -400,35 +424,35 @@ def call_umi(key, reads, ref, p, emit=None):
         direct, alt = best.direct, best.alt
     else:
         direct, alt = unanimous(root, 2)
-    return Call(key, root, markers, clusters, status, direct, alt, runner >= k, exact, best)
+    return Call(key, root, markers, clusters, status, direct, alt, runner >= k, exact, best, molecule=evidence, excluded=exclude)
 
 
 def trace_umi(umi, reads, markers, mixed_g, ref):
     """Require a joint original read. Measure exposure once per transcript."""
     umi.cell_pattern = None
     umi.known = umi.high = 0
-    umi.read_witness = ""
+    umi.read_witness = umi.trusted_witness = ""
+    umi.trusted_joint_reads = 0
     if not umi.eligible or umi.direct & markers != markers:
         return
     pattern = umi.alt & markers
     panel = markers | umi.markers | umi.alt
-    # The UMI winner already has one direct read for its own panel.
-    if not mixed_g and not markers & ~(umi.markers | umi.alt):
-        umi.cell_pattern = pattern
-        umi.read_witness = umi.best.witness
-        return
+    # Record a grade-1 full-tag (or preassigned) read that itself spans
+    # the panel, never a proxy based on membership of the same cluster.
     remote = {i: ref.common_a & ~span(max(0, i - 50), i + 51) for i in bits(mixed_g)}
     high, low = Counter(), Counter()
     for r in reads:
-        if read_pattern(r, umi.markers) != umi.best.pattern:
+        if read_pattern(r, umi.markers, umi.excluded) != umi.best.pattern:
             continue
         if r.direct & panel != panel or (r.alt ^ umi.alt) & panel:
             continue
         if not umi.read_witness:
             umi.read_witness = r.key
             umi.cell_pattern = pattern
-            if not mixed_g:
-                break
+        if r.trusted and not panel & r.indel:
+            umi.trusted_joint_reads += 1
+            if not umi.trusted_witness:
+                umi.trusted_witness = r.key
         for i, possible in remote.items():
             possible &= ~r.indel
             observed = possible & (r.direct | r.ag)
@@ -488,7 +512,7 @@ def score_dna(clusters, umis, markers, ref, p):
     return sites
 
 
-def call_cell(key, umis, replay, ref, p):
+def call_cell(key, umis, replay, ref, p, *, observed=None, exclude=0):
     """Infer a candidate DNA type, separately decide whether to publish it."""
     root = Tally()
     unresolved = 0
@@ -499,6 +523,9 @@ def call_cell(key, umis, replay, ref, p):
             root.n += 1
             root.covered |= u.covered
             unresolved |= u.tally.alt.any
+    observed = observed or CellBases(umis, ref, p)
+    exclude |= observed.blocked
+    root.discard(exclude)
     markers = root.markers(2) if root.n > 2 else root.alt.any
     mixed_g = markers & root.refs & ref.g
     groups = {}
@@ -510,7 +537,7 @@ def call_cell(key, umis, replay, ref, p):
         if h not in groups:
             groups[h] = Cluster(h)
         c = groups[h]
-        c.tally.add(u)
+        c.tally.add(u, exclude)
         c.exact += u.best.exact > 0
         if not c.witness:
             c.witness = u.key
@@ -559,14 +586,14 @@ def call_cell(key, umis, replay, ref, p):
         status = "multiple_haplotypes"
     elif root.n < minimum:
         status = "low_umi_depth"
-    elif not best or complete < p["min_complete_frac"] * root.n:
+    elif not best or not passes(complete, root.n, p["min_complete_frac"]):
         status = "partial"
     elif best.n < minimum or (gap is not None and gap < math.log(p["min_likelihood_ratio"])):
         status = "ambiguous"
     elif dominant(root.n, best.n, runner, p):
         status = "pass"
     elif (rna and high_only and p["rna_high_rate"] > 0 and
-          best.n >= root.n * p["dominant_frac"] and runner < minimum):
+          passes(best.n, root.n, p["dominant_frac"]) and runner < minimum):
         # Only relax dominance over the runner-up for high-exposure losses
         # of A. No reconstructed A ever counts toward actual support.
         rna_resolved = True
@@ -575,18 +602,18 @@ def call_cell(key, umis, replay, ref, p):
         status = "ambiguous"
 
     if status == "pass":
-        # Every called target REF outside the candidate panel must also
-        # have independent support in the selected molecular cluster.
-        direct = best.direct & (~ref.targets | best.tally.direct.at_least(minimum))
+        # Apply the same minimum to every reported base, including A/T
+        # and bases absorbed into the sample-specific reference.
+        direct = best.direct & best.tally.direct.at_least(minimum)
         for i in bits(weak & direct):
             if best.tally.direct.at(i) - best.tally.alt.at(i) < minimum:
                 direct &= ~(1 << i)
         alt = best.pattern
-        if direct.bit_count() < ref.length * p["min_covered_frac"]:
+        if not passes(direct.bit_count(), ref.length, p["min_covered_frac"]):
             status = "low_coverage"
     else:
         direct, alt = unanimous(root, minimum)
         direct &= ~uncertain
         alt &= direct
     return Call(key, root, markers, clusters, status, direct, alt, multi,
-                sum(u.eligible and u.best.exact > 0 for u in umis), best, rna, gap, rna_resolved), sites
+                sum(u.eligible and u.best.exact > 0 for u in umis), best, rna, gap, rna_resolved, excluded=exclude), sites

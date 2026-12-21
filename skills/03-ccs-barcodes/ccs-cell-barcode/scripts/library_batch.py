@@ -27,10 +27,15 @@ def read_batch(path, dry_run):
         raise ValueError("CPU and library budgets must be positive integers")
     budget = min(budget, cores)
     jobs = []
+    inputs = {path}
     for entry in entries:
         config = (path.parent / entry).resolve()
         cfg = load_config(config)
         inspect_inputs(cfg, require_tools=not dry_run)
+        inputs.update([config, Path(cfg["reference"]["fasta"]), Path(cfg["whitelist"])])
+        inputs.update(Path(i["path"]) for i in cfg["inputs"])
+        if cfg["sample_tags"]:
+            inputs.add(Path(cfg["sample_tags"]))
         root = check_root(cfg)
         out = Path(cfg["output_dir"])
         if cfg["threads"] > budget:
@@ -40,12 +45,18 @@ def read_batch(path, dry_run):
             if prev.is_relative_to(out) or out.is_relative_to(prev):
                 raise ValueError(f"Overlapping library output directories: {prev}, {out}")
         jobs.append({"config": str(config), "output": str(out), "work": cfg["work_dir"],
-                     "sample_assignment": cfg["sample_assignment"],
+                     "sample_assignment": cfg["sample_assignment"], "lineage": cfg.get("lineage"),
+                     "consensus_method": cfg["consensus_method"], "consensus": cfg["consensus"],
+                     "cell_rescue_max_edits": cfg["cell_rescue_max_edits"],
+                     "site_flags": cfg.get("site_flags"), "review_positions": cfg.get("review_positions"),
                      "sample_reference_config": cfg["sample_reference_config"] if cfg.get("sample_reference") else None,
                      "algorithms": matching_algorithms(cfg),
                      "scratch_root": str(root), "device": root.stat().st_dev, "threads": cfg["threads"],
                      "reserve": cfg["execution"]["ssd_reserve_bytes"], "estimate": space_required(cfg),
                      "evidence_workers": cfg["execution"]["evidence_workers"]})
+    for job in jobs:
+        if any(p.is_relative_to(Path(job["output"])) or p.is_relative_to(Path(job["work"])) for p in inputs):
+            raise ValueError("Batch input overlaps a library output or scratch directory")
     return jobs, limit, budget
 
 

@@ -12,17 +12,23 @@ import json
 from pathlib import Path
 import shutil
 import signal
+import re
+from functools import lru_cache
 import sqlite3
 import subprocess
 import sys
 
 from analysis_interval import resolve_interval
-from barcode_core import fastq_records, load_whitelist, read_fasta
-from consensus_io import PRODUCTS, check_schema, run_calls
+from barcode_core import fastq_records, load_whitelist, read_fasta, safe_name
+from consensus_io import PRODUCTS, run_calls
+import cluster_io
+import cluster_vote
+import site_flags
+from lineage import DEFAULTS as LINEAGE_DEFAULTS, resolve_lineage
 from haplotype import DEFAULTS as CONSENSUS_DEFAULTS, validate as validate_consensus
-from cell_matching import MATCH_FIELDS, CellMatcher, valid_annotations
+from cell_matching import MATCH_FIELDS, CellMatcher, check_edit_distance, valid_annotations
 from sample_assignment import DEFAULTS as ASSIGNMENT_DEFAULTS, SampleMatcher, resolve_assignment
-from sample_reference import ALGORITHM as REFERENCE_ALGORITHM, VoteCensus, reference_config
+from sample_reference import ALGORITHM as REFERENCE_ALGORITHM, VoteCensus, reference_config, vote_binding
 from parallel_fish import run_fish
 from run_storage import (DEFAULT_ROOT, check_root, check_space, clean_scratch, open_run,
                          output_lock, space_required, start_scratch, work_path, write_json as dump_json)
@@ -37,7 +43,8 @@ DEFAULTS = {
     "filters": {"min_mapq": 20, "min_read_length": None, "max_read_length": None,
                 "min_aligned_bases": None, "sample_search_bases": 100,
                 "adapter_min_score": 5, "min_base_quality": 20},
-    "consensus": CONSENSUS_DEFAULTS,
+    "consensus": cluster_vote.DEFAULTS,
+    "site_flags": site_flags.DEFAULTS,
 }
 HIT_FIELDS = ["Ref", "RefStart", "RefEnd", "Query", "QueryStart", "QueryEnd",
               "Strand", "MapQual", "RawScore", "Acc", "ClipAcc", "QueryCov"]
@@ -73,14 +80,32 @@ def load_config(path):
         cfg = json.loads(path.read_text())
     if not isinstance(cfg, dict):
         raise ValueError("Configuration must be an object")
-    allowed = {"inputs", "reference", "whitelist", "sample_tags", "output_dir", "threads", "tools", "scratch_root", "work_dir", "execution", "sample_reference", "sample_reference_config", "analysis_interval", *DEFAULTS}
+    method = cfg.setdefault("consensus_method", "cluster_vote")
+    if method not in ("cluster_vote", "legacy_haplotype"):
+        raise ValueError("consensus_method must be cluster_vote or legacy_haplotype")
+    edits = cfg.setdefault("cell_rescue_max_edits", 1)
+    if type(edits) is not int or edits not in (0, 1):
+        raise ValueError("cell_rescue_max_edits must be 0 or 1")
+    sections = DEFAULTS.copy()
+    if method == "cluster_vote":
+        if cfg.get("sample_reference") or "sample_reference_config" in cfg:
+            raise ValueError("cluster_vote requires the original reference; remove sample_reference and sample_reference_config")
+        cfg.setdefault("sample_reference", False)
+        cfg.setdefault("review_positions", "auto")
+    else:
+        if "review_positions" in cfg:
+            raise ValueError("Legacy mode uses lineage.exclude_positions")
+        sections.pop("site_flags")
+        sections.update(consensus=CONSENSUS_DEFAULTS, lineage=LINEAGE_DEFAULTS)
+    allowed = {"inputs", "reference", "whitelist", "sample_tags", "output_dir", "threads", "tools", "scratch_root", "work_dir", "execution", "sample_reference", "sample_reference_config", "analysis_interval",
+               "cell_rescue_max_edits", "consensus_method", "review_positions", *sections}
     if set(cfg) - allowed:
         raise ValueError(f"Unknown configuration keys: {sorted(set(cfg) - allowed)}")
     if "sample_reference" in cfg and type(cfg["sample_reference"]) is not bool:
         raise ValueError("sample_reference must be true or false")
     if cfg.get("sample_reference") or "sample_reference_config" in cfg:
         cfg["sample_reference_config"] = reference_config(cfg.get("sample_reference_config", {}))
-    for name, defaults in DEFAULTS.items():
+    for name, defaults in sections.items():
         section = cfg.get(name, {})
         if not isinstance(section, dict):
             raise ValueError(f"{name} must be an object")
@@ -93,7 +118,6 @@ def load_config(path):
     if not cfg.get("inputs") or not isinstance(cfg["inputs"], list):
         raise ValueError("inputs must be a nonempty list")
     ids = set()
-    import re
     for item in cfg["inputs"]:
         if set(item) - {"id", "path", "sample"}:
             raise ValueError("Each input accepts only id, path and sample")
@@ -133,6 +157,8 @@ def load_config(path):
     cfg["whitelist"] = resolve(cfg["whitelist"])
     cfg["sample_tags"] = resolve(cfg["sample_tags"]) if cfg.get("sample_tags") else None
     cfg["output_dir"] = resolve(cfg["output_dir"])
+    if path.is_relative_to(cfg["output_dir"]):
+        raise ValueError("Keep the configuration outside output_dir")
     threads = cfg.setdefault("threads", 4)
     if type(threads) is not int or threads < 1:
         raise ValueError("threads must be a positive integer")
@@ -179,8 +205,27 @@ def load_config(path):
         raise ValueError("min_read_length exceeds max_read_length")
     if type(filters["min_base_quality"]) is not int or not 1 <= filters["min_base_quality"] <= 93:
         raise ValueError("min_base_quality must be an integer from 1 to 93")
-    validate_consensus(cfg["consensus"])
+    if method == "cluster_vote":
+        cluster_vote.validate(cfg["consensus"])
+        site_flags.validate(cfg["site_flags"])
+    else:
+        validate_consensus(cfg["consensus"])
     return cfg
+
+
+@lru_cache(maxsize=64)
+def count_fastq(path, size, mtime):
+    return sum(1 for _ in fastq_records(path))
+
+
+def fastq_counts(cfg):
+    result = {}
+    for item in cfg["inputs"]:
+        path = Path(item["path"])
+        if path.suffix.lower() != ".bam":
+            stat = path.stat()
+            result[item["id"]] = count_fastq(path, stat.st_size, stat.st_mtime_ns)
+    return result
 
 
 def inspect_inputs(cfg, require_tools=True):
@@ -192,14 +237,21 @@ def inspect_inputs(cfg, require_tools=True):
             raise ValueError(f"Input file does not exist: {path}")
         if any(Path(path).is_relative_to(Path(cfg[key])) for key in ("output_dir", "work_dir")):
             raise ValueError("Place inputs outside output_dir to keep them read-only")
+    fastq_counts(cfg)
     references = read_fasta(cfg["reference"]["fasta"])
     target = cfg["reference"].get("target")
     if not target and len(references) == 1:
         target = next(iter(references))
     if target not in references:
         raise ValueError("Specify reference.target present in the FASTA (required for multiple records)")
-    cfg["reference"]["target"] = target
+    cfg["reference"]["target"] = safe_name(target, "target")
     cfg["analysis_interval"] = resolve_interval(cfg.get("analysis_interval"), target, references[target])
+    if cfg["consensus_method"] == "cluster_vote":
+        review = resolve_lineage({"exclude_positions": cfg["review_positions"]},
+                                 references[target], target, cfg["analysis_interval"])
+        cfg["review_positions"] = review["exclude_positions"]
+    else:
+        cfg["lineage"] = resolve_lineage(cfg["lineage"], references[target], target, cfg["analysis_interval"])
     tags = read_fasta(cfg["sample_tags"]) if cfg["sample_tags"] else {}
     if len(set(tags.values())) != len(tags):
         raise ValueError("Two sample names have identical sample-tag sequences")
@@ -229,8 +281,16 @@ def matching_algorithms(cfg):
     """Algorithms shared by single-library and batch preflight and provenance."""
     assignment = {item["id"]: "provided" if item["sample"] is not None else "two_step"
                   for item in cfg["inputs"]}
-    algorithms = {"sample_assignment": assignment, "cell_matching": "exact_then_one_edit",
-                  "umi_consensus": "whole_pattern_quality", "cell_consensus": "joint_umi_rna_likelihood"}
+    matching = "exact_then_one_edit" if cfg["cell_rescue_max_edits"] else "exact_only"
+    if cfg["consensus_method"] == "cluster_vote":
+        return {"sample_assignment": assignment, "cell_matching": matching,
+                "umi_consensus": "all_clusters_equal_base_votes_v1",
+                "cell_consensus": "largest_by_consensus_count_dual_fraction_v1",
+                "site_flags": "post_call_cell_frequencies_v1"}
+    algorithms = {"sample_assignment": assignment, "cell_matching": matching,
+                  "umi_consensus": "acgt_guarded_whole_pattern", "cell_consensus": "joint_umi_rna_likelihood",
+                  "lineage": "acgt_site_and_joint_witness_v2",
+                  "recurrence": "separated_umi_joint_positives_q30"}
     if cfg.get("sample_reference"):
         algorithms["sample_reference"] = REFERENCE_ALGORITHM
     return algorithms
@@ -240,12 +300,9 @@ def signature(cfg):
     small = [cfg["reference"]["fasta"], cfg["whitelist"]]
     if cfg["sample_tags"]:
         small.append(cfg["sample_tags"])
-    sources = [file_record(ROOT / "scripts" / f, True)
-               for f in ("analysis_interval.py", "barcode_core.py", "ccs_cell_barcode.py", "evidence_parallel.py",
-                         "parallel_fish.py", "run_storage.py", "sample_assignment.py", "cell_matching.py",
-                         "haplotype.py", "consensus_io.py")]
-    if cfg.get("sample_reference"):
-        sources.extend(file_record(ROOT/"scripts"/f,True) for f in ("sample_reference.py","sample_recall.py"))
+    sources = [file_record(p, True) for p in
+               [*sorted((ROOT / "scripts").glob("*.py")), ROOT / "workflow/Snakefile",
+                ROOT / "assets/references/manifest.json"]]
     data = {"config": cfg, "algorithms": matching_algorithms(cfg), "inputs": [file_record(i["path"]) for i in cfg["inputs"]],
             "reference_and_whitelist": [file_record(p, True) for p in small], "code": sources}
     return hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest(), data
@@ -323,9 +380,14 @@ def align_bam(cfg):
             sort_threads = max(1, threads // 4)
             run_command([*prefix, str(bam), *flags, "--sort", "-j", str(threads - sort_threads),
                          "-J", str(sort_threads)], log)
+        with log.open(errors="replace") as output:
+            if any(re.search(r"\bskipping (a )?chunk\b|\b(?:ERROR|FATAL):", line, re.I)
+                   for line in output):
+                raise ValueError(f"Alignment reported lost data or an error: {log}")
         pysam.quickcheck(str(bam))
         files.extend(["work/" + bam.name, "work/" + bam.name + ".bai"])
-    return files
+    dump_json(out / "state/fastq_counts.json", fastq_counts(cfg))
+    return [*files, "state/fastq_counts.json"]
 
 
 def extract(cfg):
@@ -360,7 +422,34 @@ def match_cell(db, matcher, key, seq, sample):
     start, stop = spans[0]
     if not 0 <= start < stop <= len(seq):
         raise ValueError(f"Invalid tail coordinates for {key}")
-    return matcher.match(seq, start, sample)
+    identity, reason = matcher.match(seq, start, sample)
+    if identity:
+        identity["tail_start_0based"] = start
+    return identity, reason
+
+
+def window_quality(seq, qual, identity, call, adapter):
+    """Audit the actual identity windows, including equivalent rescue lengths."""
+    stop = identity["tail_start_0based"]
+    umi = identity["umi"]
+    barcode_min = []
+    umi_min = []
+    for length in map(int, identity["cell_match_lengths"].split(",")):
+        end = stop - length
+        left = end - len(umi)
+        if left < 0 or seq[left:end] != umi or len(seq) != len(qual):
+            raise ValueError("Inconsistent matched UMI or per-base quality")
+        umi_min.append(ord(min(qual[left:end])) - 33)
+        barcode_min.append(ord(min(qual[end:stop])) - 33)
+    tag_min = ""
+    if call.tag:
+        start = call.tag_start
+        if start is None or seq[start:start + len(call.tag)] != call.tag:
+            raise ValueError("Sample tag and oriented sequence disagree")
+        tag_min = ord(min(qual[start:start + len(call.tag)])) - 33
+    prefix = adapter[:10]
+    return dict(tag_min_q=tag_min, umi_min_q=min(umi_min), cell_min_q=min(barcode_min),
+                tail_prefix_exact=int(seq.startswith(prefix, stop)))
 
 
 def match(cfg):
@@ -379,22 +468,25 @@ def match(cfg):
     hitdb_path.unlink(missing_ok=True)
     hits = sqlite3.connect(hitdb_path)
     index_tails(hits, tails, score)
-    cell_matcher = CellMatcher(cfg["layout"], whitelist)
+    cell_matcher = CellMatcher(cfg["layout"], whitelist, cfg["cell_rescue_max_edits"])
     source = sqlite3.connect((work / "aligned.sqlite").as_uri() + "?mode=ro", uri=True)
     source.row_factory = sqlite3.Row
     dest_path = work / "matched.sqlite"
     dest_path.unlink(missing_ok=True)
     dest = sqlite3.connect(dest_path)
     dest.execute("CREATE TABLE evidence (read_key TEXT PRIMARY KEY, cell_key TEXT, umi TEXT, "
-                 "coverage TEXT, variants TEXT, qualities BLOB NOT NULL, grade INTEGER NOT NULL CHECK(grade IN (1,2)))")
+                 "coverage TEXT, variants TEXT, qualities BLOB NOT NULL, grade INTEGER NOT NULL CHECK(grade IN (1,2)), "
+                 "tag_length INTEGER NOT NULL CHECK(tag_length=0 OR tag_length BETWEEN 4 AND 11))")
     mapping_fields = ["read_key", "input_id", "read_id", "sample", "cell_id", "cell_key", "cell_barcode",
-                      "cell_barcode_raw", "umi", "target", "ref_start", "ref_end", "mapq", *MATCH_FIELDS]
+                      "cell_barcode_raw", "umi", "target", "ref_start", "ref_end", "mapq", *MATCH_FIELDS,
+                      "sample_method", "tag_length", "tail_start_0based", "tag_min_q", "umi_min_q",
+                      "cell_min_q", "tail_prefix_exact", "cell_edit_distance"]
     counts, assignments, matched = Counter(), Counter(), Counter()
     cell_summary = Counter()
-    with gzip.open(out / "matched_reads.fastq.gz", "wt") as fq, \
-            gzip.open(out / "read_cell_map.tsv.gz", "wt") as mapping, \
+    with gzip.open(out / "matched_reads.fastq.gz", "wt", compresslevel=3) as fq, \
+            gzip.open(out / "read_cell_map.tsv.gz", "wt", compresslevel=3) as mapping, \
             gzip.open(out / "sample_assignment.tsv.gz", "wt", compresslevel=3) as assignment, \
-            gzip.open(out / "matching_audit.tsv.gz", "wt") as audit:
+            gzip.open(out / "matching_audit.tsv.gz", "wt", compresslevel=3) as audit:
         mw = writer(mapping, mapping_fields)
         aw = csv.writer(audit, delimiter="\t", lineterminator="\n")
         aw.writerow(["read_key", "sample", "reason", *MATCH_FIELDS])
@@ -430,10 +522,13 @@ def match(cfg):
             row = {k: record[k] for k in ("read_key", "input_id", "read_id", "ref_start", "ref_end", "mapq")}
             row.update(identity)
             row["target"] = cfg["reference"]["target"]
+            row.update(sample_method=call.method, tag_length=len(call.tag) or "")
+            row.update(window_quality(seq, qual, identity, call, cfg["layout"]["tail_adapter"]))
+            row["cell_edit_distance"] = check_edit_distance(row, cfg["layout"], cfg["cell_rescue_max_edits"])
             mw.writerow(row)
-            dest.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?)",
+            dest.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?)",
                          (key, identity["cell_key"], identity["umi"], record["coverage"], record["variants"],
-                          record["qualities"], identity["cell_match_grade"]))
+                          record["qualities"], identity["cell_match_grade"], len(call.tag)))
             if counts["matched"] % 10000 == 0:
                 dest.commit()
     dest.execute("CREATE INDEX by_cell_umi ON evidence(cell_key,umi,read_key)")
@@ -459,17 +554,29 @@ def match(cfg):
 def consensus(cfg):
     out = Path(cfg["output_dir"])
     reference, whitelist, _ = inspect_inputs(cfg)
-    votes = VoteCensus(cfg["consensus"]) if cfg.get("sample_reference") else None
+    if cfg["consensus_method"] == "cluster_vote":
+        counts, metrics = cluster_io.run_cluster_calls(
+            out, Path(cfg["work_dir"]) / "matched.sqlite",
+            sorted(whitelist.values(), key=lambda c: c["cell_key"]),
+            reference, cfg["reference"]["target"], cfg["analysis_interval"], cfg["consensus"],
+            cfg["site_flags"], cfg["review_positions"], cfg["filters"]["min_base_quality"])
+        dump_json(out / "state/cell_counts.json", dict(counts))
+        dump_json(out / "state/consensus_counts.json", dict(metrics))
+        return [*cluster_io.PRODUCTS, "state/cell_counts.json", "state/consensus_counts.json"]
+    votes = VoteCensus() if cfg.get("sample_reference") else None
     counts, metrics = run_calls(
         out, Path(cfg["work_dir"]) / "matched.sqlite",
         sorted(whitelist.values(), key=lambda c: c["cell_key"]),
         reference, cfg["reference"]["target"], cfg["analysis_interval"], cfg["consensus"],
-        observe_umi=votes.observe if votes is not None else None)
+        observe_cell=votes.observe if votes is not None else None,
+        min_bq=cfg["filters"]["min_base_quality"], lineage=cfg["lineage"])
     dump_json(out / "state/cell_counts.json", dict(counts))
     dump_json(out / "state/consensus_counts.json", dict(metrics))
     files = [*PRODUCTS, "state/cell_counts.json", "state/consensus_counts.json"]
     if votes is not None:
-        dump_json(out / "state/reference_votes.json", votes.snapshot(len(reference)))
+        binding = vote_binding(signature(cfg)[0], digest(Path(cfg["work_dir"]) / "matched.sqlite"),
+                               cfg, digest(out / "cell_stats.tsv"))
+        dump_json(out / "state/reference_votes.json", {**votes.snapshot(len(reference)), "binding": binding})
         files.append("state/reference_votes.json")
     return files
 
@@ -534,13 +641,17 @@ def report(cfg):
         raise ValueError("QC mismatch: retained alignments != sample assignments")
     groups["sample_assignment"] = dict(methods)
     reference_length = len(read_fasta(cfg["reference"]["fasta"])[cfg["reference"]["target"]])
+    clustered = cfg["consensus_method"] == "cluster_vote"
+    if clustered:
+        cluster_io.verify_summary(out, cfg, groups, reference_length)
     total_cell_reads = total_umis = joint_umis = 0
     statuses = Counter()
     with (out / "cell_stats.tsv").open() as handle, gzip.open(out / "cell_consensus.fasta.gz", "rt") as fasta:
         for row in csv.DictReader(handle, delimiter="\t"):
             total_cell_reads += int(row["n_reads"])
             total_umis += int(row["n_umis"])
-            joint_umis += int(row["n_complete"])
+            if not clustered:
+                joint_umis += int(row["n_complete"])
             statuses[row["status"]] += 1
             if row["status"] == "pass":
                 header = fasta.readline().split()
@@ -553,7 +664,7 @@ def report(cfg):
             raise ValueError("Cell FASTA or cell status totals disagree")
     if total_cell_reads != match_counts.get("matched", 0):
         raise ValueError("QC mismatch: matched reads != summed cell read counts")
-    mapped_samples, outcomes = Counter(), Counter()
+    mapped_samples, outcomes, windows, sources = Counter(), Counter(), Counter(), Counter()
     with gzip.open(out / "read_cell_map.tsv.gz", "rt") as handle, \
             gzip.open(out / "matching_audit.tsv.gz", "rt") as audit:
         mappings = csv.DictReader(handle, delimiter="\t")
@@ -564,15 +675,35 @@ def report(cfg):
                 raise ValueError("FASTQ and read-cell mapping disagree")
             if call != (row["read_key"], row["sample"], *(row[k] for k in MATCH_FIELDS)):
                 raise ValueError("Cell match annotation differs between mapping and audit")
+            if (row["sample_method"] == "provided" and row["tag_length"] != ""
+                    or row["sample_method"] == "exact" and row["tag_length"] != "11"
+                    or row["sample_method"] == "primer_suffix" and not 4 <= int(row["tag_length"]) <= 10
+                    or row["sample_method"] not in ("provided", "exact", "primer_suffix")
+                    or any(not 0 <= int(row[k]) <= 93 for k in ("umi_min_q", "cell_min_q"))):
+                raise ValueError("QC mismatch: invalid mapped sample method, tag length or window quality")
+            if int(row["cell_edit_distance"]) != int(row["cell_match_grade"]) - 1:
+                raise ValueError("QC mismatch: invalid cell edit distance")
             mapped_samples[row["sample"]] += 1
+            sources[row["sample"], row["sample_method"], row["tag_length"]] += 1
+            if row["cell_match_grade"] == "1" and row["sample_method"] in ("exact", "provided"):
+                windows["full_or_provided_grade1"] += 1
+                if row["tail_prefix_exact"] == "1":
+                    windows["exact_tail_prefix"] += 1
+                    if min(int(row["umi_min_q"]), int(row["cell_min_q"])) >= 20:
+                        windows["exact_tail_prefix_umi_cell_q20"] += 1
     if mapped_samples != assigned_matches:
         raise ValueError("QC mismatch: per-sample matches != read mapping")
+    expected_sources = Counter({(s, method, length): n for (s, method, length, matched), n in
+                                 sample_counts.items() if matched})
+    if sources != expected_sources:
+        raise ValueError("QC mismatch: mapped sample tag strata disagree with assignment totals")
     if sum(mapped_samples.values()) != total_cell_reads:
         raise ValueError("QC mismatch: read mapping count != cell read count")
     groups.update(verify_cell_summary(cfg, outcomes, match_counts, sample_counts))
+    groups["identity_windows"] = dict(windows)
     metrics = Counter(groups["consensus"])
     if (metrics["reads"] != total_cell_reads or metrics["umis"] != total_umis
-            or metrics["joint_umis"] != joint_umis or joint_umis > total_umis
+            or (not clustered and (metrics["joint_umis"] != joint_umis or joint_umis > total_umis))
             or any(metrics[f"grade{g}_reads"] != n for g, n in groups["cell_match_grade"].items())):
         raise ValueError("QC mismatch: haplotype evidence, grades or UMI totals disagree")
     with open(out / "qc_summary.tsv", "w") as handle:
@@ -581,12 +712,19 @@ def report(cfg):
             w.writerows({"stage": stage, "metric": key, "count": value} for key, value in sorted(counts.items()))
     provenance = json.loads((out / "state/provenance.json").read_text())
     files = [file_record(p) for p in sorted(out.iterdir()) if p.is_file() and p.name != "run_manifest.json"]
-    dump_json(out / "run_manifest.json", {**provenance, "completed_at": utc_now(), "status": "complete",
+    votes_hash = None
+    if cfg.get("sample_reference"):
+        if not completed(out, "consensus"):
+            raise ValueError("Changed consensus or reference votes before report")
+        votes_hash = digest(out / "state/reference_votes.json")
+    dump_json(out / "state/primary_manifest.json", {**provenance, "primary_completed_at": utc_now(),
+                                         "status": "primary_complete", "votes_sha256": votes_hash,
                                          "qc": groups, "outputs": files,
                                          "input_hash_policy": "CCS: path/size/mtime; small references/config/code: SHA256"})
     # This checkpoint remains verifiable after the entire SSD directory is gone.
     return [Path(f["path"]).name for f in files] + [
-        "run_manifest.json", "state/provenance.json", "state/alignment_counts.json",
+        "state/primary_manifest.json", "state/provenance.json", "state/alignment_counts.json",
+        "state/fastq_counts.json",
         "state/matching_counts.json", "state/cell_counts.json", "state/consensus_counts.json",
     ] + (["state/reference_votes.json"] if cfg.get("sample_reference") else []) + [
         str(p.relative_to(out)) for p in sorted((out / "logs").glob("*.log"))]
@@ -603,9 +741,11 @@ def completed(out, stage):
     if not path.exists():
         return False
     state = json.loads(path.read_text())
+    if not state.get("files"):
+        return False
     for item in state["files"]:
         p = Path(item["path"])
-        if not p.is_file() or file_record(p) != item:
+        if not p.is_file() or file_record(p, "sha256" in item) != item:
             return False
     return True
 
@@ -627,11 +767,13 @@ def execute_stage(cfg, stage):
     # A rerun invalidates all downstream completion markers, including native resume.
     for later in STAGES[STAGES.index(stage):]:
         (out / f"state/{later}.done.json").unlink(missing_ok=True)
-    (out / "run_manifest.json").unlink(missing_ok=True)
+    for name in ("state/sample_reference.done.json", "state/delivery.done.json", "run_manifest.json"):
+        (out / name).unlink(missing_ok=True)
     print(f"[{utc_now()}] {stage}", flush=True)
     files = globals()[stage](cfg)
     dump_json(out / f"state/{stage}.done.json",
-              {"completed_at": utc_now(), "files": [file_record(artifact_path(cfg, f)) for f in files]})
+              {"completed_at": utc_now(), "files": [file_record(artifact_path(cfg, f),
+                    f.endswith(".json") or stage == "report") for f in files]})
 
 
 def finish_sample_reference(cfg):
@@ -642,14 +784,10 @@ def finish_sample_reference(cfg):
     source=Path(cfg["output_dir"])
     dest=source/"sample_reference"
     db=Path(cfg["work_dir"])/"matched.sqlite"
-    marker=dest/"calls"/"reference.done.json"
-    if db.exists():
-        member_hash=digest(db)
-    elif marker.exists():
-        member_hash=json.loads(marker.read_text())["stamp"]["db"]
-    else:
+    if not db.is_file():
         raise ValueError("Sample calibration requires the matched evidence database")
-    job=dict(library=source.name, target=cfg["reference"]["target"], source_run=source,
+    member_hash = digest(db)
+    job=dict(_native=True, library=source.name, target=cfg["reference"]["target"], source_run=source,
              matched_database=db,database_sha256=member_hash,reference_fasta=Path(cfg["reference"]["fasta"]),
              sample_reference_config=cfg["sample_reference_config"],
              output_dir=dest/"calls",reference_dir=dest/"references")
@@ -657,8 +795,27 @@ def finish_sample_reference(cfg):
     recall(job)
     write_index([job])
     dump_json(source / "state/sample_reference.done.json",
-              {"completed_at": utc_now(), "files": [file_record(p) for p in sorted(dest.rglob("*"))
-                                                    if p.is_file()]})
+              {"completed_at": utc_now(), "files": [file_record(p, True) for p in sorted(dest.rglob("*"))
+                                                    if p.is_file() and "previous" not in p.relative_to(dest).parts]})
+
+
+def publish_manifest(cfg):
+    out = Path(cfg["output_dir"])
+    if completed(out, "delivery"):
+        return
+    record = json.loads((out / "state/primary_manifest.json").read_text())
+    cleanup = json.loads((out / "state/cleanup.done.json").read_text())
+    if cleanup != {"signature": record["signature"], "scratch_state": "cleaned"}:
+        raise ValueError("Scratch cleanup has not completed")
+    if cfg.get("sample_reference"):
+        receipt = json.loads((out / "state/sample_reference.done.json").read_text())
+        record["sample_reference_outputs"] = receipt["files"]
+        record["sample_reference_qc"] = json.loads(
+            (out / "sample_reference/calls/recall.done.json").read_text())["consensus"]
+    record.update(status="complete", completed_at=utc_now(), scratch_state="cleaned")
+    dump_json(out / "run_manifest.json", record)
+    dump_json(out / "state/delivery.done.json",
+              {"files": [file_record(out / "run_manifest.json", True)]})
 
 
 def run_library(cfg, resume):
@@ -666,8 +823,8 @@ def run_library(cfg, resume):
     with output_lock(out):
         run = open_run(cfg, signature(cfg)[0], versions(cfg), resume)
         if resume and reusable_report(out, cfg.get("sample_reference")):
-            finish_sample_reference(cfg)
             clean_scratch(cfg, run)
+            publish_manifest(cfg)
             progress = out / "state/progress.json"
             if not progress.exists() or json.loads(progress.read_text()).get("stage") != "complete":
                 dump_json(progress, {"stage": "complete", "updated_at": utc_now()})
@@ -679,6 +836,8 @@ def run_library(cfg, resume):
         used = sum(p.stat().st_size for p in work.rglob("*") if p.is_file()) if work.exists() else 0
         check_space(cfg, max(0, space_required(cfg) - used))
         start_scratch(cfg, run)
+        (out / "run_manifest.json").unlink(missing_ok=True)
+        (out / "state/delivery.done.json").unlink(missing_ok=True)
         for stage in STAGES:
             if resume and completed(out, stage):
                 continue
@@ -687,6 +846,7 @@ def run_library(cfg, resume):
             execute_stage(cfg, stage)
         finish_sample_reference(cfg)
         clean_scratch(cfg, run)
+        publish_manifest(cfg)
         dump_json(out / "state/progress.json", {"stage": "complete", "updated_at": utc_now()})
         print(f"Complete: {out / 'run_manifest.json'}", flush=True)
 
@@ -709,22 +869,7 @@ def main():
     args = ap.parse_args()
     if args.sample_reference:
         from sample_reference import main as adapted_main
-        if args.dry_run:
-            from sample_reference import config_job, baseline, read_json
-            config = Path(args.sample_reference)
-            for entry in read_json(config)["libraries"]:
-                job = config_job(config,entry)
-                _, manifest = baseline(job)
-                validate_consensus(manifest["config"]["consensus"])
-                db = sqlite3.connect(job["matched_database"].as_uri() + "?mode=ro&immutable=1", uri=True)
-                try:
-                    check_schema(db)
-                finally:
-                    db.close()
-                print(job["library"],job["analysis_interval"],job["source_run"],job["output_dir"],
-                      REFERENCE_ALGORITHM, json.dumps(job["sample_reference_config"], sort_keys=True))
-            return
-        return adapted_main(["--config",args.sample_reference])
+        return adapted_main(["--config", args.sample_reference] + (["--dry-run"] if args.dry_run else []))
     if args.batch:
         from library_batch import run_batch
         run_batch(args.batch, args.resume, args.dry_run)

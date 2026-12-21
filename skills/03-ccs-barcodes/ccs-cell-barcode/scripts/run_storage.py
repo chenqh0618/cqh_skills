@@ -70,8 +70,19 @@ def output_lock(out):
         os.close(fd)
 
 
+def check_output_tree(directory):
+    if not directory.exists():
+        return
+    if directory.is_symlink() or not directory.is_dir():
+        raise ValueError(f"Not an independent output directory: {directory}")
+    for p in directory.rglob("*"):
+        if p.is_symlink() or not (p.is_dir() or (p.is_file() and p.stat().st_nlink == 1)):
+            raise ValueError(f"Unsafe linked or special output: {p}")
+
+
 def open_run(cfg, signature, versions, resume):
     out = Path(cfg["output_dir"])
+    check_output_tree(out)
     path = out / "state/run.json"
     if path.is_file():
         run = json.loads(path.read_text())

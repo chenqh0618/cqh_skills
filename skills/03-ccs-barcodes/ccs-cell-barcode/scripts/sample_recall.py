@@ -7,7 +7,9 @@ from pathlib import Path
 
 from barcode_core import read_fasta
 from consensus_io import PRODUCTS, run_calls
-from sample_reference import VOTE_FIELDS, baseline, compact, dump, read_json, require, rows, sha
+from sample_reference import (VOTE_FIELDS, check_paths, code_hashes, compact, dump,
+                              read_json, reference_config, reference_files, require, rows,
+                              sha, validate_job, verify_files)
 
 
 @lru_cache(maxsize=65536)
@@ -54,13 +56,13 @@ class Recoder:
         alleles=tuple(sorted(set(result)))
         return alleles,compact(alleles)
 
-    def observe(self, depth, tally):
+    def observe(self, depth, molecule):
         # Audit raw support separately from the original haplotype votes.
         for i, rec in self.diagnostics.items():
             covered = depth.at(i)
             if not covered:
                 continue
-            support = tally.direct.at(i) - tally.alt.at(i)
+            support = molecule.counts["ACGT".index(self.new[i])].at(i)
             require(0 <= support <= covered, "Base reconstruction mismatch")
             rec[0] += covered
             rec[1] += support
@@ -83,29 +85,38 @@ class Recoder:
 
 def recall(j):
     out = j["output_dir"]
-    old, manifest = baseline(j)
+    check_paths([j])
+    old, manifest = validate_job(j)
     params = manifest["config"]["consensus"]
     target, interval = j["target"], j["analysis_interval"]
     prep = read_json(out / "reference.done.json")
-    require(prep["stamp"]["analysis_interval"] == interval, "Reference and recall intervals differ")
-    code = {name: sha(Path(__file__).with_name(name + ".py")) for name in
-            ("barcode_core", "sample_recall", "haplotype", "consensus_io")}
-    stamp = dict(reference=sha(out / "reference.done.json"), code=code,
-                 analysis_interval=interval, consensus=params)
+    source = prep["stamp"]
+    require(source["analysis_interval"] == interval
+            and source["db"] == j["database_sha256"]
+            and source["library"] == j["library"] and source["target"] == target
+            and source["source_signature"] == manifest["signature"]
+            and source["cell_stats"] == sha(j["source_run"] / "cell_stats.tsv")
+            and source["reference"] == sha(j["reference_fasta"])
+            and source["sample_reference_config"] == reference_config(j.get("sample_reference_config", {}))
+            and source["consensus"] == params and source["lineage"] == j["lineage"]
+            and source["min_base_quality"] == j["min_bq"] and source["code"] == code_hashes(),
+            "Reference and recall provenance differ")
+    require(verify_files(prep, reference_files(j, prep["sample_reads"])),
+            "Reference files do not match the preparation receipt")
+    stamp = dict(reference=sha(out / "reference.done.json"), code=source["code"],
+                 analysis_interval=interval, consensus=params, lineage=j["lineage"])
     marker = out / "recall.done.json"
     products = [*PRODUCTS, "change_support.tsv"]
     if marker.exists():
         saved = read_json(marker)
-        if (saved["stamp"] == stamp and set(saved["files"]) == set(products)
-                and all((out / name).is_file() and sha(out / name) == saved["files"][name]
-                        for name in products)):
+        if saved["stamp"] == stamp and verify_files(saved, {name: out / name for name in products}):
             return
-    require(sha(j["matched_database"]) == j["database_sha256"], "Read evidence identity changed")
     marker.unlink(missing_ok=True)
     refs = {s: Recoder(old, read_fasta(j["reference_dir"] / s / (target + ".fa"))[target])
             for s in sorted(prep["sample_reads"])}
     counts, metrics = run_calls(out, j["matched_database"], rows(j["source_run"] / "cell_stats.tsv"),
-                                old, target, interval, params, refs, manifest["config"]["analysis_interval"])
+                                old, target, interval, params, refs, manifest["config"]["analysis_interval"],
+                                min_bq=j["min_bq"], lineage=j["lineage"])
     original = {(r["sample"], int(r["pos"]) - 1): r for r in rows(out / "reference_counts.tsv.gz")
                 if r["changed"] == "1"}
     tmp = out / "change_support.tsv.partial"

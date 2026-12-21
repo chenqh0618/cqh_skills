@@ -1,10 +1,12 @@
-# 固定坐标的样本参考
+# 样本背景的固定坐标校正（仅旧版）
 
-每个样本、靶标和原始参考位置独立校正。只允许原 C 改为 T、原 G 改为 A。固定原有比对、样本、细胞、UMI 和匹配等级，在样本参考上重新表达每条 read 的变异，再执行两层共识。原参考结果同时保留。
+> 仅供显式设置 `consensus_method=legacy_haplotype` 的[历史流程](history/legacy.example.json)。当前默认方法见[两层投票](consensus.md)。
 
-## 开启和参数
+校正回答某只动物该靶标的常见实测碱基。它无法判定未编辑祖先的 DNA 序列。原始参考、原坐标、实际读出、样本背景和谱系状态分别保留。所有校正固定比对、样本、细胞、UMI 与匹配等级，不改变长度或重做局部比对。
 
-单库配置和 batch 中的每份库配置均可加入以下设置。默认关闭，启用后可省略整个 `sample_reference_config` 使用下列默认值。
+## 开启
+
+单库或批次中的库配置可使用下列参数。省略 `sample_reference` 时关闭。模板已开启。
 
 ```json
 {
@@ -12,65 +14,68 @@
   "sample_reference_config": {
     "min_valid_umis": 100,
     "min_valid_fraction": 0.5,
-    "alt_frequency": 0.9
+    "alt_frequency": 0.9,
+    "min_trusted_umis": 3,
+    "min_support_cells": 3
   }
 }
 ```
 
-`min_valid_umis` 为正整数，另外两个参数为 0 到 1 的比例。预检和运行清单中的 `algorithms.sample_reference` 为 `directional_umi_haplotypes`。原生入口在第一次生成 UMI 簇时累计证据，存入 `state/reference_votes.json`。在释放 `matched.sqlite` 前完成第二次调用。结果位于该库输出的 `sample_reference/references/` 和 `sample_reference/calls/`。新旧规则须使用不同输出目录。
+计数门槛为正整数，比例范围为 0 到 1。预检与运行清单中算法名为 `acgt_one_vote_per_umi_v2`。这里的 `min_trusted_umis` 用于整个样本的背景，`lineage.min_trusted_umis` 用于单个细胞的性状。
 
-## 如何计票
+## 计票
 
-1. 用原参考上的[完整 UMI 单倍型簇](consensus.md)及其质量加权共识。两级匹配都参与。纳入有完整 read 见证的 singleton、dominant 主簇，以及同一原始 UMI 内其他有见证且达到支持门槛的簇。没有选出主簇时也逐簇应用门槛。门槛为 `max(secondary_reads, ceil(secondary_frac × 该 UMI 原始 reads 数))`，默认至少 2 条且至少占 10%。没有见证的簇不投票。
-2. 每簇在其直接可判定位置投 1 票。同一 UMI 有多个可信簇时，无论该位相同还是相异，均逐簇计票。仅有一个簇能判定的位点只计 1 票。不再叠加 UMI 展示序列。细胞是否通过最终筛选不影响校正。后续 cell 共识仍按每个原始 UMI 至多一个分子观察处理。
-3. 每个位点按 `(cell_key, UMI)` 去重计算覆盖。至少一条 read 有合格实测碱基或合格缺失证据即计入 `covered_umis`。至少一个可信簇有直接共识即计入 `valid_umis`。不定向的替换、删除部分、低质量或缺测碱基均不投 REF 或 ALT 票。插入不增加坐标，合格的锚点碱基仍可判。输出序列用 N 表示未知，不引入 `-`。
-4. 仅当 `valid_umis ≥ min_valid_umis` 且 `valid_umis / covered_umis ≥ min_valid_fraction` 时检查 ALT。原 C 位使用 T 票数除以 C 和 T 总票数，原 G 位使用 A 票数除以 G 和 A 总票数。比值须**严格大于** `alt_frequency` 才替换。默认 100/200 个有效 UMI 通过覆盖门槛，90/100 票不替换，91/100 票替换。99 个有效 UMI 即使有 120 张 ALT 票也保留原碱基。
+1. 按[四碱基竞争](legacy-consensus.md#四碱基如何竞争)逐位置判断。同一组中多条 PCR 读数和多个单倍型簇都不能增加票数。一个 (cell_key, UMI) 在该位置最多支持一个 A/C/G/T，混合未决组弃权。其他位置照常评估。细胞的单型状态不参与参考选择。
+2. `covered_umis` 包含有合格实测或合格删除的组。`valid_umis` 是四种有效碱基票之和。默认要求有效组 ≥100 且占覆盖组 ≥50%。在有效票中选择唯一最多的碱基。原参考为 N 或第一名并列时不替换。
+3. 替代碱基在全部有效票中的比例必须 **严格大于** 90%。同时，在剔除深 UMI 的单读近邻，并要求有完整标签或预拆样、精确细胞、远离 indel 的同碱基 read 后，该碱基还须在可信子集中唯一领先并严格超过 90%，默认至少 3 个可信 UMI 且分属至少 3 个细胞。两个比例分别以各自四碱基总票数为分母。实际 90/100 不替换，91/100 仍要通过可信子集和细胞数检查。
+4. 允许任意 A/C/G/T 背景差异，分别标记 `directional` 或 `other_background`。高支持非定向差异仍然保留在实际碱基表。达不到校正条件时保留原参考，同时报告原因，后续不允许弱 REF 因多数读数被投影屏蔽而胜出。
 
-## 独立重算
+## 第二轮与单独重算
 
-使用完整来源运行的主参考、`cell_stats.tsv`、清单及 SHA256 核验过的 `matched.sqlite`。数据库须保留 CIGAR 对齐的 `qualities`、匹配 `grade` 和 `by_cell_umi` 索引。独立入口从匹配数据库按细胞和 UMI 回放原参考分簇，使用来源共识参数和本次指定的区间。数据库缺失或旧库缺少证据时从原始 CCS 启动。要重新分配样本、细胞或 UMI，也须从原始 CCS 启动。
+原生入口在原参考首轮生成 `state/reference_votes.json`，绑定算法、来源签名、数据库、细胞表、靶标、区间及共识参数。第二轮前另核对首轮回执中的投票表哈希。在 `matched.sqlite` 清理前生成 `sample_reference/references/` 和 `sample_reference/calls/`。
+
+独立入口要求完整主运行、其 `cell_stats.tsv`、完全相同的原参考 FASTA 和已关闭并完成检查点的匹配库。数据库字段为 `read_key` 主键、`cell_key`、`umi`、`coverage`、`variants`、`qualities`、`grade`、`tag_length`，要求 `by_cell_umi(cell_key,umi,read_key)` 索引。标签长度 0 专指明确预拆样，4–10 为后缀，11 为完整标签。只有七列的旧库须按 read_key 从实际样本分配与映射记录恢复来源，不能把未知来源写成 0 或 11。缺少可核验的来源或需要重做分样、细胞、UMI 匹配时，从原始 CCS 开始。
 
 ```json
 {
   "workers": 1,
   "reference_dir": "../outputs/references",
-  "sample_reference_config": {
-    "min_valid_umis": 100,
-    "min_valid_fraction": 0.5,
-    "alt_frequency": 0.9
-  },
   "libraries": [{
-    "library": "library1", "target": "HMF9",
+    "library": "library1",
+    "target": "HMF9",
     "source_run": "../inputs/completed_run",
     "matched_database": "/scratch/library1/matched.sqlite",
-    "database_sha256": "<verified member sha256>",
+    "database_sha256": "<核验过的 SHA256>",
     "reference_fasta": "../inputs/hmf9.fa",
     "output_dir": "../outputs/runs/library1"
   }]
 }
 ```
 
-路径相对于配置文件。每个样本 × 靶标由一个文库提供。`sample_reference_config` 采用本次批次设置，库内设置逐项覆盖，未指定项使用本技能默认值。`analysis_interval` 默认继承来源清单的原坐标闭区间，可在本次批次顶层指定或按库覆盖，`"full"` 表示全长。校正与重算使用同一区间，区间外覆盖为零，参考保留原碱基。
+相对路径以配置文件为基准。每个样本与靶标只能由一个库提供。各库输出、公共参考目录与全部输入互不重叠。库内参数覆盖批次的同名项，`sample_reference_config` 未指定时用本版默认值。区间和 `lineage` 默认继承来源设置，可按批次或库覆盖。只能用原数据库确实含有的范围。已裁切的导出证据不能当作全长库。
 
 ```bash
 python "<skill目录>/scripts/ccs_cell_barcode.py" --sample-reference "<项目>/sample_reference.json" --dry-run
 python "<skill目录>/scripts/ccs_cell_barcode.py" --sample-reference "<项目>/sample_reference.json"
 ```
 
-只构建参考可用 `python "<skill目录>/scripts/sample_reference.py" --config "<项目>/sample_reference.json" --stage reference`。重复运行会检查输入、代码、区间、参数和产物哈希。
+独立预检读取完整数据库核对 SHA256、索引、等级、标签、质量和覆盖，大库需要时间。正式运行先核实实际库，再判断能否复用。仅生成背景可运行 `scripts/sample_reference.py --config ... --stage reference`。已记录的上一轮参考发生变化时，旧回执和调用移入 `previous/`，当前目录需重新取得对应 `recall.done.json` 后才可交付。对重要比较仍建议使用不同目录。
 
-## 证据与复核
+## 输出与复核
 
-`references/index.tsv` 登记每个样本和靶标的 FASTA、原新参考哈希、替换数与有效区间。`reference_counts.tsv.gz` 保留每个位置的 `old_ref`、`new_ref`、`changed`、原始 read 计数 `covered/A/C/G/T/DEL` 及以下字段。分母为零时相应比例留空。
+`references/index.tsv` 给出样本、靶标、库、原新 FASTA 指纹、替换数和区间。`calls/reference_counts.tsv.gz` 每个原坐标一行，列出 `old_ref`、`new_ref`、`changed` 与 `covered/A/C/G/T/DEL` 原始 read 数，以及以下分子字段。
 
-| 字段 | 含义 |
+| 列 | 含义 |
 |---|---|
-| `covered_umis`、`valid_umis`、`valid_fraction` | 去重覆盖数、去重有效数及后者占前者的比例 |
-| `valid_haplotypes`、`ref_haplotypes`、`alt_haplotypes` | 可判定簇总数、REF 票、定向 ALT 票 |
-| `alt_fraction` | ALT 票占可判定簇总数的比例 |
-| `multihaplotype_umis` | 在该位点贡献至少两票的不同原始 UMI 数 |
-| `decision_reason` | 依次判定 `outside_interval`、`not_directional_target`、`no_coverage`、`low_valid_umis`、`low_valid_fraction`、`low_alt_frequency`、`changed` |
+| `covered_umis`、`valid_umis`、`valid_fraction` | 覆盖、有效组及比例，零分母留空 |
+| `mixed_umis`、`discordant_umis` | 组内多碱基、竞争达到门槛而弃权的组 |
+| `umi_A` 至 `umi_T` | 各实测碱基的单 UMI 票 |
+| `trusted_A`、`replicated_A`、`trusted_cells_A` 等 | 各碱基有可信 read 的组数，其中至少两条可信读数的组数，及可信支持覆盖的不同细胞数 |
+| `leading_base`、`leading_fraction` | 唯一首位碱基及总体份额 |
+| `trusted_umis`、`trusted_leading_fraction` | 可信总票数和总体领先碱基在可信票中的比例 |
+| `directional_alt_fraction` | 原 C 位的 T 或原 G 位的 A 占全部有效四碱基票的比例 |
+| `change_class`、`decision_reason` | 校正种类和首个未满足条件，如 `trusted_disagreement`、`low_support_cells` |
 
-`change_support.tsv` 仅列实际替换。原有 `cover_umis` 等于计数表的 `covered_umis`，`support_umis` 指至少有一条原始 read 支持新碱基的 UMI 数。保留原始 read、细胞及最大单 UMI 贡献，同时列出校正判据。复核计票须查看**原参考**的 `haplotypes.tsv.gz` 中 `level=umi` 的行、`umi_stats.tsv.gz` 和 `read_evidence.tsv.gz`。覆盖分母使用 read 的 `coverage_0based` 并集，UMI 展示序列的覆盖已去除屏蔽位置。
+`change_support.tsv` 只列真实替换。表中 `support_umis` 指至少有一条原始 read 支持新碱基的 UMI 数，和四碱基投票结果分开。另列单组最大贡献及有支持的细胞数。回放以源区间覆盖并集和四碱基组内实测为准，不能把旧版单倍型簇票当成新计数。
 
-第二次调用的变异均相对样本参考，INDEL 的锚点表示随新参考更新。RNA 背景只使用原参考和样本参考共同为 A 的位置。原 G 校正为 A 后，该位不再参与相对 G→A 的评分。高频共有编辑可能被吸收，单倍型票数不能解释为独立分子数或克隆比例。
+第二轮变异相对新参考重新编码。包含实测旧锚点的插入或删除可以同时出现相对新参考的 SNV。被删碱基本身始终无碱基票。原 G 改为 A 后原 G 读出仍可在实测表看到。RNA 背景只取两参考共同的 A。对校正过的位置查看两轮的 `lineage_sites.tsv.gz` 及 `changed_mixed_positions`。谱系矩阵将这类位置单列。方向与阈值敏感性见[性状说明](lineage.md)。

@@ -1,94 +1,69 @@
-# 两层单倍型共识
+# 全部 UMI 内簇与细胞层最大簇投票
 
-每个文库和靶标分别处理。先按样本内的 `cell_key` 和定向 UMI 归组，再把同一细胞的分子放在一起推断。单参考、样本参考和 Snakemake 使用同一实现。默认参数见[配置模板](../assets/config.example.json)。
+输入和表格见[工作流](workflow.md)。示例见[配置](../assets/config.example.json)。以下定义适用于默认的 `cluster_vote`。
 
-**先分清产物。** `umi_stats.tsv.gz` 保存每个原始 UMI 的序列和去向，`haplotypes.tsv.gz` 保存两层的候选，`cell_consensus.aligned.tsv.gz` 保存细胞可判定位置。只有达到严格条件的单型结果进入 `cell_consensus.fasta.gz`。模型首选的候选可能未通过发布条件。未决、混合和低深度细胞应从表中复核。
+## 1. 计数单位和可测碱基
 
-## 1. 定向投影与质量
+每个文库固定一个靶标，在该靶标的统一参考上比对、分样和定位细胞。分子分组键为 `cell_key + umi`，其中 `cell_key` 含样本和白名单正向条码。不同靶标分开。原始 UMI 不作近邻合并，序列相同或相近不能证明物理分子数。
 
-- 在原参考坐标上按 CIGAR 读取每个碱基及 Phred。默认低于 Q20、无比对、N、有效区外或跨界删除中失去锚点的碱基均为未知。插入不增加参考长度。
-- 只保留 C→T、G→A 的 SNV。其他合格 SNV 和有合格锚点的删除在谱系投影中填参考，记录 `masked_0based`。这些位置不能提供直接 REF 票。仅有填充、没有直接测量时，共识写 N。
-- `read_evidence.tsv.gz` 保留全部原始事件。把 `coverage_0based` 内位置置为参考，按 `lineage_alt_positions` 写入 T 或 A，即得屏蔽后的 read 投影。移除 `masked_0based` 后得到可参与判定的直接证据。原始 A→G 在屏蔽前单独用于 RNA 背景。
-- `quality_zlib_b64` 为参考坐标上的质量向量。Python 用 `zlib.decompress(base64.b64decode(value))` 解码。第 i 个字节对应原参考 i+1，0 表示无合格实测碱基，非零减 1 得 Phred。这是全参考的比对质量，分析时还须限制到有效区间和直接测量位置。
-- 覆盖区间采用 0-based 半开坐标。其他位置列表、变异 pos 均为 1-based。`[]` 表示空集合，空字段表示未分配或不适用。只在同一参考和同一判别集合内比较簇编号。
+在有效区内，CIGAR 的直接比对、Q≥20、实测 A/C/G/T 才有碱基票。低质量、无覆盖、删除和参考 N 没有票。插入按锚点记录，定长输出不增加列。变异和判别位置为原参考 1-based，覆盖为 0-based 半开。质量向量用 `zlib.decompress(base64.b64decode(quality_zlib_b64))` 得到，每位 0 表示无合格观测，非零减 1 为 Phred。质量向量是全参考长度，仍要限制有效区。实测值可以用该向量和原参考加 SNV 重建。审计的 `lineage_alt_positions` 和 `masked_0based` 只描述定向投影，非定向替代仍参与四碱基投票。
 
-## 2. reads → UMI
+## 2. 两层使用同一分簇算法
 
-### 2.1 完整单倍型分簇
+对每个原始 UMI 的 reads 分别执行以下操作。随后，将每个簇汇总为一条序列，在细胞内用所有这些序列重复操作。两层都重新选择判别位点。
 
-对每个 UMI，先用所有 reads 统计各位置直接测到 REF、ALT 的次数。通过位图表示 0、1、未知三种状态。判别集合 S 覆盖整个有效区间中符合条件的位点，位置的远近不影响分簇。
+1. 组内有 n 个成员。默认某位置同时有 ≥ceil(0.10 × n) 个 C 和 T，且原参考为 C，或同时有同样下限的 G 和 A，且原参考为 G，该位置才用于分簇。只有 1 个成员时不设判别位点。2 个成员时观察到两种允许碱基即可区分。其余组同时受 `marker_min_count` 下限约束。分母包含该位缺测的成员。
+2. `marker_bases=directional` 只在上述两个轴上取判别串。其他碱基和缺测在串上记 N。可选 `acgt` 使用任意两种达到门槛的碱基，判别串保留实测 A/C/G/T。两种设置都在位点投票时保留四碱基。
+3. 按判别位置顺序取整个串，完全相同才归同簇。N 单独匹配 N，不作通配，防止部分覆盖将互相冲突的读段串在一起。整条都无有效观测的成员单独成组，与仅在判别位点缺测的成员分开。没有判别位点时，所有有观测的成员同簇。覆盖不同也可能导致分簇。没有达到判别下限的孤立差异仍参加投票。
+4. 每个成员只进一个簇。每位统计该簇直接可判成员的 A/C/G/T，某碱基票数严格大于实测票数的一半时接受，否则记 N。只有一票时按该票调用。Q20 以上不做质量加权，精确、救援匹配等权。不补齐缺测，不按 RNA 模型推定其他碱基。
+5. 第一层所有簇均写入 `umi_clusters.tsv.gz`。同一 UMI 内不同簇都能进入第二层，在不同或相同细胞簇中各占一票。每个细胞簇也有完整的成员数、原始读段数和共识。簇 ID 仅在父组内唯一。第一层编号按 read_key 排序后的首次出现顺序，第二层按共识序列数降序。同票排序仅用于展示。
 
-1. n 为原始组大小。n ≤ 2 时纳入所有出现过 ALT 的位置。其余组纳入 ALT 支持达到 `max(secondary_reads, ceil(secondary_frac × n))` 的位置，另纳入有 ALT 且从未直接测到 REF 的位置。默认阈值 2 条、10%。单次弱差异留给簇内质量判定。
-2. 仅将 S 上全部直接可测的 read 按完整 0/1 串精确分簇。缺任一判别位置的 read 不强行补齐或加入多个簇，保留在总分母中。S 为空时，至少有一个直接测量碱基的 read 才可加入空模式簇。
-3. 采用全串相等关系，避免通过部分重叠的中间 read 串联两个不相容模板。例如 `110、101、011` 各自形成候选，即使每对 ALT 都有共同支持，也不会生成 `111`。完整指 S 上有直接见证，不要求单条 read 覆盖全部 1,080 bp。
-4. 按原始完整 reads 数排序，平票只按位图排序展示。`secondary_conflict=1` 表示第二簇达到步骤 1 的支持门槛。即使主簇获选，保留此标记和次簇。存在冲突不等于证实 UMI 碰撞。
+## 3. 细胞筛选与示例
 
-### 2.2 簇内质量加权和 UMI 选择
+设同一细胞有 R 条匹配 reads、U 个原始 UMI、K 个 UMI 内簇。要求 U ≤ K ≤ R。细胞层每簇有 k 条第一层共识，它们来自互不重复的 r 条原始 reads。所有簇的 k 之和等于 K，r 之和等于 R。
 
-对簇内每个直接可判定位置，read 权重为 `min(Phred, 40) × grade_weight`。精确匹配权重为 1，补救匹配默认 0.75。两种等位中权重较大者占总权重至少 70% 才接受，否则记 N。单一等位的有效列占比为 1。非判别位置若产生额外 ALT，须有该簇的同一条 read 同时支持这些 ALT 及完整 S，缺乏见证的组标为 partial。
+- 选 k 唯一最大的簇。两个簇的 k 并列即拒绝，原始扩增深度不破平。同一最大簇必须满足 r ≥ `min_raw_reads`（默认 3）、r / R ≥ `min_raw_fraction`（默认 0.40）、k / K ≥ `min_consensus_fraction`（默认 0.30）。用整数交叉相乘比较占比。数量检查只看簇内读数 r，允许 k 或不同 UMI 数小于 3。最大簇未过线时保留所有候选，不换成其他簇。
+- 最终每个位置以获选簇内 k 条序列各投一票，按严格多数给出实测碱基。通过三项要求且有至少一个可判位点写入 `cell_consensus.fasta.gz`。读数和 UMI 不再加权。其他簇的票不进入最终序列。
+- 若 UMI 甲内有 2 条 C 和 1 条 T，乙和丙各有 1 条 T，其他位置相同，参考为 C，则第一层得到甲的 C、甲的 T、乙的 T、丙的 T，共 4 条。第二层 T 簇有 3/4 条共识，代表 3/5 条原始 reads，刚好满足 3 条下限并通过两项占比，最终为 T。若甲内有 9 条 C 和 1 条 T，其余不变，T 簇仍有 3/4 条共识，原始 reads 仅 3/12，拒绝。
+- `cell_stats.tsv` 的状态依次区分没有匹配 `no_matched_reads`、首位并列 `tied_largest`、首簇无可判位点 `no_call`、最大簇读数不足 `low_raw_reads`、达到读数下限但双占比都低 `low_both_fractions`、仅一项低 `low_raw_fraction` 或 `low_consensus_fraction`、通过 `pass`。并列时 `top_reads` 和 `raw_fraction` 为空。未通过细胞的候选序列只看 `cell_clusters.tsv.gz`。
+- `resolved_bases` 为唯一最大簇的可判位点数，即使未通过也可用于扫描阈值。通过且可判比例 ≥0.80 标 `coverage_pass=1`。按整数计数扫描时，同时要求 `top_consensuses > runner_consensuses`、`resolved_bases > 0` 和 `top_reads >= min_raw_reads`，避免把并列当成通过。
 
-`cell_match_grade` 描述条码精确或补救匹配，UMI 取自相应窗口。没有额外推测独立的 UMI 等级。分样后缀长度不换算为 Phred。设置 `rescued_weight=1` 可检查不降权的结果。分级只影响簇内碱基支持，不改变簇人数，也不将同一 UMI 拆成多票。
+例如最大簇从 15 条匹配 reads 中占 6 条，且从 10 条一级共识中占 3 条，若唯一最大并且有可判碱基，则两个比例均恰好过线。若最大簇包含 2 条原始 reads，即使占比均为 100% 也标记读数不足。复现旧双 60% 筛选时，在新输出目录显式配置 `consensus.min_raw_reads=1`、`consensus.min_raw_fraction=0.60` 和 `consensus.min_consensus_fraction=0.60`。
 
-完整成员至少占原始组 80%，最大簇至少占原始组 2/3 且达到次簇 4 倍，才能选择主簇。单条有效 read 标为 `singleton`。其余获选组标为 `dominant`。`no_coverage`、`partial`、`ambiguous` 不提供 cell 完整型票。未决组可展示共同证据，ALT 须全部成员在该位直接可测且一致，UMI 内至少两条支持。组合信息仍以候选表为准。
+## 4. 原始 UMI 支持复核
 
-启用[样本参考校正](sample-reference.md)时，先在原参考逐位点统计每个可信簇的直接共识。一个原始 UMI 可有多个簇投票，覆盖和有效 UMI 数分别去重。样本参考确定后重跑两层共识。以下 cell 规则在两次调用中相同。
+原始 reads 数可以受扩增影响。对唯一最大簇的每个位点，在同一原始 UMI 内对所有入选的第一层簇去重。只有一类实测碱基时给该碱基一份支持，出现竞争碱基则该 UMI 在本位弃权。N 没有票。默认要求已有共识碱基得到 ≥3 个不同原始 UMI 的支持，否则仅在复核版记 N。该独立计数不重排簇、不替换多数碱基。
 
-## 3. UMI → Cell
+`supported_bases` 为满足上述计数的位点数。`supported_pass=1` 要求主共识通过，且该数覆盖 ≥80% 有效区。内置 HMF 的默认门槛为 864/1,080。结果在 `cell_consensus.supported.fasta.gz`。两套序列均保持原参考长度，区间外填 N。表中 `n_accepted_variants` 和 `n_supported_variants` 只统计相应通过序列的 SNV，定向子集分别看 `n_directional`、`n_supported_directional`。不使用带 N 的完整字符串作为克隆 ID。
 
-### 3.1 每个原始 UMI 至多一个分子观察
+## 5. 最后生成样本标记
 
-- 只从 singleton 和 dominant UMI 构建判别集合。原始 UMI 数 ≤2 时使用全部实测 ALT，其余细胞使用至少 2 个 UMI 支持的 ALT 和有 ALT 但无直接 REF 的位置。
-- 对每个拟加入簇的 UMI，要求 S 完整可测，并回查其主簇中至少一条原始 read，须共同支持 cell 判别串、UMI 判别串及 UMI 选中的额外 ALT。`cell_witness_read` 记录该 read。多个分支、PCR 深度及补救解释均不增加分子票数。
-- 通过复核的 UMI 按 cell 判别串精确分簇。`n_complete` 为实际入簇的不同 UMI 数。`n_umis` 还包括未决 UMI，用于限制判定时的缺失比例。
-- S 外仅有单个 ALT 和直接 REF 共存时，ALT 比例超过 10% 的位置写 N。其他目标 REF 也须在选定簇有至少 `min_cell_umis` 个直接 REF 支持才可进入严格序列。未决 UMI 独有的 ALT 不自动判为 REF。
+对每个样本、靶标和原坐标，分别从主共识序列（保留历史层级名 `dual`） 及多 UMI 支持序列 `supported` 计票。一个有明确碱基的细胞给一票。每个层级单独统计 A/C/G/T 和未知数。可判细胞 ≥100 且同一非参考碱基占比**严格超过** 90% 才标记 `background_alt`。参考占比严格超过 90% 记 `reference`，其余记 `mixed`，深度不足或参考为 N 则为 `insufficient`。HMF10 的 419、756 仅标 `review=1`。这些注释不参与前面的分簇和投票。
 
-### 3.2 RNA 编辑与 DNA 候选排序
+用 [site_flags.py](../scripts/site_flags.py) 聚合所有独立文库，同一靶标要求同参考、同区间，每个样本与靶标组合只出现一次。对本鼠高频 ALT，其他可评估动物中也有该 ALT 达到高频则标 `shared_background`。否则其他可评估动物少于 3 只记 `insufficient_comparators`。对照充足且每只其他可评估动物该 ALT 频率均 ≤10% 记 `sample_enriched`，其余记 `variable_background`。另报其他样本数、同高频数、最高频率、ALT 细胞总数。样本富集限于可评估群体，不能据此声称其他小鼠绝对没有读出。
 
-假定参考采用转录方向。在参考 G 的位置，DNA 已编辑为 A 后，RNA 上的 A→I 可能读作 G。一个已经标记的 cDNA 通常固定了这次读出，因此模型作用于不同 UMI。UMI 内 G/A 差异保留在第一层，不能直接归为 RNA 编辑。
+### 跨版本复核
 
-对有 A、G 混合的判别位置，从原参考和本次参考共同为 A 的位置估计背景。排除距候选位点 ≤50 bp 的区域及合格 indel 两侧 10 bp。可测机会达到 70% 且至少有一个机会时，远端 A→G ≥2 次记高背景，否则记低背景。仅统计通过原始联合见证检查的主簇 reads。高或低标签分别要达到原始 UMI 全组 reads 的 80%，未达标记未知。低与未知使用基础回复率，未知另列。
+将上述跨库表交给 [compare_tiers.py](../workflow/compare_tiers.py)，按同一动物、靶标、坐标和替代碱基核对两个层级。若该替代碱基在两版中都为 `sample_enriched`，列入 `sample_specific_sites.tsv`。仅一版富集或两版在同一位置指向不同碱基时，列入 `sample_specific_review.tsv`。逐动物和靶标的可评估位点数、通过列表和复核列表见 `sample_specific_by_sample.tsv`，无候选的样本也列出。
 
-候选 DNA 型限于有完整实测见证的单倍型。给定一个候选，逐个分子评估它在所有判别位置的读出。设 ε 为对称的分子级错误概率，ρ 为 RNA 表观回复概率。
+对照中覆盖不足的动物不参与富集门槛，仍保留其数目、相同 ALT 的细胞数和总可判细胞数。若其他鼠的相同 ALT 仅因掉到最小覆盖以下而被排除，该位置不宜直接称为本鼠独有。两版使用共同材料，一致性无法代替独立 DNA 验证。
 
-| 条件 | 读出 ALT 概率 | 读出 REF 概率 |
-| --- | ---: | ---: |
-| DNA 为 REF | ε | 1−ε |
-| DNA 为 ALT | 1−m | m |
+## 参数与追溯
 
-其中 `m = ρ × (1−ε) + (1−ρ) × ε`。C→T 令 ρ=0。G→A 令 ρ 取基础值或该分子的高背景值。对每个候选把全部完整 UMI 和位点的对数概率相加，减去全 REF 型的同一分数，得到 `log_lr_vs_ref`。实现按位点汇总充足统计量后，对完整候选求和。一个 UMI 不会在不同位点选择不同的 DNA 模板。
+| 配置 | 默认 | 影响 |
+|---|---:|---|
+| `consensus.marker_bases` | directional | HMF 两个定向轴，或显式 acgt |
+| `consensus.marker_min_count` | 1 | 组大小 ≥3 时每种判别碱基最少票数 |
+| `consensus.marker_min_fraction` | 0.10 | 组大小 ≥3 时每种判别碱基最低占比 |
+| `consensus.min_raw_reads` | 3 | 最大簇内的原始读段数下限，正整数 |
+| `consensus.min_raw_fraction` | 0.40 | 最大簇的原始 read 占比 |
+| `consensus.min_consensus_fraction` | 0.30 | 最大簇的第一层共识占比 |
+| `consensus.min_distinct_umis` | 3 | 复核版每位所需的同碱基原始 UMI 数 |
+| `consensus.min_covered_frac` | 0.80 | 覆盖标志及复核版可判比例 |
+| `site_flags.min_cells` | 100 | 样本内每位可判细胞数下限 |
+| `site_flags.background_fraction` | 0.90 | 样本内高频门槛，使用严格大于 |
+| `site_flags.other_max_fraction` | 0.10 | 样本富集允许的其他动物最高频率 |
+| `site_flags.min_other_samples` | 3 | 评估富集所需其他可评估样本数 |
+| `review_positions` | auto | 内置 HMF10 标记 419、756，也可指定区间内位置列表 |
 
-- `rank=1` 表示单 DNA 型假设下的优先候选。`log_lr_gap` 是首、次候选自然对数似然差。只有一个候选时差值留空。平票仅排序展示，`best_dna_alt_positions` 留空。
-- `rna_compatible_positions` 记录其他完整串相对首选型仅有 A 读作 G 时涉及的位置。`rna_resolved=1` 表示判定使用了下方的高背景例外。原始 G 始终不计为 A 票。
-- 这是带条件独立假设的相对似然。参数是工作假设，未用配对 DNA 标定。分数不代表后验概率或 DNA 真值。多个候选可来自多拷贝、混合来源、表达差异或技术噪声，不能直接推断拷贝数。
-
-### 3.3 严格单型 FASTA 条件
-
-1. 至少 3 个独立原始 UMI。完整入簇比例 ≥80%。首选候选自身有 ≥3 个完整 UMI 直接支持，且占全部原始 UMI ≥2/3。
-2. 有竞争型时，首选相对次选似然至少 10 倍。任意两个不同完整型各有 ≥3 个 UMI 支持，标 `multiple_haplotypes`，保留所有候选，禁止进入单型 FASTA。即使二者只差一个 G/A 位点也保留该不确定性。
-3. 首选型支持数至少是最大竞争簇的 4 倍。仅当竞争串相对首选串全部差异均为高背景 UMI 的 A 读作 G，且高背景回复率大于 0，才可豁免这项倍数要求。其余独立 UMI、直接支持、似然和混合判据不变。任何 C→T 分歧均禁止豁免。
-4. 最终确定碱基比例 `resolved_fraction` ≥80%，HMF 默认区间对应 ≥864 bp。原始覆盖 `covered_fraction` 只作审计。
-5. `no_matched_reads`、`no_coverage`、`multiple_haplotypes`、`low_umi_depth`、`partial`、`ambiguous`、`low_coverage` 均不写入严格 FASTA。低深度或多型结果看 `haplotypes.tsv.gz`。未决展示序列只列共同确定的位置，禁止删除 N 后用作单倍型 ID。
-
-## 4. 参数与复核
-
-| consensus 配置键 | 默认值 | 用途 |
-| --- | ---: | --- |
-| `min_covered_frac` | 0.80 | 细胞最终可判定比例 |
-| `min_complete_frac` | 0.80 | 两层完整入簇比例 |
-| `dominant_frac` | 2/3 | 两层主簇占原始成员比例 |
-| `dominant_ratio` | 4 | 主簇相对最大竞争簇的支持倍数 |
-| `secondary_reads`、`secondary_frac` | 2、0.10 | UMI 层判别位置与次簇报警门槛 |
-| `min_cell_umis` | 3 | 独立分子最低支持和多型阈值 |
-| `min_base_frac` | 0.70 | 簇内等位质量权重比例 |
-| `rescued_weight` | 0.75 | 2 级 read 的质量系数 |
-| `molecule_error` | 0.01 | ε，范围为 (0,0.5) |
-| `rna_rate`、`rna_high_rate` | 0.05、0.50 | 基础及高背景 ρ，均在 [0,1)，高背景值不低于基础值 |
-| `min_likelihood_ratio` | 10 | 单型首、次候选最小似然比 |
-
-建议先看每个样本的 `n_umis`、`n_complete`、`secondary_conflict`、`multiple_supported`、`rna_resolved` 和各状态分母，再解释 FASTA 数量。未验证 RNA 方向或需要敏感性分析时，将两个回复率同时设为 0，在新目录对照。不能将不同参考的相对 ALT 直接合并。样本参考的高频位点可能已经吸收了共有编辑，先核对 `change_support.tsv`。
-
-## 5. 如何追溯一条细胞序列
-
-按 `cell_key` 取 `cell_stats.tsv` 与 `haplotypes.tsv.gz` 的 cell 行。候选 `cluster` 为判别集合中 ALT 坐标列表。按 `cell_key + cell_cluster` 回到 `umi_stats.tsv.gz`，核对支持的不同 UMI 数和 `cell_witness_read`。再以 `cell_key + umi` 查 UMI 层候选，以 `read_key` 查 `read_evidence.tsv.gz`、`read_cell_map.tsv.gz` 和匹配 FASTQ。
-
-候选表的 `support` 在 UMI 层计 reads，在 cell 层计不同 UMI。`grade1_support` 分别计精确 reads 和主簇含精确 read 的 UMI。`witness` 分别为 read_key 和 UMI。候选序列的非判别区域按簇内证据展示，严格输出仍以筛选后的序列为准。`umi_variants.tsv.gz` 的权重列只在有 REF 与 ALT 竞争时计算。`cell_variants.tsv.gz` 区分全部可用 UMI 的直接支持和完整串的联合支持。未参与似然评分的位置不填模型字段。
+按 `cell_key` 查 `cell_stats.tsv` 与 `cell_clusters.tsv.gz`，按 `cell_key + cell_cluster` 回到 `umi_clusters.tsv.gz`，再按 `cell_key + umi + umi_cluster` 回到 `read_evidence.tsv.gz`。原始 FASTQ 和映射按 `read_key` 对齐。`example_read` 只举出一名成员，不能单独见证整条投票序列。样本标记按 `sample + target + tier + pos` 连接，还须检查 ALT 等于该行的 `top_base`。

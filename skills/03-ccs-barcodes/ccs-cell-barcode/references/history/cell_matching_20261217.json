@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-17",
+  "versions": {
+    "python": "3.13.18",
+    "pysam": "0.24.1",
+    "pbmm2": "26.2.99",
+    "seqkit": "seqkit v2.14.0",
+    "snakemake": "9.27.2"
+  },
+  "tests": {
+    "unit_and_integration": 71,
+    "catalog": 2,
+    "snakemake_included": true
+  },
+  "pilot": {
+    "status": "passed",
+    "libraries": {
+      "m2_hmf10": {
+        "assigned_full": 6325,
+        "assigned_suffix": 251,
+        "primary": 10000,
+        "retained": 7586,
+        "grade1": 4145,
+        "grade2": 602,
+        "matched": 4747,
+        "umi_groups": 2150,
+        "pass_cell_target": 1530,
+        "exact_1": 3980,
+        "exact_2": 585,
+        "primer_suffix_1": 165,
+        "primer_suffix_2": 17
+      },
+      "m2_hmf9": {
+        "assigned_full": 3773,
+        "assigned_suffix": 193,
+        "primary": 10000,
+        "retained": 4594,
+        "grade1": 3046,
+        "grade2": 276,
+        "matched": 3322,
+        "umi_groups": 704,
+        "pass_cell_target": 154,
+        "exact_1": 2891,
+        "exact_2": 262,
+        "primer_suffix_1": 155,
+        "primer_suffix_2": 14
+      },
+      "m46_hmf10_1": {
+        "assigned_full": 1502,
+        "assigned_suffix": 63,
+        "primary": 10000,
+        "retained": 1674,
+        "grade1": 1378,
+        "grade2": 58,
+        "matched": 1436,
+        "umi_groups": 233,
+        "pass_cell_target": 47,
+        "exact_1": 1321,
+        "exact_2": 55,
+        "primer_suffix_1": 57,
+        "primer_suffix_2": 3
+      },
+      "m46_hmf10_2": {
+        "assigned_full": 3965,
+        "assigned_suffix": 198,
+        "primary": 10000,
+        "retained": 4509,
+        "grade1": 2708,
+        "grade2": 419,
+        "matched": 3127,
+        "umi_groups": 1166,
+        "pass_cell_target": 670,
+        "exact_1": 2586,
+        "exact_2": 398,
+        "primer_suffix_1": 122,
+        "primer_suffix_2": 21
+      },
+      "m46_hmf9_1": {
+        "assigned_full": 4268,
+        "assigned_suffix": 237,
+        "primary": 10000,
+        "retained": 4889,
+        "grade1": 3256,
+        "grade2": 463,
+        "matched": 3719,
+        "umi_groups": 764,
+        "pass_cell_target": 150,
+        "exact_1": 3088,
+        "exact_2": 437,
+        "primer_suffix_1": 168,
+        "primer_suffix_2": 26
+      },
+      "m46_hmf9_2": {
+        "assigned_full": 3037,
+        "assigned_suffix": 165,
+        "primary": 10000,
+        "retained": 3558,
+        "grade1": 2382,
+        "grade2": 228,
+        "matched": 2610,
+        "umi_groups": 560,
+        "pass_cell_target": 140,
+        "exact_1": 2259,
+        "exact_2": 216,
+        "primer_suffix_1": 123,
+        "primer_suffix_2": 12
+      },
+      "m8_hmf10": {
+        "assigned_full": 2836,
+        "assigned_suffix": 132,
+        "primary": 10000,
+        "retained": 3275,
+        "grade1": 2200,
+        "grade2": 155,
+        "matched": 2355,
+        "umi_groups": 603,
+        "pass_cell_target": 349,
+        "exact_1": 2094,
+        "exact_2": 151,
+        "primer_suffix_1": 106,
+        "primer_suffix_2": 4
+      },
+      "m8_hmf9": {
+        "assigned_full": 1489,
+        "assigned_suffix": 89,
+        "primary": 10000,
+        "retained": 1806,
+        "grade1": 1114,
+        "grade2": 120,
+        "matched": 1234,
+        "umi_groups": 264,
+        "pass_cell_target": 70,
+        "exact_1": 1055,
+        "exact_2": 117,
+        "primer_suffix_1": 59,
+        "primer_suffix_2": 3
+      }
+    },
+    "total": {
+      "assigned_full": 27195,
+      "assigned_suffix": 1328,
+      "primary": 80000,
+      "retained": 31891,
+      "grade1": 20229,
+      "grade2": 2321,
+      "matched": 22550,
+      "umi_groups": 6444,
+      "pass_cell_target": 3110,
+      "exact_1": 19274,
+      "exact_2": 2221,
+      "primer_suffix_1": 955,
+      "primer_suffix_2": 100
+    },
+    "compared": "All 15 primary FASTQ, audit, mapping, evidence, summary and consensus tables per library and m2_hmf9 sample reference FASTA, counts and recalls",
+    "scope": "8 x 10,000 primary CCS with the two-step demultiplexer and joint one-edit cell matching",
+    "resumed_and_cleaned_libraries": 8,
+    "sample_reference_m2_hmf9": {
+      "reads": 3322,
+      "umis": 704,
+      "pass_cells": 154
+    }
+  },
+  "full_identity_replay": {
+    "total": {
+      "exact": 33829068,
+      "rescued": 6245858,
+      "same_identity_multiple_lengths": 2943,
+      "not_in_sample_whitelist": 13872849,
+      "ambiguous_umi": 353109,
+      "ambiguous_cell_barcode": 55310,
+      "short_rescued": 1
+    },
+    "matched": 40074926,
+    "by_library": {
+      "m2_hmf10": {
+        "exact": 4194169,
+        "rescued": 890841,
+        "same_identity_multiple_lengths": 140,
+        "not_in_sample_whitelist": 1953809,
+        "ambiguous_umi": 47668,
+        "ambiguous_cell_barcode": 7418,
+        "short_rescued": 1
+      },
+      "m2_hmf9": {
+        "exact": 4027991,
+        "not_in_sample_whitelist": 1832975,
+        "rescued": 916868,
+        "same_identity_multiple_lengths": 200,
+        "ambiguous_umi": 49128,
+        "ambiguous_cell_barcode": 8004
+      },
+      "m46_hmf10_1": {
+        "exact": 5608144,
+        "not_in_sample_whitelist": 926033,
+        "rescued": 397125,
+        "same_identity_multiple_lengths": 82,
+        "ambiguous_umi": 20575,
+        "ambiguous_cell_barcode": 4595
+      },
+      "m46_hmf10_2": {
+        "exact": 3427721,
+        "not_in_sample_whitelist": 1693577,
+        "rescued": 860496,
+        "same_identity_multiple_lengths": 233,
+        "ambiguous_umi": 46951,
+        "ambiguous_cell_barcode": 7685
+      },
+      "m46_hmf9_1": {
+        "exact": 4263794,
+        "not_in_sample_whitelist": 2197122,
+        "rescued": 1080213,
+        "same_identity_multiple_lengths": 189,
+        "ambiguous_umi": 59126,
+        "ambiguous_cell_barcode": 10481
+      },
+      "m46_hmf9_2": {
+        "exact": 4063647,
+        "rescued": 1009045,
+        "same_identity_multiple_lengths": 202,
+        "not_in_sample_whitelist": 1996544,
+        "ambiguous_umi": 55582,
+        "ambiguous_cell_barcode": 9194
+      },
+      "m8_hmf10": {
+        "exact": 4675477,
+        "not_in_sample_whitelist": 1846681,
+        "rescued": 576648,
+        "same_identity_multiple_lengths": 1018,
+        "ambiguous_umi": 38775,
+        "ambiguous_cell_barcode": 3754
+      },
+      "m8_hmf9": {
+        "exact": 3568125,
+        "not_in_sample_whitelist": 1426108,
+        "rescued": 514622,
+        "same_identity_multiple_lengths": 879,
+        "ambiguous_umi": 35304,
+        "ambiguous_cell_barcode": 4179
+      }
+    },
+    "e47_receipt_sha256": "c1d37caee3ae93e24fe3aa93177e0ced7816269f6e08dc765b7e2c7ac5f3e1b4",
+    "status": "passed",
+    "scope": "Fixed E02 sample and tail assignments. Exact windows from E02, all E47 miss windows plus the 27 bp deletion candidate. No full consensus rerun.",
+    "assigned": 57562216
+  },
+  "sha256": {
+    "scripts/analysis_interval.py": "28dc445a800c5368d94e55b6065d13ba09de729e0f57a04a0823c2a52cfb5db1",
+    "scripts/barcode_core.py": "5fbfe1b494a0c2950f82b081da41bc1903a015ab44f46ba3d99294ecb1b53885",
+    "scripts/ccs_cell_barcode.py": "bb28ae4631b1c1af8dcdcff28bf3ee94c8a7b16e69ab566259b798fb8880a7f0",
+    "scripts/cell_matching.py": "c826708be0651a148451bdb7ae8b2fc4889b7d25284caefa6b16451938572f6b",
+    "scripts/evidence_parallel.py": "5de5bacf84b6a22a88f00406a0f093bc74677debdc053c46d20847270834cee3",
+    "scripts/library_batch.py": "98108e5b0feea29eda2e79ec02a8071cf454662a06fa652b99e14a8d8565628d",
+    "scripts/parallel_fish.py": "edbf68ffa02a006198feeb1a9df457c1d6b159e10cdc82000b0463b6d2323b25",
+    "scripts/run_storage.py": "5d1cbf611c1ec3a8f4a47fedc3a8d02a99716ce0c5d3e960890b19649c24a168",
+    "scripts/sample_assignment.py": "66ce2059709f5968b072352aeb7dc9f231828217d01a4b28025effc83cc10954",
+    "scripts/sample_recall.py": "c4c9cb5b0be1506e84200fd4b7195b1c22b9ab1156251eb5378a68c036cf0b16",
+    "scripts/sample_reference.py": "83b0f80bb683f3de317b02ed69c487dbf241926f532e581b0e8c74eb89d221c9",
+    "tests/test_cell_matching.py": "d120ebd6e93d9f60c084c3fc237fab0b2973382565e7539316c96a170916b0eb",
+    "tests/test_chunks.py": "33d0db67a960f1af7886722ee4de254424bc35f428e61f30f3c3574ba4eaa1d3",
+    "tests/test_core.py": "61e71d2d9764764263ccbc8e68bdce70845ac32477b212d9470c9f2b2c15d62f",
+    "tests/test_pipeline.py": "e0af2ffed6256d8a116037fe7f1822a4ab08c2749f3e86ad2dff7b7cc3723a0c",
+    "tests/test_references.py": "351fe62ed6ba56bcdfece269d0e774a182d06fc4511a84298d65aaaffd87931d",
+    "tests/test_sample_assignment.py": "01729f6819d41fbc6f3c4b86e49e84056b7c998fc939860f8d2b7b33614d0319",
+    "tests/test_sample_reference.py": "adbf907fe4e651ca44f4f6a0738fa7ea9502fa4b9d40b5af8235488e1d0dbcfb",
+    "tests/test_storage.py": "1b0d046887ce4ff13ea413833a2127444371b4d834e36d09c2c2b60d645cb403",
+    "tests/validate_cell_rescue.py": "888f878ebb1632d2d80bae6db45290864a7d79242e99ccd26063605ee8c1d54c",
+    "assets/config.example.json": "477eb1d16dfb2a93ba64a4aca94da5f5ee547394d9245c79358b2e0158fbda48",
+    "workflow/Snakefile": "6fdee50bc7b0b1a3f0d87b200b93166c927c734a475bf9a6ceab0ad40b7535b1"
+  }
+}

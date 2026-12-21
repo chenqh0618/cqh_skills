@@ -39,6 +39,7 @@
     "hmf10": {
       "file": "hmf10.fa",
       "target": "HMF10",
+      "lineage_review_positions": [419, 756],
       "length_bp": 1170,
       "sample_primer": "ATCGCCGCCCAGACTGTTGC",
       "cdna_analysis_interval": [91, 1170],

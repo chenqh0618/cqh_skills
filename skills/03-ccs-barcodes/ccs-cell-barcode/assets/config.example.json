@@ -1,14 +1,17 @@
 {
-  "inputs": [{"id": "ccs01", "path": "data/ccs.bam", "sample": null}],
-  "reference": {"builtin": "hmf10"},
+  "inputs": [
+    {
+      "id": "ccs01",
+      "path": "data/ccs.bam",
+      "sample": null
+    }
+  ],
+  "reference": {
+    "builtin": "hmf10"
+  },
   "whitelist": "data/cell_whitelist.tsv",
   "sample_tags": "data/sample_tags.fa",
   "sample_reference": false,
-  "sample_reference_config": {
-    "min_valid_umis": 100,
-    "min_valid_fraction": 0.5,
-    "alt_frequency": 0.9
-  },
   "sample_assignment": {
     "primer": null,
     "min_suffix_length": 4
@@ -28,26 +31,30 @@
   },
   "filters": {
     "min_mapq": 20,
-    "min_read_length": 700,
-    "max_read_length": 1600,
-    "min_aligned_bases": 700,
+    "min_read_length": null,
+    "max_read_length": null,
+    "min_aligned_bases": null,
     "sample_search_bases": 100,
     "adapter_min_score": 5,
     "min_base_quality": 20
   },
   "consensus": {
-    "min_covered_frac": 0.8,
-    "min_complete_frac": 0.8,
-    "dominant_frac": 0.6666666666666666,
-    "dominant_ratio": 4,
-    "secondary_reads": 2,
-    "secondary_frac": 0.1,
-    "min_cell_umis": 3,
-    "min_base_frac": 0.7,
-    "rescued_weight": 0.75,
-    "molecule_error": 0.01,
-    "rna_rate": 0.05,
-    "rna_high_rate": 0.5,
-    "min_likelihood_ratio": 10
-  }
+    "marker_bases": "directional",
+    "marker_min_count": 1,
+    "marker_min_fraction": 0.1,
+    "min_raw_fraction": 0.4,
+    "min_raw_reads": 3,
+    "min_consensus_fraction": 0.3,
+    "min_distinct_umis": 3,
+    "min_covered_frac": 0.8
+  },
+  "consensus_method": "cluster_vote",
+  "cell_rescue_max_edits": 1,
+  "site_flags": {
+    "min_cells": 100,
+    "background_fraction": 0.9,
+    "other_max_fraction": 0.1,
+    "min_other_samples": 3
+  },
+  "review_positions": "auto"
 }

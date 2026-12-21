@@ -43,26 +43,37 @@ class SampleReferences(unittest.TestCase):
             self.assertEqual(job["analysis_interval"], [1, 4])
 
     def test_coverage_and_strict_frequency(self):
+        def vote(covered, bases, trusted=None, cells=None):
+            trusted = trusted if trusted is not None else bases
+            return [covered, 0, 0, *bases, *trusted, 0, 0, 0, 0, *(cells if cells is not None else trusted)]
         for ref, counts, expected, reason in [
-            ("G", [0, 0, 0, 0, 0], "G", "no_coverage"),
-            ("G", [99, 99, 120, 120, 21], "G", "low_valid_umis"),
-            ("G", [201, 100, 100, 100, 0], "G", "low_valid_fraction"),
-            ("G", [200, 100, 100, 90, 0], "G", "low_alt_frequency"),
-            ("G", [200, 100, 100, 91, 0], "A", "changed"),
-            ("C", [200, 100, 110, 100, 10], "T", "changed"),
-            ("A", [100, 100, 100, 0, 0], "A", "not_directional_target"),
-            ("T", [100, 100, 100, 0, 0], "T", "not_directional_target"),
+            ("G", [0]*19, "G", "no_coverage"),
+            ("G", vote(99, [99, 0, 0, 0]), "G", "low_valid_umis"),
+            ("G", vote(201, [100, 0, 0, 0]), "G", "low_valid_fraction"),
+            ("G", vote(200, [90, 0, 10, 0]), "G", "low_alt_frequency"),
+            ("G", vote(200, [91, 0, 9, 0]), "A", "changed"),
+            ("C", vote(200, [0, 1, 0, 99]), "T", "changed"),
+            ("C", vote(100, [99, 1, 0, 0]), "A", "changed"),
+            ("A", vote(100, [0, 99, 1, 0]), "C", "changed"),
+            ("C", vote(100, [0, 0, 0, 100], [0, 0, 0, 2]), "C", "low_trusted_umis"),
+            ("C", vote(100, [0, 5, 0, 95], [0, 5, 0, 5]), "C", "trusted_disagreement"),
+            ("C", vote(100, [0, 0, 0, 100], cells=[0, 0, 0, 1]), "C", "low_support_cells"),
+            ("G", vote(100, [50, 0, 50, 0]), "G", "tie"),
+            ("N", [0]*19, "N", "unknown_reference"),
         ]:
             with self.subTest(ref=ref, counts=counts):
                 new, fields = choose(ref, counts, DEFAULTS)
                 self.assertEqual((new, fields[-1]), (expected, reason))
-                self.assertEqual(fields[3], fields[4] + fields[5])
-        self.assertEqual(choose("G", [0]*5, DEFAULTS, False)[1][-1], "outside_interval")
-        self.assertEqual(choose("C", [100, 100, 100, 90, 0],
+                self.assertEqual(sum(counts[3:7]), fields[VOTE_FIELDS.index("valid_umis")])
+                self.assertEqual(len(fields), len(VOTE_FIELDS))
+        self.assertEqual(choose("G", [0]*19, DEFAULTS, False)[1][-1], "outside_interval")
+        self.assertEqual(choose("C", vote(100, [0,10,0,90]),
                                 reference_config({"alt_frequency": 0.89}))[0], "T")
+        with self.assertRaises(ValueError):
+            choose("C", vote(100, [0,1,0,100]), DEFAULTS)
 
     def test_reference_parameter_validation(self):
-        for section in [None, {"typo": 1}, {"min_valid_umis": True}, {"min_valid_umis": 0},
+        for section in [None, {"typo": 1}, {"min_valid_umis": True}, {"min_support_cells": 0}, {"min_trusted_umis": False}, {"min_valid_umis": 0},
                         {"min_valid_umis": 1.5}, {"min_valid_fraction": -0.1},
                         {"alt_frequency": 1.1}, {"alt_frequency": float("nan")},
                         {"alt_frequency": "0.95"}]:
@@ -123,7 +134,7 @@ class ReferenceVotes(unittest.TestCase):
         self.db = sqlite3.connect(self.dbfile)
         self.addCleanup(self.db.close)
         self.db.executescript("""
-            CREATE TABLE evidence(read_key TEXT PRIMARY KEY, cell_key, umi, coverage, variants, qualities, grade);
+            CREATE TABLE evidence(read_key TEXT PRIMARY KEY, cell_key, umi, coverage, variants, qualities, grade, tag_length);
             CREATE INDEX by_cell_umi ON evidence(cell_key,umi,read_key);
         """)
         self.ref = "CGCGAT"
@@ -134,9 +145,15 @@ class ReferenceVotes(unittest.TestCase):
     def add(self, umi, events, n=1, cell="K", coverage="[[0,6]]", grade=1, q=40):
         for _ in range(n):
             self.number += 1
-            quality = zlib.compress(bytes([q + 1] * len(self.ref)))
-            self.db.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?)",
-                            (str(self.number), cell, umi, coverage, json.dumps(events), quality, grade))
+            quality = bytearray(len(self.ref))
+            for lo, hi in json.loads(coverage):
+                quality[lo:hi] = bytes([q + 1] * (hi - lo))
+            for pos, a, b, kind in events:
+                if kind == "DEL":
+                    quality[pos:pos+len(a)-1] = bytes(len(a)-1)
+            self.db.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?)",
+                            (str(self.number), cell, umi, coverage, json.dumps(events),
+                             zlib.compress(quality), grade, 11))
 
     def votes(self, params=CONSENSUS):
         return replay_votes(self.db, self.ref, {"K": "S", "L": "S", "M": "other"},
@@ -147,44 +164,50 @@ class ReferenceVotes(unittest.TestCase):
         self.add("u", [], cell="L")
         self.add("u", [self.ga], cell="M")
         self.add("v", [], grade=2)
+        expected = [3, 0, 0, 1, 0, 2, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0]
         with patch("sample_reference.CACHE_READS", 0):
-            self.assertEqual(self.votes()[1], [3, 3, 3, 1, 0])
-        self.assertEqual(self.votes()[1], [3, 3, 3, 1, 0])
+            self.assertEqual(self.votes()[1], expected)
+        self.assertEqual(self.votes()[1], expected)
 
-    def test_trusted_secondaries_and_no_double_count_of_primary(self):
+    def test_secondary_disagreement_abstains_only_at_affected_site(self):
         self.add("u", [self.ct], 8)
         self.add("u", [self.ga], 2, coverage="[[0,2]]")
-        self.assertEqual(self.votes()[:3], [[1,1,2,1,1], [1,1,2,1,1], [1,1,1,0,0]])
-        strict = {**CONSENSUS, "secondary_reads": 3}
-        self.assertEqual(self.votes(strict)[0], [1,1,1,1,0])
-        self.assertEqual(self.votes(strict)[1], [1,1,1,0,0])
+        self.assertEqual([v[:7] for v in self.votes()[:3]],
+                         [[1,1,1,0,0,0,0], [1,1,1,0,0,0,0], [1,0,0,0,1,0,0]])
+        relaxed = self.votes({**CONSENSUS, "secondary_reads": 3})
+        self.assertEqual(relaxed[0][:7], [1,1,0,0,0,0,1])
+        self.assertEqual(relaxed[1][:7], [1,1,0,0,0,1,0])
 
-    def test_ambiguous_three_clusters_share_a_site_and_weak_cluster_abstains(self):
+    def test_ambiguous_three_clusters_can_never_add_extra_votes(self):
         self.add("u", [self.ct], 2)
         self.add("u", [self.ga], 2)
         self.add("u", [self.ct, self.ga], 2)
         self.add("u", [], 1)
         self.add("v", [self.ct])
         self.add("v", [self.ga])
-        self.assertEqual(self.votes()[:3], [[2,1,3,2,1], [2,1,3,2,1], [2,1,3,0,1]])
+        self.assertEqual([v[:7] for v in self.votes()[:3]],
+                         [[2,2,1,0,0,0,0], [2,2,1,0,0,0,0], [2,0,0,0,2,0,0]])
 
-    def test_non_directional_snv_and_deleted_base_are_only_covered(self):
+    def test_non_directional_snv_retained_and_deletion_abstains(self):
         self.add("u", [[1,"C","A","SNV"], [2,"G","T","SNV"],
                        [3,"CG","C","DEL"], [5,"A","AT","INS"]])
         depths = self.votes()
-        self.assertEqual(depths, [[1,0,0,0,0], [1,0,0,0,0], [1,1,1,0,0],
-                                  [1,0,0,0,0], [1,1,1,0,0], [1,1,1,0,0]])
+        self.assertEqual([v[3:7] for v in depths],
+                         [[1,0,0,0], [0,0,0,1], [0,1,0,0], [0,0,0,0], [1,0,0,0], [0,0,0,1]])
+        self.assertTrue(all(v[0] == 1 and not any(v[7:]) for v in depths))
 
-    def test_witness_and_quality_rules_apply_before_voting(self):
+    def test_quality_and_count_both_required_for_molecular_vote(self):
         self.add("u", [self.ct], coverage="[[0,1],[2,6]]")
         self.add("u", [self.ga], coverage="[[1,6]]")
         self.add("u", [], grade=2, q=20)
-        self.assertEqual(self.votes(), [[1,0,0,0,0]] * 6)
-        self.add("v", [self.ct])
-        self.add("v", [], grade=2, q=20)
-        self.add("v", [], coverage="[[1,6]]")
-        self.assertEqual(self.votes()[0], [2,1,1,1,0])
-        self.assertEqual(self.votes({**CONSENSUS, "rescued_weight": 1})[0], [2,0,0,0,0])
+        votes = self.votes()
+        self.assertEqual([sum(v[3:7]) for v in votes], [0,0,1,1,1,1])
+        self.add("v", [self.ct], 3, grade=2, q=20)
+        self.add("v", [], q=40)
+        self.assertEqual(self.votes()[0][6], 0)
+        self.assertEqual(self.votes({**CONSENSUS, "rescued_weight": 1})[0][6], 0)
+        self.assertEqual(self.votes({**CONSENSUS, "min_base_frac": .65})[0][6], 0)
+        self.assertEqual(self.votes({**CONSENSUS, "min_base_frac": .52})[0][6], 1)
 
     def test_independent_recall_and_threshold_checkpoint(self):
         for i in range(100):
@@ -205,12 +228,12 @@ class ReferenceVotes(unittest.TestCase):
         entry = {"source_run":"source", "reference_fasta":"ref.fa", "library":"toy",
                  "matched_database":"matched.sqlite", "database_sha256":sha(self.dbfile),
                  "output_dir":"calls", "target":"target",
-                 "sample_reference_config":{"min_valid_umis":100}}
+                 "sample_reference_config":{"min_valid_umis":100, "min_support_cells":1}}
         config = self.path/"batch.json"
         config.write_text(json.dumps({"reference_dir":"refs","libraries":[entry],
                                       "sample_reference_config":{"min_valid_umis":101,"alt_frequency":0.9}}))
         job = config_job(config, entry)
-        self.assertEqual(job["sample_reference_config"], DEFAULTS)
+        self.assertEqual(job["sample_reference_config"], {**DEFAULTS,"min_support_cells":1})
         prepare(job)
         recall(job)
         out = self.path/"calls"
@@ -220,7 +243,7 @@ class ReferenceVotes(unittest.TestCase):
         self.assertEqual(len(evidence), 2)
         for i, r in enumerate(evidence):
             self.assertEqual(r["cover_umis"], "101")
-            self.assertEqual(r["valid_umis"], "100")
+            self.assertEqual(r["valid_umis"], "101")
             self.assertEqual(r["cover_reads"], "2100")
             for name in VOTE_FIELDS[1:]:
                 self.assertEqual(r[name], counts[i][name])

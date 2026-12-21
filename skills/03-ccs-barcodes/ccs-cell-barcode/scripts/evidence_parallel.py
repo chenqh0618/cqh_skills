@@ -86,8 +86,8 @@ def process_chunk(task, reference, filters, run_signature):
     records_read = 0
     try:
         with pysam.AlignmentFile(task['bam'], 'rb', check_sq=False) as bam, \
-             gzip.open(directory/'normalized.fastq.gz', 'wt') as full, \
-             gzip.open(directory/'audit.tsv.gz', 'wt') as audit:
+             gzip.open(directory/'normalized.fastq.gz', 'wt', compresslevel=2) as full, \
+             gzip.open(directory/'audit.tsv.gz', 'wt', compresslevel=2) as audit:
             aw = csv.writer(audit, delimiter='\t', lineterminator='\n')
             bam.seek(task['start'])
             while bam.tell() < task['end']:
@@ -121,7 +121,7 @@ def process_chunk(task, reference, filters, run_signature):
                 if reason != 'retained':
                     continue
                 seq = aln.query_sequence.upper()
-                qual = ''.join(chr(q+33) for q in aln.query_qualities)
+                qual = aln.qual
                 coverage, variants, qualities = cigar_evidence(aln, reference, filters['min_base_quality'])
                 rows.append((key, task['input_id'], read_id, task['sample'], aln.query_alignment_start,
                              aln.query_alignment_end, aln.reference_start, aln.reference_end,
@@ -259,6 +259,11 @@ def extract(cfg, reference, run_signature):
             update()
             submit()
     counts = merge_chunks(tasks, work, out, run_signature, progress)
+    for input_id, expected_count in json.loads((out / "state/fastq_counts.json").read_text()).items():
+        actual = sum(results[i]['counts'].get('primary_reads', 0) for i, task in enumerate(tasks)
+                     if task['input_id'] == input_id)
+        if actual != expected_count:
+            raise ValueError(f"FASTQ primary read count mismatch for {input_id}: {actual} != {expected_count}")
     expected = execution.get('expected_primary_reads')
     if expected is not None and counts['primary_reads'] != expected:
         raise ValueError('Primary read count differs from expected input records')
