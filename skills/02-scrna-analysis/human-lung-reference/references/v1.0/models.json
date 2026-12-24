@@ -1,0 +1,18 @@
+{
+  "Adult": "成人肺",
+  "Fetal": "胎肺发育",
+  "Pediatric": "出生后发育",
+  "Smoking": "吸烟",
+  "Cessation": "既往吸烟与停烟",
+  "NonTumor": "癌旁与远癌",
+  "COPD": "慢阻肺",
+  "Emphysema": "肺气肿",
+  "IPF": "特发性肺纤维化",
+  "ILD": "其他间质性肺病",
+  "COVID-19": "新冠肺组织",
+  "TB": "肺结核组织",
+  "BPD": "支气管肺发育不良",
+  "HIV": "HIV 相关肺组织",
+  "Control": "对照组织",
+  "LTRC": "COPD 混合供体"
+}

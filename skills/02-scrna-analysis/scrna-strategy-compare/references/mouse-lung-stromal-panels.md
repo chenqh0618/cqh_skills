@@ -1,6 +1,6 @@
 # 小鼠肺基质细胞面板
 
-[内置字典](../assets/mouse_lung_stromal.json) · [选择器](../scripts/select_mouse_lung_panels.py) · [评分规则](panels-and-plots.md) · [上皮](mouse-lung-panels.md) · [免疫](mouse-lung-immune-panels.md) · [内皮](mouse-lung-endothelial-panels.md)
+[内置字典](../assets/mouse_lung_stromal.json) · [选择器](../scripts/select_mouse_lung_panels.py) · [评分规则](panels-and-plots.md) · [上皮](mouse-lung-epithelial-panels.md) · [免疫](mouse-lung-immune-panels.md) · [内皮](mouse-lung-endothelial-panels.md)
 
 `mouse_lung_stromal` 配套 6 个基础类型、5 个可选子入口、123 个展示基因、73 个多基因 UCell 模块和 22 个仅看表达的单基因项。单基因项已计入展示基因。四套预设共享 7 组 cellclass 身份参考。
 
@@ -111,6 +111,6 @@ CellRef 用 lineage_level1 和 celltype_level3，DataID 不自动等于独立小
 
 Mouse MSigDB 2026.1.Mm 中选用 18 个 MH、11 个 M5 GO:BP 和 8 个 M2 CP:REACTOME 完整集合，发布文件及校验值见 `provenance.gene_set_release`。MH 为同源转换集合。保留完整成员，含负调节因子，高分不能确定通路方向。代谢候选另与 lung-metabolic-gene-sets v1.0 的 STE 条目核对，来源 ID 和小鼠成员保存在 `provenance.sources`。
 
-使用小鼠符号。按 Cell Ranger GRCm39-2024-A 注释核对展示基因和手工候选。仅对明确的旧版特征采用 org.Mm.eg.db 3.22.0 及对应记录核对的别名。示例见 `provenance.symbol_notes`，实际对象需重新核验，缺失特征与测得全零分开报告。
+使用小鼠符号。按 Cell Ranger GRCm39-2024-A 注释核对展示基因和手工候选。仅对明确的旧版特征采用 org.Mm.eg.db 3.22.0 及对应记录核对的别名。单类导出的 `provenance.symbol_notes` 提供示例。[混选时按预设查看](panels-and-plots.md#按当前对象选择面板)。实际对象需重新核验，缺失特征与测得全零分开报告。
 
 Mouse MSigDB 由 Broad Institute、MIT 和 Regents of the University of California 提供。[使用条款](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。PubMed 相关记录按 [NCBI 政策](https://www.ncbi.nlm.nih.gov/home/about/policies/) 与各出版者条款使用。

@@ -1,0 +1,7 @@
+# Source-only donor data belong outside the distributed skill.
+**/watanabe_lung.tsv
+**/adams_donors.tsv
+**/sample_index.tsv.gz
+**/source_units.tsv.gz
+**/training_blocks.tsv.gz
+*.h5ad

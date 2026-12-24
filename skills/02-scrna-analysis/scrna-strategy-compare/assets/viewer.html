@@ -12,7 +12,7 @@ main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 
 label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button,.signal-field input{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
 button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
 .pane-mode,.page-control{min-width:0;max-width:100%}.pane-mode select{max-width:100%;min-height:34px;color:var(--ink)}
-.page-buttons{display:flex;align-items:center;gap:4px}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;text-overflow:ellipsis}
+.page-buttons{display:flex;align-items:center;gap:4px;overflow:clip;overflow-clip-margin:5px}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;text-overflow:ellipsis}
 .page-buttons button{align-self:center;min-height:34px;font-size:14px;white-space:nowrap;flex:none}
 .rank-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
 .rank-row label,.signal-field{min-width:0}.rank-row select,.signal-field input{width:100%;height:36px;font-size:14px}

@@ -1,0 +1,75 @@
+l1	l2	family	alias	heldout
+Epithelial	AT1		ATI|AEC1|alveolar type 1|肺泡一型	AGER AQP5
+Epithelial	AT2		ATII|AEC2|alveolar type 2|肺泡二型	SFTPC ABCA3
+Epithelial	AT0			
+Epithelial	Transitional_alveolar		PATS|ADI|DATP|过渡态	
+Epithelial	Basal			KRT5 TP63
+Epithelial	Suprabasal			
+Epithelial	Club	Secretory	Clara|Club_secretory	SCGB1A1
+Epithelial	Secretory			
+Epithelial	TRB_secretory	Secretory	pre-TB secretory|terminal respiratory bronchiole secretory|细支气管分泌	SCGB3A2
+Epithelial	Goblet	Secretory		MUC5AC
+Epithelial	Ciliated			FOXJ1 PIFO
+Epithelial	Deuterosomal			
+Epithelial	PNEC			ASCL1
+Epithelial	Ionocyte			FOXI1
+Epithelial	Tuft			
+Epithelial	Hillock			
+Epithelial	SMG_serous			
+Epithelial	SMG_mucous			
+Epithelial	SMG_duct			
+Epithelial	Aberrant_basaloid		aberrant basaloid|异常基底样	
+Epithelial	Epithelial_other			
+Epithelial	Bud_tip			
+Epithelial	Stalk			
+Epithelial	Early_airway			
+Epithelial	Late_tip			
+Epithelial	Alveolar_progenitor			
+Endothelial	aCap	Capillary_EC	Aerocyte|Aerocyte_capillary_EC	EDNRB HPGD
+Endothelial	gCap	Capillary_EC	General_capillary_EC|General capillary	GPIHBP1 FCN3
+Endothelial	Arterial_EC			GJA5
+Endothelial	Venous_EC			ACKR1
+Endothelial	Systemic_EC			COL15A1
+Endothelial	Lymphatic_EC			PROX1
+Endothelial	Capillary_EC			
+Endothelial	Endothelial_other			
+Endothelial	Immature_EC			
+Stromal	Alveolar_fibroblast	Fibroblast		NPNT
+Stromal	Adventitial_fibroblast	Fibroblast		PI16
+Stromal	Peribronchial_fibroblast	Fibroblast		
+Stromal	Subpleural_fibroblast	Fibroblast		
+Stromal	Fibroblast			
+Stromal	Myofibroblast			
+Stromal	Pericyte			RGS5
+Stromal	Smooth_muscle			MYH11
+Stromal	Mesothelial			MSLN
+Stromal	Chondrocyte			
+Stromal	Stromal_other			
+Stromal	Airway_SMC	Smooth_muscle		
+Stromal	Vascular_SMC	Smooth_muscle		
+Stromal	Early_mesenchyme			
+Immune	AM	Macrophage	Alveolar macrophage|肺泡巨噬细胞	FABP4 PPARG
+Immune	IM	Macrophage	Interstitial macrophage|间质巨噬细胞	FOLR2
+Immune	MoMac	Macrophage	Monocyte-derived macrophage|单核来源巨噬细胞	
+Immune	Macrophage			
+Immune	Classical_monocyte	Monocyte		
+Immune	Nonclassical_monocyte	Monocyte		
+Immune	Monocyte			FCN1 VCAN
+Immune	cDC1	DC		CLEC9A
+Immune	cDC2	DC		CD1C
+Immune	DC_migratory	DC		
+Immune	pDC	DC		CLEC4C
+Immune	DC		Dendritic_cell	
+Immune	Mast		Mast_cell	TPSAB1
+Immune	Neutrophil			CSF3R
+Immune	Eosinophil			
+Immune	Basophil			
+Immune	B_cell			MS4A1 CD79A
+Immune	Plasma_cell			MZB1
+Immune	T_cell			CD3D CD3E
+Immune	CD4_T	T_cell		
+Immune	CD8_T	T_cell		
+Immune	NK		NK_cell	GNLY
+Immune	ILC			
+Immune	HSPC			
+Immune	Immune_other			

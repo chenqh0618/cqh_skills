@@ -1,0 +1,784 @@
+stage	level	label	held_out	study	actual	called	correct	rejected	precision	recall	eligible_label
+adult	l1	Endothelial	donor_fold	Banovich	7097	7061	7026	68	0.9950432	0.98999577	True
+adult	l1	Epithelial	donor_fold	Banovich	8345	8213	8200	129	0.99841714	0.98262433	True
+adult	l1	Immune	donor_fold	Banovich	17716	17413	17395	289	0.99896629	0.98188079	True
+adult	l1	Stromal	donor_fold	Banovich	3006	2920	2904	71	0.99452055	0.96606786	True
+adult	l1	Endothelial	donor_fold	Deprez	662	663	661	1	0.99698341	0.99848943	True
+adult	l1	Epithelial	donor_fold	Deprez	3069	3021	3021	48	1.0	0.98435973	True
+adult	l1	Immune	donor_fold	Deprez	298	287	287	11	1.0	0.96308725	True
+adult	l1	Stromal	donor_fold	Deprez	506	501	501	3	1.0	0.99011858	True
+adult	l1	Endothelial	donor_fold	Lafyatis	1291	1216	1215	75	0.99917763	0.94113091	True
+adult	l1	Epithelial	donor_fold	Lafyatis	1307	1203	1202	103	0.99916874	0.91966335	True
+adult	l1	Immune	donor_fold	Lafyatis	4053	3936	3933	119	0.9992378	0.9703923	True
+adult	l1	Stromal	donor_fold	Lafyatis	594	523	522	70	0.99808795	0.87878788	True
+adult	l1	Endothelial	donor_fold	Madissoon2019	901	847	846	53	0.99881936	0.93895671	True
+adult	l1	Epithelial	donor_fold	Madissoon2019	548	538	537	11	0.99814126	0.97992701	True
+adult	l1	Immune	donor_fold	Madissoon2019	2820	2785	2784	34	0.99964093	0.98723404	True
+adult	l1	Stromal	donor_fold	Madissoon2019	954	925	922	30	0.99675676	0.96645702	True
+adult	l1	Endothelial	donor_fold	Misharin	714	683	682	31	0.99853587	0.95518207	True
+adult	l1	Epithelial	donor_fold	Misharin	823	806	806	14	1.0	0.97934386	True
+adult	l1	Immune	donor_fold	Misharin	1582	1542	1539	40	0.99805447	0.97281922	True
+adult	l1	Stromal	donor_fold	Misharin	926	921	917	8	0.99565689	0.99028078	True
+adult	l1	Endothelial	donor_fold	Reyfman	690	638	637	27	0.9984326	0.92318841	True
+adult	l1	Epithelial	donor_fold	Reyfman	1905	1905	1874	26	0.98372703	0.98372703	True
+adult	l1	Immune	donor_fold	Reyfman	3302	3253	3247	49	0.99815555	0.98334343	True
+adult	l1	Stromal	donor_fold	Reyfman	167	157	157	9	1.0	0.94011976	True
+adult	l1	Endothelial	donor_fold	VieiraBraga	362	355	355	5	1.0	0.98066298	True
+adult	l1	Epithelial	donor_fold	VieiraBraga	694	694	694	0	1.0	1.0	True
+adult	l1	Immune	donor_fold	VieiraBraga	2472	2468	2463	8	0.99797407	0.99635922	True
+adult	l1	Stromal	donor_fold	VieiraBraga	522	517	516	3	0.99806576	0.98850575	True
+adult	l2	AM	donor_fold	Banovich	1921	1410	1267	534	0.89858156	0.65955232	True
+adult	l2	AT1	donor_fold	Banovich	1531	1516	1472	42	0.97097625	0.9614631	True
+adult	l2	AT2	donor_fold	Banovich	2596	2436	2408	121	0.98850575	0.92758089	True
+adult	l2	Adventitial_fibroblast	donor_fold	Banovich	901	795	732	111	0.92075472	0.81243063	True
+adult	l2	Alveolar_fibroblast	donor_fold	Banovich	677	654	610	48	0.93272171	0.90103397	True
+adult	l2	Arterial_EC	donor_fold	Banovich	1639	1558	1437	110	0.92233633	0.87675412	True
+adult	l2	B_cell	donor_fold	Banovich	603	551	549	32	0.99637024	0.91044776	True
+adult	l2	Basal	donor_fold	Banovich	73	73	60	6	0.82191781	0.82191781	True
+adult	l2	Ciliated	donor_fold	Banovich	1911	1872	1862	26	0.99465812	0.97435897	True
+adult	l2	Classical_monocyte	donor_fold	Banovich	2552	2223	2031	378	0.91363023	0.79584639	True
+adult	l2	Club	donor_fold	Banovich	473	333	268	125	0.8048048	0.56659619	True
+adult	l2	Deuterosomal	donor_fold	Banovich	176	171	163	7	0.95321637	0.92613636	True
+adult	l2	Goblet	donor_fold	Banovich	42	0	0	22		0.0	True
+adult	l2	IM	donor_fold	Banovich	1041	522	475	468	0.90996169	0.45629203	True
+adult	l2	Ionocyte	donor_fold	Banovich	24	18	18	6	1.0	0.75	True
+adult	l2	Lymphatic_EC	donor_fold	Banovich	1090	1055	1052	33	0.9971564	0.96513761	True
+adult	l2	Mast	donor_fold	Banovich	675	648	647	20	0.99845679	0.95851852	True
+adult	l2	Mesothelial	donor_fold	Banovich	154	123	122	21	0.99186992	0.79220779	True
+adult	l2	MoMac	donor_fold	Banovich	2969	1643	1504	1231	0.91539866	0.50656787	True
+adult	l2	Myofibroblast	donor_fold	Banovich	111	113	102	2	0.90265487	0.91891892	True
+adult	l2	NK	donor_fold	Banovich	1702	1687	1589	46	0.94190871	0.93360752	True
+adult	l2	Nonclassical_monocyte	donor_fold	Banovich	2110	1877	1728	231	0.92061801	0.81895735	True
+adult	l2	PNEC	donor_fold	Banovich	3	0	0	3		0.0	False
+adult	l2	Peribronchial_fibroblast	donor_fold	Banovich	134	50	36	53	0.72	0.26865672	True
+adult	l2	Pericyte	donor_fold	Banovich	448	427	424	15	0.99297424	0.94642857	True
+adult	l2	Plasma_cell	donor_fold	Banovich	391	366	365	22	0.99726776	0.93350384	True
+adult	l2	Smooth_muscle	donor_fold	Banovich	525	496	476	35	0.95967742	0.90666667	True
+adult	l2	Subpleural_fibroblast	donor_fold	Banovich	56	36	36	11	1.0	0.64285714	True
+adult	l2	Suprabasal	donor_fold	Banovich	170	135	104	31	0.77037037	0.61176471	True
+adult	l2	Systemic_EC	donor_fold	Banovich	464	368	299	84	0.8125	0.64439655	True
+adult	l2	TRB_secretory	donor_fold	Banovich	1346	1316	1219	86	0.92629179	0.90564636	True
+adult	l2	T_cell	donor_fold	Banovich	2021	1874	1781	139	0.95037353	0.88124691	True
+adult	l2	Venous_EC	donor_fold	Banovich	1433	1388	1298	78	0.9351585	0.90579204	True
+adult	l2	aCap	donor_fold	Banovich	998	1001	952	36	0.95104895	0.95390782	True
+adult	l2	cDC1	donor_fold	Banovich	57	61	56	1	0.91803279	0.98245614	True
+adult	l2	cDC2	donor_fold	Banovich	1631	1379	1242	316	0.90065265	0.76149601	True
+adult	l2	gCap	donor_fold	Banovich	1473	1009	916	407	0.90782953	0.62186015	True
+adult	l2	pDC	donor_fold	Banovich	43	42	41	1	0.97619048	0.95348837	True
+adult	l2	AM	donor_fold	Deprez	19	16	16	3	1.0	0.84210526	True
+adult	l2	Adventitial_fibroblast	donor_fold	Deprez	0	5	0	0	0.0		False
+adult	l2	Arterial_EC	donor_fold	Deprez	63	38	37	18	0.97368421	0.58730159	True
+adult	l2	Basal	donor_fold	Deprez	800	769	741	35	0.96358908	0.92625	True
+adult	l2	Ciliated	donor_fold	Deprez	625	620	618	7	0.99677419	0.9888	True
+adult	l2	Classical_monocyte	donor_fold	Deprez	5	2	2	0	1.0	0.4	True
+adult	l2	Club	donor_fold	Deprez	605	509	494	90	0.97053045	0.81652893	True
+adult	l2	Deuterosomal	donor_fold	Deprez	35	30	30	0	1.0	0.85714286	True
+adult	l2	Goblet	donor_fold	Deprez	36	0	0	28		0.0	True
+adult	l2	IM	donor_fold	Deprez	3	0	0	2		0.0	True
+adult	l2	Ionocyte	donor_fold	Deprez	17	16	15	2	0.9375	0.88235294	True
+adult	l2	Lymphatic_EC	donor_fold	Deprez	13	13	13	0	1.0	1.0	True
+adult	l2	Mast	donor_fold	Deprez	49	48	48	1	1.0	0.97959184	True
+adult	l2	Myofibroblast	donor_fold	Deprez	0	3	0	0	0.0		False
+adult	l2	NK	donor_fold	Deprez	3	0	0	0		0.0	True
+adult	l2	Nonclassical_monocyte	donor_fold	Deprez	3	7	3	0	0.42857143	1.0	True
+adult	l2	Peribronchial_fibroblast	donor_fold	Deprez	197	168	168	23	1.0	0.85279188	True
+adult	l2	Pericyte	donor_fold	Deprez	0	1	0	0	0.0		False
+adult	l2	Plasma_cell	donor_fold	Deprez	8	7	7	1	1.0	0.875	True
+adult	l2	SMG_duct	donor_fold	Deprez	5	0	0	1		0.0	False
+adult	l2	SMG_mucous	donor_fold	Deprez	65	0	0	62		0.0	False
+adult	l2	SMG_serous	donor_fold	Deprez	66	64	64	2	1.0	0.96969697	True
+adult	l2	Smooth_muscle	donor_fold	Deprez	309	302	302	3	1.0	0.97734628	True
+adult	l2	Suprabasal	donor_fold	Deprez	800	771	723	43	0.93774319	0.90375	True
+adult	l2	Systemic_EC	donor_fold	Deprez	586	578	570	15	0.98615917	0.97269625	True
+adult	l2	TRB_secretory	donor_fold	Deprez	0	6	0	0	0.0		False
+adult	l2	T_cell	donor_fold	Deprez	74	71	68	6	0.95774648	0.91891892	True
+adult	l2	Tuft	donor_fold	Deprez	15	0	0	14		0.0	False
+adult	l2	aCap	donor_fold	Deprez	0	1	0	0	0.0		False
+adult	l2	cDC2	donor_fold	Deprez	134	122	120	12	0.98360656	0.89552239	True
+adult	l2	AM	donor_fold	Lafyatis	540	449	431	96	0.95991091	0.79814815	True
+adult	l2	AT1	donor_fold	Lafyatis	223	176	173	47	0.98295455	0.77578475	True
+adult	l2	AT2	donor_fold	Lafyatis	487	459	455	29	0.9912854	0.93429158	True
+adult	l2	Adventitial_fibroblast	donor_fold	Lafyatis	178	154	152	19	0.98701299	0.85393258	True
+adult	l2	Alveolar_fibroblast	donor_fold	Lafyatis	207	201	188	17	0.93532338	0.90821256	True
+adult	l2	Arterial_EC	donor_fold	Lafyatis	252	233	218	24	0.93562232	0.86507937	True
+adult	l2	B_cell	donor_fold	Lafyatis	206	192	192	14	1.0	0.93203883	True
+adult	l2	Basal	donor_fold	Lafyatis	12	4	3	9	0.75	0.25	True
+adult	l2	Ciliated	donor_fold	Lafyatis	336	316	316	15	1.0	0.94047619	True
+adult	l2	Classical_monocyte	donor_fold	Lafyatis	523	405	384	98	0.94814815	0.73422562	True
+adult	l2	Club	donor_fold	Lafyatis	103	80	73	27	0.9125	0.70873786	True
+adult	l2	Deuterosomal	donor_fold	Lafyatis	0	1	0	0	0.0		False
+adult	l2	Goblet	donor_fold	Lafyatis	6	0	0	4		0.0	True
+adult	l2	IM	donor_fold	Lafyatis	274	94	90	152	0.95744681	0.32846715	True
+adult	l2	Lymphatic_EC	donor_fold	Lafyatis	226	220	220	6	1.0	0.97345133	True
+adult	l2	Mast	donor_fold	Lafyatis	237	228	228	8	1.0	0.96202532	True
+adult	l2	MoMac	donor_fold	Lafyatis	511	344	310	178	0.90116279	0.60665362	True
+adult	l2	Myofibroblast	donor_fold	Lafyatis	33	33	31	2	0.93939394	0.93939394	True
+adult	l2	NK	donor_fold	Lafyatis	524	504	491	15	0.97420635	0.9370229	True
+adult	l2	Nonclassical_monocyte	donor_fold	Lafyatis	332	290	261	51	0.9	0.78614458	True
+adult	l2	PNEC	donor_fold	Lafyatis	3	0	0	3		0.0	False
+adult	l2	Peribronchial_fibroblast	donor_fold	Lafyatis	4	0	0	2		0.0	True
+adult	l2	Pericyte	donor_fold	Lafyatis	12	7	7	2	1.0	0.58333333	True
+adult	l2	Plasma_cell	donor_fold	Lafyatis	55	50	50	4	1.0	0.90909091	True
+adult	l2	Smooth_muscle	donor_fold	Lafyatis	156	99	95	57	0.95959596	0.60897436	True
+adult	l2	Subpleural_fibroblast	donor_fold	Lafyatis	4	0	0	1		0.0	True
+adult	l2	Suprabasal	donor_fold	Lafyatis	12	3	3	6	1.0	0.25	True
+adult	l2	Systemic_EC	donor_fold	Lafyatis	143	92	80	39	0.86956522	0.55944056	True
+adult	l2	TRB_secretory	donor_fold	Lafyatis	125	116	109	11	0.93965517	0.872	True
+adult	l2	T_cell	donor_fold	Lafyatis	600	546	526	61	0.96336996	0.87666667	True
+adult	l2	Venous_EC	donor_fold	Lafyatis	270	241	217	39	0.90041494	0.8037037	True
+adult	l2	aCap	donor_fold	Lafyatis	115	114	96	17	0.84210526	0.83478261	True
+adult	l2	cDC1	donor_fold	Lafyatis	5	5	4	1	0.8	0.8	True
+adult	l2	cDC2	donor_fold	Lafyatis	246	210	177	60	0.84285714	0.7195122	True
+adult	l2	gCap	donor_fold	Lafyatis	285	155	140	110	0.90322581	0.49122807	True
+adult	l2	AM	donor_fold	Madissoon2019	293	264	260	28	0.98484848	0.88737201	True
+adult	l2	AT1	donor_fold	Madissoon2019	87	87	83	4	0.95402299	0.95402299	True
+adult	l2	AT2	donor_fold	Madissoon2019	300	292	292	5	1.0	0.97333333	True
+adult	l2	Adventitial_fibroblast	donor_fold	Madissoon2019	300	277	217	51	0.7833935	0.72333333	True
+adult	l2	Alveolar_fibroblast	donor_fold	Madissoon2019	216	171	145	24	0.84795322	0.6712963	True
+adult	l2	Arterial_EC	donor_fold	Madissoon2019	153	145	129	21	0.88965517	0.84313725	True
+adult	l2	B_cell	donor_fold	Madissoon2019	299	293	291	7	0.99317406	0.97324415	True
+adult	l2	Basal	donor_fold	Madissoon2019	4	2	2	2	1.0	0.5	True
+adult	l2	Ciliated	donor_fold	Madissoon2019	110	110	110	0	1.0	1.0	True
+adult	l2	Classical_monocyte	donor_fold	Madissoon2019	265	263	196	30	0.74524715	0.73962264	True
+adult	l2	IM	donor_fold	Madissoon2019	191	111	99	67	0.89189189	0.51832461	True
+adult	l2	Lymphatic_EC	donor_fold	Madissoon2019	139	139	139	0	1.0	1.0	True
+adult	l2	Mast	donor_fold	Madissoon2019	216	208	208	5	1.0	0.96296296	True
+adult	l2	Mesothelial	donor_fold	Madissoon2019	0	1	0	0	0.0		False
+adult	l2	MoMac	donor_fold	Madissoon2019	300	139	111	106	0.79856115	0.37	True
+adult	l2	Myofibroblast	donor_fold	Madissoon2019	71	56	52	6	0.92857143	0.73239437	True
+adult	l2	NK	donor_fold	Madissoon2019	211	213	204	1	0.95774648	0.96682464	True
+adult	l2	Nonclassical_monocyte	donor_fold	Madissoon2019	171	156	137	24	0.87820513	0.80116959	True
+adult	l2	Peribronchial_fibroblast	donor_fold	Madissoon2019	23	9	4	15	0.44444444	0.17391304	True
+adult	l2	Pericyte	donor_fold	Madissoon2019	16	17	16	0	0.94117647	1.0	True
+adult	l2	Plasma_cell	donor_fold	Madissoon2019	177	176	176	1	1.0	0.99435028	True
+adult	l2	Smooth_muscle	donor_fold	Madissoon2019	248	245	233	12	0.95102041	0.93951613	True
+adult	l2	Subpleural_fibroblast	donor_fold	Madissoon2019	80	64	61	7	0.953125	0.7625	True
+adult	l2	Systemic_EC	donor_fold	Madissoon2019	268	208	186	46	0.89423077	0.69402985	True
+adult	l2	TRB_secretory	donor_fold	Madissoon2019	47	45	45	2	1.0	0.95744681	True
+adult	l2	T_cell	donor_fold	Madissoon2019	300	285	272	19	0.95438596	0.90666667	True
+adult	l2	Venous_EC	donor_fold	Madissoon2019	136	132	104	23	0.78787879	0.76470588	True
+adult	l2	aCap	donor_fold	Madissoon2019	69	59	54	11	0.91525424	0.7826087	True
+adult	l2	cDC1	donor_fold	Madissoon2019	79	79	77	1	0.97468354	0.97468354	True
+adult	l2	cDC2	donor_fold	Madissoon2019	300	268	229	57	0.85447761	0.76333333	True
+adult	l2	gCap	donor_fold	Madissoon2019	136	38	32	78	0.84210526	0.23529412	True
+adult	l2	pDC	donor_fold	Madissoon2019	18	16	16	2	1.0	0.88888889	True
+adult	l2	AM	donor_fold	Misharin	200	177	165	21	0.93220339	0.825	True
+adult	l2	AT1	donor_fold	Misharin	200	187	187	8	1.0	0.935	True
+adult	l2	AT2	donor_fold	Misharin	200	211	198	0	0.93838863	0.99	True
+adult	l2	Adventitial_fibroblast	donor_fold	Misharin	200	204	185	8	0.90686275	0.925	True
+adult	l2	Alveolar_fibroblast	donor_fold	Misharin	199	199	174	15	0.87437186	0.87437186	True
+adult	l2	Arterial_EC	donor_fold	Misharin	100	96	91	7	0.94791667	0.91	True
+adult	l2	B_cell	donor_fold	Misharin	108	100	100	7	1.0	0.92592593	True
+adult	l2	Basal	donor_fold	Misharin	10	7	6	2	0.85714286	0.6	True
+adult	l2	Ciliated	donor_fold	Misharin	199	183	183	12	1.0	0.91959799	True
+adult	l2	Classical_monocyte	donor_fold	Misharin	200	155	144	38	0.92903226	0.72	True
+adult	l2	Club	donor_fold	Misharin	13	4	3	4	0.75	0.23076923	True
+adult	l2	Deuterosomal	donor_fold	Misharin	3	4	3	0	0.75	1.0	True
+adult	l2	IM	donor_fold	Misharin	160	72	65	86	0.90277778	0.40625	True
+adult	l2	Lymphatic_EC	donor_fold	Misharin	200	187	187	13	1.0	0.935	True
+adult	l2	Mast	donor_fold	Misharin	65	52	52	11	1.0	0.8	True
+adult	l2	MoMac	donor_fold	Misharin	200	100	78	88	0.78	0.39	True
+adult	l2	Myofibroblast	donor_fold	Misharin	110	97	96	6	0.98969072	0.87272727	True
+adult	l2	NK	donor_fold	Misharin	29	28	27	1	0.96428571	0.93103448	True
+adult	l2	Nonclassical_monocyte	donor_fold	Misharin	199	211	176	18	0.83412322	0.88442211	True
+adult	l2	Peribronchial_fibroblast	donor_fold	Misharin	65	18	14	33	0.77777778	0.21538462	True
+adult	l2	Pericyte	donor_fold	Misharin	192	187	185	2	0.98930481	0.96354167	True
+adult	l2	Plasma_cell	donor_fold	Misharin	73	61	61	9	1.0	0.83561644	True
+adult	l2	Smooth_muscle	donor_fold	Misharin	160	153	150	6	0.98039216	0.9375	True
+adult	l2	Subpleural_fibroblast	donor_fold	Misharin	0	1	0	0	0.0		False
+adult	l2	Suprabasal	donor_fold	Misharin	0	2	0	0	0.0		False
+adult	l2	Systemic_EC	donor_fold	Misharin	100	83	76	16	0.91566265	0.76	True
+adult	l2	TRB_secretory	donor_fold	Misharin	198	182	176	14	0.96703297	0.88888889	True
+adult	l2	T_cell	donor_fold	Misharin	134	119	118	14	0.99159664	0.88059701	True
+adult	l2	Venous_EC	donor_fold	Misharin	100	87	78	15	0.89655172	0.78	True
+adult	l2	aCap	donor_fold	Misharin	109	78	76	26	0.97435897	0.69724771	True
+adult	l2	cDC1	donor_fold	Misharin	11	9	9	0	1.0	0.81818182	True
+adult	l2	cDC2	donor_fold	Misharin	200	134	120	68	0.89552239	0.6	True
+adult	l2	gCap	donor_fold	Misharin	105	73	64	33	0.87671233	0.60952381	True
+adult	l2	pDC	donor_fold	Misharin	3	3	3	0	1.0	1.0	True
+adult	l2	AM	donor_fold	Reyfman	756	700	646	99	0.92285714	0.85449735	True
+adult	l2	AT1	donor_fold	Reyfman	472	456	445	20	0.97587719	0.94279661	True
+adult	l2	AT2	donor_fold	Reyfman	800	813	772	21	0.9495695	0.965	True
+adult	l2	Adventitial_fibroblast	donor_fold	Reyfman	21	19	16	4	0.84210526	0.76190476	True
+adult	l2	Alveolar_fibroblast	donor_fold	Reyfman	117	110	108	4	0.98181818	0.92307692	True
+adult	l2	Arterial_EC	donor_fold	Reyfman	198	175	170	15	0.97142857	0.85858586	True
+adult	l2	B_cell	donor_fold	Reyfman	26	24	24	2	1.0	0.92307692	True
+adult	l2	Basal	donor_fold	Reyfman	35	31	25	3	0.80645161	0.71428571	True
+adult	l2	Ciliated	donor_fold	Reyfman	426	397	396	19	0.99748111	0.92957746	True
+adult	l2	Classical_monocyte	donor_fold	Reyfman	542	505	483	38	0.95643564	0.89114391	True
+adult	l2	Club	donor_fold	Reyfman	0	2	0	0	0.0		False
+adult	l2	Deuterosomal	donor_fold	Reyfman	7	7	6	0	0.85714286	0.85714286	True
+adult	l2	IM	donor_fold	Reyfman	209	79	67	117	0.84810127	0.32057416	True
+adult	l2	Lymphatic_EC	donor_fold	Reyfman	154	141	141	9	1.0	0.91558442	True
+adult	l2	Mast	donor_fold	Reyfman	69	67	66	3	0.98507463	0.95652174	True
+adult	l2	MoMac	donor_fold	Reyfman	590	223	213	311	0.95515695	0.36101695	True
+adult	l2	Myofibroblast	donor_fold	Reyfman	0	1	0	0	0.0		False
+adult	l2	NK	donor_fold	Reyfman	24	24	21	2	0.875	0.875	True
+adult	l2	Nonclassical_monocyte	donor_fold	Reyfman	232	212	184	39	0.86792453	0.79310345	True
+adult	l2	Peribronchial_fibroblast	donor_fold	Reyfman	3	1	1	1	1.0	0.33333333	True
+adult	l2	Pericyte	donor_fold	Reyfman	0	1	0	0	0.0		False
+adult	l2	Plasma_cell	donor_fold	Reyfman	297	291	291	6	1.0	0.97979798	True
+adult	l2	Smooth_muscle	donor_fold	Reyfman	26	21	21	4	1.0	0.80769231	True
+adult	l2	Suprabasal	donor_fold	Reyfman	10	6	4	0	0.66666667	0.4	True
+adult	l2	Systemic_EC	donor_fold	Reyfman	97	75	68	20	0.90666667	0.70103093	True
+adult	l2	TRB_secretory	donor_fold	Reyfman	155	144	139	12	0.96527778	0.89677419	True
+adult	l2	T_cell	donor_fold	Reyfman	154	138	137	12	0.99275362	0.88961039	True
+adult	l2	Venous_EC	donor_fold	Reyfman	163	138	128	17	0.92753623	0.78527607	True
+adult	l2	aCap	donor_fold	Reyfman	3	1	1	1	1.0	0.33333333	True
+adult	l2	cDC1	donor_fold	Reyfman	0	1	0	0	0.0		False
+adult	l2	cDC2	donor_fold	Reyfman	403	342	324	68	0.94736842	0.80397022	True
+adult	l2	gCap	donor_fold	Reyfman	75	45	43	27	0.95555556	0.57333333	True
+adult	l2	AM	donor_fold	VieiraBraga	317	239	219	81	0.91631799	0.69085174	True
+adult	l2	AT1	donor_fold	VieiraBraga	26	22	21	3	0.95454545	0.80769231	True
+adult	l2	AT2	donor_fold	VieiraBraga	516	516	514	2	0.99612403	0.99612403	True
+adult	l2	Adventitial_fibroblast	donor_fold	VieiraBraga	317	304	298	6	0.98026316	0.94006309	True
+adult	l2	Alveolar_fibroblast	donor_fold	VieiraBraga	36	38	31	3	0.81578947	0.86111111	True
+adult	l2	Arterial_EC	donor_fold	VieiraBraga	39	42	36	2	0.85714286	0.92307692	True
+adult	l2	B_cell	donor_fold	VieiraBraga	27	26	26	1	1.0	0.96296296	True
+adult	l2	Ciliated	donor_fold	VieiraBraga	115	115	115	0	1.0	1.0	True
+adult	l2	Classical_monocyte	donor_fold	VieiraBraga	324	269	229	67	0.85130112	0.70679012	True
+adult	l2	IM	donor_fold	VieiraBraga	192	64	60	102	0.9375	0.3125	True
+adult	l2	Lymphatic_EC	donor_fold	VieiraBraga	141	138	138	2	1.0	0.9787234	True
+adult	l2	Mast	donor_fold	VieiraBraga	84	84	82	1	0.97619048	0.97619048	True
+adult	l2	Mesothelial	donor_fold	VieiraBraga	23	23	23	0	1.0	1.0	True
+adult	l2	MoMac	donor_fold	VieiraBraga	329	205	178	120	0.86829268	0.54103343	True
+adult	l2	Myofibroblast	donor_fold	VieiraBraga	4	4	4	0	1.0	1.0	True
+adult	l2	NK	donor_fold	VieiraBraga	51	58	50	0	0.86206897	0.98039216	True
+adult	l2	Nonclassical_monocyte	donor_fold	VieiraBraga	341	306	285	38	0.93137255	0.83577713	True
+adult	l2	Peribronchial_fibroblast	donor_fold	VieiraBraga	7	0	0	2		0.0	True
+adult	l2	Plasma_cell	donor_fold	VieiraBraga	7	7	7	0	1.0	1.0	True
+adult	l2	Smooth_muscle	donor_fold	VieiraBraga	44	42	42	1	1.0	0.95454545	True
+adult	l2	Subpleural_fibroblast	donor_fold	VieiraBraga	91	91	79	6	0.86813187	0.86813187	True
+adult	l2	Systemic_EC	donor_fold	VieiraBraga	35	28	22	5	0.78571429	0.62857143	True
+adult	l2	TRB_secretory	donor_fold	VieiraBraga	37	35	35	1	1.0	0.94594595	True
+adult	l2	T_cell	donor_fold	VieiraBraga	324	301	300	15	0.99667774	0.92592593	True
+adult	l2	Venous_EC	donor_fold	VieiraBraga	96	88	84	7	0.95454545	0.875	True
+adult	l2	aCap	donor_fold	VieiraBraga	8	8	8	0	1.0	1.0	True
+adult	l2	cDC1	donor_fold	VieiraBraga	20	19	18	2	0.94736842	0.9	True
+adult	l2	cDC2	donor_fold	VieiraBraga	456	399	371	72	0.92982456	0.81359649	True
+adult	l2	gCap	donor_fold	VieiraBraga	43	26	26	14	1.0	0.60465116	True
+adult	l1	Endothelial	study	Banovich	7097	7067	7034	60	0.99533041	0.99112301	True
+adult	l1	Epithelial	study	Banovich	8345	8201	8190	140	0.9986587	0.981426	True
+adult	l1	Immune	study	Banovich	17716	17394	17377	308	0.99902265	0.98086476	True
+adult	l1	Stromal	study	Banovich	3006	2915	2899	79	0.99451115	0.96440452	True
+adult	l1	Endothelial	study	Deprez	662	663	661	1	0.99698341	0.99848943	True
+adult	l1	Epithelial	study	Deprez	3069	2895	2895	174	1.0	0.94330401	True
+adult	l1	Immune	study	Deprez	298	287	287	11	1.0	0.96308725	True
+adult	l1	Stromal	study	Deprez	506	501	501	3	1.0	0.99011858	True
+adult	l1	Endothelial	study	Lafyatis	1291	1217	1217	73	1.0	0.94268009	True
+adult	l1	Epithelial	study	Lafyatis	1307	1201	1200	105	0.99916736	0.91813313	True
+adult	l1	Immune	study	Lafyatis	4053	3915	3912	140	0.99923372	0.96521095	True
+adult	l1	Stromal	study	Lafyatis	594	521	520	73	0.99808061	0.87542088	True
+adult	l1	Endothelial	study	Madissoon2019	901	843	842	58	0.99881376	0.9345172	True
+adult	l1	Epithelial	study	Madissoon2019	548	540	539	9	0.99814815	0.98357664	True
+adult	l1	Immune	study	Madissoon2019	2820	2786	2785	33	0.99964106	0.98758865	True
+adult	l1	Stromal	study	Madissoon2019	954	924	922	30	0.9978355	0.96645702	True
+adult	l1	Endothelial	study	Misharin	714	685	684	29	0.99854015	0.95798319	True
+adult	l1	Epithelial	study	Misharin	823	802	802	18	1.0	0.9744836	True
+adult	l1	Immune	study	Misharin	1582	1544	1541	38	0.99805699	0.97408344	True
+adult	l1	Stromal	study	Misharin	926	919	915	10	0.99564744	0.98812095	True
+adult	l1	Endothelial	study	Reyfman	690	639	638	24	0.99843505	0.92463768	True
+adult	l1	Epithelial	study	Reyfman	1905	1909	1876	24	0.98271346	0.9847769	True
+adult	l1	Immune	study	Reyfman	3302	3246	3240	56	0.99815157	0.9812235	True
+adult	l1	Stromal	study	Reyfman	167	158	158	8	1.0	0.94610778	True
+adult	l1	Endothelial	study	VieiraBraga	362	355	355	5	1.0	0.98066298	True
+adult	l1	Epithelial	study	VieiraBraga	694	694	694	0	1.0	1.0	True
+adult	l1	Immune	study	VieiraBraga	2472	2463	2458	13	0.99796996	0.99433657	True
+adult	l1	Stromal	study	VieiraBraga	522	517	516	3	0.99806576	0.98850575	True
+adult	l2	AM	study	Banovich	1921	1191	1110	591	0.93198992	0.57782405	True
+adult	l2	AT1	study	Banovich	1531	1586	1499	28	0.94514502	0.97909863	True
+adult	l2	AT2	study	Banovich	2596	2330	2320	155	0.99570815	0.89368259	True
+adult	l2	Adventitial_fibroblast	study	Banovich	901	765	700	133	0.91503268	0.77691454	True
+adult	l2	Alveolar_fibroblast	study	Banovich	677	643	600	52	0.93312597	0.88626292	True
+adult	l2	Arterial_EC	study	Banovich	1639	1477	1409	107	0.95396073	0.85967053	True
+adult	l2	B_cell	study	Banovich	603	544	544	32	1.0	0.90215589	True
+adult	l2	Basal	study	Banovich	73	77	62	6	0.80519481	0.84931507	True
+adult	l2	Ciliated	study	Banovich	1911	1881	1866	29	0.99202552	0.97645212	True
+adult	l2	Classical_monocyte	study	Banovich	2552	2196	1966	417	0.89526412	0.77037618	True
+adult	l2	Club	study	Banovich	473	416	300	104	0.72115385	0.63424947	True
+adult	l2	Deuterosomal	study	Banovich	176	153	150	13	0.98039216	0.85227273	True
+adult	l2	Goblet	study	Banovich	42	0	0	9		0.0	True
+adult	l2	IM	study	Banovich	1041	600	513	430	0.855	0.49279539	True
+adult	l2	Ionocyte	study	Banovich	24	10	10	13	1.0	0.41666667	True
+adult	l2	Lymphatic_EC	study	Banovich	1090	1051	1049	34	0.99809705	0.96238532	True
+adult	l2	Mast	study	Banovich	675	645	644	23	0.99844961	0.95407407	True
+adult	l2	Mesothelial	study	Banovich	154	124	123	13	0.99193548	0.7987013	True
+adult	l2	MoMac	study	Banovich	2969	1825	1596	1178	0.87452055	0.53755473	True
+adult	l2	Myofibroblast	study	Banovich	111	113	102	3	0.90265487	0.91891892	True
+adult	l2	NK	study	Banovich	1702	1691	1567	55	0.92667061	0.92068155	True
+adult	l2	Nonclassical_monocyte	study	Banovich	2110	1838	1672	236	0.90968444	0.79241706	True
+adult	l2	PNEC	study	Banovich	3	0	0	3		0.0	False
+adult	l2	Peribronchial_fibroblast	study	Banovich	134	76	52	55	0.68421053	0.3880597	True
+adult	l2	Pericyte	study	Banovich	448	425	415	23	0.97647059	0.92633929	True
+adult	l2	Plasma_cell	study	Banovich	391	358	358	28	1.0	0.91560102	True
+adult	l2	Smooth_muscle	study	Banovich	525	487	463	39	0.95071869	0.88190476	True
+adult	l2	Subpleural_fibroblast	study	Banovich	56	29	28	13	0.96551724	0.5	True
+adult	l2	Suprabasal	study	Banovich	170	64	56	40	0.875	0.32941176	True
+adult	l2	Systemic_EC	study	Banovich	464	445	322	83	0.72359551	0.69396552	True
+adult	l2	TRB_secretory	study	Banovich	1346	1350	1231	77	0.91185185	0.91456166	True
+adult	l2	T_cell	study	Banovich	2021	1877	1767	125	0.94139584	0.87431964	True
+adult	l2	Venous_EC	study	Banovich	1433	1263	1206	136	0.95486936	0.84159107	True
+adult	l2	aCap	study	Banovich	998	1059	968	25	0.91406988	0.96993988	True
+adult	l2	cDC1	study	Banovich	57	57	53	3	0.92982456	0.92982456	True
+adult	l2	cDC2	study	Banovich	1631	1389	1218	331	0.87688985	0.74678112	True
+adult	l2	gCap	study	Banovich	1473	1045	922	402	0.88229665	0.62593347	True
+adult	l2	pDC	study	Banovich	43	38	37	2	0.97368421	0.86046512	True
+adult	l2	AM	study	Deprez	19	16	16	3	1.0	0.84210526	True
+adult	l2	Adventitial_fibroblast	study	Deprez	0	18	0	0	0.0		False
+adult	l2	Alveolar_fibroblast	study	Deprez	0	2	0	0	0.0		False
+adult	l2	Arterial_EC	study	Deprez	63	9	9	20	1.0	0.14285714	True
+adult	l2	Basal	study	Deprez	800	766	668	110	0.87206266	0.835	True
+adult	l2	Ciliated	study	Deprez	625	624	620	5	0.99358974	0.992	True
+adult	l2	Classical_monocyte	study	Deprez	5	2	2	1	1.0	0.4	True
+adult	l2	Club	study	Deprez	605	441	424	136	0.96145125	0.70082645	True
+adult	l2	Deuterosomal	study	Deprez	35	21	21	5	1.0	0.6	True
+adult	l2	Goblet	study	Deprez	36	0	0	20		0.0	True
+adult	l2	IM	study	Deprez	3	2	1	2	0.5	0.33333333	True
+adult	l2	Ionocyte	study	Deprez	17	10	10	7	1.0	0.58823529	True
+adult	l2	Lymphatic_EC	study	Deprez	13	13	13	0	1.0	1.0	True
+adult	l2	Mast	study	Deprez	49	48	48	1	1.0	0.97959184	True
+adult	l2	Myofibroblast	study	Deprez	0	5	0	0	0.0		False
+adult	l2	NK	study	Deprez	3	0	0	1		0.0	True
+adult	l2	Nonclassical_monocyte	study	Deprez	3	8	3	0	0.375	1.0	True
+adult	l2	Peribronchial_fibroblast	study	Deprez	197	133	133	43	1.0	0.6751269	True
+adult	l2	Pericyte	study	Deprez	0	1	0	0	0.0		False
+adult	l2	Plasma_cell	study	Deprez	8	7	7	1	1.0	0.875	True
+adult	l2	SMG_duct	study	Deprez	5	0	0	0		0.0	False
+adult	l2	SMG_mucous	study	Deprez	65	0	0	59		0.0	False
+adult	l2	SMG_serous	study	Deprez	66	0	0	45		0.0	False
+adult	l2	Smooth_muscle	study	Deprez	309	300	300	2	1.0	0.97087379	True
+adult	l2	Suprabasal	study	Deprez	800	668	594	106	0.88922156	0.7425	True
+adult	l2	Systemic_EC	study	Deprez	586	591	557	24	0.94247039	0.95051195	True
+adult	l2	TRB_secretory	study	Deprez	0	32	0	0	0.0		False
+adult	l2	T_cell	study	Deprez	74	71	69	5	0.97183099	0.93243243	True
+adult	l2	Tuft	study	Deprez	15	0	0	14		0.0	False
+adult	l2	Venous_EC	study	Deprez	0	5	0	0	0.0		False
+adult	l2	aCap	study	Deprez	0	1	0	0	0.0		False
+adult	l2	cDC2	study	Deprez	134	109	109	21	1.0	0.81343284	True
+adult	l2	gCap	study	Deprez	0	1	0	0	0.0		False
+adult	l2	AM	study	Lafyatis	540	431	419	111	0.97215777	0.77592593	True
+adult	l2	AT1	study	Lafyatis	223	178	175	46	0.98314607	0.78475336	True
+adult	l2	AT2	study	Lafyatis	487	447	445	34	0.99552573	0.9137577	True
+adult	l2	Adventitial_fibroblast	study	Lafyatis	178	143	142	21	0.99300699	0.79775281	True
+adult	l2	Alveolar_fibroblast	study	Lafyatis	207	210	191	15	0.90952381	0.92270531	True
+adult	l2	Arterial_EC	study	Lafyatis	252	243	224	21	0.9218107	0.88888889	True
+adult	l2	B_cell	study	Lafyatis	206	190	190	16	1.0	0.9223301	True
+adult	l2	Basal	study	Lafyatis	12	5	4	8	0.8	0.33333333	True
+adult	l2	Ciliated	study	Lafyatis	336	315	315	17	1.0	0.9375	True
+adult	l2	Classical_monocyte	study	Lafyatis	523	362	351	123	0.96961326	0.67112811	True
+adult	l2	Club	study	Lafyatis	103	87	79	18	0.90804598	0.76699029	True
+adult	l2	Goblet	study	Lafyatis	6	0	0	3		0.0	True
+adult	l2	IM	study	Lafyatis	274	60	57	151	0.95	0.2080292	True
+adult	l2	Lymphatic_EC	study	Lafyatis	226	221	221	5	1.0	0.97787611	True
+adult	l2	Mast	study	Lafyatis	237	228	228	8	1.0	0.96202532	True
+adult	l2	MoMac	study	Lafyatis	511	387	339	159	0.87596899	0.66340509	True
+adult	l2	Myofibroblast	study	Lafyatis	33	34	32	1	0.94117647	0.96969697	True
+adult	l2	NK	study	Lafyatis	524	481	471	28	0.97920998	0.89885496	True
+adult	l2	Nonclassical_monocyte	study	Lafyatis	332	298	268	50	0.89932886	0.80722892	True
+adult	l2	PNEC	study	Lafyatis	3	0	0	3		0.0	False
+adult	l2	Peribronchial_fibroblast	study	Lafyatis	4	0	0	3		0.0	True
+adult	l2	Pericyte	study	Lafyatis	12	9	8	2	0.88888889	0.66666667	True
+adult	l2	Plasma_cell	study	Lafyatis	55	51	50	4	0.98039216	0.90909091	True
+adult	l2	Smooth_muscle	study	Lafyatis	156	95	92	61	0.96842105	0.58974359	True
+adult	l2	Subpleural_fibroblast	study	Lafyatis	4	0	0	0		0.0	True
+adult	l2	Suprabasal	study	Lafyatis	12	3	3	7	1.0	0.25	True
+adult	l2	Systemic_EC	study	Lafyatis	143	94	79	34	0.84042553	0.55244755	True
+adult	l2	TRB_secretory	study	Lafyatis	125	124	109	11	0.87903226	0.872	True
+adult	l2	T_cell	study	Lafyatis	600	544	519	70	0.95404412	0.865	True
+adult	l2	Venous_EC	study	Lafyatis	270	241	216	37	0.89626556	0.8	True
+adult	l2	aCap	study	Lafyatis	115	116	99	15	0.85344828	0.86086957	True
+adult	l2	cDC1	study	Lafyatis	5	7	4	1	0.57142857	0.8	True
+adult	l2	cDC2	study	Lafyatis	246	247	185	48	0.74898785	0.75203252	True
+adult	l2	gCap	study	Lafyatis	285	138	126	125	0.91304348	0.44210526	True
+adult	l2	AM	study	Madissoon2019	293	264	258	28	0.97727273	0.88054608	True
+adult	l2	AT1	study	Madissoon2019	87	87	84	3	0.96551724	0.96551724	True
+adult	l2	AT2	study	Madissoon2019	300	294	294	4	1.0	0.98	True
+adult	l2	Adventitial_fibroblast	study	Madissoon2019	300	288	228	45	0.79166667	0.76	True
+adult	l2	Alveolar_fibroblast	study	Madissoon2019	216	161	144	25	0.89440994	0.66666667	True
+adult	l2	Arterial_EC	study	Madissoon2019	153	155	132	17	0.8516129	0.8627451	True
+adult	l2	B_cell	study	Madissoon2019	299	293	292	7	0.99658703	0.97658863	True
+adult	l2	Basal	study	Madissoon2019	4	1	1	3	1.0	0.25	True
+adult	l2	Ciliated	study	Madissoon2019	110	110	110	0	1.0	1.0	True
+adult	l2	Classical_monocyte	study	Madissoon2019	265	258	194	39	0.75193798	0.73207547	True
+adult	l2	Club	study	Madissoon2019	0	1	0	0	0.0		False
+adult	l2	IM	study	Madissoon2019	191	105	95	73	0.9047619	0.4973822	True
+adult	l2	Lymphatic_EC	study	Madissoon2019	139	139	139	0	1.0	1.0	True
+adult	l2	Mast	study	Madissoon2019	216	208	208	5	1.0	0.96296296	True
+adult	l2	Mesothelial	study	Madissoon2019	0	1	0	0	0.0		False
+adult	l2	MoMac	study	Madissoon2019	300	120	101	119	0.84166667	0.33666667	True
+adult	l2	Myofibroblast	study	Madissoon2019	71	57	53	6	0.92982456	0.74647887	True
+adult	l2	NK	study	Madissoon2019	211	210	204	3	0.97142857	0.96682464	True
+adult	l2	Nonclassical_monocyte	study	Madissoon2019	171	141	127	31	0.90070922	0.74269006	True
+adult	l2	Peribronchial_fibroblast	study	Madissoon2019	23	14	7	9	0.5	0.30434783	True
+adult	l2	Pericyte	study	Madissoon2019	16	17	16	0	0.94117647	1.0	True
+adult	l2	Plasma_cell	study	Madissoon2019	177	177	177	0	1.0	1.0	True
+adult	l2	Smooth_muscle	study	Madissoon2019	248	239	231	13	0.9665272	0.93145161	True
+adult	l2	Subpleural_fibroblast	study	Madissoon2019	80	75	70	4	0.93333333	0.875	True
+adult	l2	Systemic_EC	study	Madissoon2019	268	210	192	41	0.91428571	0.71641791	True
+adult	l2	TRB_secretory	study	Madissoon2019	47	45	45	1	1.0	0.95744681	True
+adult	l2	T_cell	study	Madissoon2019	300	284	275	19	0.96830986	0.91666667	True
+adult	l2	Venous_EC	study	Madissoon2019	136	137	108	20	0.78832117	0.79411765	True
+adult	l2	aCap	study	Madissoon2019	69	57	55	9	0.96491228	0.79710145	True
+adult	l2	cDC1	study	Madissoon2019	79	74	72	6	0.97297297	0.91139241	True
+adult	l2	cDC2	study	Madissoon2019	300	297	247	42	0.83164983	0.82333333	True
+adult	l2	gCap	study	Madissoon2019	136	27	24	89	0.88888889	0.17647059	True
+adult	l2	pDC	study	Madissoon2019	18	15	15	1	1.0	0.83333333	True
+adult	l2	AM	study	Misharin	200	174	164	22	0.94252874	0.82	True
+adult	l2	AT1	study	Misharin	200	182	182	11	1.0	0.91	True
+adult	l2	AT2	study	Misharin	200	223	198	0	0.88789238	0.99	True
+adult	l2	Adventitial_fibroblast	study	Misharin	200	216	189	6	0.875	0.945	True
+adult	l2	Alveolar_fibroblast	study	Misharin	199	197	172	12	0.87309645	0.86432161	True
+adult	l2	Arterial_EC	study	Misharin	100	97	90	8	0.92783505	0.9	True
+adult	l2	B_cell	study	Misharin	108	102	102	5	1.0	0.94444444	True
+adult	l2	Basal	study	Misharin	10	8	6	2	0.75	0.6	True
+adult	l2	Ciliated	study	Misharin	199	180	180	13	1.0	0.90452261	True
+adult	l2	Classical_monocyte	study	Misharin	200	149	141	43	0.94630872	0.705	True
+adult	l2	Club	study	Misharin	13	2	2	5	1.0	0.15384615	True
+adult	l2	Deuterosomal	study	Misharin	3	4	3	0	0.75	1.0	True
+adult	l2	IM	study	Misharin	160	84	76	74	0.9047619	0.475	True
+adult	l2	Lymphatic_EC	study	Misharin	200	185	185	15	1.0	0.925	True
+adult	l2	Mast	study	Misharin	65	52	52	10	1.0	0.8	True
+adult	l2	MoMac	study	Misharin	200	112	89	84	0.79464286	0.445	True
+adult	l2	Myofibroblast	study	Misharin	110	97	95	5	0.97938144	0.86363636	True
+adult	l2	NK	study	Misharin	29	27	26	2	0.96296296	0.89655172	True
+adult	l2	Nonclassical_monocyte	study	Misharin	199	213	180	14	0.84507042	0.90452261	True
+adult	l2	Peribronchial_fibroblast	study	Misharin	65	16	14	29	0.875	0.21538462	True
+adult	l2	Pericyte	study	Misharin	192	188	185	6	0.98404255	0.96354167	True
+adult	l2	Plasma_cell	study	Misharin	73	60	60	9	1.0	0.82191781	True
+adult	l2	Smooth_muscle	study	Misharin	160	151	150	5	0.99337748	0.9375	True
+adult	l2	Subpleural_fibroblast	study	Misharin	0	1	0	0	0.0		False
+adult	l2	Suprabasal	study	Misharin	0	2	0	0	0.0		False
+adult	l2	Systemic_EC	study	Misharin	100	75	68	22	0.90666667	0.68	True
+adult	l2	TRB_secretory	study	Misharin	198	171	167	17	0.97660819	0.84343434	True
+adult	l2	T_cell	study	Misharin	134	118	117	15	0.99152542	0.87313433	True
+adult	l2	Venous_EC	study	Misharin	100	93	81	11	0.87096774	0.81	True
+adult	l2	aCap	study	Misharin	109	78	76	21	0.97435897	0.69724771	True
+adult	l2	cDC1	study	Misharin	11	8	8	2	1.0	0.72727273	True
+adult	l2	cDC2	study	Misharin	200	131	115	69	0.8778626	0.575	True
+adult	l2	gCap	study	Misharin	105	78	64	31	0.82051282	0.60952381	True
+adult	l2	pDC	study	Misharin	3	3	3	0	1.0	1.0	True
+adult	l2	AM	study	Reyfman	756	779	684	65	0.87804878	0.9047619	True
+adult	l2	AT1	study	Reyfman	472	441	433	25	0.98185941	0.91737288	True
+adult	l2	AT2	study	Reyfman	800	830	778	18	0.9373494	0.9725	True
+adult	l2	Adventitial_fibroblast	study	Reyfman	21	20	16	4	0.8	0.76190476	True
+adult	l2	Alveolar_fibroblast	study	Reyfman	117	109	107	4	0.98165138	0.91452991	True
+adult	l2	Arterial_EC	study	Reyfman	198	164	162	23	0.98780488	0.81818182	True
+adult	l2	B_cell	study	Reyfman	26	25	25	1	1.0	0.96153846	True
+adult	l2	Basal	study	Reyfman	35	28	25	5	0.89285714	0.71428571	True
+adult	l2	Ciliated	study	Reyfman	426	385	384	28	0.9974026	0.90140845	True
+adult	l2	Classical_monocyte	study	Reyfman	542	504	478	45	0.9484127	0.88191882	True
+adult	l2	Club	study	Reyfman	0	1	0	0	0.0		False
+adult	l2	Deuterosomal	study	Reyfman	7	7	6	0	0.85714286	0.85714286	True
+adult	l2	IM	study	Reyfman	209	78	64	115	0.82051282	0.3062201	True
+adult	l2	Lymphatic_EC	study	Reyfman	154	142	141	8	0.99295775	0.91558442	True
+adult	l2	Mast	study	Reyfman	69	65	64	5	0.98461538	0.92753623	True
+adult	l2	MoMac	study	Reyfman	590	159	155	324	0.97484277	0.26271186	True
+adult	l2	Myofibroblast	study	Reyfman	0	2	0	0	0.0		False
+adult	l2	NK	study	Reyfman	24	24	20	4	0.83333333	0.83333333	True
+adult	l2	Nonclassical_monocyte	study	Reyfman	232	214	187	36	0.87383178	0.80603448	True
+adult	l2	Peribronchial_fibroblast	study	Reyfman	3	1	1	0	1.0	0.33333333	True
+adult	l2	Pericyte	study	Reyfman	0	1	0	0	0.0		False
+adult	l2	Plasma_cell	study	Reyfman	297	291	291	6	1.0	0.97979798	True
+adult	l2	Smooth_muscle	study	Reyfman	26	23	23	2	1.0	0.88461538	True
+adult	l2	Suprabasal	study	Reyfman	10	7	6	1	0.85714286	0.6	True
+adult	l2	Systemic_EC	study	Reyfman	97	75	72	17	0.96	0.74226804	True
+adult	l2	TRB_secretory	study	Reyfman	155	145	137	13	0.94482759	0.88387097	True
+adult	l2	T_cell	study	Reyfman	154	135	135	14	1.0	0.87662338	True
+adult	l2	Venous_EC	study	Reyfman	163	139	130	18	0.9352518	0.79754601	True
+adult	l2	aCap	study	Reyfman	3	1	1	1	1.0	0.33333333	True
+adult	l2	cDC1	study	Reyfman	0	2	0	0	0.0		False
+adult	l2	cDC2	study	Reyfman	403	335	313	76	0.93432836	0.77667494	True
+adult	l2	gCap	study	Reyfman	75	54	50	20	0.92592593	0.66666667	True
+adult	l2	AM	study	VieiraBraga	317	227	206	88	0.90748899	0.64984227	True
+adult	l2	AT1	study	VieiraBraga	26	22	20	5	0.90909091	0.76923077	True
+adult	l2	AT2	study	VieiraBraga	516	515	514	1	0.99805825	0.99612403	True
+adult	l2	Adventitial_fibroblast	study	VieiraBraga	317	305	300	3	0.98360656	0.94637224	True
+adult	l2	Alveolar_fibroblast	study	VieiraBraga	36	34	31	2	0.91176471	0.86111111	True
+adult	l2	Arterial_EC	study	VieiraBraga	39	44	36	2	0.81818182	0.92307692	True
+adult	l2	B_cell	study	VieiraBraga	27	26	26	1	1.0	0.96296296	True
+adult	l2	Ciliated	study	VieiraBraga	115	115	115	0	1.0	1.0	True
+adult	l2	Classical_monocyte	study	VieiraBraga	324	287	241	62	0.83972125	0.74382716	True
+adult	l2	IM	study	VieiraBraga	192	63	59	113	0.93650794	0.30729167	True
+adult	l2	Lymphatic_EC	study	VieiraBraga	141	138	138	2	1.0	0.9787234	True
+adult	l2	Mast	study	VieiraBraga	84	84	81	2	0.96428571	0.96428571	True
+adult	l2	Mesothelial	study	VieiraBraga	23	25	23	0	0.92	1.0	True
+adult	l2	MoMac	study	VieiraBraga	329	211	175	127	0.82938389	0.53191489	True
+adult	l2	Myofibroblast	study	VieiraBraga	4	4	4	0	1.0	1.0	True
+adult	l2	NK	study	VieiraBraga	51	64	50	0	0.78125	0.98039216	True
+adult	l2	Nonclassical_monocyte	study	VieiraBraga	341	284	272	47	0.95774648	0.79765396	True
+adult	l2	Peribronchial_fibroblast	study	VieiraBraga	7	0	0	4		0.0	True
+adult	l2	Plasma_cell	study	VieiraBraga	7	7	7	0	1.0	1.0	True
+adult	l2	Smooth_muscle	study	VieiraBraga	44	42	42	1	1.0	0.95454545	True
+adult	l2	Subpleural_fibroblast	study	VieiraBraga	91	99	89	1	0.8989899	0.97802198	True
+adult	l2	Systemic_EC	study	VieiraBraga	35	32	23	4	0.71875	0.65714286	True
+adult	l2	TRB_secretory	study	VieiraBraga	37	34	34	2	1.0	0.91891892	True
+adult	l2	T_cell	study	VieiraBraga	324	281	280	25	0.99644128	0.86419753	True
+adult	l2	Venous_EC	study	VieiraBraga	96	88	84	4	0.95454545	0.875	True
+adult	l2	aCap	study	VieiraBraga	8	8	8	0	1.0	1.0	True
+adult	l2	cDC1	study	VieiraBraga	20	14	14	5	1.0	0.7	True
+adult	l2	cDC2	study	VieiraBraga	456	367	348	91	0.94822888	0.76315789	True
+adult	l2	gCap	study	VieiraBraga	43	24	24	14	1.0	0.55813953	True
+fetal	l1	Endothelial	donor_fold	GSE215895	3812	3777	3777	35	1.0	0.99081847	True
+fetal	l1	Epithelial	donor_fold	GSE215895	4722	4689	4689	33	1.0	0.99301144	True
+fetal	l1	Immune	donor_fold	GSE215895	2110	2049	2049	61	1.0	0.97109005	True
+fetal	l1	Stromal	donor_fold	GSE215895	8667	8529	8529	138	1.0	0.98407754	True
+fetal	l1	Endothelial	donor_fold	HeFetal	1683	1639	1639	44	1.0	0.97385621	True
+fetal	l1	Epithelial	donor_fold	HeFetal	2936	2858	2858	78	1.0	0.97343324	True
+fetal	l1	Immune	donor_fold	HeFetal	4599	4555	4555	44	1.0	0.9904327	True
+fetal	l1	Stromal	donor_fold	HeFetal	4332	4287	4287	45	1.0	0.98961219	True
+fetal	l2	Adventitial_fibroblast	donor_fold	GSE215895	1600	698	665	935	0.95272206	0.415625	True
+fetal	l2	Arterial_EC	donor_fold	GSE215895	751	430	417	328	0.96976744	0.55525965	True
+fetal	l2	B_cell	donor_fold	GSE215895	105	95	94	8	0.98947368	0.8952381	True
+fetal	l2	Bud_tip	donor_fold	GSE215895	1233	1018	943	285	0.92632613	0.7648013	True
+fetal	l2	Capillary_EC	donor_fold	GSE215895	505	66	49	445	0.74242424	0.097029703	True
+fetal	l2	Chondrocyte	donor_fold	GSE215895	489	381	349	100	0.9160105	0.71370143	True
+fetal	l2	Ciliated	donor_fold	GSE215895	127	112	112	12	1.0	0.88188976	True
+fetal	l2	DC	donor_fold	GSE215895	177	172	151	18	0.87790698	0.85310734	True
+fetal	l2	Early_airway	donor_fold	GSE215895	1045	365	322	674	0.88219178	0.30813397	True
+fetal	l2	Early_mesenchyme	donor_fold	GSE215895	1600	89	81	1506	0.91011236	0.050625	True
+fetal	l2	ILC	donor_fold	GSE215895	170	164	157	11	0.95731707	0.92352941	True
+fetal	l2	Immature_EC	donor_fold	GSE215895	1319	37	34	1256	0.91891892	0.025777104	True
+fetal	l2	Late_tip	donor_fold	GSE215895	385	45	43	281	0.95555556	0.11168831	True
+fetal	l2	Lymphatic_EC	donor_fold	GSE215895	346	321	309	35	0.96261682	0.89306358	True
+fetal	l2	Macrophage	donor_fold	GSE215895	686	754	619	59	0.82095491	0.90233236	True
+fetal	l2	Mesothelial	donor_fold	GSE215895	704	677	677	26	1.0	0.96164773	True
+fetal	l2	Monocyte	donor_fold	GSE215895	458	195	182	147	0.93333333	0.39737991	True
+fetal	l2	Myofibroblast	donor_fold	GSE215895	0	8	0	0	0.0		False
+fetal	l2	NK	donor_fold	GSE215895	336	319	319	11	1.0	0.94940476	True
+fetal	l2	Neutrophil	donor_fold	GSE215895	178	54	53	98	0.98148148	0.29775281	True
+fetal	l2	PNEC	donor_fold	GSE215895	912	842	767	134	0.91092637	0.84100877	True
+fetal	l2	Peribronchial_fibroblast	donor_fold	GSE215895	1231	1183	1146	44	0.96872358	0.93095045	True
+fetal	l2	Pericyte	donor_fold	GSE215895	1443	1148	1145	272	0.99738676	0.79348579	True
+fetal	l2	Smooth_muscle	donor_fold	GSE215895	1600	973	953	627	0.97944502	0.595625	True
+fetal	l2	Stalk	donor_fold	GSE215895	1020	124	111	830	0.89516129	0.10882353	True
+fetal	l2	Systemic_EC	donor_fold	GSE215895	273	33	30	242	0.90909091	0.10989011	True
+fetal	l2	T_cell	donor_fold	GSE215895	0	5	0	0	0.0		False
+fetal	l2	Venous_EC	donor_fold	GSE215895	618	211	208	408	0.98578199	0.33656958	True
+fetal	l2	AT1	donor_fold	HeFetal	105	0	0	104		0.0	False
+fetal	l2	AT2	donor_fold	HeFetal	195	0	0	191		0.0	True
+fetal	l2	Adventitial_fibroblast	donor_fold	HeFetal	613	628	542	68	0.86305732	0.88417618	True
+fetal	l2	Alveolar_fibroblast	donor_fold	HeFetal	726	474	428	298	0.90295359	0.58953168	True
+fetal	l2	Arterial_EC	donor_fold	HeFetal	88	100	84	2	0.84	0.95454545	True
+fetal	l2	B_cell	donor_fold	HeFetal	764	755	754	10	0.9986755	0.98691099	True
+fetal	l2	Basal	donor_fold	HeFetal	116	107	106	10	0.99065421	0.9137931	True
+fetal	l2	Bud_tip	donor_fold	HeFetal	400	336	281	119	0.83630952	0.7025	True
+fetal	l2	Capillary_EC	donor_fold	HeFetal	880	746	744	82	0.99731903	0.84545455	True
+fetal	l2	Chondrocyte	donor_fold	HeFetal	87	67	66	15	0.98507463	0.75862069	True
+fetal	l2	Ciliated	donor_fold	HeFetal	501	496	495	5	0.99798387	0.98802395	True
+fetal	l2	Club	donor_fold	HeFetal	95	84	78	15	0.92857143	0.82105263	True
+fetal	l2	DC	donor_fold	HeFetal	634	555	510	85	0.91891892	0.8044164	True
+fetal	l2	Deuterosomal	donor_fold	HeFetal	38	35	35	2	1.0	0.92105263	True
+fetal	l2	Early_airway	donor_fold	HeFetal	499	137	132	353	0.96350365	0.26452906	True
+fetal	l2	Early_mesenchyme	donor_fold	HeFetal	735	0	0	562		0.0	True
+fetal	l2	ILC	donor_fold	HeFetal	175	128	121	22	0.9453125	0.69142857	True
+fetal	l2	Late_tip	donor_fold	HeFetal	284	7	4	266	0.57142857	0.014084507	True
+fetal	l2	Lymphatic_EC	donor_fold	HeFetal	550	527	527	23	1.0	0.95818182	True
+fetal	l2	Macrophage	donor_fold	HeFetal	902	759	749	116	0.98682477	0.83037694	True
+fetal	l2	Mast	donor_fold	HeFetal	3	0	0	3		0.0	False
+fetal	l2	Mesothelial	donor_fold	HeFetal	323	316	316	7	1.0	0.97832817	True
+fetal	l2	Monocyte	donor_fold	HeFetal	695	432	386	282	0.89351852	0.55539568	True
+fetal	l2	Myofibroblast	donor_fold	HeFetal	384	361	334	50	0.92520776	0.86979167	True
+fetal	l2	NK	donor_fold	HeFetal	775	769	766	9	0.99609883	0.9883871	True
+fetal	l2	Neutrophil	donor_fold	HeFetal	76	12	7	65	0.58333333	0.092105263	True
+fetal	l2	PNEC	donor_fold	HeFetal	206	184	177	28	0.96195652	0.8592233	True
+fetal	l2	Peribronchial_fibroblast	donor_fold	HeFetal	61	48	30	31	0.625	0.49180328	True
+fetal	l2	Pericyte	donor_fold	HeFetal	663	827	648	15	0.78355502	0.97737557	True
+fetal	l2	Smooth_muscle	donor_fold	HeFetal	740	446	435	119	0.97533632	0.58783784	True
+fetal	l2	Stalk	donor_fold	HeFetal	497	37	35	420	0.94594595	0.070422535	True
+fetal	l2	T_cell	donor_fold	HeFetal	575	585	556	12	0.95042735	0.96695652	True
+fetal	l2	Venous_EC	donor_fold	HeFetal	165	201	163	2	0.81094527	0.98787879	True
+fetal	l1	Endothelial	study	GSE215895	3812	3737	3737	75	1.0	0.98032529	True
+fetal	l1	Epithelial	study	GSE215895	4722	4468	4468	254	1.0	0.94620923	True
+fetal	l1	Immune	study	GSE215895	2110	2048	2048	62	1.0	0.97061611	True
+fetal	l1	Stromal	study	GSE215895	8667	8285	8285	382	1.0	0.95592477	True
+fetal	l1	Endothelial	study	HeFetal	1683	1619	1619	64	1.0	0.96197267	True
+fetal	l1	Epithelial	study	HeFetal	2936	2642	2642	293	1.0	0.89986376	True
+fetal	l1	Immune	study	HeFetal	4599	4470	4469	130	0.99977629	0.97173299	True
+fetal	l1	Stromal	study	HeFetal	4332	4148	4148	184	1.0	0.95752539	True
+fetal	l2	Adventitial_fibroblast	study	GSE215895	1600	327	284	1315	0.86850153	0.1775	True
+fetal	l2	Arterial_EC	study	GSE215895	751	487	446	36	0.91581109	0.59387483	True
+fetal	l2	B_cell	study	GSE215895	105	92	91	11	0.98913043	0.86666667	True
+fetal	l2	Bud_tip	study	GSE215895	1233	540	482	737	0.89259259	0.39091646	True
+fetal	l2	Capillary_EC	study	GSE215895	505	2571	457	10	0.17775185	0.9049505	True
+fetal	l2	Chondrocyte	study	GSE215895	489	446	380	78	0.85201794	0.77709611	True
+fetal	l2	Ciliated	study	GSE215895	127	105	105	8	1.0	0.82677165	True
+fetal	l2	Club	study	GSE215895	0	1	0	0	0.0		False
+fetal	l2	DC	study	GSE215895	177	148	135	26	0.91216216	0.76271186	True
+fetal	l2	Deuterosomal	study	GSE215895	0	8	0	0	0.0		False
+fetal	l2	Early_airway	study	GSE215895	1045	1149	590	450	0.51348999	0.5645933	True
+fetal	l2	Early_mesenchyme	study	GSE215895	1600	0	0	1590		0.0	True
+fetal	l2	ILC	study	GSE215895	170	163	156	9	0.95705521	0.91764706	True
+fetal	l2	Immature_EC	study	GSE215895	1319	0	0	20		0.0	False
+fetal	l2	Late_tip	study	GSE215895	385	0	0	315		0.0	True
+fetal	l2	Lymphatic_EC	study	GSE215895	346	324	312	11	0.96296296	0.9017341	True
+fetal	l2	Macrophage	study	GSE215895	686	783	626	55	0.79948914	0.91253644	True
+fetal	l2	Mesothelial	study	GSE215895	704	531	531	171	1.0	0.75426136	True
+fetal	l2	Monocyte	study	GSE215895	458	245	168	133	0.68571429	0.36681223	True
+fetal	l2	Myofibroblast	study	GSE215895	0	507	0	0	0.0		False
+fetal	l2	NK	study	GSE215895	336	309	309	20	1.0	0.91964286	True
+fetal	l2	Neutrophil	study	GSE215895	178	17	4	89	0.23529412	0.02247191	True
+fetal	l2	PNEC	study	GSE215895	912	510	508	170	0.99607843	0.55701754	True
+fetal	l2	Peribronchial_fibroblast	study	GSE215895	1231	989	961	176	0.97168857	0.78066613	True
+fetal	l2	Pericyte	study	GSE215895	1443	976	975	404	0.99897541	0.67567568	True
+fetal	l2	Smooth_muscle	study	GSE215895	1600	525	466	632	0.88761905	0.29125	True
+fetal	l2	Stalk	study	GSE215895	1020	71	49	658	0.69014085	0.048039216	True
+fetal	l2	Systemic_EC	study	GSE215895	273	0	0	19		0.0	False
+fetal	l2	T_cell	study	GSE215895	0	10	0	0	0.0		False
+fetal	l2	Venous_EC	study	GSE215895	618	296	288	38	0.97297297	0.46601942	True
+fetal	l2	AT1	study	HeFetal	105	0	0	38		0.0	False
+fetal	l2	AT2	study	HeFetal	195	0	0	118		0.0	False
+fetal	l2	Adventitial_fibroblast	study	HeFetal	613	1038	523	79	0.50385356	0.85318108	True
+fetal	l2	Alveolar_fibroblast	study	HeFetal	726	0	0	515		0.0	False
+fetal	l2	Arterial_EC	study	HeFetal	88	115	83	3	0.72173913	0.94318182	True
+fetal	l2	B_cell	study	HeFetal	764	742	741	23	0.99865229	0.96989529	True
+fetal	l2	Basal	study	HeFetal	116	0	0	112		0.0	False
+fetal	l2	Bud_tip	study	HeFetal	400	854	353	45	0.41334895	0.8825	True
+fetal	l2	Capillary_EC	study	HeFetal	880	164	162	638	0.98780488	0.18409091	True
+fetal	l2	Chondrocyte	study	HeFetal	87	83	83	3	1.0	0.95402299	True
+fetal	l2	Ciliated	study	HeFetal	501	377	360	135	0.95490716	0.71856287	True
+fetal	l2	Club	study	HeFetal	95	0	0	90		0.0	False
+fetal	l2	DC	study	HeFetal	634	618	534	89	0.86407767	0.84227129	True
+fetal	l2	Deuterosomal	study	HeFetal	38	0	0	19		0.0	False
+fetal	l2	Early_airway	study	HeFetal	499	3	3	415	1.0	0.006012024	True
+fetal	l2	Early_mesenchyme	study	HeFetal	735	0	0	380		0.0	True
+fetal	l2	ILC	study	HeFetal	175	574	158	14	0.27526132	0.90285714	True
+fetal	l2	Late_tip	study	HeFetal	284	0	0	36		0.0	True
+fetal	l2	Lymphatic_EC	study	HeFetal	550	508	508	42	1.0	0.92363636	True
+fetal	l2	Macrophage	study	HeFetal	902	511	510	301	0.99804305	0.5654102	True
+fetal	l2	Mast	study	HeFetal	3	0	0	3		0.0	False
+fetal	l2	Mesothelial	study	HeFetal	323	321	321	2	1.0	0.99380805	True
+fetal	l2	Monocyte	study	HeFetal	695	348	270	327	0.77586207	0.38848921	True
+fetal	l2	Myofibroblast	study	HeFetal	384	0	0	48		0.0	False
+fetal	l2	NK	study	HeFetal	775	772	764	11	0.98963731	0.98580645	True
+fetal	l2	Neutrophil	study	HeFetal	76	50	0	63	0.0	0.0	True
+fetal	l2	PNEC	study	HeFetal	206	137	125	45	0.91240876	0.60679612	True
+fetal	l2	Peribronchial_fibroblast	study	HeFetal	61	89	54	4	0.60674157	0.8852459	True
+fetal	l2	Pericyte	study	HeFetal	663	837	657	6	0.78494624	0.99095023	True
+fetal	l2	Smooth_muscle	study	HeFetal	740	817	468	110	0.57282742	0.63243243	True
+fetal	l2	Stalk	study	HeFetal	497	234	63	277	0.26923077	0.12676056	True
+fetal	l2	T_cell	study	HeFetal	575	0	0	154		0.0	False
+fetal	l2	Venous_EC	study	HeFetal	165	212	164	1	0.77358491	0.99393939	True
+pediatric	l1	Endothelial	donor_fold	PedDev	7127	7043	7042	85	0.99985802	0.98807352	True
+pediatric	l1	Epithelial	donor_fold	PedDev	6313	6246	6246	61	1.0	0.98938698	True
+pediatric	l1	Immune	donor_fold	PedDev	8332	8297	8296	36	0.99987947	0.99567931	True
+pediatric	l1	Stromal	donor_fold	PedDev	8624	8612	8608	16	0.99953553	0.99814471	True
+pediatric	l1	Endothelial	donor_fold	Wang	2013	1937	1932	80	0.99741869	0.95976155	True
+pediatric	l1	Epithelial	donor_fold	Wang	2473	2414	2404	69	0.9958575	0.97209867	True
+pediatric	l1	Immune	donor_fold	Wang	3116	2963	2963	150	1.0	0.95089859	True
+pediatric	l1	Stromal	donor_fold	Wang	1510	1310	1308	189	0.99847328	0.86622517	True
+pediatric	l2	AT1	donor_fold	PedDev	1759	1691	1689	68	0.99881727	0.96020466	True
+pediatric	l2	AT2	donor_fold	PedDev	2211	1350	1345	852	0.9962963	0.60832203	True
+pediatric	l2	Adventitial_fibroblast	donor_fold	PedDev	1657	1578	1427	160	0.90430925	0.86119493	True
+pediatric	l2	Alveolar_fibroblast	donor_fold	PedDev	2444	2365	2152	173	0.90993658	0.88052373	True
+pediatric	l2	Arterial_EC	donor_fold	PedDev	1068	1007	964	29	0.95729891	0.90262172	True
+pediatric	l2	B_cell	donor_fold	PedDev	593	579	579	13	1.0	0.97639123	True
+pediatric	l2	Basal	donor_fold	PedDev	322	224	222	69	0.99107143	0.68944099	True
+pediatric	l2	Chondrocyte	donor_fold	PedDev	158	114	114	26	1.0	0.72151899	True
+pediatric	l2	Ciliated	donor_fold	PedDev	1027	860	860	129	1.0	0.83739046	True
+pediatric	l2	DC	donor_fold	PedDev	1098	669	667	254	0.99701046	0.60746812	True
+pediatric	l2	Goblet	donor_fold	PedDev	0	1	0	0	0.0		False
+pediatric	l2	Lymphatic_EC	donor_fold	PedDev	967	927	926	32	0.99892125	0.95760083	True
+pediatric	l2	Macrophage	donor_fold	PedDev	2041	2209	2014	27	0.91172476	0.98677119	True
+pediatric	l2	Monocyte	donor_fold	PedDev	1519	80	69	1422	0.8625	0.045424621	True
+pediatric	l2	Myofibroblast	donor_fold	PedDev	991	661	623	232	0.94251135	0.62865792	True
+pediatric	l2	NK	donor_fold	PedDev	1407	1568	1386	19	0.88392857	0.98507463	True
+pediatric	l2	Neutrophil	donor_fold	PedDev	308	166	162	141	0.97590361	0.52597403	True
+pediatric	l2	Pericyte	donor_fold	PedDev	1022	1059	981	20	0.92634561	0.95988258	True
+pediatric	l2	Plasma_cell	donor_fold	PedDev	99	98	98	1	1.0	0.98989899	True
+pediatric	l2	SMG_serous	donor_fold	PedDev	92	0	0	82		0.0	False
+pediatric	l2	Smooth_muscle	donor_fold	PedDev	2352	2011	1962	228	0.97563401	0.83418367	True
+pediatric	l2	Systemic_EC	donor_fold	PedDev	824	615	562	107	0.91382114	0.68203883	True
+pediatric	l2	TRB_secretory	donor_fold	PedDev	902	849	767	133	0.90341578	0.85033259	True
+pediatric	l2	T_cell	donor_fold	PedDev	1267	1010	1008	77	0.9980198	0.79558011	True
+pediatric	l2	Venous_EC	donor_fold	PedDev	1044	1012	924	45	0.91304348	0.88505747	True
+pediatric	l2	aCap	donor_fold	PedDev	1045	1051	1030	7	0.98001903	0.98564593	True
+pediatric	l2	gCap	donor_fold	PedDev	2179	2225	2046	71	0.91955056	0.93896283	True
+pediatric	l2	AT1	donor_fold	Wang	600	536	534	63	0.99626866	0.89	True
+pediatric	l2	AT2	donor_fold	Wang	600	433	424	151	0.97921478	0.70666667	True
+pediatric	l2	Alveolar_fibroblast	donor_fold	Wang	0	8	0	0	0.0		False
+pediatric	l2	Arterial_EC	donor_fold	Wang	141	125	122	15	0.976	0.86524823	True
+pediatric	l2	B_cell	donor_fold	Wang	513	462	461	41	0.9978355	0.89863548	True
+pediatric	l2	Basal	donor_fold	Wang	142	36	36	81	1.0	0.25352113	True
+pediatric	l2	Chondrocyte	donor_fold	Wang	220	47	46	155	0.9787234	0.20909091	True
+pediatric	l2	Ciliated	donor_fold	Wang	391	367	366	21	0.9972752	0.93606138	True
+pediatric	l2	Club	donor_fold	Wang	536	514	464	65	0.90272374	0.86567164	True
+pediatric	l2	DC	donor_fold	Wang	171	202	154	14	0.76237624	0.9005848	True
+pediatric	l2	Goblet	donor_fold	Wang	140	121	111	29	0.91735537	0.79285714	True
+pediatric	l2	Lymphatic_EC	donor_fold	Wang	573	547	547	23	1.0	0.95462478	True
+pediatric	l2	Macrophage	donor_fold	Wang	600	455	435	137	0.95604396	0.725	True
+pediatric	l2	Mast	donor_fold	Wang	103	77	70	27	0.90909091	0.67961165	True
+pediatric	l2	Monocyte	donor_fold	Wang	572	403	374	132	0.9280397	0.65384615	True
+pediatric	l2	Myofibroblast	donor_fold	Wang	365	316	259	104	0.81962025	0.70958904	True
+pediatric	l2	NK	donor_fold	Wang	557	469	463	80	0.98720682	0.83123878	True
+pediatric	l2	PNEC	donor_fold	Wang	64	60	59	4	0.98333333	0.921875	True
+pediatric	l2	Pericyte	donor_fold	Wang	526	485	466	53	0.96082474	0.88593156	True
+pediatric	l2	Plasma_cell	donor_fold	Wang	0	6	0	0	0.0		False
+pediatric	l2	Smooth_muscle	donor_fold	Wang	399	228	226	103	0.99122807	0.56641604	True
+pediatric	l2	Systemic_EC	donor_fold	Wang	26	15	13	6	0.86666667	0.5	True
+pediatric	l2	T_cell	donor_fold	Wang	600	549	530	61	0.96539162	0.88333333	True
+pediatric	l2	Venous_EC	donor_fold	Wang	123	99	98	9	0.98989899	0.79674797	True
+pediatric	l2	aCap	donor_fold	Wang	560	531	531	26	1.0	0.94821429	True
+pediatric	l2	gCap	donor_fold	Wang	590	567	530	54	0.93474427	0.89830508	True
+pediatric	l1	Endothelial	study	PedDev	7127	6850	6849	278	0.99985401	0.96099341	True
+pediatric	l1	Epithelial	study	PedDev	6313	6027	6026	284	0.99983408	0.95453825	True
+pediatric	l1	Immune	study	PedDev	8332	8175	8173	157	0.99975535	0.98091695	True
+pediatric	l1	Stromal	study	PedDev	8624	8053	8051	572	0.99975165	0.93355751	True
+pediatric	l1	Endothelial	study	Wang	2013	1774	1771	242	0.99830891	0.87978142	True
+pediatric	l1	Epithelial	study	Wang	2473	2077	2070	398	0.99662975	0.83704003	True
+pediatric	l1	Immune	study	Wang	3116	2338	2338	774	1.0	0.75032092	True
+pediatric	l1	Stromal	study	Wang	1510	1284	1276	225	0.99376947	0.84503311	True
+pediatric	l2	AT1	study	PedDev	1759	1697	1687	65	0.99410725	0.95906765	True
+pediatric	l2	AT2	study	PedDev	2211	2305	2152	57	0.93362256	0.97331524	True
+pediatric	l2	Adventitial_fibroblast	study	PedDev	1657	0	0	299		0.0	False
+pediatric	l2	Alveolar_fibroblast	study	PedDev	2444	0	0	214		0.0	False
+pediatric	l2	Arterial_EC	study	PedDev	1068	1024	975	24	0.95214844	0.91292135	True
+pediatric	l2	B_cell	study	PedDev	593	620	582	9	0.93870968	0.98145025	True
+pediatric	l2	Basal	study	PedDev	322	214	211	89	0.98598131	0.6552795	True
+pediatric	l2	Chondrocyte	study	PedDev	158	3516	91	67	0.025881684	0.57594937	True
+pediatric	l2	Ciliated	study	PedDev	1027	840	840	148	1.0	0.81791626	True
+pediatric	l2	Club	study	PedDev	0	396	0	0	0.0		False
+pediatric	l2	DC	study	PedDev	1098	523	522	205	0.99808795	0.47540984	True
+pediatric	l2	Goblet	study	PedDev	0	70	0	0	0.0		False
+pediatric	l2	Lymphatic_EC	study	PedDev	967	890	890	65	1.0	0.92037229	True
+pediatric	l2	Macrophage	study	PedDev	2041	2333	2038	3	0.87355336	0.99853013	True
+pediatric	l2	Monocyte	study	PedDev	1519	1595	1263	196	0.79184953	0.83146807	True
+pediatric	l2	Myofibroblast	study	PedDev	991	285	207	246	0.72631579	0.20887992	True
+pediatric	l2	NK	study	PedDev	1407	1676	1397	9	0.83353222	0.99289268	True
+pediatric	l2	Neutrophil	study	PedDev	308	0	0	95		0.0	False
+pediatric	l2	Pericyte	study	PedDev	1022	986	933	61	0.94624746	0.91291585	True
+pediatric	l2	Plasma_cell	study	PedDev	99	0	0	60		0.0	False
+pediatric	l2	SMG_serous	study	PedDev	92	0	0	87		0.0	False
+pediatric	l2	Smooth_muscle	study	PedDev	2352	2807	2145	144	0.76416103	0.9119898	True
+pediatric	l2	Systemic_EC	study	PedDev	824	381	342	243	0.8976378	0.41504854	True
+pediatric	l2	TRB_secretory	study	PedDev	902	0	0	342		0.0	False
+pediatric	l2	T_cell	study	PedDev	1267	900	895	109	0.99444444	0.70639305	True
+pediatric	l2	Venous_EC	study	PedDev	1044	1077	915	60	0.84958217	0.87643678	True
+pediatric	l2	aCap	study	PedDev	1045	949	938	79	0.98840885	0.89760766	True
+pediatric	l2	gCap	study	PedDev	2179	2204	1993	132	0.90426497	0.91463974	True
+pediatric	l2	AT1	study	Wang	600	547	536	63	0.97989031	0.89333333	True
+pediatric	l2	AT2	study	Wang	600	426	415	181	0.9741784	0.69166667	True
+pediatric	l2	Alveolar_fibroblast	study	Wang	0	17	0	0	0.0		False
+pediatric	l2	Arterial_EC	study	Wang	141	129	122	17	0.94573643	0.86524823	True
+pediatric	l2	B_cell	study	Wang	513	403	402	101	0.99751861	0.78362573	True
+pediatric	l2	Basal	study	Wang	142	60	50	92	0.83333333	0.35211268	True
+pediatric	l2	Chondrocyte	study	Wang	220	59	56	142	0.94915254	0.25454545	True
+pediatric	l2	Ciliated	study	Wang	391	341	340	47	0.99706745	0.86956522	True
+pediatric	l2	Club	study	Wang	536	0	0	516		0.0	False
+pediatric	l2	DC	study	Wang	171	158	51	119	0.32278481	0.29824561	True
+pediatric	l2	Goblet	study	Wang	140	0	0	129		0.0	False
+pediatric	l2	Lymphatic_EC	study	Wang	573	502	502	69	1.0	0.87609075	True
+pediatric	l2	Macrophage	study	Wang	600	334	315	247	0.94311377	0.525	True
+pediatric	l2	Mast	study	Wang	103	0	0	98		0.0	False
+pediatric	l2	Monocyte	study	Wang	572	169	148	315	0.87573964	0.25874126	True
+pediatric	l2	Myofibroblast	study	Wang	365	304	211	146	0.69407895	0.57808219	True
+pediatric	l2	NK	study	Wang	557	394	392	139	0.99492386	0.7037702	True
+pediatric	l2	PNEC	study	Wang	64	0	0	64		0.0	False
+pediatric	l2	Pericyte	study	Wang	526	462	447	76	0.96753247	0.84980989	True
+pediatric	l2	Plasma_cell	study	Wang	0	7	0	0	0.0		False
+pediatric	l2	Smooth_muscle	study	Wang	399	162	158	137	0.97530864	0.39598997	True
+pediatric	l2	Systemic_EC	study	Wang	26	12	9	8	0.75	0.34615385	True
+pediatric	l2	TRB_secretory	study	Wang	0	11	0	0	0.0		False
+pediatric	l2	T_cell	study	Wang	600	519	487	112	0.93834297	0.81166667	True
+pediatric	l2	Venous_EC	study	Wang	123	86	86	18	1.0	0.69918699	True
+pediatric	l2	aCap	study	Wang	560	445	442	108	0.99325843	0.78928571	True
+pediatric	l2	gCap	study	Wang	590	528	485	93	0.91856061	0.8220339	True

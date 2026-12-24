@@ -1,0 +1,287 @@
+id	dataset	label	contrast	n_test	n_reference
+HLR1_d252e2c97efea4	Banovich	AT0	current vs never	3	4
+HLR1_b00ab23deefa1a	Banovich	AT1	current vs never	7	7
+HLR1_49d9420baf7617	Banovich	AT1	former vs never	3	7
+HLR1_36f6a9125b8bc4	Banovich	AT1	former vs current	3	7
+HLR1_551e7259a892c4	Banovich	AT2	current vs never	10	11
+HLR1_eda25de42e3259	Banovich	AT2	former vs never	8	11
+HLR1_e0283daddff78f	Banovich	AT2	former vs current	8	10
+HLR1_e1f3eee68b2cf4	Banovich	Adventitial fibroblasts	current vs never	4	4
+HLR1_803213c7ce02f2	Banovich	Adventitial fibroblasts	former vs never	4	4
+HLR1_3e426ef3e00096	Banovich	Adventitial fibroblasts	former vs current	4	4
+HLR1_fb1a5d37a04d34	Banovich	Alveolar fibroblasts	current vs never	4	5
+HLR1_cd64caa460b2dd	Banovich	Alveolar fibroblasts	former vs never	3	5
+HLR1_fa88110b734a8b	Banovich	Alveolar fibroblasts	former vs current	3	4
+HLR1_62a57b5edf5de6	Banovich	Alveolar macrophages	current vs never	11	8
+HLR1_3268da4dc9c78a	Banovich	Alveolar macrophages	former vs never	5	8
+HLR1_842527d1645955	Banovich	Alveolar macrophages	former vs current	5	11
+HLR1_4c818c7a002d56	Banovich	B cells	current vs never	3	5
+HLR1_585ae34aa9c270	Banovich	B cells	former vs never	3	5
+HLR1_98feeb77fa9cb2	Banovich	B cells	former vs current	3	3
+HLR1_27f8c7c5db14c5	Banovich	CD4 T cells	current vs never	9	8
+HLR1_5569aa9f72e58f	Banovich	CD4 T cells	former vs never	5	8
+HLR1_e3ff2f00834748	Banovich	CD4 T cells	former vs current	5	9
+HLR1_f3e6af27a47f13	Banovich	CD8 T cells	current vs never	9	8
+HLR1_5bf12d5a765af7	Banovich	CD8 T cells	former vs never	6	8
+HLR1_6061201fdf0ccb	Banovich	CD8 T cells	former vs current	6	9
+HLR1_8d6cbecdbb0063	Banovich	Classical monocytes	current vs never	14	11
+HLR1_08edcb445c3495	Banovich	Classical monocytes	former vs never	6	11
+HLR1_65d2abb4c45402	Banovich	Classical monocytes	former vs current	6	14
+HLR1_a8caa26a01247e	Banovich	DC2	current vs never	10	9
+HLR1_bfe1ab878244e0	Banovich	DC2	former vs never	5	9
+HLR1_de9204a711c508	Banovich	DC2	former vs current	5	10
+HLR1_10ed29f8b97927	Banovich	EC aerocyte capillary	current vs never	7	7
+HLR1_92149d8344cd89	Banovich	EC arterial	current vs never	6	8
+HLR1_68f0ef4c554326	Banovich	EC arterial	former vs never	5	8
+HLR1_3a61e1d1b88bfb	Banovich	EC arterial	former vs current	5	6
+HLR1_fd2602559eef4d	Banovich	EC general capillary	current vs never	8	7
+HLR1_a0e236e5bea4d2	Banovich	EC general capillary	former vs never	4	7
+HLR1_19a9e8853577f4	Banovich	EC general capillary	former vs current	4	8
+HLR1_717f402533d199	Banovich	EC venous pulmonary	current vs never	7	7
+HLR1_edc8f945577fe8	Banovich	EC venous pulmonary	former vs never	5	7
+HLR1_d4956bc679eb80	Banovich	EC venous pulmonary	former vs current	5	7
+HLR1_3ad3f177b8d3d0	Banovich	EC venous systemic	current vs never	4	4
+HLR1_e7bbba45cdb9c8	Banovich	Interstitial Mph perivascular	current vs never	8	7
+HLR1_0fa5c70a6bc1f7	Banovich	Interstitial Mph perivascular	former vs never	3	7
+HLR1_888c8cb77d8bde	Banovich	Interstitial Mph perivascular	former vs current	3	8
+HLR1_86e5d20cb80974	Banovich	Lymphatic EC mature	current vs never	7	6
+HLR1_ff1d8487591630	Banovich	Lymphatic EC mature	former vs never	3	6
+HLR1_f105171c72a422	Banovich	Lymphatic EC mature	former vs current	3	7
+HLR1_df5d0c57a61f8e	Banovich	Mast cells	current vs never	6	4
+HLR1_1997ebfaf4e2f6	Banovich	Monocyte-derived Mph	current vs never	14	10
+HLR1_4f6676c118b105	Banovich	Monocyte-derived Mph	former vs never	8	10
+HLR1_e031f1dc3e53ff	Banovich	Monocyte-derived Mph	former vs current	8	14
+HLR1_dbf84e7e70b8d9	Banovich	Multiciliated (non-nasal)	current vs never	10	11
+HLR1_39f239819b7892	Banovich	Multiciliated (non-nasal)	former vs never	5	11
+HLR1_800b3306bb7d99	Banovich	Multiciliated (non-nasal)	former vs current	5	10
+HLR1_c85c39a6e1f5de	Banovich	NK cells	current vs never	12	8
+HLR1_05349e9afad85d	Banovich	NK cells	former vs never	5	8
+HLR1_2e2df4a1007ab3	Banovich	NK cells	former vs current	5	12
+HLR1_04081ee3bad51e	Banovich	Non-classical monocytes	current vs never	11	10
+HLR1_38b88c5e2f1313	Banovich	Non-classical monocytes	former vs never	7	10
+HLR1_e54e3581db2dae	Banovich	Non-classical monocytes	former vs current	7	11
+HLR1_fe7087d2e55d9b	Banovich	Smooth muscle	current vs never	3	4
+HLR1_62bb7341d0e0ae	Banovich	pre-TB secretory	current vs never	6	8
+HLR1_3d569fb609c421	Banovich	pre-TB secretory	former vs never	5	8
+HLR1_3f45dff91072b3	Banovich	pre-TB secretory	former vs current	5	6
+HLR1_8b4c248a8f82a3	Emphysema_immune	ALveolar Macrophage	Emphysema vs Healthy	3	3
+HLR1_1d9a945026aaae	Emphysema_immune	B cell	Emphysema vs Healthy	3	3
+HLR1_77154963b21990	Emphysema_immune	Dendritic cell	Emphysema vs Healthy	3	3
+HLR1_d3ca60a2f81cc1	Emphysema_immune	Macrophage	Emphysema vs Healthy	3	3
+HLR1_887e7f6962ad48	Emphysema_immune	Mast cell	Emphysema vs Healthy	3	3
+HLR1_60f6c4ca55fa23	Emphysema_immune	Monocyte	Emphysema vs Healthy	3	3
+HLR1_be2189a7aeb7c3	Emphysema_immune	NK cell	Emphysema vs Healthy	3	3
+HLR1_ec8bb0ad2098dc	Emphysema_immune	Plasma cell	Emphysema vs Healthy	3	3
+HLR1_7a3846648e6364	Emphysema_immune	T cell	Emphysema vs Healthy	3	3
+HLR1_2592e7fd3f1b09	Emphysema_structural	AT1	Emphysema vs Healthy	3	3
+HLR1_033a7002d95df2	Emphysema_structural	AT2	Emphysema vs Healthy	3	3
+HLR1_5c7e4f8783a102	Emphysema_structural	Basal/Club	Emphysema vs Healthy	3	3
+HLR1_ed7a2e6a6c9f5f	Emphysema_structural	Distal fibroblast	Emphysema vs Healthy	3	3
+HLR1_58c0fce03392d2	Emphysema_structural	Endothelial	Emphysema vs Healthy	3	3
+HLR1_21fb04f2178bb0	Emphysema_structural	Lymphatic	Emphysema vs Healthy	3	3
+HLR1_acbb8658815389	Emphysema_structural	Proximal fibroblast	Emphysema vs Healthy	3	3
+HLR1_55b2610e0a15f6	Emphysema_structural	Smooth muscle	Emphysema vs Healthy	3	3
+HLR1_f1eebcaf08c1eb	GSE131907	AT1	former vs never	4	3
+HLR1_e5daf2197512a6	GSE131907	AT2	current vs never	3	4
+HLR1_1731648a2df25e	GSE131907	AT2	former vs never	4	4
+HLR1_144cd87461c542	GSE131907	AT2	former vs current	4	3
+HLR1_7c5663a9b48dcb	GSE131907	Alveolar Mac	current vs never	3	4
+HLR1_ebe1e5296208f5	GSE131907	Alveolar Mac	former vs never	4	4
+HLR1_9b3d7aac604ef2	GSE131907	Alveolar Mac	former vs current	4	3
+HLR1_2decd7d2364077	GSE131907	CD1c+ DCs	former vs never	4	4
+HLR1_2c4808328cd197	GSE131907	CD4+ Th	current vs never	3	4
+HLR1_9d8231ce56693e	GSE131907	CD4+ Th	former vs never	4	4
+HLR1_90d9ce6a1f19d2	GSE131907	CD4+ Th	former vs current	4	3
+HLR1_b1c5f488eebe30	GSE131907	CD8 low T	current vs never	3	4
+HLR1_4bf3100bfe2ae1	GSE131907	CD8 low T	former vs never	4	4
+HLR1_720814d6ae171f	GSE131907	CD8 low T	former vs current	4	3
+HLR1_ad440a472d6abb	GSE131907	Ciliated	former vs never	4	4
+HLR1_e9918985ffb871	GSE131907	Club	former vs never	3	4
+HLR1_78f7bc450358dc	GSE131907	Cytotoxic CD8+ T	current vs never	3	4
+HLR1_d5df35461f04fe	GSE131907	Cytotoxic CD8+ T	former vs never	4	4
+HLR1_f23cab60cbba43	GSE131907	Cytotoxic CD8+ T	former vs current	4	3
+HLR1_12075e1482d789	GSE131907	Follicular B cells	current vs never	3	4
+HLR1_a63a4588d820db	GSE131907	Follicular B cells	former vs never	3	4
+HLR1_a00096a43c6703	GSE131907	Follicular B cells	former vs current	3	3
+HLR1_9a09e3baff97d4	GSE131907	MAST	current vs never	3	4
+HLR1_8e15682908a7ff	GSE131907	MAST	former vs never	4	4
+HLR1_a95b58f5902f65	GSE131907	MAST	former vs current	4	3
+HLR1_386504cce75c26	GSE131907	Monocytes	current vs never	3	4
+HLR1_8a9af0acca7815	GSE131907	Monocytes	former vs never	4	4
+HLR1_2ad0aa9f6f602d	GSE131907	Monocytes	former vs current	4	3
+HLR1_4e74aa9b86580f	GSE131907	NK	current vs never	3	4
+HLR1_c1a45e9de05bd2	GSE131907	NK	former vs never	4	4
+HLR1_c0c911a78f7d20	GSE131907	NK	former vs current	4	3
+HLR1_716288e592ce5a	GSE131907	Naive CD4+ T	former vs current	3	3
+HLR1_6dc1fc65476d3a	GSE131907	Tip-like ECs	former vs never	3	4
+HLR1_58cb753e1e4951	GSE131907	mo-Mac	former vs never	4	4
+HLR1_95db86b206fd00	GSE136831	ATI	COPD vs Healthy	8	7
+HLR1_d7e9b9a9bdb7f3	GSE136831	ATI	IPF vs Healthy	3	7
+HLR1_454f0c441f2ab2	GSE136831	ATII	COPD vs Healthy	12	15
+HLR1_667dbf79322480	GSE136831	ATII	IPF vs Healthy	9	15
+HLR1_414cbf664aa688	GSE136831	B	COPD vs Healthy	16	17
+HLR1_050dfff2a94766	GSE136831	B	IPF vs Healthy	26	17
+HLR1_eff484a17e7d30	GSE136831	B_Plasma	COPD vs Healthy	11	7
+HLR1_be5a797938041a	GSE136831	B_Plasma	IPF vs Healthy	4	7
+HLR1_169889f195fa77	GSE136831	Basal	IPF vs Healthy	21	3
+HLR1_9fe59e8a975100	GSE136831	Ciliated	COPD vs Healthy	13	17
+HLR1_7b3b1e4f1a3b5d	GSE136831	Ciliated	IPF vs Healthy	32	17
+HLR1_7a12af961e33c9	GSE136831	Club	COPD vs Healthy	9	5
+HLR1_5b4957c1660a85	GSE136831	Club	IPF vs Healthy	24	5
+HLR1_372d63463ca004	GSE136831	Fibroblast	COPD vs Healthy	8	12
+HLR1_ed71601f2d94a6	GSE136831	Fibroblast	IPF vs Healthy	24	12
+HLR1_9758dee3d839b9	GSE136831	ILC_A	COPD vs Healthy	5	5
+HLR1_34c7633f609756	GSE136831	ILC_A	IPF vs Healthy	4	5
+HLR1_93e556e3279eb1	GSE136831	Lymphatic	COPD vs Healthy	10	19
+HLR1_03402539ab281f	GSE136831	Lymphatic	IPF vs Healthy	17	19
+HLR1_8c3b7d7e1e40de	GSE136831	Macrophage	COPD vs Healthy	17	28
+HLR1_645c05b8d11a5a	GSE136831	Macrophage	IPF vs Healthy	32	28
+HLR1_b2092994b14fcc	GSE136831	Macrophage_Alveolar	COPD vs Healthy	17	27
+HLR1_9b42ea3425055c	GSE136831	Macrophage_Alveolar	IPF vs Healthy	32	27
+HLR1_a9935203162c72	GSE136831	Myofibroblast	COPD vs Healthy	8	3
+HLR1_08e9ee62cd90fe	GSE136831	Myofibroblast	IPF vs Healthy	21	3
+HLR1_9abb4829077dd3	GSE136831	NK	COPD vs Healthy	16	20
+HLR1_45b29748abb439	GSE136831	NK	IPF vs Healthy	29	20
+HLR1_194f94201cdab7	GSE136831	T	COPD vs Healthy	17	21
+HLR1_a4f2393974b319	GSE136831	T	IPF vs Healthy	31	21
+HLR1_84600b20276676	GSE136831	T_Cytotoxic	COPD vs Healthy	17	20
+HLR1_a242669a116a67	GSE136831	T_Cytotoxic	IPF vs Healthy	31	20
+HLR1_757f3819cca949	GSE136831	T_Regulatory	COPD vs Healthy	7	6
+HLR1_d28e758dbcb707	GSE136831	T_Regulatory	IPF vs Healthy	20	6
+HLR1_5c5ea9cf4da917	GSE136831	VE_Arterial	COPD vs Healthy	3	6
+HLR1_7df9270fa743a7	GSE136831	VE_Arterial	IPF vs Healthy	8	6
+HLR1_afe08cca91a5d0	GSE136831	VE_Capillary_A	COPD vs Healthy	3	3
+HLR1_43cce6a6f5c114	GSE136831	VE_Capillary_A	IPF vs Healthy	6	3
+HLR1_ab153d99759566	GSE136831	VE_Capillary_B	COPD vs Healthy	9	6
+HLR1_fe5afae699e808	GSE136831	VE_Capillary_B	IPF vs Healthy	9	6
+HLR1_0ec1c1b1c653ee	GSE136831	VE_Venous	IPF vs Healthy	10	4
+HLR1_19a5b50080fc11	GSE136831	cDC1	COPD vs Healthy	13	4
+HLR1_63dddfcf1ef182	GSE136831	cDC1	IPF vs Healthy	11	4
+HLR1_6d06bd62d5a61b	GSE136831	cDC2	COPD vs Healthy	16	21
+HLR1_6d1c4c783e7c5e	GSE136831	cDC2	IPF vs Healthy	29	21
+HLR1_802bb8b5eefcd7	GSE136831	cMonocyte	COPD vs Healthy	17	25
+HLR1_43a2bfd48959bd	GSE136831	cMonocyte	IPF vs Healthy	31	25
+HLR1_90190a88131e7c	GSE136831	ncMonocyte	COPD vs Healthy	15	16
+HLR1_505772e26c49b6	GSE136831	ncMonocyte	IPF vs Healthy	24	16
+HLR1_a95b1b4f6d6194	GSE171524	AT1	COVID-19 vs Healthy	18	7
+HLR1_31d2d993a68b05	GSE171524	AT2	COVID-19 vs Healthy	18	7
+HLR1_fda63007d83111	GSE171524	Activated B cells	COVID-19 vs Healthy	11	5
+HLR1_47d7294e1f0df2	GSE171524	Adventitial FB	COVID-19 vs Healthy	18	6
+HLR1_dc7fae57fe42b7	GSE171524	Airway basal	COVID-19 vs Healthy	8	3
+HLR1_a87ce4cc126ad5	GSE171524	Airway ciliated	COVID-19 vs Healthy	10	4
+HLR1_1878f7f5fec09b	GSE171524	Airway club	COVID-19 vs Healthy	11	6
+HLR1_afd62cb61cedfe	GSE171524	Airway goblet	COVID-19 vs Healthy	10	5
+HLR1_f885dae7864af6	GSE171524	Airway smooth muscle	COVID-19 vs Healthy	11	6
+HLR1_7ed4849408761e	GSE171524	Alveolar FB	COVID-19 vs Healthy	17	6
+HLR1_c89d06e9455c22	GSE171524	Alveolar macrophages	COVID-19 vs Healthy	18	7
+HLR1_0fa3884950b622	GSE171524	Arterial endothelial cells	COVID-19 vs Healthy	14	6
+HLR1_650133fb70ab15	GSE171524	CD4+ T cells	COVID-19 vs Healthy	17	7
+HLR1_b072d34ecf7cf4	GSE171524	CD8+ T cells	COVID-19 vs Healthy	16	6
+HLR1_4e331273b4b172	GSE171524	Capillary endothelial cells	COVID-19 vs Healthy	10	6
+HLR1_3d0e5449fcb0ef	GSE171524	Cycling NK/T cells	COVID-19 vs Healthy	17	6
+HLR1_5505b29b189a1b	GSE171524	Cycling epithelial	COVID-19 vs Healthy	9	3
+HLR1_f742fa246eac50	GSE171524	Dendritic cells	COVID-19 vs Healthy	11	7
+HLR1_2ee776288dcc4b	GSE171524	ECM-high epithelial	COVID-19 vs Healthy	5	7
+HLR1_9c22522dedbe80	GSE171524	Endothelial cells (general)	COVID-19 vs Healthy	13	6
+HLR1_1023e3f02a05e6	GSE171524	Intermediate pathological FB	COVID-19 vs Healthy	18	7
+HLR1_4efc8abf63c76d	GSE171524	Mast cells	COVID-19 vs Healthy	12	7
+HLR1_5dbac04cc276c6	GSE171524	Monocyte-derived macrophages	COVID-19 vs Healthy	18	7
+HLR1_7793e7be8359e7	GSE171524	Monocytes	COVID-19 vs Healthy	17	7
+HLR1_8f75a6ccd013db	GSE171524	NK cells	COVID-19 vs Healthy	14	7
+HLR1_bb4d8ba250303a	GSE171524	Other FB	COVID-19 vs Healthy	13	6
+HLR1_968cde5bdfdd7d	GSE171524	Pericytes	COVID-19 vs Healthy	11	6
+HLR1_11ebc675ca171c	GSE171524	Plasma cells	COVID-19 vs Healthy	17	6
+HLR1_1e9ef068fe9f76	GSE171524	Pulmonary venous endothelial cells	COVID-19 vs Healthy	9	6
+HLR1_9464eb03b9cbb8	GSE171524	Transitioning MDM	COVID-19 vs Healthy	18	5
+HLR1_715ea40ab63e5a	GSE171524	Tregs	COVID-19 vs Healthy	7	3
+HLR1_f287f169bf03cc	GSE171541	B cells	COPD vs NonTumor	3	5
+HLR1_45078ed493485d	GSE171541	T cells	COPD vs NonTumor	3	5
+HLR1_41d308b75995b4	GSE171541	alveolar type 2 cells	COPD vs NonTumor	3	5
+HLR1_c1289093c932b7	GSE171541	ciliated cells	COPD vs NonTumor	3	5
+HLR1_1503fc45ba3859	GSE171541	club cells	COPD vs NonTumor	3	5
+HLR1_eeb9b0b798f9c5	GSE171541	dendritic cells	COPD vs NonTumor	3	5
+HLR1_317ab9626fb0f0	GSE171541	endothelial cells	COPD vs NonTumor	3	5
+HLR1_77fa1a932cd32c	GSE171541	macrophages	COPD vs NonTumor	3	5
+HLR1_1d1de58da17d28	GSE171541	mast cells	COPD vs NonTumor	3	5
+HLR1_1536761856aace	GSE171541	monocytes	COPD vs NonTumor	3	5
+HLR1_3f120a18fe175f	GSE171541	natural killer cells	COPD vs NonTumor	3	5
+HLR1_877ae18faf0f24	GSE171541	stromal cells	COPD vs NonTumor	3	5
+HLR1_03a5b46d4dc655	GSE173896	AT1	former vs never	4	3
+HLR1_908479c7afef4e	GSE173896	AT1	COPD vs NonTumor among former	4	4
+HLR1_3390c8b52c7eb8	GSE173896	AT2	former vs never	4	3
+HLR1_26c6ce00f5653e	GSE173896	AT2	COPD former 24–180 mo vs 2 mo	4	4
+HLR1_e8eff99ce4e003	GSE173896	AT2	COPD vs NonTumor among former	8	4
+HLR1_39bafdb6751271	GSE173896	Artery_cell	former vs never	4	3
+HLR1_9e83d41f360fbd	GSE173896	Artery_cell	COPD former 24–180 mo vs 2 mo	4	4
+HLR1_387127d44cfd3c	GSE173896	Artery_cell	COPD vs NonTumor among former	8	4
+HLR1_f4c8f29a47d4b6	GSE173896	B_cell	former vs never	3	3
+HLR1_5cfdaaaa5d175d	GSE173896	B_cell	COPD vs NonTumor among former	6	3
+HLR1_6f7b175b583f5a	GSE173896	CD4T	former vs never	4	3
+HLR1_5c947e5a160368	GSE173896	CD4T	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_1e51157c96d74d	GSE173896	CD4T	COPD vs NonTumor among former	9	4
+HLR1_1fc05c6e60b1ce	GSE173896	CD8T	former vs never	4	3
+HLR1_ade068380cf1b8	GSE173896	CD8T	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_79668d08caafcb	GSE173896	CD8T	COPD vs NonTumor among former	9	4
+HLR1_4c0223edceed44	GSE173896	Capillary_Cell	former vs never	4	3
+HLR1_be7410fa7eced5	GSE173896	Capillary_Cell	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_46bf5ccdecf967	GSE173896	Capillary_Cell	COPD vs NonTumor among former	9	4
+HLR1_f17291697eebeb	GSE173896	Cilia	former vs never	4	3
+HLR1_277e9eba9b4403	GSE173896	Cilia	COPD former 24–180 mo vs 2 mo	3	5
+HLR1_acbf8696c8fe00	GSE173896	Cilia	COPD vs NonTumor among former	8	4
+HLR1_98ee4e841df0f6	GSE173896	Club/Basal	COPD vs NonTumor among former	5	3
+HLR1_d1cf9f2cbeda7b	GSE173896	DC1	former vs never	4	3
+HLR1_6c890ed5a758bd	GSE173896	DC1	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_d907af1ef48c4f	GSE173896	DC1	COPD vs NonTumor among former	9	4
+HLR1_d222b1d7194ba6	GSE173896	DC2	former vs never	4	3
+HLR1_20708f7269ec41	GSE173896	DC2	COPD former 24–180 mo vs 2 mo	3	4
+HLR1_84f1d778e827da	GSE173896	DC2	COPD vs NonTumor among former	7	4
+HLR1_5c50ae265a4886	GSE173896	Fibroblast	former vs never	4	3
+HLR1_2697a9b17cc09c	GSE173896	Fibroblast	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_f2392b4058bad9	GSE173896	Fibroblast	COPD vs NonTumor among former	9	4
+HLR1_16fcea38feb98b	GSE173896	Macrophage	former vs never	4	3
+HLR1_48d7e274010a5b	GSE173896	Macrophage	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_203c143d68e504	GSE173896	Macrophage	COPD vs NonTumor among former	9	4
+HLR1_bc4147d436b666	GSE173896	Mast_cell	former vs never	4	3
+HLR1_c6dafafdaf6340	GSE173896	Mast_cell	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_9017f4f22135d0	GSE173896	Mast_cell	COPD vs NonTumor among former	9	4
+HLR1_e6c8fc7e0edb6c	GSE173896	Mono	former vs never	4	3
+HLR1_500e841074b81d	GSE173896	Mono	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_c22566c38f311b	GSE173896	Mono	COPD vs NonTumor among former	9	4
+HLR1_546a275dcb24c2	GSE173896	NK/NKT	former vs never	4	3
+HLR1_ae6503a8fb0994	GSE173896	NK/NKT	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_a5c49e085f54e1	GSE173896	NK/NKT	COPD vs NonTumor among former	9	4
+HLR1_bbe4f5f651aac7	GSE173896	Neutrophil	COPD vs NonTumor among former	3	3
+HLR1_fd72e4613d644c	GSE173896	Plasma_cell	former vs never	3	3
+HLR1_668353903f2dc3	GSE173896	Plasma_cell	COPD vs NonTumor among former	5	3
+HLR1_0be4dbecea1ffd	GSE173896	Prolif.immune	former vs never	3	3
+HLR1_184ed225ade1a4	GSE173896	Prolif.immune	COPD former 24–180 mo vs 2 mo	3	3
+HLR1_c2809b2943b036	GSE173896	Prolif.immune	COPD vs NonTumor among former	6	3
+HLR1_db8427add73208	GSE173896	SM/Pericyte	COPD former 24–180 mo vs 2 mo	4	4
+HLR1_4bb9e7fce919a2	GSE173896	SM/Pericyte	COPD vs NonTumor among former	8	4
+HLR1_a1860b4bb81870	GSE173896	Vein_cell	former vs never	4	3
+HLR1_108663e0744557	GSE173896	Vein_cell	COPD former 24–180 mo vs 2 mo	4	5
+HLR1_4f3fda3342d1eb	GSE173896	Vein_cell	COPD vs NonTumor among former	9	4
+HLR1_1b60a33b898bf5	Rustam_preT	Alveolar epithelial cells, type 2	COPD vs Healthy	3	8
+HLR1_a18281da35b285	Rustam_preT	B cells	COPD vs Healthy	5	8
+HLR1_541f0ca86bd581	Rustam_preT	Basal cells	COPD vs Healthy	4	8
+HLR1_b9201b79bb8b6e	Rustam_preT	CD8+ enriched T, common subtype	COPD vs Healthy	5	8
+HLR1_3b003cc8daa4ad	Rustam_preT	Ciliated cells, major (common) subtype	COPD vs Healthy	5	6
+HLR1_76b23a1e86f8b4	Rustam_preT	Ciliated cells, secretory-like	COPD vs Healthy	5	9
+HLR1_defbd9f2c60ec0	Rustam_preT	Dendritic cells, conventional (myeloid)	COPD vs Healthy	4	8
+HLR1_c68a9b567a9cd3	Rustam_preT	Endothelial cells, capillary, aerocyte-enriched	COPD vs Healthy	3	8
+HLR1_bc7fb734865ad2	Rustam_preT	Endothelial cells, capillary, common	COPD vs Healthy	4	7
+HLR1_e39405e6edb658	Rustam_preT	Endothelial cells, lymphatic	COPD vs Healthy	4	7
+HLR1_e3bed1c77d9b53	Rustam_preT	Endothelial cells, venous; fenestrated	COPD vs Healthy	5	9
+HLR1_ef147c5d944787	Rustam_preT	Fibroblasts, common subtype	COPD vs Healthy	5	9
+HLR1_4451de7466d30a	Rustam_preT	Intermediate cells	COPD vs Healthy	3	3
+HLR1_b0056ffa87d10b	Rustam_preT	Macrophages, M1-2 intermediate	COPD vs Healthy	3	9
+HLR1_39c18acb6ad738	Rustam_preT	Macrophages, non-inflammatory, M2-like	COPD vs Healthy	3	9
+HLR1_5de61670e1e6fe	Rustam_preT	Mast cells	COPD vs Healthy	5	8
+HLR1_08e547e619537c	Rustam_preT	Monocytes	COPD vs Healthy	3	10
+HLR1_b30ad755d91899	Rustam_preT	Natural killer cells	COPD vs Healthy	4	8
+HLR1_3423ed5eea59b4	Rustam_preT	Pericytes	COPD vs Healthy	3	5
+HLR1_6ae873a25daa91	Rustam_preT	Secretory cells, major (common) subtype	COPD vs Healthy	4	10
+HLR1_d018a8b6af0e69	Rustam_preT	Smooth muscle cells, vascular enriched 1	COPD vs Healthy	4	9
+HLR1_0969048ce311d9	Rustam_preT	Smooth muscle cells, vascular enriched 2	COPD vs Healthy	4	9
+HLR1_5d2813061f0926	Rustam_preT	T cells, central memory and naïve	COPD vs Healthy	5	9
+HLR1_346b1c8f4329b3	Rustam_preT	T-NK intermediate cells	COPD vs Healthy	5	9

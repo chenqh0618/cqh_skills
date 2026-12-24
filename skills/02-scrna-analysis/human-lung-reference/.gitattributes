@@ -1,0 +1,9 @@
+# Pin line endings for checksum-verified release inputs.
+references/v1.0/* -text
+references/*.tsv -text
+references/NOTICE.md text eol=lf
+assets/reference_explorer.html binary
+# Keep the source session report and empty final taxonomy fields byte-exact.
+references/**/R_versions.txt -text whitespace=-blank-at-eol
+references/v1.0/taxonomy.tsv -text whitespace=-blank-at-eol
+references/v1.0/registry.json -diff

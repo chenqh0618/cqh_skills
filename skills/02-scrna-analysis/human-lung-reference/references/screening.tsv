@@ -1,0 +1,25 @@
+record	decision	reason	evidence
+GSE137557	excluded	培养扩增的气道基底细胞与分化上皮。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137557
+GSE183974	excluded	BAL 细胞，排除出组织表达及验证。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183974
+PMID35522264	excluded	吸烟与气道巨噬细胞研究使用灌洗液。	https://pubmed.ncbi.nlm.nih.gov/35522264/
+GSE249584	excluded	外周血单细胞。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249584
+GSE302794	excluded	体外 ALI 分化样本，既往吸烟标签不能改变取材限制。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302794
+GSE302411	excluded	培养后的单细胞染色质开放性数据。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302411
+GSE266789	excluded	胎肺相关的 hPSC 或培养分化材料，与 GSE264407 区分。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266789
+GSE268542	excluded	离体组织实验，不作为在体感染背景。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268542
+GSE280880	not_quantified	已下载核查。提供的 UMI CSV 有细胞列名，缺少可核对的逐行基因标识，不能依行号猜测。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280880
+GSE349189	context_only	面向特定基因面板的空间组织数据，不能直接用作全转录组身份训练。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE349189
+GSE310162	context_only	同一研究的空间技术分支，未作为独立单细胞数据。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310162
+GSE313090	umbrella_only	总系列，按子系列 GSE310058 使用，避免与空间资料重复计算。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313090
+GSE201772	screened	样本仅笼统标为 proximal lung，部分经 CD45 去除，本版不建立独立的远端参照。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201772
+PMID42261399	restricted	论文中载明原始数据未公开，不能作为公开可复核的独立矩阵。	https://pmc.ncbi.nlm.nih.gov/articles/PMC13242826/
+HRA018550	signature_only	原始数据访问未核实，按作者公开的肺气肿表 S3 提取基因表，不回推患者表达。	https://doi.org/10.3390/ijms27177807
+GSE168191	subset	仅纳入外周肺 COPD 计数。排除近端及 8 份可对回 LungMAP 的外周肺对照。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168191
+GSE270667	subset	仅含明确 Tissue 的 6 个 GSM，排除 Organoid 和误拼 Organid。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE270667
+GSE304561	subset	GSM9152863 至 GSM9152869 为新鲜冷冻空间转录组，排除。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE304561
+GSE131907	subset	限定 Sample_Origin 为 nLung。排除肿瘤、淋巴结、脑转移等。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907
+GSE296912	subset	GSM8979803 与 GSM8979804 的细胞维度为 0。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296912
+GSE302339	subset	S18、S59 在 GEO 未提供计数。GEO 的实际可分析供体数与原文不同。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE302339
+GSE319646	subset	GSM9522421 提交 189 个细胞，没有达到 300 个基因下限的细胞。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE319646
+GSE135893	subset	仅取疾病组，供肺对照保留 HLCA 中的版本。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135893
+GSE210659	excluded	吸烟相关鼻与支气管刷检，不作肺组织身份或停烟验证。	https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE210659

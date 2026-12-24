@@ -1,8 +1,10 @@
 # 小鼠肺免疫细胞面板
 
-[内置字典](../assets/mouse_lung_immune.json) · [选择器](../scripts/select_mouse_lung_panels.py) · [评分与绘图](panels-and-plots.md) · [上皮面板](mouse-lung-panels.md)
+[内置字典](../assets/mouse_lung_immune.json) · [选择器](../scripts/select_mouse_lung_panels.py) · [评分与绘图](panels-and-plots.md) · [上皮面板](mouse-lung-epithelial-panels.md)
 
-`mouse_lung_immune` 仅适用于已确认的小鼠肺和小鼠基因符号。12 类基础面板和 15 个可单独提取的细分入口覆盖 240 个展示基因、124 个 UCell 模块、18 个已纳入 Gene 的单基因提示项。另沿用上皮面板的 7 组 cellclass 评分。按需选择，不因字典存在某一项就假定样本中存在相应细胞。
+`mouse_lung_immune` 仅适用于已确认的小鼠肺和小鼠基因符号。12 类基础面板和 15 个可单独提取的细分入口覆盖 240 个展示基因、135 个 UCell 模块、18 个已纳入 Gene 的单基因提示项。另沿用上皮面板的 7 组 cellclass 评分。按需选择，不因字典存在某一项就假定样本中存在相应细胞。
+
+其中 [M01–M11 巨噬细胞 UCell 模块](macrophage-ucell.md) 来自用户提供的人肺配方。小鼠版只保留人到鼠目标唯一的成员，随 `Macrophage`、`AM`、`IM` 分别导出 11、8、10 组。身份程序不变。
 
 ## 提取
 
@@ -23,7 +25,7 @@ python3 "$selector" --immune --format gmt > immune_modules.gmt
 - `--immune` 导出全部基础类型。细分项在原字典的 `subsets` 内，按名称调用时投影到同一个 `by_celltype` 接口，并标明 `parent`。例如 `Macrophage` 一栏已经包含 AM、IM、损伤与功能程序。仅在目标明确分层时选择 `AM IM`。避免把父类、子类与状态当作彼此独立的组成分母。
 - `--format modules` 输出可传给 `panels.modules_file` 的正向成员字典，`--format gmt` 按模块 ID、标签、正向成员输出。两种精简格式均不含单基因项、解释用反向标志或大类身份，使用时一并保留完整 JSON 以查解释及来源。不要把含元数据的完整 JSON 直接作为 `modules_file`。
 - 逐类型以 `identity_module` 计算连续身份代理分数。身份和 UCell 栏可共用同一矩阵的相同分数。`negative_context` 是需核对的鉴别线索，不参与评分，也不是排除门。模块优先在相应父群内解释，绘图仍覆盖全部固定细胞。
-- `provenance.sources` 按来源 ID 给出论文或资源链接、模型和证据定位。基因的 `sources`、模块的 `sources` 与补充的 `context_sources`、`lineage.sources` 分开记录。来源支持标志、过程或模型背景，手工组合是技能内的候选面板，未经原论文作为统一分类器验证。定向检索范围为 PubMed、Europe PMC 开放获取文献和期刊原文，更新于 2026-12-15。
+- `provenance.sources` 按来源 ID 给出模型和证据定位。公开来源含资源链接，用户配方 `MAC_USER` 记录原始定义的 SHA-256。基因的 `sources`、模块的 `sources` 与补充的 `context_sources`、`lineage.sources` 分开记录。来源支持标志、过程或模型背景，手工组合是技能内的候选面板，未经原论文作为统一分类器验证。定向检索范围为 PubMed、Europe PMC 开放获取文献和期刊原文，更新于 2026-12-15。
 
 ## 基础类型、来源和身份程序
 
@@ -31,7 +33,7 @@ python3 "$selector" --immune --format gmt > immune_modules.gmt
 
 | 名称 | Gene / UCell | 身份程序 | 正向成员 | 主要来源与维持 |
 |---|---|---|---|---|
-| `Macrophage` 巨噬细胞 | 75 / 58 | `Mac_core` | Mertk、Fcgr1、Adgre1、Cd68、Mrc1、Lgmn、C1qa、Lpl、Marco、Axl | 肺泡与间质均有驻留细胞。胎肝单核细胞、早期卵黄囊谱系和成年血液单核细胞的贡献取决于位置、年龄和暴露。 |
+| `Macrophage` 巨噬细胞 | 75 / 69 | `Mac_core` | Mertk、Fcgr1、Adgre1、Cd68、Mrc1、Lgmn、C1qa、Lpl、Marco、Axl | 肺泡与间质均有驻留细胞。胎肝单核细胞、早期卵黄囊谱系和成年血液单核细胞的贡献取决于位置、年龄和暴露。 |
 | `Monocyte` 单核细胞 | 33 / 36 | `Mono_core` | Lyz2、Lst1、Csf1r、Ms4a7、Ccr2、Plac8 | 成年主要来自骨髓造血，经血液循环。经典型可向非经典型转化，入肺后可停留或向巨噬及抗原呈递样细胞分化。 |
 | `Dendritic_cell` 树突细胞 | 40 / 32 | `DC_core` | Flt3、Zbtb46、Irf8、Cd74、H2-Ab1 | 成年 cDC 多来自骨髓 DC 前体，经血到肺分化。早期胎肺存在不同前体。pDC 的祖细胞路径有多种证据。 |
 | `Neutrophil` 中性粒细胞 | 32 / 32 | `Neu_core` | Ly6g、Csf3r、Retnlg、Cxcr2、S100a8、S100a9 | 主要在骨髓完成粒细胞发育，血中循环、肺毛细血管滞留或炎症募集后进入组织和气腔。 |
@@ -48,8 +50,8 @@ python3 "$selector" --immune --format gmt > immune_modules.gmt
 
 | 名称 | Gene / UCell | 身份程序 | 正向成员 | 父类和限定 |
 |---|---|---|---|---|
-| `AM` 肺泡巨噬细胞 | 42 / 49 | `AM_mature` | Pparg、Fabp4、Siglecf、Car4、Marco、Itgax、Ear1 | `Macrophage` 区分 Em-AM、Mo-AM 需示踪。Siglecf、CD11b、Spp1 和 Mmp12 随成熟与暴露变化。肺泡腔定位需空间或灌洗证据。 |
-| `IM` 间质巨噬细胞 | 40 / 44 | `IM_core` | C1qa、C1qb、C1qc、Ms4a7、Fcrls、Maf、Stab1 | `Macrophage` 两大表型与 IM1/2/3 大致对应。NAM 有卵黄囊示踪支持，BAM 来源比例未定。空间亚群不能和表型重复计数。 |
+| `AM` 肺泡巨噬细胞 | 42 / 57 | `AM_mature` | Pparg、Fabp4、Siglecf、Car4、Marco、Itgax、Ear1 | `Macrophage` 区分 Em-AM、Mo-AM 需示踪。Siglecf、CD11b、Spp1 和 Mmp12 随成熟与暴露变化。肺泡腔定位需空间或灌洗证据。 |
+| `IM` 间质巨噬细胞 | 40 / 54 | `IM_core` | C1qa、C1qb、C1qc、Ms4a7、Fcrls、Maf、Stab1 | `Macrophage` 两大表型与 IM1/2/3 大致对应。NAM 有卵黄囊示踪支持，BAM 来源比例未定。空间亚群不能和表型重复计数。 |
 | `Classical_monocyte` 经典单核细胞 | 20 / 28 | `Mono_classical` | Ly6c2、Ccr2、Vcan、Plac8、Fn1 | `Monocyte` 经典和过渡状态可连续。转录图谱不能证明已经外渗或最终分化方向。 |
 | `Nonclassical_monocyte` 非经典单核细胞 | 20 / 24 | `Mono_nonclassical` | Nr4a1、Fcgr4、Cx3cr1、Treml4 | `Monocyte` CD64⁺ CD16.2⁺ 组织单核群向 IM 过渡的证据有限。需区分单核、IM 和血管内细胞。 |
 | `cDC1` 常规树突细胞 1 型 | 22 / 25 | `DC_cDC1` | Xcr1、Clec9a、Batf3、Irf8、Cadm1、Itgae | `Dendritic_cell` Xcr1 低不能完全排除，尤其注意发育早期。与 CD8 T、pDC 区分。 |
@@ -101,7 +103,9 @@ python3 "$selector" --immune --format gmt > immune_modules.gmt
 
 ## 成员、缺项和适用范围
 
-先按物种和注释版本精确匹配，记录每个模块的请求成员、命中、缺失和别名依据。不要将 `Siglec5` 自动替换为 `Siglecf`，在 org.Mm.eg.db 3.22.0 中它也可指向 Siglece。`provenance.symbol_notes` 列出旧图谱核对过的别名示例，不会自动修改表达矩阵。保留实测全零。按交集评分时少于 2 个成员记 NA，单个关键基因缺失时另列解释限制。
+先按物种和注释版本精确匹配，记录每个模块的请求成员、命中、缺失和别名依据。不要将 `Siglec5` 自动替换为 `Siglecf`，在 org.Mm.eg.db 3.22.0 中它也可指向 Siglece。单类导出的 `provenance.symbol_notes` 列出旧图谱核对过的别名示例，[混选时按预设查看](panels-and-plots.md#按当前对象选择面板)。选择器不会自动修改表达矩阵。保留实测全零。按交集评分时少于 2 个成员记 NA，单个关键基因缺失时另列解释限制。
+
+下表保留原 124 个模块的检查结果。新增 11 组已核对 GRCm39 2024-A 注释，33 个不同成员均可匹配。尚未在下列三套表达数据上重测新增模块。
 
 | 检查对象 | Gene 精确匹配 → 核对别名后 | 满足最少 2 成员的模块 | 解释 |
 |---|---:|---:|---|
@@ -116,6 +120,6 @@ python3 "$selector" --immune --format gmt > immune_modules.gmt
 
 ## 数据库与许可
 
-47 组保留 Mouse MSigDB 2026.1.Mm 完整命名成员，包括 22 个 MH、21 个 M5 GO:BP、4 个 M2 CP:REACTOME。与 Broad 原始 GMT 按成员集合逐一核对，URL 与 SHA-256 位于 `provenance.gene_set_release.verified_releases`。总库哈希对应 msigdbr 26.1.1 本地全库压缩导出。官方集合按正向成员读入，可能包含生物学上的抑制因子，不能从高分推导净激活。另 77 组为候选标志与表达程序，含继承的即时应答和热休克技术背景。代谢候选核对了 `lung-metabolic-gene-sets` v1.0 的 IMM_001–005、IMM_014 和 RESP_001，使用时不依赖另一个技能。
+47 组保留 Mouse MSigDB 2026.1.Mm 完整命名成员，包括 22 个 MH、21 个 M5 GO:BP、4 个 M2 CP:REACTOME。与 Broad 原始 GMT 按成员集合逐一核对，URL 与 SHA-256 位于 `provenance.gene_set_release.verified_releases`。总库哈希对应 msigdbr 26.1.1 本地全库压缩导出。官方集合按正向成员读入，可能包含生物学上的抑制因子，不能从高分推导净激活。原有 77 组候选标志与表达程序含继承的即时应答和热休克技术背景。另有 11 组用户配方的同源投影，来源及映射独立登记。代谢候选核对了 `lung-metabolic-gene-sets` v1.0 的 IMM_001–005、IMM_014 和 RESP_001，使用时不依赖另一个技能。
 
 Mouse MSigDB 版权归 Broad Institute, Inc.、Massachusetts Institute of Technology 和 Regents of the University of California。保留原 ID 和成员，本面板新增选择、标签和说明。[MSigDB 条款](https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [GSEA](https://pubmed.ncbi.nlm.nih.gov/16199517/) · [Hallmark](https://pubmed.ncbi.nlm.nih.gov/26771021/) · [Mouse MSigDB](https://pubmed.ncbi.nlm.nih.gov/37704782/) · [GO](https://pubmed.ncbi.nlm.nih.gov/41413728/) · [Reactome](https://pubmed.ncbi.nlm.nih.gov/41251150/)

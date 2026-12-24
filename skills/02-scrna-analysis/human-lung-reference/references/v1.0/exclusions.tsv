@@ -1,0 +1,244 @@
+dataset	stage	assay	condition	original	cells	reason
+Banovich	adult	scRNA	Healthy	Hillock-like	2	insufficient_cells_or_comparator
+Banovich	adult	scRNA	Healthy	SMG duct	2	insufficient_cells_or_comparator
+Banovich	adult	scRNA	Healthy	SMG mucous	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	Alveolar fibroblasts	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	CD4 T cells	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	DC2	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	Goblet (bronchial)	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	Lymphatic EC mature	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	Multiciliated (non-nasal)	1	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	Non-classical monocytes	2	insufficient_cells_or_comparator
+Banovich	pediatric	scRNA	Healthy	pre-TB secretory	2	insufficient_cells_or_comparator
+Delorey	unknown	scRNA	COVID-19	Artery EC	2	insufficient_cells_or_comparator
+Delorey	unknown	scRNA	COVID-19	CD4+ Treg	2	insufficient_cells_or_comparator
+Delorey	unknown	scRNA	COVID-19	CD8+ T cells	1	insufficient_cells_or_comparator
+Delorey	unknown	scRNA	COVID-19	Plasma cells PRDM1/BLIMP hi	1	insufficient_cells_or_comparator
+Delorey	unknown	scRNA	COVID-19	RBC	3	unmapped_label
+Delorey	unknown	snRNA	COVID-19	RBC	165	unmapped_label
+Deprez	adult	scRNA	Healthy	AT2	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	Adventitial fibroblasts	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	B cells	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	EC general capillary	2	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	EC venous pulmonary	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	Hillock-like	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	Monocyte-derived Mph	2	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	Myofibroblasts	1	insufficient_cells_or_comparator
+Deprez	adult	scRNA	Healthy	Plasmacytoid DCs	2	insufficient_cells_or_comparator
+GSE131907	adult	scRNA	NonTumor	FB-like cells	1	insufficient_cells_or_comparator
+GSE131907	adult	scRNA	NonTumor	GC B cells in the DZ	1	insufficient_cells_or_comparator
+GSE131907	adult	scRNA	NonTumor	pDCs	2	insufficient_cells_or_comparator
+GSE135893	adult	scRNA	ILD	Plasma Cells	2	insufficient_cells_or_comparator
+GSE135893	adult	scRNA	ILD	Proliferating T Cells	2	insufficient_cells_or_comparator
+GSE135893	adult	scRNA	NSIP	KRT5-/KRT17+	1	insufficient_cells_or_comparator
+GSE135893	adult	scRNA	Sarcoidosis	Basal	2	insufficient_cells_or_comparator
+GSE135893	adult	scRNA	cHP	MUC5AC+ High	1	insufficient_cells_or_comparator
+GSE136831	adult	scRNA	Healthy	Ionocyte	2	insufficient_cells_or_comparator
+GSE171524	adult	snRNA	COVID-19	Neuronal cells	1559	unmapped_label
+GSE171524	adult	snRNA	Healthy	Neuronal cells	331	unmapped_label
+GSE171524	unknown	snRNA	COVID-19	Neuronal cells	127	unmapped_label
+GSE171524	unknown	snRNA	COVID-19	Tuft-like	2	insufficient_cells_or_comparator
+GSE171541	adult	scRNA	COPD	proliferating cells	168	unmapped_label
+GSE171541	adult	scRNA	NonTumor	proliferating cells	629	unmapped_label
+GSE178360	adult	scRNA	Healthy	Platelet	41	unmapped_label
+GSE192483	unknown	scRNA	TB_high	Alveolar_fibroblast	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_high	Arterial_EC	2	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_high	Deuterosomal	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_high	Myofibroblast	2	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_high	Smooth_muscle	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_high	Systemic_EC	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	Myofibroblast	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	Peribronchial_fibroblast	2	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	Smooth_muscle	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	Systemic_EC	1	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	aCap	2	insufficient_cells_or_comparator
+GSE192483	unknown	scRNA	TB_low	gCap	2	insufficient_cells_or_comparator
+GSE215895	fetal	scRNA	Healthy	erythro	1068	unmapped_label
+GSE215895	fetal	scRNA	Healthy	im_megakaryocyte1_(20)	51	unmapped_label
+GSE215895	fetal	scRNA	Healthy	im_megakaryocyte2_(17)	68	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_NA	36	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_SCP_(0)	140	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_immature_neuronal_(2)	72	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_migrating_neuronal_(3)	61	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_neuronal_(6)	54	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_pre_proliferating_SCP_(4)	53	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_proliferating_SCP1_(1)	97	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_proliferating_SCP2_(1)	60	unmapped_label
+GSE215895	fetal	scRNA	Healthy	neuro_proliferating_SCP3_(1)	28	unmapped_label
+GSE222374	adult	scRNA	non_COPD	Club	1	insufficient_cells_or_comparator
+GSE222374	adult	scRNA	non_COPD	Ionocytes	1	insufficient_cells_or_comparator
+GSE222374	adult	scRNA	non_COPD	Suprabasal	1	insufficient_cells_or_comparator
+GSE222374	unknown	scRNA	non_COPD	Ionocytes	1	insufficient_cells_or_comparator
+GSE222374	unknown	scRNA	non_COPD	NEC	2	insufficient_cells_or_comparator
+GSE227691	unknown	scRNA	COPD	Peribronchial_fibroblast	1	insufficient_cells_or_comparator
+GSE227691	unknown	scRNA	COPD	Smooth_muscle	1	insufficient_cells_or_comparator
+GSE227691	unknown	scRNA	NonTumor	Arterial_EC	1	insufficient_cells_or_comparator
+GSE227691	unknown	scRNA	NonTumor	gCap	2	insufficient_cells_or_comparator
+GSE264407	fetal	scRNA	Healthy	Schwann	512	unmapped_label
+GSE269390	adult	scRNA	COPD	Alveolar_fibroblast	2	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	COPD	Deuterosomal	2	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	COPD	Ionocyte	2	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	COPD	Myofibroblast	1	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	COPD	Suprabasal	1	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	NonTumor	Myofibroblast	2	insufficient_cells_or_comparator
+GSE270667	adult	scRNA	NonTumor	Peribronchial_fibroblast	2	insufficient_cells_or_comparator
+GSE279570	unknown	scRNA	non_COPD	Deuterosomal	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Deuterosomal	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Mesothelial	2	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Myofibroblast	2	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Peribronchial_fibroblast	2	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Pericyte	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	COPD	Suprabasal	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	Basal	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	Mesothelial	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	Smooth_muscle	2	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	Subpleural_fibroblast	2	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	Venous_EC	1	insufficient_cells_or_comparator
+GSE296912	unknown	scRNA	non_COPD	pDC	2	insufficient_cells_or_comparator
+GSE302339	adult	scRNA	COPD	Club	2	insufficient_cells_or_comparator
+GSE302339	adult	scRNA	COPD	Deuterosomal	2	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	COPD	Club	1	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	COPD	Deuterosomal	1	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	COPD	Mast	2	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	COPD	Mesothelial	1	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	COPD	Subpleural_fibroblast	1	insufficient_cells_or_comparator
+GSE304561	adult	scRNA	non_COPD	Mesothelial	1	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_negative	Club	1	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_negative	Suprabasal	2	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_positive	Classical_monocyte	1	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_positive	Deuterosomal	1	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_positive	Systemic_EC	2	insufficient_cells_or_comparator
+GSE319646	adult	scRNA_fixed	HIV_positive	cDC1	1	insufficient_cells_or_comparator
+HeFetal	fetal	scRNA	Healthy	COL20A1+ Schwann	35	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Cycling definitive erythroblast	64	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Definitive erythroblast	23	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Definitive erythrocyte	529	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Definitive reticulocyte	179	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Early Schwann	33	unmapped_label
+HeFetal	fetal	scRNA	Healthy	FGFBP2+ Neural progenitor	14	unmapped_label
+HeFetal	fetal	scRNA	Healthy	HMOX1+ primitive erythroblast	82	unmapped_label
+HeFetal	fetal	scRNA	Healthy	KCNIP4+ neuron	28	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Late Schwann	17	unmapped_label
+HeFetal	fetal	scRNA	Healthy	MFNG+ DBH+ neuron	70	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Megakaryocyte	28	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Mid Schwann	41	unmapped_label
+HeFetal	fetal	scRNA	Healthy	PCP4+ neuron	27	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Platelet	11	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Primitive erythrocyte	223	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Proliferating Schwann	7	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Proximal secretory 3	1	insufficient_cells_or_comparator
+HeFetal	fetal	scRNA	Healthy	SMG	1	insufficient_cells_or_comparator
+HeFetal	fetal	scRNA	Healthy	SST+ neuron	36	unmapped_label
+HeFetal	fetal	scRNA	Healthy	Schwann precursor	192	unmapped_label
+HeFetal	fetal	scRNA	Healthy	TM4SF4+ CHODL+ neuron	58	unmapped_label
+HeFetal	fetal	scRNA	Healthy	TM4SF4+ PENK+ neuron	49	unmapped_label
+LTRC_meta_cancer	adult	snRNA_metacell	COPD	Erythrocyte	1	unmapped_label
+LTRC_meta_cancer	adult	snRNA_metacell	COPD	Lipofibroblast 1	2	insufficient_cells_or_comparator
+LTRC_meta_cancer	adult	snRNA_metacell	COPD	Plasmacytoid dendritic cell	1	insufficient_cells_or_comparator
+LTRC_meta_cancer	adult	snRNA_metacell	COPD	Pulmonary artery endothelial	2	insufficient_cells_or_comparator
+LTRC_meta_cancer	adult	snRNA_metacell	COPD	Subpleural fibroblast	1	insufficient_cells_or_comparator
+LTRC_meta_cancer	adult	snRNA_metacell	NonTumor	Erythrocyte	2	unmapped_label
+LTRC_meta_cancer	adult	snRNA_metacell	NonTumor	Plasmacytoid dendritic cell	2	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	COPD	Alveolar type 2 cell proliferating	1	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	COPD	Capillary 1	2	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	COPD	Erythrocyte	6	unmapped_label
+LTRC_meta_nocancer	adult	snRNA_metacell	COPD	Perichondrial chondroprogenitor	2	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	COPD	Schwann cell	1	unmapped_label
+LTRC_meta_nocancer	adult	snRNA_metacell	non_COPD	Cycling lymphatic endothelial cell of lung	2	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	non_COPD	Non-classical monocyte	2	insufficient_cells_or_comparator
+LTRC_meta_nocancer	adult	snRNA_metacell	non_COPD	Secondary crest myofibroblast	2	insufficient_cells_or_comparator
+Lafyatis	adult	scRNA	Healthy	Deuterosomal	2	insufficient_cells_or_comparator
+Lafyatis	adult	scRNA	Healthy	Hematopoietic stem cells	1	insufficient_cells_or_comparator
+Lafyatis	adult	scRNA	Healthy	Mesothelium	2	insufficient_cells_or_comparator
+LungMAP	adult	scRNA	Healthy	ILC	1	insufficient_cells_or_comparator
+LungMAP	adult	scRNA	Healthy	Megakaryocyte/Platelet	2	unmapped_label
+LungMAP	adult	scRNA	Healthy	Tuft	1	insufficient_cells_or_comparator
+LungMAP	adult	scRNA	Healthy	cDC1	2	insufficient_cells_or_comparator
+LungMAP	adult	scRNA	Healthy	pMON	2	insufficient_cells_or_comparator
+Madissoon2019	adult	scRNA	Healthy	Alveolar Mph MT-positive	1	insufficient_cells_or_comparator
+Madissoon2019	adult	scRNA	Healthy	Club (non-nasal)	2	insufficient_cells_or_comparator
+Madissoon2022_bronchus	adult	scRNA	Healthy	Chondrocyte	1	insufficient_cells_or_comparator
+Madissoon2022_bronchus	adult	scRNA	Healthy	Erythrocyte	41	unmapped_label
+Madissoon2022_bronchus	adult	scRNA	Healthy	Megakaryocyte	2	unmapped_label
+Madissoon2022_bronchus	adult	scRNA	Healthy	Muscle_smooth_airway	2	insufficient_cells_or_comparator
+Madissoon2022_bronchus	adult	scRNA	Healthy	Schwann_Myelinating	1	unmapped_label
+Madissoon2022_bronchus	adult	scRNA	Healthy	Schwann_nonmyelinating	3	unmapped_label
+Madissoon2022_lobe	adult	scRNA	Healthy	Erythrocyte	272	unmapped_label
+Madissoon2022_lobe	adult	scRNA	Healthy	Megakaryocyte	8	unmapped_label
+Madissoon2022_lobe	adult	scRNA	Healthy	Neuroendocrine	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	scRNA	Healthy	SMG_Mucous	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	scRNA	Healthy	Schwann_Myelinating	1	unmapped_label
+Madissoon2022_lobe	adult	scRNA	Healthy	Schwann_nonmyelinating	1	unmapped_label
+Madissoon2022_lobe	adult	snRNA	Healthy	B_naive	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	CD4_TRM	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	CD8_EM	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	CD8_EM/EMRA	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	CD8_TRM	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	DC_2	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	Deuterosomal	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	MAIT	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	Megakaryocyte	1	unmapped_label
+Madissoon2022_lobe	adult	snRNA	Healthy	Muscle_smooth_airway	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	NAF_perineurial	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	NK_CD11d	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	NK_CD56bright	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	SMG_Basal	1	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	T_reg	2	insufficient_cells_or_comparator
+Madissoon2022_lobe	adult	snRNA	Healthy	gdT	2	insufficient_cells_or_comparator
+Misharin	adult	scRNA	Healthy	Goblet (bronchial)	1	insufficient_cells_or_comparator
+Misharin	adult	scRNA	Healthy	Goblet (subsegmental)	1	insufficient_cells_or_comparator
+Misharin	adult	scRNA	Healthy	Hematopoietic stem cells	1	insufficient_cells_or_comparator
+Misharin	adult	scRNA	Healthy	Smooth muscle FAM83D+	2	insufficient_cells_or_comparator
+Misharin	adult	scRNA	Healthy	Suprabasal	2	insufficient_cells_or_comparator
+PedDev	adult	scRNA	Healthy	AT2_e	2	insufficient_cells_or_comparator
+PedDev	adult	scRNA	Healthy	B_proliferating	1	insufficient_cells_or_comparator
+PedDev	adult	scRNA	Healthy	Chondrocyte	2	insufficient_cells_or_comparator
+PedDev	adult	scRNA	Healthy	Erythrocyte	11	unmapped_label
+PedDev	adult	scRNA	Healthy	cDC1	1	insufficient_cells_or_comparator
+PedDev	adult	scRNA	Healthy	pDC	1	insufficient_cells_or_comparator
+PedDev	pediatric	scRNA	Healthy	Erythrocyte	265	unmapped_label
+PedDev	pediatric	scRNA	Healthy	Schwann_cell	129	unmapped_label
+Reyfman	adult	scRNA	Healthy	Goblet (bronchial)	2	insufficient_cells_or_comparator
+Reyfman	adult	scRNA	Healthy	Goblet (subsegmental)	2	insufficient_cells_or_comparator
+Reyfman	adult	scRNA	Healthy	Neuroendocrine	2	insufficient_cells_or_comparator
+Reyfman	adult	scRNA	Healthy	Pericytes	1	insufficient_cells_or_comparator
+Reyfman	adult	scRNA	Healthy	Smooth muscle FAM83D+	2	insufficient_cells_or_comparator
+Reyfman	adult	scRNA	Healthy	Subpleural fibroblasts	1	insufficient_cells_or_comparator
+Reyfman	unknown	scRNA	IPF	Erythroblasts	9	unmapped_label
+Rustam_T	adult	scRNA	Healthy	Glial, Schwann cells	7	unmapped_label
+Rustam_T	adult	scRNA	Healthy	Undetermined or mixed	119	unmapped_label
+Rustam_T	pediatric	scRNA	Healthy	Alveolar epithelial cells, type 1	2	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Basal cells	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Fibroblasts, adventitial-enriched	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Fibroblasts, alveolar-enriched	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Glial, Schwann cells	1	unmapped_label
+Rustam_T	pediatric	scRNA	Healthy	Hybrid cells	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Neutrophils	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Secretory cells, mucous	1	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	T cells, interferon-stimulated	2	insufficient_cells_or_comparator
+Rustam_T	pediatric	scRNA	Healthy	Undetermined or mixed	2	unmapped_label
+Rustam_preT	adult	scRNA	COPD	Glial, Schwann cells	61	unmapped_label
+Rustam_preT	adult	scRNA	COPD	Undetermined or mixed	366	unmapped_label
+Rustam_preT	adult	scRNA	Healthy	Glial, Schwann cells	68	unmapped_label
+Rustam_preT	adult	scRNA	Healthy	Myoepithelial cells	2	insufficient_cells_or_comparator
+Rustam_preT	adult	scRNA	Healthy	Undetermined or mixed	209	unmapped_label
+Rustam_preT	pediatric	scRNA	Healthy	Glandular, mucous cells	1	insufficient_cells_or_comparator
+Rustam_preT	pediatric	scRNA	Healthy	Glial, Schwann cells	18	unmapped_label
+Rustam_preT	pediatric	scRNA	Healthy	Ionocytes	1	insufficient_cells_or_comparator
+Rustam_preT	pediatric	scRNA	Healthy	Undetermined or mixed	26	unmapped_label
+Schiller2020	adult	scRNA	NonTumor	MKI67+ cells	360	unmapped_label
+Schiller2020	adult	scRNA	NonTumor	MegaK	5	unmapped_label
+Schiller2020	adult	scRNA	PF_other	MKI67+ cells	210	unmapped_label
+Schiller2021	adult	scRNA	NonTumor	Proliferating cells	335	unmapped_label
+Travaglini	adult	scRNA	NonTumor	Goblet (subsegmental)	1	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Alveolar Mph MT-positive	2	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Basal resting	2	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Deuterosomal	1	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Goblet (bronchial)	2	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Hematopoietic stem cells	2	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Lymphatic EC differentiating	1	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Pericytes	2	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	Smooth muscle FAM83D+	1	insufficient_cells_or_comparator
+VieiraBraga	adult	scRNA	Healthy	T cells proliferating	2	insufficient_cells_or_comparator
+Wang	adult	snRNA	Healthy	enucleated erythrocytes	13	unmapped_label
+Wang	pediatric	snRNA	Healthy	enucleated erythrocytes	189	unmapped_label

@@ -1,0 +1,10 @@
+dataset	assay	condition	tumor	donor	units	neutrophils	monocytes	neutrophils_called_mono	neutrophils_rejected	monocytes_called_mono	monocytes_rejected	neutrophil_median	monocyte_median	auc_pair	auc_if_called_mono
+GSE171541	scRNA	COPD	distant	Overall	3	475	503	248	212	257	175	0.010446117	-0.47551163	0.99117715	0.99722292
+GSE171541	scRNA	NonTumor	distant	Overall	5	300	1085	167	116	745	269	0.0055189069	-0.52990665	0.98991091	0.99234819
+GSE171541	scRNA	NonTumor	distant_lesion	Overall	1	3	49	2	1	19	16	-0.30189075	-0.40484182	0.70068027	0.78947368
+GSE173896	scRNA	COPD	uninvolved	Overall	9	164	1636	38	119	1281	308	0.083778344	-0.4824186	0.98290372	0.95842064
+GSE173896	scRNA	NonTumor	uninvolved	Overall	7	357	1789	149	187	1456	300	0.097653531	-0.48776587	0.99233724	0.99450549
+GSE178360	scRNA	Healthy	no	Overall	3	53	2516	28	22	1871	556	0.0068347756	-0.54759479	0.99904011	0.99979003
+Rustam_T	scRNA	Healthy	unknown	Overall	6	2622	1936	1481	1057	814	701	0.0021336127	-0.43411337	0.99101846	0.99301223
+Rustam_preT	scRNA	COPD	unknown	Overall	5	36	1212	24	12	577	520	-0.0015258731	-0.43731163	0.99360561	0.99862796
+Rustam_preT	scRNA	Healthy	unknown	Overall	10	1015	2340	761	231	1132	858	0.047949281	-0.43518489	0.99660435	0.99735447

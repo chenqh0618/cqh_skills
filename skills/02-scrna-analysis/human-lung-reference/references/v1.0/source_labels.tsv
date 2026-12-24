@@ -1,0 +1,967 @@
+dataset	label	parent
+BPD	AEC	Arterial_EC
+BPD	AF1	Alveolar_fibroblast
+BPD	AF2	Alveolar_fibroblast
+BPD	AM	AM
+BPD	ASMC	Airway_SMC
+BPD	AT1	AT1
+BPD	AT2	AT2
+BPD	BCell	B_cell
+BPD	Basal	Basal
+BPD	CAP1	gCap
+BPD	CAP2	aCap
+BPD	Ciliated	Ciliated
+BPD	Deuterosomal	Deuterosomal
+BPD	Goblet/Mucous/Serous/Secretory	Secretory
+BPD	IM	IM
+BPD	LEC	Lymphatic_EC
+BPD	MON	Monocyte
+BPD	Mast	Mast
+BPD	Mesothelial	Mesothelial
+BPD	NK	NK
+BPD	PC	Pericyte
+BPD	PNEC	PNEC
+BPD	Plasma	Plasma_cell
+BPD	Proliferating AT2	AT2
+BPD	RAS	Secretory
+BPD	SCMF	Myofibroblast
+BPD	TCell	T_cell
+BPD	VEC	Venous_EC
+BPD	VSMC	Vascular_SMC
+BPD	cDC	DC
+BPD	pDC	pDC
+Barnes	APOE+ MΦ	Macrophage
+Barnes	Baso/Eosino	Immune_other
+Barnes	CD16+ NK	NK
+Barnes	CD16+ mono	Nonclassical_monocyte
+Barnes	CD4 T	CD4_T
+Barnes	CD5+ Mature B	B_cell
+Barnes	CD5- Mature B	B_cell
+Barnes	CD56bright NK	NK
+Barnes	CD8 T	CD8_T
+Barnes	CMP	HSPC
+Barnes	CXCL9+ MΦ	Macrophage
+Barnes	Cycling NK	NK
+Barnes	DC1	cDC1
+Barnes	DC2	cDC2
+Barnes	GMP	HSPC
+Barnes	HSC/MPP	HSPC
+Barnes	ILC2	ILC
+Barnes	ILC3	ILC
+Barnes	ILCP	ILC
+Barnes	Immature B	B_cell
+Barnes	Intermediate NK	NK
+Barnes	LMPP/ELP	HSPC
+Barnes	Large pre-B	B_cell
+Barnes	Late pre-B	B_cell
+Barnes	Late pro-B	B_cell
+Barnes	MEP	HSPC
+Barnes	Mast	Mast
+Barnes	Myelocyte-like	Immune_other
+Barnes	MΦ	Macrophage
+Barnes	Neutrophil	Neutrophil
+Barnes	Pre-pDC/DC5	DC
+Barnes	Pre-pro-B	B_cell
+Barnes	Pro-B	B_cell
+Barnes	Pro-B/Pre-B transition	B_cell
+Barnes	Pro-monocyte	Monocyte
+Barnes	Pro-myelocyte	Immune_other
+Barnes	S100A12-hi CD14+ mono	Classical_monocyte
+Barnes	S100A12-lo CD14+ mono	Classical_monocyte
+Barnes	T progenitors	HSPC
+Barnes	Treg	CD4_T
+Barnes	Type 1 innate T	T_cell
+Barnes	Type 3 innate T	T_cell
+Barnes	aDC	DC
+Barnes	aNK	NK
+Barnes	pDC	pDC
+Barnes	κ small pre-B	B_cell
+Barnes	λ small pre-B	B_cell
+Emphysema_AT2	 AT2-bulk	AT2
+Emphysema_AT2	AT2-signaling	AT2
+GSE173896	Artery_cell	Arterial_EC
+GSE173896	CD4T	CD4_T
+GSE173896	CD8T	CD8_T
+GSE173896	Capillary_Cell	Capillary_EC
+GSE173896	Cilia	Ciliated
+GSE173896	Club/Basal	Epithelial_other
+GSE173896	Lymphatic_Cell	Lymphatic_EC
+GSE173896	Mono	Monocyte
+GSE173896	Prolif.immune	Immune_other
+GSE173896	SM/Pericyte	Stromal_other
+GSE173896	Vein_cell	Venous_EC
+GSE178360	AT1	AT1
+GSE178360	AT2	AT2
+GSE178360	Adventitial Fibroblast	Adventitial_fibroblast
+GSE178360	Aerocyte	aCap
+GSE178360	Airway Smooth Muscle	Airway_SMC
+GSE178360	Alveolar Fibroblast	Alveolar_fibroblast
+GSE178360	Artery	Arterial_EC
+GSE178360	B	B_cell
+GSE178360	Basophil/Mast	Immune_other
+GSE178360	Bronchial Vessel	Systemic_EC
+GSE178360	CD4+ T	CD4_T
+GSE178360	CD8+ T	CD8_T
+GSE178360	Ciliated	Ciliated
+GSE178360	Classical Monocyte	Classical_monocyte
+GSE178360	Dendritic	DC
+GSE178360	Deuterosomal	Deuterosomal
+GSE178360	Differentiating Basal	Basal
+GSE178360	FOXJ1+ Secretory	Epithelial_other
+GSE178360	Fibromyocyte	Stromal_other
+GSE178360	Immature AT1	Transitional_alveolar
+GSE178360	LGR5+ Fibroblast	Fibroblast
+GSE178360	Lymphatic	Lymphatic_EC
+GSE178360	MUC5AC+ MUC5B+	Goblet
+GSE178360	MUC5B+	Secretory
+GSE178360	Macrophage	Macrophage
+GSE178360	Natural Killer	NK
+GSE178360	Neuroendocrine	PNEC
+GSE178360	Neutrophil	Neutrophil
+GSE178360	Nonclassical Monocyte	Nonclassical_monocyte
+GSE178360	Pericyte	Pericyte
+GSE178360	Plasma	Plasma_cell
+GSE178360	Platelet	unknown
+GSE178360	Proliferating	Epithelial_other
+GSE178360	Proliferating AT2	AT2
+GSE178360	Proliferating Immune	Immune_other
+GSE178360	Proliferating NK/T	Immune_other
+GSE178360	SFTPB+ KRT5- Basal	Basal
+GSE178360	SFTPB+ KRT5_low Basal	Basal
+GSE178360	SFTPB+ SCGB3A2+ SCGB1A1+	TRB_secretory
+GSE178360	SFTPB+ SCGB3A2+ SCGB1A1-	TRB_secretory
+GSE178360	SFTPB- KRT5+ Basal	Basal
+GSE178360	SFTPC+ SCGB3A2+	AT0
+GSE178360	Vascular Smooth Muscle	Vascular_SMC
+GSE178360	Vein	Venous_EC
+GSE178360	gCap	gCap
+GSE215895	doublet	unknown
+GSE215895	endo_arterial_(9)	Arterial_EC
+GSE215895	endo_bronchial_(8)	Systemic_EC
+GSE215895	endo_capillary_(2)	Capillary_EC
+GSE215895	endo_immature1_(0)	Immature_EC
+GSE215895	endo_immature2_(1)	Immature_EC
+GSE215895	endo_immature3_(11)	Immature_EC
+GSE215895	endo_immature4_(5)	Immature_EC
+GSE215895	endo_immature_arterial1_(12)	Arterial_EC
+GSE215895	endo_immature_arterial2_(6)	Arterial_EC
+GSE215895	endo_immature_venous_(4)	Venous_EC
+GSE215895	endo_lymphatic_(7)	Lymphatic_EC
+GSE215895	endo_proliferating1_(10)	Endothelial_other
+GSE215895	endo_proliferating2_(14)	Endothelial_other
+GSE215895	endo_proliferating3_(3)	Endothelial_other
+GSE215895	endo_venous_(13)	Venous_EC
+GSE215895	epi_CTGF^high_distal_(3)	Epithelial_other
+GSE215895	epi_NE_progenitor_(7)	PNEC
+GSE215895	epi_SFTPC^high_distal_(9)	Late_tip
+GSE215895	epi_SOX9^high_Etv5^high_distal_(10)	Bud_tip
+GSE215895	epi_SOX9^high_Etv5^medium_distal_(2)	Bud_tip
+GSE215895	epi_ciliated_(14)	Ciliated
+GSE215895	epi_intermediate_(1)	Stalk
+GSE215895	epi_neuroendocrine1[NE1]_(11)	PNEC
+GSE215895	epi_neuroendocrine2[NE2]_(12)	PNEC
+GSE215895	epi_proliferating1_(8)	Epithelial_other
+GSE215895	epi_proliferating2_(13)	Epithelial_other
+GSE215895	epi_proliferating3_(5)	Epithelial_other
+GSE215895	epi_proximal_progenitor1_(6)	Early_airway
+GSE215895	epi_proximal_progenitor2_(4)	Early_airway
+GSE215895	epi_proximal_secretory_(0)	Secretory
+GSE215895	erythro	unknown
+GSE215895	im_B_cell_(15)	B_cell
+GSE215895	im_ILC2_(21)	ILC
+GSE215895	im_ILC3_(12)	ILC
+GSE215895	im_conventional_dendritic_(19)	DC
+GSE215895	im_dendritic_(11)	DC
+GSE215895	im_immature_macrophage1_(2)	Macrophage
+GSE215895	im_immature_macrophage2_(0)	Macrophage
+GSE215895	im_immature_monocyte1_(10)	Monocyte
+GSE215895	im_immature_monocyte2_(4)	Monocyte
+GSE215895	im_lymphoid_progenitor_(7)	Immune_other
+GSE215895	im_macrophage_(16)	Macrophage
+GSE215895	im_mast/basophil_(18)	Immune_other
+GSE215895	im_megakaryocyte1_(20)	unknown
+GSE215895	im_megakaryocyte2_(17)	unknown
+GSE215895	im_migrating_dendritic_(5)	DC_migratory
+GSE215895	im_monocyte_(14)	Monocyte
+GSE215895	im_myeloid_progenitor1_(6)	Immune_other
+GSE215895	im_myeloid_progenitor2_(3)	Immune_other
+GSE215895	im_myeloid_progenitor3_(13)	Immune_other
+GSE215895	im_natural_killer_[NK]_(1)	NK
+GSE215895	im_neutrophils_(9)	Neutrophil
+GSE215895	im_proliferating_myeloid_(8)	Immune_other
+GSE215895	mes_ASM_(13)	Airway_SMC
+GSE215895	mes_Arw_fibro_(16)	Peribronchial_fibroblast
+GSE215895	mes_adventitial_fibro_(10)	Adventitial_fibroblast
+GSE215895	mes_chondroblast_(18)	Chondrocyte
+GSE215895	mes_immature1_(0)	Early_mesenchyme
+GSE215895	mes_immature2_(2)	Early_mesenchyme
+GSE215895	mes_immature3_(17)	Early_mesenchyme
+GSE215895	mes_immature4_(1)	Early_mesenchyme
+GSE215895	mes_immature5_(6)	Early_mesenchyme
+GSE215895	mes_immature_ASM1_(8)	Airway_SMC
+GSE215895	mes_immature_ASM2_(12)	Airway_SMC
+GSE215895	mes_immature_COL13A1^pos_fibro1_(4)	Fibroblast
+GSE215895	mes_immature_COL13A1^pos_fibro2_(5)	Fibroblast
+GSE215895	mes_immature_adventitial_fibro_(9)	Adventitial_fibroblast
+GSE215895	mes_mesothelial_(19)	Mesothelial
+GSE215895	mes_pericyte_(14)	Pericyte
+GSE215895	mes_proliferating1_(15)	Stromal_other
+GSE215895	mes_proliferating1_(3)	Stromal_other
+GSE215895	mes_proliferating2_(11)	Stromal_other
+GSE215895	mes_proliferating3_(7)	Stromal_other
+GSE215895	mes_proliferating_SM_(20)	Stromal_other
+GSE215895	neuro_NA	unknown
+GSE215895	neuro_SCP_(0)	unknown
+GSE215895	neuro_immature_neuronal_(2)	unknown
+GSE215895	neuro_migrating_neuronal_(3)	unknown
+GSE215895	neuro_neuronal_(6)	unknown
+GSE215895	neuro_pre_proliferating_SCP_(4)	unknown
+GSE215895	neuro_proliferating_SCP1_(1)	unknown
+GSE215895	neuro_proliferating_SCP2_(1)	unknown
+GSE215895	neuro_proliferating_SCP3_(1)	unknown
+GSE222374	AT1	AT1
+GSE222374	AT2	AT2
+GSE222374	Basal	Basal
+GSE222374	Ciliated	Ciliated
+GSE222374	Club	Club
+GSE222374	Goblet	Goblet
+GSE222374	Ionocytes	Ionocyte
+GSE222374	NEC	PNEC
+GSE222374	SPINK2+ cells	Epithelial_other
+GSE222374	Suprabasal	Suprabasal
+GSE264407	Aerocyte	aCap
+GSE264407	Airway SMC	Airway_SMC
+GSE264407	Airway fibroblast progenitors	Peribronchial_fibroblast
+GSE264407	Arterial EC	Arterial_EC
+GSE264407	B-cells	B_cell
+GSE264407	Basal cells	Basal
+GSE264407	Budtip progenitors	Bud_tip
+GSE264407	CD1C+ DC	cDC2
+GSE264407	Chondrocyte	Chondrocyte
+GSE264407	Ciliated precursor cells	Deuterosomal
+GSE264407	Club cells	Club
+GSE264407	Common lymphoid progenitor (CLP)	Immune_other
+GSE264407	Cycling B cells	B_cell
+GSE264407	Cycling early capillaries	Capillary_EC
+GSE264407	Cycling fibroblasts	Fibroblast
+GSE264407	Cycling lymphoctyes	Immune_other
+GSE264407	Early fibroblasts	Fibroblast
+GSE264407	Erythrocyte-like EC-1	Endothelial_other
+GSE264407	Erythrocyte-like EC-2	Endothelial_other
+GSE264407	FLT3+ preDC	DC
+GSE264407	IL7R+ T cells	T_cell
+GSE264407	Immature DP leukocytes	Immune_other
+GSE264407	Intermediate lymphatic EC	Lymphatic_EC
+GSE264407	KIT+CA4+ endothelial cells	Capillary_EC
+GSE264407	Lipofibroblast precursors	Fibroblast
+GSE264407	Lipofibroblasts	Fibroblast
+GSE264407	Lymphatic EC	Lymphatic_EC
+GSE264407	Macrophage	Macrophage
+GSE264407	Mature ciliated cells	Ciliated
+GSE264407	Monocyte 1	Monocyte
+GSE264407	Monocyte 2	Monocyte
+GSE264407	Monocyte/macrophage precursor cells	Immune_other
+GSE264407	NKX2-1+SOX9+CFTR+ cells	Early_airway
+GSE264407	NRGN+ cells	Epithelial_other
+GSE264407	PNEC	PNEC
+GSE264407	PTEN+STAT3+ cells	Epithelial_other
+GSE264407	Plasma cell	Plasma_cell
+GSE264407	Proliferating macrophage/monocyte cells	Immune_other
+GSE264407	Proliferating progenitors	Epithelial_other
+GSE264407	SCGB3A2+FOXJ1+ cells	Epithelial_other
+GSE264407	SCGB3A2+SFTPB+CFTR+ cells	Secretory
+GSE264407	SMG basal cells	Basal
+GSE264407	SMG secretory cells	Secretory
+GSE264407	SOX2highCFTR+ cells	Early_airway
+GSE264407	SOX2lowCFTR+ cells	Early_airway
+GSE264407	Schwann	unknown
+GSE264407	Stromal-like cells 1	Epithelial_other
+GSE264407	Stromal-like cells 2	Epithelial_other
+GSE264407	Tip cells	Bud_tip
+GSE264407	Uncommitted cells	Early_mesenchyme
+GSE264407	Unknown stromal cells	Stromal_other
+GSE264407	Vascular SMC	Vascular_SMC
+GSE264407	Venous EC	Venous_EC
+GSE264407	aM-like cells	Macrophage
+GSE264407	aM1 cells	Macrophage
+GSE264407	aM2 cells	Macrophage
+GSE264407	gCap	gCap
+GSE264407	pDC	pDC
+GSE310058	ABC	Aberrant_basaloid
+GSE310058	AM_CSF	AM
+GSE310058	AM_HSP	AM
+GSE310058	AM_c	AM
+GSE310058	AM_ifit	AM
+GSE310058	AM_inflam	AM
+GSE310058	AM_p	AM
+GSE310058	AM_p21	AM
+GSE310058	AT1_c	AT1
+GSE310058	AT1_i	AT1
+GSE310058	AT2_SCGB3A2	AT2
+GSE310058	AT2_b	AT2
+GSE310058	AT2_div	AT2
+GSE310058	AT2_i	AT2
+GSE310058	AT2_s	AT2
+GSE310058	Aerocyte_c	aCap
+GSE310058	Aerocyte_i	aCap
+GSE310058	Artery_c	Arterial_EC
+GSE310058	Artery_i	Arterial_EC
+GSE310058	B	B_cell
+GSE310058	Basal	Basal
+GSE310058	CD4_TRM	CD4_T
+GSE310058	CD8_TEM/TEMRA	CD8_T
+GSE310058	CD8_TRM	CD8_T
+GSE310058	Cil_CD55	Ciliated
+GSE310058	Cil_MUC	Ciliated
+GSE310058	Cil_SAA	Ciliated
+GSE310058	Cil_c	Ciliated
+GSE310058	DC1	cDC1
+GSE310058	DC2	cDC2
+GSE310058	DC_div	DC
+GSE310058	Deutorosome	Deuterosomal
+GSE310058	Endo_div	Endothelial_other
+GSE310058	Fibroblast_Adventitial_c	Adventitial_fibroblast
+GSE310058	Fibroblast_Adventitial_i	Adventitial_fibroblast
+GSE310058	Fibroblast_Alveolar_c	Alveolar_fibroblast
+GSE310058	Fibroblast_Alveolar_i	Alveolar_fibroblast
+GSE310058	Fibroblast_CTHRC1	Fibroblast
+GSE310058	Fibroblast_FRC	Fibroblast
+GSE310058	Fibroblast_IR	Fibroblast
+GSE310058	Fibroblast_PB	Peribronchial_fibroblast
+GSE310058	Goblet	Goblet
+GSE310058	IM_fibro	IM
+GSE310058	IM_i	IM
+GSE310058	Lymphatic	Lymphatic_EC
+GSE310058	MAIT	T_cell
+GSE310058	MTM	Macrophage
+GSE310058	Mac_div	Macrophage
+GSE310058	Mast	Mast
+GSE310058	Mesothelial	Mesothelial
+GSE310058	Monocyte	Monocyte
+GSE310058	Myofibroblast	Myofibroblast
+GSE310058	NK	NK
+GSE310058	PNEC	PNEC
+GSE310058	Pericyte	Pericyte
+GSE310058	Plasma	Plasma_cell
+GSE310058	SCGB1A1	Club
+GSE310058	SCGB3A2	Secretory
+GSE310058	SMC_a	Airway_SMC
+GSE310058	SMC_v	Vascular_SMC
+GSE310058	Sec_div	Secretory
+GSE310058	Sec_i	Secretory
+GSE310058	Systemic	Systemic_EC
+GSE310058	TUFT	Tuft
+GSE310058	T_Naive	T_cell
+GSE310058	T_div	T_cell
+GSE310058	Treg	CD4_T
+GSE310058	Vein_c	Venous_EC
+GSE310058	Vein_i	Venous_EC
+GSE310058	gCap_c	gCap
+GSE310058	gCap_i	gCap
+GSE310058	gCap_s	gCap
+GSE310058	maDC	DC_migratory
+GSE310058	pDC	pDC
+HeFetal	ACTC+ SMC	Smooth_muscle
+HeFetal	APOE+ MΦ1	Macrophage
+HeFetal	APOE+ MΦ2	Macrophage
+HeFetal	ASPN+ chondrocyte	Chondrocyte
+HeFetal	AT1	AT1
+HeFetal	AT2	AT2
+HeFetal	Activated NK	NK
+HeFetal	Adventitial fibro	Adventitial_fibroblast
+HeFetal	Aerocyte	aCap
+HeFetal	Airway fibro	Peribronchial_fibroblast
+HeFetal	Alveolar fibro	Alveolar_fibroblast
+HeFetal	Arterial endo	Arterial_EC
+HeFetal	Basophil	Basophil
+HeFetal	CD16+ NK	NK
+HeFetal	CD4 T	CD4_T
+HeFetal	CD5+ CCL22+ mature B	B_cell
+HeFetal	CD5+ CCL22- mature B	B_cell
+HeFetal	CD5- Mature B	B_cell
+HeFetal	CD56bright NK	NK
+HeFetal	CD8 T	CD8_T
+HeFetal	CMP	Immune_other
+HeFetal	COL20A1+ Schwann	unknown
+HeFetal	CX3CR1+ MΦ	Macrophage
+HeFetal	CXCL9+ MΦ	Macrophage
+HeFetal	Ciliated	Ciliated
+HeFetal	Club	Club
+HeFetal	Cycling DC	DC
+HeFetal	Cycling NK	NK
+HeFetal	Cycling T	T_cell
+HeFetal	Cycling definitive erythroblast	unknown
+HeFetal	DC1	cDC1
+HeFetal	DC2	cDC2
+HeFetal	DC3	DC
+HeFetal	Definitive erythroblast	unknown
+HeFetal	Definitive erythrocyte	unknown
+HeFetal	Definitive reticulocyte	unknown
+HeFetal	Deuterosomal	Deuterosomal
+HeFetal	Early Schwann	unknown
+HeFetal	Early airway progenitor	Early_airway
+HeFetal	Early cap	Capillary_EC
+HeFetal	Early fibro	Early_mesenchyme
+HeFetal	Early mesothelial	Mesothelial
+HeFetal	Early stalk	Stalk
+HeFetal	Early tip	Bud_tip
+HeFetal	Eosinophil	Eosinophil
+HeFetal	FGFBP2+ Neural progenitor	unknown
+HeFetal	GHRL+ NE precursor	PNEC
+HeFetal	GHRL+ neuroendocrine	PNEC
+HeFetal	GMP	Immune_other
+HeFetal	GRIA2+ arterial endo	Arterial_EC
+HeFetal	HMOX1+ primitive erythroblast	unknown
+HeFetal	HSC	HSPC
+HeFetal	HSC/ELP	HSPC
+HeFetal	ILC2	ILC
+HeFetal	ILC3	ILC
+HeFetal	ILCP	ILC
+HeFetal	Immature B	B_cell
+HeFetal	Interm chondrocyte	Chondrocyte
+HeFetal	Interm fibro	Fibroblast
+HeFetal	Interm neuroendocrine	PNEC
+HeFetal	Intermediate NK	NK
+HeFetal	Intermediate lymphatic endo	Lymphatic_EC
+HeFetal	KCNIP4+ neuron	unknown
+HeFetal	Large pre-B	B_cell
+HeFetal	Late Schwann	unknown
+HeFetal	Late airway SMC	Airway_SMC
+HeFetal	Late airway progenitor	Early_airway
+HeFetal	Late basal	Basal
+HeFetal	Late cap	Capillary_EC
+HeFetal	Late mesothelial	Mesothelial
+HeFetal	Late pre-B	B_cell
+HeFetal	Late pro-B	B_cell
+HeFetal	Late stalk	Stalk
+HeFetal	Late tip	Late_tip
+HeFetal	Lymphatic endo	Lymphatic_EC
+HeFetal	MEP	Immune_other
+HeFetal	MFNG+ DBH+ neuron	unknown
+HeFetal	MUC16+ ciliated	Ciliated
+HeFetal	MUC5AC+ ASCL1+ progenitor	Epithelial_other
+HeFetal	MYL4+ SMC	Smooth_muscle
+HeFetal	Mast	Mast
+HeFetal	Megakaryocyte	unknown
+HeFetal	Mesenchymal 1	Early_mesenchyme
+HeFetal	Mesenchymal 2	Early_mesenchyme
+HeFetal	Mesenchymal 3	Early_mesenchyme
+HeFetal	Mid Schwann	unknown
+HeFetal	Mid airway SMC 1	Airway_SMC
+HeFetal	Mid airway SMC 2	Airway_SMC
+HeFetal	Mid airway progenitor	Early_airway
+HeFetal	Mid basal	Basal
+HeFetal	Mid cap	Capillary_EC
+HeFetal	Mid fibro	Early_mesenchyme
+HeFetal	Mid mesothelial	Mesothelial
+HeFetal	Mid stalk	Stalk
+HeFetal	Mid tip	Bud_tip
+HeFetal	Myelocyte-like	Immune_other
+HeFetal	Myofibro 1	Myofibroblast
+HeFetal	Myofibro 2	Myofibroblast
+HeFetal	Myofibro 3	Myofibroblast
+HeFetal	NKT1	Immune_other
+HeFetal	NKT2	Immune_other
+HeFetal	Neutrophil	Neutrophil
+HeFetal	Non-cla. mono.	Monocyte
+HeFetal	OMD+ endo	Immature_EC
+HeFetal	PCP4+ neuron	unknown
+HeFetal	Pericyte	Pericyte
+HeFetal	Platelet	unknown
+HeFetal	Primitive erythrocyte	unknown
+HeFetal	Pro-B	B_cell
+HeFetal	Pro-B/Pre-B transition	B_cell
+HeFetal	Proliferating Schwann	unknown
+HeFetal	Promonocyte-like	Monocyte
+HeFetal	Promyelocyte-like	Immune_other
+HeFetal	Proximal secretory 1	Secretory
+HeFetal	Proximal secretory 2	Secretory
+HeFetal	Proximal secretory 3	Secretory
+HeFetal	Proximal secretory progenitors	Secretory
+HeFetal	Pulmonary NE precursor	PNEC
+HeFetal	Pulmonary neuroendocrine	PNEC
+HeFetal	Resting chondrocyte	Chondrocyte
+HeFetal	S100A12-hi cla. mono.	Monocyte
+HeFetal	S100A12-lo cla. mono.	Monocyte
+HeFetal	SCG3+ lymphatic endothelial	Lymphatic_EC
+HeFetal	SMG	Epithelial_other
+HeFetal	SMG basal	Basal
+HeFetal	SPP1+ MΦ	Macrophage
+HeFetal	SST+ neuron	unknown
+HeFetal	Schwann precursor	unknown
+HeFetal	Squamous	Epithelial_other
+HeFetal	TM4SF4+ CHODL+ neuron	unknown
+HeFetal	TM4SF4+ PENK+ neuron	unknown
+HeFetal	Th17	T_cell
+HeFetal	Treg	CD4_T
+HeFetal	Tαβ_Entry	T_cell
+HeFetal	Vascular SMC 1	Vascular_SMC
+HeFetal	Vascular SMC 2	Vascular_SMC
+HeFetal	Venous endo	Venous_EC
+HeFetal	aDC 1	DC
+HeFetal	aDC 2	DC
+HeFetal	pDC	pDC
+HeFetal	pre-pDC/DC5	DC
+HeFetal	κ small pre-B	B_cell
+HeFetal	λ small pre-B	B_cell
+LTRC_meta_cancer	Aberrant basaloid cell	Aberrant_basaloid
+LTRC_meta_cancer	Airway basal	Basal
+LTRC_meta_cancer	Airway smooth muscle	Airway_SMC
+LTRC_meta_cancer	Alveolar epithelial transitional (AT2-AT1)	Transitional_alveolar
+LTRC_meta_cancer	Alveolar macrophage	AM
+LTRC_meta_cancer	Alveolar macrophage (lipid homeostatic)	AM
+LTRC_meta_cancer	Alveolar type 1	AT1
+LTRC_meta_cancer	Alveolar type 2	AT2
+LTRC_meta_cancer	B	B_cell
+LTRC_meta_cancer	CD141+ conventional dendritic cell (cDC1)	cDC1
+LTRC_meta_cancer	CD4+, regulatory T	CD4_T
+LTRC_meta_cancer	Capillary intermediate 1	Capillary_EC
+LTRC_meta_cancer	Classical monocyte	Classical_monocyte
+LTRC_meta_cancer	Club (Trachea & Bronchus)	Club
+LTRC_meta_cancer	Cycling lymphatic endothelial cell of lung	Lymphatic_EC
+LTRC_meta_cancer	Erythrocyte	unknown
+LTRC_meta_cancer	Goblet	Goblet
+LTRC_meta_cancer	Inflammatory alveolar fibroblast	Alveolar_fibroblast
+LTRC_meta_cancer	Interstitial fibroblast	Fibroblast
+LTRC_meta_cancer	Interstitial macrophage	IM
+LTRC_meta_cancer	Langerhans cell	DC
+LTRC_meta_cancer	Lipofibroblast 1	Alveolar_fibroblast
+LTRC_meta_cancer	Mast cell	Mast
+LTRC_meta_cancer	Mesothelial	Mesothelial
+LTRC_meta_cancer	Migratory lung dendritic cell	DC_migratory
+LTRC_meta_cancer	Multiciliated (Bronchioles)	Ciliated
+LTRC_meta_cancer	Multiciliated (axonemal)	Ciliated
+LTRC_meta_cancer	NK	NK
+LTRC_meta_cancer	Non-classical monocyte	Nonclassical_monocyte
+LTRC_meta_cancer	Peribronchial fibroblast	Peribronchial_fibroblast
+LTRC_meta_cancer	Pericytes	Pericyte
+LTRC_meta_cancer	Plasmacytoid dendritic cell	pDC
+LTRC_meta_cancer	Proliferating AM	AM
+LTRC_meta_cancer	Pulmonary artery endothelial	Arterial_EC
+LTRC_meta_cancer	Pulmonary neuroendocrine cell	PNEC
+LTRC_meta_cancer	RASC	Secretory
+LTRC_meta_cancer	Secondary crest myofibroblast	Myofibroblast
+LTRC_meta_cancer	Subpleural fibroblast	Subpleural_fibroblast
+LTRC_meta_cancer	Systemic artery endothelial	Systemic_EC
+LTRC_meta_cancer	Transitioning monocyte-derived macrophage	MoMac
+LTRC_meta_cancer	Tuft	Tuft
+LTRC_meta_cancer	Vascular smooth muscle (contractile)	Vascular_SMC
+LTRC_meta_cancer	iNKT	Immune_other
+LTRC_meta_nocancer	Aberrant basaloid cell	Aberrant_basaloid
+LTRC_meta_nocancer	Airway basal	Basal
+LTRC_meta_nocancer	Airway smooth muscle	Airway_SMC
+LTRC_meta_nocancer	Alveolar epithelial transitional (AT2-AT1)	Transitional_alveolar
+LTRC_meta_nocancer	Alveolar fibroblast	Alveolar_fibroblast
+LTRC_meta_nocancer	Alveolar macrophage	AM
+LTRC_meta_nocancer	Alveolar macrophage (lipid homeostatic)	AM
+LTRC_meta_nocancer	Alveolar type 1	AT1
+LTRC_meta_nocancer	Alveolar type 2	AT2
+LTRC_meta_nocancer	Alveolar type 2 cell proliferating	AT2
+LTRC_meta_nocancer	B	B_cell
+LTRC_meta_nocancer	CD141+ conventional dendritic cell (cDC1)	cDC1
+LTRC_meta_nocancer	CD4+, regulatory T	CD4_T
+LTRC_meta_nocancer	Capillary 1	Capillary_EC
+LTRC_meta_nocancer	Capillary intermediate 1	Capillary_EC
+LTRC_meta_nocancer	Classical monocyte	Classical_monocyte
+LTRC_meta_nocancer	Club (Trachea & Bronchus)	Club
+LTRC_meta_nocancer	Cycling lymphatic endothelial cell of lung	Lymphatic_EC
+LTRC_meta_nocancer	Erythrocyte	unknown
+LTRC_meta_nocancer	Goblet	Goblet
+LTRC_meta_nocancer	Inflammatory alveolar fibroblast	Alveolar_fibroblast
+LTRC_meta_nocancer	Interstitial fibroblast	Fibroblast
+LTRC_meta_nocancer	Interstitial macrophage	IM
+LTRC_meta_nocancer	Langerhans cell	DC
+LTRC_meta_nocancer	Lipofibroblast 1	Alveolar_fibroblast
+LTRC_meta_nocancer	Mast cell	Mast
+LTRC_meta_nocancer	Mesothelial	Mesothelial
+LTRC_meta_nocancer	Migratory lung dendritic cell	DC_migratory
+LTRC_meta_nocancer	Multiciliated (Bronchioles)	Ciliated
+LTRC_meta_nocancer	Multiciliated (axonemal)	Ciliated
+LTRC_meta_nocancer	NK	NK
+LTRC_meta_nocancer	Non-classical monocyte	Nonclassical_monocyte
+LTRC_meta_nocancer	Peribronchial fibroblast	Peribronchial_fibroblast
+LTRC_meta_nocancer	Perichondrial chondroprogenitor	Chondrocyte
+LTRC_meta_nocancer	Pericytes	Pericyte
+LTRC_meta_nocancer	Plasma	Plasma_cell
+LTRC_meta_nocancer	Plasmacytoid dendritic cell	pDC
+LTRC_meta_nocancer	Proliferating AM	AM
+LTRC_meta_nocancer	Pulmonary artery endothelial	Arterial_EC
+LTRC_meta_nocancer	Pulmonary capillary endothelial	Capillary_EC
+LTRC_meta_nocancer	Pulmonary neuroendocrine cell	PNEC
+LTRC_meta_nocancer	RASC	Secretory
+LTRC_meta_nocancer	Schwann cell	unknown
+LTRC_meta_nocancer	Secondary crest myofibroblast	Myofibroblast
+LTRC_meta_nocancer	Subpleural fibroblast	Subpleural_fibroblast
+LTRC_meta_nocancer	Systemic artery endothelial	Systemic_EC
+LTRC_meta_nocancer	Transitioning monocyte-derived macrophage	MoMac
+LTRC_meta_nocancer	Tuft	Tuft
+LTRC_meta_nocancer	Vascular smooth muscle (contractile)	Vascular_SMC
+LTRC_meta_nocancer	iNKT	Immune_other
+LungMAP	AEC	Arterial_EC
+LungMAP	AF1	Alveolar_fibroblast
+LungMAP	AF2	Alveolar_fibroblast
+LungMAP	AM	AM
+LungMAP	ASMC	Airway_SMC
+LungMAP	AT1	AT1
+LungMAP	AT2	AT2
+LungMAP	B	B_cell
+LungMAP	Basal	Basal
+LungMAP	CAP1	gCap
+LungMAP	CAP2	aCap
+LungMAP	CD4 T	CD4_T
+LungMAP	CD8 T	CD8_T
+LungMAP	Ciliated	Ciliated
+LungMAP	Goblet	Goblet
+LungMAP	ILC	ILC
+LungMAP	IM	IM
+LungMAP	Ionocyte	Ionocyte
+LungMAP	LEC	Lymphatic_EC
+LungMAP	Mast/Basophil	Immune_other
+LungMAP	Megakaryocyte/Platelet	unknown
+LungMAP	Mesothelial	Mesothelial
+LungMAP	NK	NK
+LungMAP	Neutrophil	Neutrophil
+LungMAP	PNEC	PNEC
+LungMAP	Pericyte	Pericyte
+LungMAP	Plasma	Plasma_cell
+LungMAP	RAS	Secretory
+LungMAP	SCMF	Myofibroblast
+LungMAP	SVEC	Systemic_EC
+LungMAP	Secretory	Secretory
+LungMAP	Suprabasal	Suprabasal
+LungMAP	Treg	CD4_T
+LungMAP	Tuft	Tuft
+LungMAP	VEC	Venous_EC
+LungMAP	VSMC	Vascular_SMC
+LungMAP	cDC1	cDC1
+LungMAP	cDC2	cDC2
+LungMAP	iMON	Classical_monocyte
+LungMAP	maDC	DC_migratory
+LungMAP	pDC	pDC
+LungMAP	pMON	Nonclassical_monocyte
+Madissoon2022_bronchus	AT1	AT1
+Madissoon2022_bronchus	AT2	AT2
+Madissoon2022_bronchus	B_memory	B_cell
+Madissoon2022_bronchus	B_naive	B_cell
+Madissoon2022_bronchus	B_plasma_IgA	Plasma_cell
+Madissoon2022_bronchus	B_plasma_IgG	Plasma_cell
+Madissoon2022_bronchus	B_plasmablast	Plasma_cell
+Madissoon2022_bronchus	Basal	Basal
+Madissoon2022_bronchus	CD4_EM/Effector	CD4_T
+Madissoon2022_bronchus	CD4_TRM	CD4_T
+Madissoon2022_bronchus	CD4_naive/CM	CD4_T
+Madissoon2022_bronchus	CD8_EM	CD8_T
+Madissoon2022_bronchus	CD8_EM/EMRA	CD8_T
+Madissoon2022_bronchus	CD8_TRM	CD8_T
+Madissoon2022_bronchus	CD8_TRM/EM	CD8_T
+Madissoon2022_bronchus	Chondrocyte	Chondrocyte
+Madissoon2022_bronchus	Ciliated	Ciliated
+Madissoon2022_bronchus	DC_1	cDC1
+Madissoon2022_bronchus	DC_2	cDC2
+Madissoon2022_bronchus	DC_activated	DC_migratory
+Madissoon2022_bronchus	DC_plasmacytoid	pDC
+Madissoon2022_bronchus	Deuterosomal	Deuterosomal
+Madissoon2022_bronchus	Dividing_AT2	AT2
+Madissoon2022_bronchus	Dividing_Basal	Basal
+Madissoon2022_bronchus	Endothelia_Lymphatic	Lymphatic_EC
+Madissoon2022_bronchus	Endothelia_vascular_Cap_a	aCap
+Madissoon2022_bronchus	Endothelia_vascular_Cap_g	gCap
+Madissoon2022_bronchus	Endothelia_vascular_arterial_pulmonary	Arterial_EC
+Madissoon2022_bronchus	Endothelia_vascular_arterial_systemic	Systemic_EC
+Madissoon2022_bronchus	Endothelia_vascular_venous_pulmonary	Venous_EC
+Madissoon2022_bronchus	Endothelia_vascular_venous_systemic	Systemic_EC
+Madissoon2022_bronchus	Erythrocyte	unknown
+Madissoon2022_bronchus	Fibro_adventitial	Adventitial_fibroblast
+Madissoon2022_bronchus	Fibro_alveolar	Alveolar_fibroblast
+Madissoon2022_bronchus	Fibro_immune_recruiting	Fibroblast
+Madissoon2022_bronchus	Fibro_myofibroblast	Myofibroblast
+Madissoon2022_bronchus	Fibro_peribronchial	Peribronchial_fibroblast
+Madissoon2022_bronchus	ILC	ILC
+Madissoon2022_bronchus	Ionocyte_n_Brush	Epithelial_other
+Madissoon2022_bronchus	MAIT	T_cell
+Madissoon2022_bronchus	Macro_AW_CX3CR1	Macrophage
+Madissoon2022_bronchus	Macro_CCL	Macrophage
+Madissoon2022_bronchus	Macro_CHIT1	Macrophage
+Madissoon2022_bronchus	Macro_alveolar	AM
+Madissoon2022_bronchus	Macro_alveolar_metallothioneins	AM
+Madissoon2022_bronchus	Macro_dividing	Macrophage
+Madissoon2022_bronchus	Macro_intermediate	Macrophage
+Madissoon2022_bronchus	Macro_interstitial	IM
+Madissoon2022_bronchus	Macro_intravascular	Macrophage
+Madissoon2022_bronchus	Mast_cell	Mast
+Madissoon2022_bronchus	Megakaryocyte	unknown
+Madissoon2022_bronchus	Mesothelia	Mesothelial
+Madissoon2022_bronchus	Monocyte_CD14	Classical_monocyte
+Madissoon2022_bronchus	Monocyte_CD16	Nonclassical_monocyte
+Madissoon2022_bronchus	Muscle_pericyte_pulmonary	Pericyte
+Madissoon2022_bronchus	Muscle_pericyte_systemic	Pericyte
+Madissoon2022_bronchus	Muscle_perivascular_immune_recruiting	Stromal_other
+Madissoon2022_bronchus	Muscle_smooth_airway	Airway_SMC
+Madissoon2022_bronchus	Muscle_smooth_arterial_systemic	Vascular_SMC
+Madissoon2022_bronchus	Muscle_smooth_pulmonary	Vascular_SMC
+Madissoon2022_bronchus	NAF_endoneurial	Fibroblast
+Madissoon2022_bronchus	NAF_perineurial	Fibroblast
+Madissoon2022_bronchus	NKT	Immune_other
+Madissoon2022_bronchus	NK_CD11d	NK
+Madissoon2022_bronchus	NK_CD16hi	NK
+Madissoon2022_bronchus	NK_CD56bright	NK
+Madissoon2022_bronchus	Neuroendocrine	PNEC
+Madissoon2022_bronchus	SMG_Basal	Basal
+Madissoon2022_bronchus	SMG_Duct	SMG_duct
+Madissoon2022_bronchus	SMG_Mucous	SMG_mucous
+Madissoon2022_bronchus	SMG_Serous	SMG_serous
+Madissoon2022_bronchus	Schwann_Myelinating	unknown
+Madissoon2022_bronchus	Schwann_nonmyelinating	unknown
+Madissoon2022_bronchus	Secretory_Club	Club
+Madissoon2022_bronchus	Secretory_Goblet	Goblet
+Madissoon2022_bronchus	Suprabasal	Suprabasal
+Madissoon2022_bronchus	T_reg	CD4_T
+Madissoon2022_bronchus	gdT	T_cell
+Madissoon2022_lobe	AT1	AT1
+Madissoon2022_lobe	AT2	AT2
+Madissoon2022_lobe	B_memory	B_cell
+Madissoon2022_lobe	B_naive	B_cell
+Madissoon2022_lobe	B_plasma_IgA	Plasma_cell
+Madissoon2022_lobe	B_plasma_IgG	Plasma_cell
+Madissoon2022_lobe	B_plasmablast	Plasma_cell
+Madissoon2022_lobe	Basal	Basal
+Madissoon2022_lobe	CD4_EM/Effector	CD4_T
+Madissoon2022_lobe	CD4_TRM	CD4_T
+Madissoon2022_lobe	CD4_naive/CM	CD4_T
+Madissoon2022_lobe	CD8_EM	CD8_T
+Madissoon2022_lobe	CD8_EM/EMRA	CD8_T
+Madissoon2022_lobe	CD8_TRM	CD8_T
+Madissoon2022_lobe	CD8_TRM/EM	CD8_T
+Madissoon2022_lobe	Chondrocyte	Chondrocyte
+Madissoon2022_lobe	Ciliated	Ciliated
+Madissoon2022_lobe	DC_1	cDC1
+Madissoon2022_lobe	DC_2	cDC2
+Madissoon2022_lobe	DC_activated	DC_migratory
+Madissoon2022_lobe	DC_plasmacytoid	pDC
+Madissoon2022_lobe	Deuterosomal	Deuterosomal
+Madissoon2022_lobe	Dividing_AT2	AT2
+Madissoon2022_lobe	Dividing_Basal	Basal
+Madissoon2022_lobe	Endothelia_Lymphatic	Lymphatic_EC
+Madissoon2022_lobe	Endothelia_vascular_Cap_a	aCap
+Madissoon2022_lobe	Endothelia_vascular_Cap_g	gCap
+Madissoon2022_lobe	Endothelia_vascular_arterial_pulmonary	Arterial_EC
+Madissoon2022_lobe	Endothelia_vascular_arterial_systemic	Systemic_EC
+Madissoon2022_lobe	Endothelia_vascular_venous_pulmonary	Venous_EC
+Madissoon2022_lobe	Endothelia_vascular_venous_systemic	Systemic_EC
+Madissoon2022_lobe	Erythrocyte	unknown
+Madissoon2022_lobe	Fibro_adventitial	Adventitial_fibroblast
+Madissoon2022_lobe	Fibro_alveolar	Alveolar_fibroblast
+Madissoon2022_lobe	Fibro_immune_recruiting	Fibroblast
+Madissoon2022_lobe	Fibro_myofibroblast	Myofibroblast
+Madissoon2022_lobe	Fibro_peribronchial	Peribronchial_fibroblast
+Madissoon2022_lobe	Fibro_perichondrial	Fibroblast
+Madissoon2022_lobe	ILC	ILC
+Madissoon2022_lobe	Ionocyte_n_Brush	Epithelial_other
+Madissoon2022_lobe	MAIT	T_cell
+Madissoon2022_lobe	Macro_AW_CX3CR1	Macrophage
+Madissoon2022_lobe	Macro_CCL	Macrophage
+Madissoon2022_lobe	Macro_CHIT1	Macrophage
+Madissoon2022_lobe	Macro_alveolar	AM
+Madissoon2022_lobe	Macro_alveolar_metallothioneins	AM
+Madissoon2022_lobe	Macro_dividing	Macrophage
+Madissoon2022_lobe	Macro_intermediate	Macrophage
+Madissoon2022_lobe	Macro_interstitial	IM
+Madissoon2022_lobe	Macro_intravascular	Macrophage
+Madissoon2022_lobe	Mast_cell	Mast
+Madissoon2022_lobe	Megakaryocyte	unknown
+Madissoon2022_lobe	Mesothelia	Mesothelial
+Madissoon2022_lobe	Monocyte_CD14	Classical_monocyte
+Madissoon2022_lobe	Monocyte_CD16	Nonclassical_monocyte
+Madissoon2022_lobe	Muscle_pericyte_pulmonary	Pericyte
+Madissoon2022_lobe	Muscle_pericyte_systemic	Pericyte
+Madissoon2022_lobe	Muscle_perivascular_immune_recruiting	Stromal_other
+Madissoon2022_lobe	Muscle_smooth_airway	Airway_SMC
+Madissoon2022_lobe	Muscle_smooth_arterial_systemic	Vascular_SMC
+Madissoon2022_lobe	Muscle_smooth_pulmonary	Vascular_SMC
+Madissoon2022_lobe	NAF_endoneurial	Fibroblast
+Madissoon2022_lobe	NAF_perineurial	Fibroblast
+Madissoon2022_lobe	NKT	Immune_other
+Madissoon2022_lobe	NK_CD11d	NK
+Madissoon2022_lobe	NK_CD16hi	NK
+Madissoon2022_lobe	NK_CD56bright	NK
+Madissoon2022_lobe	Neuroendocrine	PNEC
+Madissoon2022_lobe	SMG_Basal	Basal
+Madissoon2022_lobe	SMG_Duct	SMG_duct
+Madissoon2022_lobe	SMG_Mucous	SMG_mucous
+Madissoon2022_lobe	Schwann_Myelinating	unknown
+Madissoon2022_lobe	Schwann_nonmyelinating	unknown
+Madissoon2022_lobe	Secretory_Club	Club
+Madissoon2022_lobe	Secretory_Goblet	Goblet
+Madissoon2022_lobe	Suprabasal	Suprabasal
+Madissoon2022_lobe	T_reg	CD4_T
+Madissoon2022_lobe	gdT	T_cell
+PedDev	AEC	Arterial_EC
+PedDev	ASMC_a	Airway_SMC
+PedDev	ASMC_b	Airway_SMC
+PedDev	AT1_AT2	Transitional_alveolar
+PedDev	AT1_a	AT1
+PedDev	AT1_b	AT1
+PedDev	AT2_a	AT2
+PedDev	AT2_b	AT2
+PedDev	AT2_c	AT2
+PedDev	AT2_d	AT2
+PedDev	AT2_e	AT2
+PedDev	Adventitial_fibroblast_a	Adventitial_fibroblast
+PedDev	Adventitial_fibroblast_b	Adventitial_fibroblast
+PedDev	Adventitial_fibroblast_c	Adventitial_fibroblast
+PedDev	Alveolar_fibroblast_a	Alveolar_fibroblast
+PedDev	Alveolar_fibroblast_b	Alveolar_fibroblast
+PedDev	Alveolar_fibroblast_c	Alveolar_fibroblast
+PedDev	Alveolar_fibroblast_d	Alveolar_fibroblast
+PedDev	B	B_cell
+PedDev	B_proliferating	B_cell
+PedDev	Basal	Basal
+PedDev	CAP1_CAP2	Capillary_EC
+PedDev	CAP1_a	gCap
+PedDev	CAP1_b	gCap
+PedDev	CAP1_c	gCap
+PedDev	CAP2	aCap
+PedDev	CAP_proliferating	Capillary_EC
+PedDev	CD4_T	T_cell
+PedDev	CD8_T	T_cell
+PedDev	Chondrocyte	Chondrocyte
+PedDev	Ciliated_a	Ciliated
+PedDev	Ciliated_b	Ciliated
+PedDev	Erythrocyte	unknown
+PedDev	LEC	Lymphatic_EC
+PedDev	Mast_basophil	Immune_other
+PedDev	NK_CD16neg	NK
+PedDev	NK_CD16pos	NK
+PedDev	Neutrophil	Neutrophil
+PedDev	Pericyte	Pericyte
+PedDev	Plasma	Plasma_cell
+PedDev	RAS	TRB_secretory
+PedDev	SCMF	Myofibroblast
+PedDev	SEC_a	Systemic_EC
+PedDev	SEC_b	Systemic_EC
+PedDev	Schwann_cell	unknown
+PedDev	Secretory	Secretory
+PedDev	Serous	SMG_serous
+PedDev	T_proliferating	T_cell
+PedDev	VEC	Venous_EC
+PedDev	VSMC_a	Vascular_SMC
+PedDev	VSMC_b	Vascular_SMC
+PedDev	VSMC_c	Vascular_SMC
+PedDev	aMAC_a	AM
+PedDev	aMAC_b	AM
+PedDev	aMAC_c	AM
+PedDev	aMAC_d	AM
+PedDev	aMAC_e	AM
+PedDev	aMAC_f	AM
+PedDev	aMAC_g	AM
+PedDev	aMAC_h	AM
+PedDev	aMAC_i	AM
+PedDev	aMAC_proliferating	AM
+PedDev	cDC1	cDC1
+PedDev	cDC2	cDC2
+PedDev	cMON_a	Classical_monocyte
+PedDev	cMON_b	Classical_monocyte
+PedDev	iMAC	IM
+PedDev	naive_T	T_cell
+PedDev	ncMON	Nonclassical_monocyte
+PedDev	pDC	pDC
+Rustam_T	Alveolar epithelial cells, type 1	AT1
+Rustam_T	Alveolar epithelial cells, type 2	AT2
+Rustam_T	B cells	B_cell
+Rustam_T	Basal cells	Basal
+Rustam_T	CD8+ enriched T, common subtype	CD8_T
+Rustam_T	Chondrocytes, cartilage cells	Chondrocyte
+Rustam_T	Ciliated cells, major (common) subtype	Ciliated
+Rustam_T	Ciliated cells, secretory-like	Ciliated
+Rustam_T	Dendritic cells, conventional (myeloid)	DC
+Rustam_T	Dendritic cells, plasmacytoid	pDC
+Rustam_T	Endothelial cells, arterial	Arterial_EC
+Rustam_T	Endothelial cells, capillary, aerocyte-enriched	aCap
+Rustam_T	Endothelial cells, capillary, common	gCap
+Rustam_T	Endothelial cells, lymphatic	Lymphatic_EC
+Rustam_T	Endothelial cells, smooth muscle-like	Endothelial_other
+Rustam_T	Endothelial cells, venous; fenestrated	Venous_EC
+Rustam_T	Fibroblasts, adventitial-enriched	Adventitial_fibroblast
+Rustam_T	Fibroblasts, alveolar-enriched	Alveolar_fibroblast
+Rustam_T	Fibroblasts, common subtype	Fibroblast
+Rustam_T	Fibroblasts, matrix and myofibroblasts	Fibroblast
+Rustam_T	Glandular, mucous cells	SMG_mucous
+Rustam_T	Glandular, serous cells	SMG_serous
+Rustam_T	Glial, Schwann cells	unknown
+Rustam_T	Hybrid cells	Epithelial_other
+Rustam_T	Intermediate cells	Suprabasal
+Rustam_T	Ionocytes	Ionocyte
+Rustam_T	Macrophages, M1-2 intermediate	Macrophage
+Rustam_T	Macrophages, inflammatory, M1-like	Macrophage
+Rustam_T	Macrophages, non-inflammatory, M2-like	Macrophage
+Rustam_T	Mast cells	Mast
+Rustam_T	Monocytes	Monocyte
+Rustam_T	Myoepithelial cells	Epithelial_other
+Rustam_T	Natural killer cells	NK
+Rustam_T	Neuroendocrine cells	PNEC
+Rustam_T	Neutrophils	Neutrophil
+Rustam_T	Pericytes	Pericyte
+Rustam_T	Plasma cells	Plasma_cell
+Rustam_T	Pre-ciliated (deuterosomal) cells	Deuterosomal
+Rustam_T	Secretory cells, major (common) subtype	Secretory
+Rustam_T	Secretory cells, mucous	Goblet
+Rustam_T	Smooth muscle cells, airway-enriched	Airway_SMC
+Rustam_T	Smooth muscle cells, vascular enriched 1	Vascular_SMC
+Rustam_T	Smooth muscle cells, vascular enriched 2	Vascular_SMC
+Rustam_T	T cells, central memory and naïve	T_cell
+Rustam_T	T cells, interferon-stimulated	CD4_T
+Rustam_T	T cells, resident memory	CD8_T
+Rustam_T	T cells, undefined	T_cell
+Rustam_T	T-NK intermediate cells	Immune_other
+Rustam_T	Terminal airway-enriched secretory cells	TRB_secretory
+Rustam_T	Undetermined or mixed	unknown
+Rustam_preT	Alveolar epithelial cells, type 1	AT1
+Rustam_preT	Alveolar epithelial cells, type 2	AT2
+Rustam_preT	B cells	B_cell
+Rustam_preT	Basal cells	Basal
+Rustam_preT	CD8+ enriched T, common subtype	CD8_T
+Rustam_preT	Chondrocytes, cartilage cells	Chondrocyte
+Rustam_preT	Ciliated cells, major (common) subtype	Ciliated
+Rustam_preT	Ciliated cells, secretory-like	Ciliated
+Rustam_preT	Dendritic cells, conventional (myeloid)	DC
+Rustam_preT	Dendritic cells, plasmacytoid	pDC
+Rustam_preT	Endothelial cells, arterial	Arterial_EC
+Rustam_preT	Endothelial cells, capillary, aerocyte-enriched	aCap
+Rustam_preT	Endothelial cells, capillary, common	gCap
+Rustam_preT	Endothelial cells, lymphatic	Lymphatic_EC
+Rustam_preT	Endothelial cells, smooth muscle-like	Endothelial_other
+Rustam_preT	Endothelial cells, venous; fenestrated	Venous_EC
+Rustam_preT	Fibroblasts, adventitial-enriched	Adventitial_fibroblast
+Rustam_preT	Fibroblasts, alveolar-enriched	Alveolar_fibroblast
+Rustam_preT	Fibroblasts, common subtype	Fibroblast
+Rustam_preT	Fibroblasts, matrix and myofibroblasts	Fibroblast
+Rustam_preT	Glandular, mucous cells	SMG_mucous
+Rustam_preT	Glandular, serous cells	SMG_serous
+Rustam_preT	Glial, Schwann cells	unknown
+Rustam_preT	Hybrid cells	Epithelial_other
+Rustam_preT	Intermediate cells	Suprabasal
+Rustam_preT	Ionocytes	Ionocyte
+Rustam_preT	Macrophages, M1-2 intermediate	Macrophage
+Rustam_preT	Macrophages, inflammatory, M1-like	Macrophage
+Rustam_preT	Macrophages, non-inflammatory, M2-like	Macrophage
+Rustam_preT	Mast cells	Mast
+Rustam_preT	Monocytes	Monocyte
+Rustam_preT	Myoepithelial cells	Epithelial_other
+Rustam_preT	Natural killer cells	NK
+Rustam_preT	Neuroendocrine cells	PNEC
+Rustam_preT	Neutrophils	Neutrophil
+Rustam_preT	Pericytes	Pericyte
+Rustam_preT	Plasma cells	Plasma_cell
+Rustam_preT	Pre-ciliated (deuterosomal) cells	Deuterosomal
+Rustam_preT	Secretory cells, major (common) subtype	Secretory
+Rustam_preT	Secretory cells, mucous	Goblet
+Rustam_preT	Smooth muscle cells, airway-enriched	Airway_SMC
+Rustam_preT	Smooth muscle cells, vascular enriched 1	Vascular_SMC
+Rustam_preT	Smooth muscle cells, vascular enriched 2	Vascular_SMC
+Rustam_preT	T cells, central memory and naïve	T_cell
+Rustam_preT	T cells, interferon-stimulated	CD4_T
+Rustam_preT	T cells, resident memory	CD8_T
+Rustam_preT	T cells, undefined	T_cell
+Rustam_preT	T-NK intermediate cells	Immune_other
+Rustam_preT	Terminal airway-enriched secretory cells	TRB_secretory
+Rustam_preT	Undetermined or mixed	unknown

@@ -1,0 +1,192 @@
+{
+  "species": "Homo sapiens",
+  "organism": "hsa",
+  "schema": 1,
+  "version": "1.0",
+  "stages": [
+    "adult",
+    "fetal",
+    "pediatric"
+  ],
+  "tissue": "lung tissue only",
+  "entries": 3480,
+  "study_records": 46,
+  "profiles": 2937,
+  "centroid_genes": 5000,
+  "orientation": "profiles x genes in NPZ; genes x profiles in TSV",
+  "gene_identifier": "human gene symbols",
+  "files": {
+    "NOTICE.txt": {
+      "bytes": 3808,
+      "sha256": "346b5dec10878d9cdc6a8efc54692863da42c084a3dc0c6fae74e7529debaa35"
+    },
+    "R_versions.txt": {
+      "bytes": 130,
+      "sha256": "d613e158004ba7fda032a23b59c3a1a258acfc6c666de774a8bbcd35ae163d32"
+    },
+    "calibration.tsv": {
+      "bytes": 21844,
+      "sha256": "1cf00994982d588a3e79788b46505537e30190a74414c468986570984886b7c7"
+    },
+    "centroids.npz": {
+      "bytes": 41249953,
+      "sha256": "719eb8cf5c2db34543fffa7e91fd6d981914571fb3473fe6c96ae7fb14bf31cc"
+    },
+    "centroids.tsv.gz": {
+      "bytes": 52667733,
+      "sha256": "07b07029b2ba1d3dfa41170895294e9538f33484f8cf5fdfd6f6f8651621432b"
+    },
+    "centroids_detection.npz": {
+      "bytes": 32080723,
+      "sha256": "903113a40a6f9dabf4237bf626cb32a0ba43c57197a5b2d1e046661b6f192cf5"
+    },
+    "centroids_standardized.npz": {
+      "bytes": 40783465,
+      "sha256": "ef906234fc5b3f4fc1a33bfdb3b7e601368021b80ce7914d29fa2387b76f47d5"
+    },
+    "centroids_variance.npz": {
+      "bytes": 39589206,
+      "sha256": "238362dc58b6918cbd03d3a656ea3117c17da27cced3aa0c6ef0adf986c1a072"
+    },
+    "clinical_coverage.tsv": {
+      "bytes": 13291,
+      "sha256": "c0c1b6679a6bf077e5f0824d738efed469554d37e8863a8000962e478d7a96d7"
+    },
+    "contrasts.tsv": {
+      "bytes": 19283,
+      "sha256": "80a2f8da5cd5c4767487c5771ce35c3832cd9d732331f89b6131e1860cd3d773"
+    },
+    "dataset_summary.tsv": {
+      "bytes": 4519,
+      "sha256": "8520b783cb37b026e9687513468b490493811bd8b681c48f814bcea899ae7362"
+    },
+    "exclusions.tsv": {
+      "bytes": 19039,
+      "sha256": "44f79c033a006e8e1e4a632aad98a664ada98d027b3422bf968429b1eade23ea"
+    },
+    "external_labels.tsv": {
+      "bytes": 8790,
+      "sha256": "83383e3477631106af247db6856d41d2d121c00daa9e444463370e614fecfb10"
+    },
+    "external_summary.tsv": {
+      "bytes": 9986,
+      "sha256": "befe423f2f72160a160af697025368930bcb58ea109c352eae9ac12a2cd71b02"
+    },
+    "fingerprint_genes.txt": {
+      "bytes": 11130,
+      "sha256": "fe5275f8c78c7466562f0f94d13e88a44b5997037f0945c2b97594b6d4fd8235"
+    },
+    "frozen_models.tsv": {
+      "bytes": 343,
+      "sha256": "5c8bb6a794110f2fb2245022845eb00956e6ffcb83adc714b40dc4011bd9d28e"
+    },
+    "heldout_markers.tsv": {
+      "bytes": 18114,
+      "sha256": "036301e24e9814d6d5aff4cb9f1f5512a9644b2e7aa788c21a42f6b5f864f92a"
+    },
+    "identity.npz": {
+      "bytes": 846350,
+      "sha256": "898da2d81c07de82ca1695ab49d4ef6aa1e094eeb0da8323925c0be8b09cb107"
+    },
+    "identity_fetal.npz": {
+      "bytes": 263661,
+      "sha256": "568ddd05269afe5dde2394e5fc4ef3692f3757fb50707362b010c3fb40ae444a"
+    },
+    "identity_pediatric.npz": {
+      "bytes": 185892,
+      "sha256": "1c97c7fbad84159b09c77f263c79826a7cf24e65753750814b8c59c917dc52a2"
+    },
+    "label_crosswalk.tsv.gz": {
+      "bytes": 33785,
+      "sha256": "c818d7c43bed3b5c36096d9547db050b5ce4b12228eab232bd024c584b2104de"
+    },
+    "markers.tsv.gz": {
+      "bytes": 3337212,
+      "sha256": "cf2a8880528ae31cf41ec611de91ae40bec62ff3d45bfe24e19630cde0b8d0c8"
+    },
+    "models.json": {
+      "bytes": 492,
+      "sha256": "99a294e6228e91d27fca9889b691080340f2f2ef5e93a5dbe322d1d8244ffca3"
+    },
+    "python_versions.txt": {
+      "bytes": 182,
+      "sha256": "3d5822aef05c92067e39d5092ef3749277d27901b940c1efbdb74d01e9171a63"
+    },
+    "registry.json": {
+      "bytes": 6095708,
+      "sha256": "b9fae71c0bc8ee5392e3418ff1fa3d18e9673cbad34662321396463cf89ec49b"
+    },
+    "registry.tsv.gz": {
+      "bytes": 562181,
+      "sha256": "e92f3b429c5aa3c6194848f69b90f47cdd4e9f28054fd2ed9315ca1e7be67673"
+    },
+    "screening.tsv": {
+      "bytes": 3649,
+      "sha256": "a6b1a2ac886ec68f78ac9ca8f11d51859f347e319b939e8b87a6f87d153501cb"
+    },
+    "secondary_labels.tsv": {
+      "bytes": 38868,
+      "sha256": "1a00453335a66a7b9149fba22591717a8d93c8441126da9ff4d5dd2c913558f1"
+    },
+    "secondary_summary.tsv": {
+      "bytes": 5576,
+      "sha256": "29006b9e23ba74a1f18ab03df4ad2119978dcd59160120d28a288d4a48a35258"
+    },
+    "smoking_projected.tsv": {
+      "bytes": 12197,
+      "sha256": "931ab4575c02c315c921aea98915744fe4a2a9bfdb0ef15b6756fc5af7d9ec24"
+    },
+    "smoking_transfer.tsv": {
+      "bytes": 6615,
+      "sha256": "a36f44e8353c4288f503aae2bd2bfdbe0ca7f520db4403b6ec3c33d61492eeb9"
+    },
+    "source_labels.tsv": {
+      "bytes": 35843,
+      "sha256": "95f7ad43a1bab17f93d204e1fbff5381fa90204540a03b4119aebb3f7eb32135"
+    },
+    "sources.tsv": {
+      "bytes": 15509,
+      "sha256": "e958763cfc5179d13ff2f5980428489dbb370c45c39f7a60226a175d83830469"
+    },
+    "studies.tsv": {
+      "bytes": 21139,
+      "sha256": "e5fa5f5b6b23fb1297f1c86659b696a6de631a36f31100fb959fc1e50f4f6c39"
+    },
+    "subtype_calibration.tsv": {
+      "bytes": 90348,
+      "sha256": "2d10c31a8258a801353cf5da8218dd596d8301337c5b9d72c288f5c2035c4ec5"
+    },
+    "subtypes.json": {
+      "bytes": 126280,
+      "sha256": "51c96a2187fc02b01a158ee60bd88746ee55e4a0b631a619ae546e9de1cfb37d"
+    },
+    "supplements.tsv": {
+      "bytes": 9581,
+      "sha256": "bcaa8b79492d6bb78deb9b510fc1fef7ae3aabea7c0bb11756c51cb2f0fa298b"
+    },
+    "support.tsv.gz": {
+      "bytes": 105779,
+      "sha256": "5ef0205650ff14d2be805cfa101e1d2222e3a5fa32b2188fd382b2dce7589ff1"
+    },
+    "taxonomy.tsv": {
+      "bytes": 2561,
+      "sha256": "5b77d99dc0359846d8e23ff1113b28a79a06687818f0cccaae7e1e3e95f32d0d"
+    },
+    "training_summary.tsv": {
+      "bytes": 216,
+      "sha256": "10ffd1590793df07222a1d4c445aeeb2cba137956484237b2264adcb89959bd5"
+    },
+    "transfer.tsv": {
+      "bytes": 57541,
+      "sha256": "e5c22f27621af7cdf887c54be814d6b85822268d40179d7f0805694dc0b29b7c"
+    }
+  },
+  "distribution": "public-aggregate",
+  "source_manifest_sha256": "72ee561e28f99e2120fa3bf5d93b9b21d5d03aa88a75d691b567861d5b537c0d",
+  "training_units": {
+    "adult": 70,
+    "fetal": 28,
+    "pediatric": 31
+  },
+  "duration_donors": 13
+}

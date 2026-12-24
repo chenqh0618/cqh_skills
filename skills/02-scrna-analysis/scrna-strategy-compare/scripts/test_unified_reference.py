@@ -67,6 +67,14 @@ class UnifiedReferenceTests(unittest.TestCase):
                 attach(cfg,path,raw)
                 self.assertEqual(list(raw.mlr_label),['unknown','B_cell'])
                 self.assertRaises(ValueError,attach,cfg,path,pd.DataFrame(index=['01','03']))
+                settings['scope']=None  # template default for a mixed-lineage comparison
+                mixed=pd.DataFrame(index=['02','01'])
+                self.assertEqual(attach(cfg,path,mixed)['scope'],'')
+                self.assertEqual(list(mixed.mlr_label),['Pericyte','B_cell'])
+                for invalid in (False,'None','Brain'):
+                    settings['scope']=invalid
+                    self.assertRaisesRegex(ValueError,'Invalid reference lineage',attach,cfg,path,mixed)
+                settings['scope']='Immune'
                 settings['species']='Homo sapiens'
                 self.assertRaises(ValueError,attach,cfg,path,raw)
                 settings['mode']='off'

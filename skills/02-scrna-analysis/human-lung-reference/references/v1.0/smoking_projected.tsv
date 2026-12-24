@@ -1,0 +1,73 @@
+dataset	setting	cohort_arm	id	signature	parent	n_test	n_ref	delta	min_leave_one	max_leave_one	positive_all_folds	positive_genes	negative_genes
+GSE302339	all_features	patients with no history of COPD	HLR1_1a12c0dbf8c47e	AM · current vs never	AM	5	9	-0.046515093	-0.062881986	-0.030421506	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_0d01abdc5f974f	AT2 · current vs never	AT2	3	4	-0.063611577	-0.08935963	-0.01740668	False	29	30
+GSE302339	all_features	patients with no history of COPD	HLR1_7791788d9e9b80	B · current vs never	B_cell	3	8	0.077243783	0.014481581	0.15326125	True	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_ddf9eb7a97cac2	Ciliated · current vs never	Ciliated	4	9	0.031752802	-0.016861049	0.073192006	False	30	29
+GSE302339	all_features	patients with no history of COPD	HLR1_784c019a81bf93	DC2 · current vs never	cDC2	5	8	0.0057184612	-0.022130732	0.032192203	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_dfcaf90466d03c	NK · current vs never	NK	5	9	0.0092112672	-0.01529136	0.042146056	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_c5fdbd4771e37a	cMono · current vs never	Classical_monocyte	3	7	-0.11287857	-0.14056916	-0.080620193	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_5838eb056f6827	moAM · current vs never	MoMac	5	8	-0.078642011	-0.083241159	-0.073648559	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_5f7176b1203645	ncMono · current vs never	Nonclassical_monocyte	5	9	-0.03241994	-0.05378659	-0.012583482	False	30	29
+GSE302339	all_features	patients with no history of COPD	HLR1_27ae5ea81fb11c	AM · former vs current	AM	9	5	0.0087389692	0.00013771181	0.021175935	True	30	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_27ae5ea81fb11c	AM · former vs current	AM	12	8	0.08884311	0.074924559	0.1069367	True	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_224f6f3d15e57a	B · former vs current	B_cell	6	3	0.06212807	0.04801189	0.073499797	True	30	25
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_224f6f3d15e57a	B · former vs current	B_cell	9	5	-0.031921403	-0.048422724	-0.0058461578	False	30	25
+GSE302339	all_features	patients with no history of COPD	HLR1_b2410f03c79312	Ciliated · former vs current	Ciliated	7	4	0.018250057	-0.01383213	0.056049236	False	27	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_b2410f03c79312	Ciliated · former vs current	Ciliated	10	5	0.027890415	0.014407161	0.046733573	True	27	30
+GSE302339	all_features	patients with no history of COPD	HLR1_179d433d95dfe6	DC1 · former vs current	cDC1	5	3	0.00073695433	-0.013530208	0.019184459	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_a8d18da8ff38d8	DC2 · former vs current	cDC2	8	5	0.075001776	0.0610542	0.086743678	True	30	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_a8d18da8ff38d8	DC2 · former vs current	cDC2	11	7	-0.0019577248	-0.030953961	0.029169717	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_e56cb02babe2fc	NK · former vs current	NK	9	5	0.049954124	0.039780152	0.078635771	True	29	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_e56cb02babe2fc	NK · former vs current	NK	12	7	-0.06954483	-0.087951112	-0.048822805	False	29	30
+GSE302339	all_features	patients with no history of COPD	HLR1_a3bbb9dd85e586	cMono · former vs current	Classical_monocyte	4	3	0.059844863	0.027304201	0.089002962	True	30	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_a3bbb9dd85e586	cMono · former vs current	Classical_monocyte	5	5	-0.0023830056	-0.024863972	0.048925124	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_5e42919693a086	moAM · former vs current	MoMac	7	5	0.03583266	0.023206612	0.062051271	True	30	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_5e42919693a086	moAM · former vs current	MoMac	10	7	0.055557381	0.04052975	0.089950498	True	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_581ef3ac62568c	ncMono · former vs current	Nonclassical_monocyte	9	5	0.036807061	0.028993748	0.045602427	True	29	30
+GSE302339	all_features	patients with nonemphysematous COPD	HLR1_581ef3ac62568c	ncMono · former vs current	Nonclassical_monocyte	10	6	0.0058325061	-0.019200998	0.02197208	False	29	30
+GSE302339	all_features	patients with no history of COPD	HLR1_d9977bb9a295ef	AM · former vs never	AM	9	9	0.042303454	0.029918303	0.055761179	True	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_b691afe12971e6	Artery · former vs never	Arterial_EC	5	3	0.077478859	-0.0073175889	0.13643124	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_12027c3f2ec914	B · former vs never	B_cell	6	8	0.063534584	0.053786844	0.080132498	True	25	29
+GSE302339	all_features	patients with no history of COPD	HLR1_cf8ce2c88688ad	Capillary Aerocyte · former vs never	aCap	3	3	0.084029027	-0.0086058428	0.17939717	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_e2d72d33e85f2c	Ciliated · former vs never	Ciliated	7	9	-0.016758349	-0.030136688	-0.007622392	False	26	28
+GSE302339	all_features	patients with no history of COPD	HLR1_74c020ae57ee32	DC2 · former vs never	cDC2	8	8	0.04274454	0.033516691	0.060456341	True	30	29
+GSE302339	all_features	patients with no history of COPD	HLR1_8121e080a70e7c	NK · former vs never	NK	9	9	0.017464576	0.010550186	0.028247115	True	30	29
+GSE302339	all_features	patients with no history of COPD	HLR1_966be5d97f234d	cMono · former vs never	Classical_monocyte	4	7	-0.054975157	-0.069819591	-0.041694879	False	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_8afc069240b77d	moAM · former vs never	MoMac	7	8	0.074938764	0.060724843	0.10210363	True	30	30
+GSE302339	all_features	patients with no history of COPD	HLR1_3c1f785d5461cd	ncMono · former vs never	Nonclassical_monocyte	9	9	-0.021579194	-0.032157788	-0.014983389	False	30	30
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_1a12c0dbf8c47e	AM · current vs never	AM	5	9	-0.04414054	-0.058315089	-0.026006769	False	20	16
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_0d01abdc5f974f	AT2 · current vs never	AT2	3	4	-0.11803726	-0.17738462	-0.0011382643	False	24	14
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_7791788d9e9b80	B · current vs never	B_cell	3	8	0.066669908	-0.0056504841	0.15945209	False	26	24
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_ddf9eb7a97cac2	Ciliated · current vs never	Ciliated	4	9	0.02599253	-0.02970951	0.07044944	False	23	21
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_784c019a81bf93	DC2 · current vs never	cDC2	5	8	0.0047355665	-0.027142168	0.030499448	False	20	24
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_dfcaf90466d03c	NK · current vs never	NK	5	9	0.01363629	-0.014417604	0.046837592	False	20	29
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_c5fdbd4771e37a	cMono · current vs never	Classical_monocyte	3	7	-0.067952911	-0.091987241	-0.037058331	False	23	18
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_5838eb056f6827	moAM · current vs never	MoMac	5	8	-0.085422095	-0.092398261	-0.076542631	False	24	17
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_5f7176b1203645	ncMono · current vs never	Nonclassical_monocyte	5	9	-0.030677527	-0.058425846	-0.0092973234	False	17	21
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_27ae5ea81fb11c	AM · former vs current	AM	9	5	0.0095281381	0.0036981735	0.020656241	True	15	22
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_27ae5ea81fb11c	AM · former vs current	AM	12	8	0.083799604	0.069738429	0.098028441	True	15	22
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_224f6f3d15e57a	B · former vs current	B_cell	6	3	0.050036106	0.025767382	0.075791351	True	23	17
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_224f6f3d15e57a	B · former vs current	B_cell	9	5	-0.027662877	-0.041423948	-0.0034682847	False	23	17
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_b2410f03c79312	Ciliated · former vs current	Ciliated	7	4	0.043082185	0.0035942919	0.081220511	True	18	21
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_b2410f03c79312	Ciliated · former vs current	Ciliated	10	5	0.033643827	0.018614125	0.053513225	True	18	21
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_179d433d95dfe6	DC1 · former vs current	cDC1	5	3	-0.0080151963	-0.025399564	0.0029194803	False	18	16
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_a8d18da8ff38d8	DC2 · former vs current	cDC2	8	5	0.075589461	0.061514003	0.087390604	True	20	19
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_a8d18da8ff38d8	DC2 · former vs current	cDC2	11	7	-0.0033214819	-0.032536657	0.026877209	False	20	19
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_e56cb02babe2fc	NK · former vs current	NK	9	5	0.057148408	0.040520216	0.084620265	True	25	16
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_e56cb02babe2fc	NK · former vs current	NK	12	7	-0.075681809	-0.095662908	-0.050639298	False	25	16
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_a3bbb9dd85e586	cMono · former vs current	Classical_monocyte	4	3	0.096405644	0.06542676	0.14198861	True	15	22
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_a3bbb9dd85e586	cMono · former vs current	Classical_monocyte	5	5	-0.01576387	-0.037953003	0.026590244	False	15	22
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_5e42919693a086	moAM · former vs current	MoMac	7	5	0.038195212	0.028317413	0.063399253	True	17	19
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_5e42919693a086	moAM · former vs current	MoMac	10	7	0.057540443	0.042619967	0.087390731	True	17	19
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_581ef3ac62568c	ncMono · former vs current	Nonclassical_monocyte	9	5	0.059915571	0.047950404	0.074154534	True	14	17
+GSE302339	exclude_model_genes	patients with nonemphysematous COPD	HLR1_581ef3ac62568c	ncMono · former vs current	Nonclassical_monocyte	10	6	-0.022875598	-0.040469872	-0.0070392911	False	14	17
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_d9977bb9a295ef	AM · former vs never	AM	9	9	0.045266375	0.036605743	0.056785623	True	15	18
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_b691afe12971e6	Artery · former vs never	Arterial_EC	5	3	0.026278068	-0.055798275	0.067498323	False	22	24
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_12027c3f2ec914	B · former vs never	B_cell	6	8	0.057714633	0.047247232	0.072411465	True	19	24
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_cf8ce2c88688ad	Capillary Aerocyte · former vs never	aCap	3	3	0.078623939	-0.025732664	0.17967491	False	26	24
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_e2d72d33e85f2c	Ciliated · former vs never	Ciliated	7	9	-0.0010976514	-0.014479336	0.0091904587	False	21	19
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_74c020ae57ee32	DC2 · former vs never	cDC2	8	8	0.025091219	0.011311016	0.037143244	True	19	26
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_8121e080a70e7c	NK · former vs never	NK	9	9	-0.0095579233	-0.020836559	0.0028966735	False	18	16
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_966be5d97f234d	cMono · former vs never	Classical_monocyte	4	7	-0.052376137	-0.068072966	-0.03824716	False	22	26
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_8afc069240b77d	moAM · former vs never	MoMac	7	8	0.099266707	0.082216358	0.13248856	True	15	13
+GSE302339	exclude_model_genes	patients with no history of COPD	HLR1_3c1f785d5461cd	ncMono · former vs never	Nonclassical_monocyte	9	9	-0.022121695	-0.034710854	-0.011982025	False	17	24

@@ -56,7 +56,8 @@ def attach(cfg,base,raw):
             raise ValueError(f'{name}: IDs must exactly match the fixed query')
         return frame.loc[raw.index]
     labels=aligned('assignments.tsv.gz')
-    scope=opt.get('scope','')
+    scope=opt.get('scope')
+    if scope is None:scope=''
     if scope not in ('','Endothelial','Stromal','Epithelial','Immune'):raise ValueError('Invalid reference lineage')
     if qc.get('scope') and qc['scope']!=scope:raise ValueError('Scoring scope does not match the mapping')
     y=labels.reference_label

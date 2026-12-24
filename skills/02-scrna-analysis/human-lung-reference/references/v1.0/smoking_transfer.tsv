@@ -1,0 +1,56 @@
+dataset	id	signature	parent	n_test	n_ref	delta	min_leave_one	max_leave_one	positive_all_folds	positive_genes	negative_genes
+Banovich	HLR1_1a12c0dbf8c47e	AM · current vs never	AM	11	8	0.025286265	-0.0032750666	0.047497566	False	29	26
+Banovich	HLR1_36820ee4edff01	AT1 · current vs never	AT1	7	7	0.078940507	0.058077271	0.10807827	True	29	30
+Banovich	HLR1_0d01abdc5f974f	AT2 · current vs never	AT2	10	11	0.0022692634	-0.036440985	0.02352418	False	28	30
+Banovich	HLR1_9a1e362226d653	Artery · current vs never	Arterial_EC	6	8	-0.042375828	-0.059211753	-0.026848258	False	30	30
+Banovich	HLR1_7791788d9e9b80	B · current vs never	B_cell	3	5	0.089917828	0.036266204	0.12925702	True	29	28
+Banovich	HLR1_0a6c69cfb5ba85	Capillary Aerocyte · current vs never	aCap	7	7	0.099733015	0.07387014	0.11447976	True	30	30
+Banovich	HLR1_cd1bdb6719a7af	Capillary General · current vs never	gCap	8	7	0.037628603	0.005846731	0.079410269	True	29	30
+Banovich	HLR1_ddf9eb7a97cac2	Ciliated · current vs never	Ciliated	10	11	0.052094484	0.027532419	0.067153739	True	30	29
+Banovich	HLR1_784c019a81bf93	DC2 · current vs never	cDC2	10	9	-0.053198104	-0.068324704	-0.029493244	False	29	29
+Banovich	HLR1_bfccf38970bc51	Lymphatic · current vs never	Lymphatic_EC	8	6	0.012750814	-0.0054659749	0.029885642	False	29	27
+Banovich	HLR1_8f4bbde1f1542a	Mast · current vs never	Mast	6	4	-0.0382475	-0.056288895	-0.018965698	False	29	30
+Banovich	HLR1_dfcaf90466d03c	NK · current vs never	NK	12	8	0.0092087325	-0.0029014942	0.016465074	False	24	30
+Banovich	HLR1_3bffe8dde30e4f	SMC · current vs never	Smooth_muscle	4	5	-0.054263607	-0.079093423	-0.013634196	False	28	29
+Banovich	HLR1_50e01877aa06b0	T CD4 · current vs never	CD4_T	9	8	0.037962567	0.0045515137	0.056983469	True	29	29
+Banovich	HLR1_3a6a6296471e62	T CD8 · current vs never	CD8_T	9	8	0.044298702	0.017612396	0.05795977	True	26	29
+Banovich	HLR1_e9e17f4feb739b	T CD8 Cytotoxic · current vs never	CD8_T	9	8	0.022158555	-0.003742879	0.037047024	False	25	30
+Banovich	HLR1_80ccc4baff0aea	T Reg · current vs never	CD4_T	9	8	-0.0086186931	-0.021256504	0.00015713018	False	0	4
+Banovich	HLR1_1fe067c56fbcd8	Vein · current vs never	Venous_EC	7	7	0.010122248	-0.012380389	0.032443009	False	29	29
+Banovich	HLR1_c5fdbd4771e37a	cMono · current vs never	Classical_monocyte	14	11	0.055319325	0.023205834	0.072124763	True	29	27
+Banovich	HLR1_5838eb056f6827	moAM · current vs never	MoMac	14	10	0.0060993594	-0.0075366668	0.020071624	False	29	26
+Banovich	HLR1_5f7176b1203645	ncMono · current vs never	Nonclassical_monocyte	11	10	0.022914041	0.0011732177	0.040974732	True	29	25
+Banovich	HLR1_27ae5ea81fb11c	AM · former vs current	AM	6	11	-0.032265967	-0.055565133	-0.0032911543	False	24	29
+Banovich	HLR1_ae326a340863f1	AT1 · former vs current	AT1	3	7	-0.056942053	-0.078257946	-0.026718668	False	30	29
+Banovich	HLR1_02414dd22cb431	AT2 · former vs current	AT2	8	10	-0.058304926	-0.098339492	-0.01738289	False	30	29
+Banovich	HLR1_d82aed583b20ac	Artery · former vs current	Arterial_EC	5	6	-0.083948852	-0.13643271	-0.059804406	False	30	30
+Banovich	HLR1_224f6f3d15e57a	B · former vs current	B_cell	3	3	0.016963818	-0.022044464	0.078671028	False	25	24
+Banovich	HLR1_284cdc334ebc7f	Capillary General · former vs current	gCap	4	8	-0.091994094	-0.11468941	-0.071336446	False	30	29
+Banovich	HLR1_b2410f03c79312	Ciliated · former vs current	Ciliated	5	10	-0.012708657	-0.032131595	0.0030961096	False	26	30
+Banovich	HLR1_a8d18da8ff38d8	DC2 · former vs current	cDC2	5	10	-0.020021398	-0.032699069	0.0022698472	False	30	29
+Banovich	HLR1_f5779a4f36a825	Lymphatic · former vs current	Lymphatic_EC	3	8	-0.059560114	-0.078179974	-0.04196133	False	28	29
+Banovich	HLR1_e56cb02babe2fc	NK · former vs current	NK	5	12	0.020127659	0.0048938926	0.048820146	True	29	26
+Banovich	HLR1_e4193776592b1f	T CD4 · former vs current	CD4_T	5	9	-0.021628984	-0.038429568	0.0046234075	False	29	30
+Banovich	HLR1_2d14b0dba0309c	T CD8 · former vs current	CD8_T	6	9	-0.011180852	-0.027863581	0.0062319323	False	29	29
+Banovich	HLR1_f0bbe98dcef3c6	T CD8 Cytotoxic · former vs current	CD8_T	6	9	-0.017099786	-0.030443782	0.0038794021	False	29	26
+Banovich	HLR1_08ba6e62dd0dda	Vein · former vs current	Venous_EC	5	7	-0.065915071	-0.088064028	-0.03233605	False	29	30
+Banovich	HLR1_a3bbb9dd85e586	cMono · former vs current	Classical_monocyte	6	14	0.056313223	0.038421354	0.078810397	True	26	27
+Banovich	HLR1_5e42919693a086	moAM · former vs current	MoMac	8	14	-0.00062794151	-0.018473375	0.015216516	False	25	30
+Banovich	HLR1_581ef3ac62568c	ncMono · former vs current	Nonclassical_monocyte	7	11	0.018514547	-0.0037169326	0.041856624	False	25	30
+Banovich	HLR1_d9977bb9a295ef	AM · former vs never	AM	6	8	0.0095013065	-0.010673612	0.024112449	False	25	30
+Banovich	HLR1_4cafe320977442	AT1 · former vs never	AT1	3	7	-0.061924174	-0.077192999	-0.047192024	False	27	30
+Banovich	HLR1_d0ee27540f36d5	AT2 · former vs never	AT2	8	11	-0.038552915	-0.056350816	-0.020056274	False	29	30
+Banovich	HLR1_b691afe12971e6	Artery · former vs never	Arterial_EC	5	8	0.056622676	0.034336026	0.088227595	True	30	30
+Banovich	HLR1_12027c3f2ec914	B · former vs never	B_cell	3	5	0.046391643	0.025042677	0.061442446	True	20	28
+Banovich	HLR1_c3974c9117ce77	Capillary General · former vs never	gCap	4	7	-0.00050915841	-0.016658166	0.021053832	False	30	30
+Banovich	HLR1_e2d72d33e85f2c	Ciliated · former vs never	Ciliated	5	11	-0.01339071	-0.024612549	-0.0028425716	False	22	28
+Banovich	HLR1_74c020ae57ee32	DC2 · former vs never	cDC2	5	9	0.012209691	0.0013040675	0.018079951	True	26	28
+Banovich	HLR1_0923a22f8da059	Lymphatic · former vs never	Lymphatic_EC	3	6	-0.018292424	-0.04003239	0.013020103	False	29	29
+Banovich	HLR1_8121e080a70e7c	NK · former vs never	NK	5	8	0.012903361	0.0048442414	0.022957832	True	26	29
+Banovich	HLR1_dd57038c025703	T CD4 · former vs never	CD4_T	5	8	-0.017678402	-0.032820613	0.0077993488	False	28	28
+Banovich	HLR1_49f26a9a1e4932	T CD8 · former vs never	CD8_T	6	8	-0.033643903	-0.046617062	-0.023718004	False	28	28
+Banovich	HLR1_95003011338d24	T CD8 Cytotoxic · former vs never	CD8_T	6	8	0.0053472275	-0.010822692	0.014714594	False	26	29
+Banovich	HLR1_35545cb4e8c567	Vein · former vs never	Venous_EC	5	7	0.020543513	0.007370851	0.051782816	True	30	29
+Banovich	HLR1_966be5d97f234d	cMono · former vs never	Classical_monocyte	6	11	-0.013894763	-0.032326229	0.01249687	False	29	29
+Banovich	HLR1_8afc069240b77d	moAM · former vs never	MoMac	8	10	-0.014488131	-0.035188674	0.0026333755	False	25	30
+Banovich	HLR1_3c1f785d5461cd	ncMono · former vs never	Nonclassical_monocyte	7	10	-0.016216571	-0.031562675	0.00021126062	False	26	29

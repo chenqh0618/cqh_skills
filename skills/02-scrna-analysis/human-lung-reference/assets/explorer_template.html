@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人肺组织单细胞参考库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#183835;font:15px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif}header{display:flex;align-items:center;gap:16px;padding:15px 2.4%;background:#103936;color:#fff}header div:first-of-type{flex:1}h1{margin:0;font-size:23px;letter-spacing:.02em}header small{color:#b2d9d4;font-size:13px}header button{background:transparent;color:#fff;border-color:#709792}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbdad8;padding:7px 9px;border-radius:6px;min-width:0}button,select{cursor:pointer}button:hover,summary:hover,a:hover{color:#bf632c;border-color:#c78352}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c57a32}main{display:grid;grid-template-columns:minmax(306px,25%) minmax(0,1fr);gap:14px;padding:14px 1.6%;max-width:2000px;margin:auto}aside,.panel,article{border:1px solid #dce7e4;background:white;border-radius:10px;padding:15px;min-width:0}aside{position:sticky;top:8px;height:calc(100vh - 116px);min-height:620px;overflow:auto;display:flex;flex-direction:column}h2{font-size:18px;margin:0 0 8px}h3{font-size:20px;margin:5px 0 6px;line-height:1.35;overflow-wrap:anywhere}b{font-weight:650}.spread{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}#filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0}.wide{grid-column:1/-1}input,select{width:100%;font-size:14px}label{display:block;font-size:13px;color:#426562}#results{overflow:auto;margin:6px -8px -7px;padding:1px 7px 6px;min-height:100px;border-top:1px solid #dbebe6}.row{width:100%;text-align:left;display:block;overflow-wrap:anywhere;padding:10px;border:0;border-bottom:1px solid #e7efed;border-radius:0}small,.muted{font-size:13px;color:#506b68}.row small{display:block;margin-top:2px}.active{background:#e3f3ee;box-shadow:inset 4px 0 #137266}.pin{background:#066756;color:#fff;border-color:transparent}.pin:hover{color:#fff;background:#145044}section{min-width:0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel{margin-top:12px}.pair article:first-child{border-top:4px solid #19776b}.pair article:last-child{border-top:4px solid #bf702b}.empty{color:#597370;min-height:240px;background:linear-gradient(135deg,#fff,#f7faf8)}.tag{display:inline-block;font-size:13px;line-height:1.45;margin:1px 3px 2px 0;padding:3px 7px;border-radius:5px;background:#e7f2f0;color:#154e48}.orange{background:#fff1e4;color:#8e4a12}p{margin:7px 0;overflow-wrap:anywhere}.stat{display:flex;gap:16px;margin:12px 0}.stat span{display:grid;color:#5f7573;font-size:13px}.stat strong{font-size:20px;color:#1d3d39}a{color:#076657;overflow-wrap:anywhere}details{margin-top:9px;overflow-wrap:anywhere}summary{font-weight:600;color:#18534b;cursor:pointer}.note{background:#fff7ec;border-left:3px solid #d39553;margin:10px 0;padding:8px;color:#77440d;font-size:14px}.gene{padding:2px 6px;background:#edf7f4;font:13px/1.5 monospace;border:1px solid #dfece8;margin:1px 2px 1px 0}.neg{background:#f3f1f7;border-color:#ebe8f2;color:#604876}#gene{max-width:58%;min-width:170px}.gline{display:grid;grid-template-columns:minmax(85px,18%) 1fr 1fr;gap:12px;align-items:center;border-bottom:1px solid #e8efed;padding:5px 0;overflow-wrap:anywhere;font-size:14px}.gline>div{min-width:0}.meter{display:flex;gap:6px;align-items:center}.meter i{display:block;height:10px;border-radius:2px;background:#19776b}.meter:last-child i{background:#bf702b}.meter span{font-size:13px;min-width:40px;text-align:right;font-variant-numeric:tabular-nums}.wrap{overflow:auto;max-height:310px}table{border-collapse:collapse;font-size:13px;width:100%}th,td{white-space:nowrap;border-bottom:1px solid #dfebe7;text-align:left;padding:5px 8px}th{position:sticky;top:0;background:#f1f6f4}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 inherit}dialog{width:min(96vw,1060px);border:0;border-radius:11px;padding:22px;max-height:90vh;color:inherit}dialog::backdrop{background:rgba(2,30,28,.48)}#loading{padding:5vh 4vw;font-size:18px}button.slim{font-size:13px;padding:4px 7px}#matches{font-size:14px}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}code{overflow-wrap:anywhere}#logo{flex:none}
+@media(max-width:1080px){main{grid-template-columns:300px 1fr}.pair{grid-template-columns:1fr}.empty{min-height:0}aside{height:calc(100vh - 28px)}}
+@media(max-width:720px){main,.pair,.aboutgrid{display:block}article,aside{margin-bottom:10px}aside{height:auto;position:static;min-height:0}#results{max-height:230px}header{flex-wrap:wrap;gap:8px;padding:14px}header small{font-size:12px}h1{font-size:20px}#logo{width:34px}#gene{max-width:100%}.stat{gap:11px}.gline{gap:6px}.gline span{min-width:31px}dialog{padding:14px}}
+</style></head>
+<body><header><svg id="logo" width="46" height="48" viewBox="0 0 48 50" fill="none" aria-hidden="true" stroke="#c1efe5" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3v15m0 0-11 12m11-12 11 12M17 24l-6-1m20 1 6-1"/><path d="M19 11C12 8 1 30 3 42c1 4 11-1 15-4 4-3 3-10 3-14M29 11c7-3 18 19 16 31-1 4-11-1-15-4-4-3-3-10-3-14"/></svg><div><h1>人肺组织单细胞参考库</h1><small id="stats">Human Lung Reference</small></div><button id="calib">映射验证</button><button id="about">来源与使用</button></header>
+<div id="loading">正在读取本地参考…</div>
+<main id="layout" hidden style="display:none"><aside><div class="spread"><b>检索参考</b><button class="slim" id="clear">清除条件</button></div>
+<div id="filters"><input type="search" class="wide" id="q" placeholder="搜索基因、细胞名、研究、条目 ID" aria-label="搜索">
+<label>发育阶段<select id="stage"></select></label><label>场景<select id="model"></select></label>
+<label>谱系<select id="lineage"></select></label><label>父类型<select id="parent"></select></label>
+<label class="wide">来源研究<select id="study"></select></label>
+<label>条目类别<select id="kind"></select></label><label>证据来源<select id="grade"></select></label>
+<label>吸烟状态<select id="smoking"></select></label><label>肿瘤背景<select id="tumor"></select></label>
+<label>停烟月数 ≥<input type="number" id="lo" min="0" placeholder="不限"></label><label>停烟月数 ≤<input type="number" id="hi" min="0" placeholder="不限"></label>
+<label class="wide"><input id="site" placeholder="输入取材部位，如 Distal" aria-label="取材部位"></label>
+<details class="wide" id="advanced"><summary>条件、戒烟年份与统计单位</summary>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<label>原始分组<select id="arm"></select></label><label>统计单位<select id="unit"></select></label>
+<label>戒烟记录<select id="basis"></select></label><label>戒烟年份<select id="year"></select></label>
+<label>实验技术<select id="assay"></select></label><label>严重度<select id="severity"></select></label>
+</div></details></div>
+<div class="spread"><b id="matches"></b><button id="download" class="slim">导出筛选表</button></div><div id="results"></div></aside>
+<section><div class="pair"><article id="a"></article><article id="b" class="empty"></article></div>
+<div class="panel"><div class="spread"><h2>代表表达对照</h2><input id="gene" aria-label="比较基因" placeholder="基因符号，空格或逗号分隔"></div>
+<p class="muted">显示条目全部来源单位等权的 log1p(CP10K) 均值。样本筛选不会重新计算此均值。每行独立缩放。仅在统计单位与测序口径可比时解释高低。点选 marker 可加入对照。</p><div id="expr"></div></div>
+<div class="panel"><h2>使用边界</h2>健康身份用对应发育阶段的校准模型。研究内的亚型和连续状态可以有相似名称。跨研究对照请保留作者定义和来源。吸烟各组大多来自不同供体，单凭表达相似性不能确定暴露史、停烟后的恢复或谱系转换。<p class="muted" id="digest"></p></div></section></main>
+<dialog id="box"><div class="spread"><h2 id="dlgTitle"></h2><button id="close">关闭</button></div><div id="dlgBody"></div></dialog>
+<script id="packed" type="application/octet-stream">__REFERENCE_DATA__</script><script>
+'use strict';
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), num=n=>n==null?'—':Number(n).toLocaleString('en-US');
+const dict={distant_lesion:'病灶远端',surgical_unknown:'手术，肿瘤未明',mixed_surgical:'手术，肿瘤背景混合',cancer_history:'有肿瘤史',pooled_former:'组内既往吸烟',pooled_mixed:'混合吸烟史',pooled_never:'组内从不吸烟',non_smoker:'非吸烟者，终生史未明',donor:'供体',source_group:'来源组',specimen:'组织标本',pool:'测序池',meta_sample:'多人聚合',cross_sectional_duration:'记录停烟时长',calendar_year_only:'只记录年份',former_only:'仅既往吸烟',adult:'成人',pediatric:'出生后未成年',fetal:'胚胎与胎肺',unknown:'未记录',author:'作者分群',atlas:'图谱',candidate:'重建候选',paper:'发表签名',state:'细胞状态',subtype:'身份与亚型',transition:'过渡群',program:'连续程序',Epithelial:'上皮',Endothelial:'内皮',Stromal:'间质',Immune:'免疫',never:'从未吸烟',current:'当前吸烟',former:'既往吸烟',ever_unspecified:'曾吸烟，未细分',adjacent:'癌旁',distant:'远癌',uninvolved:'未受累区',no:'无肿瘤',cross_study:'跨研究',unresolved:'未校准',weak_transfer:'迁移较弱',within_source_only:'单研究'};
+const txt=x=>dict[x]||x,unique=a=>[...new Set(a)].sort(),unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let D,flat,items,selected,pinned,ordered,visible=60;
+const studies=new Map(), support=new Map(), profiles=new Map(), genes=new Map(), sub=new Map();
+function options(k,values,names=txt){$(k).innerHTML='<option value="">全部</option>'+unique(values).map(x=>'<option value="'+esc(x)+'">'+esc(names(x))+'</option>').join('')}
+const extraFields={arm:2,unit:16,basis:19,year:18,assay:11,severity:12};
+function matchSupport(s){return Object.entries(extraFields).every(([k,j])=>!$(k).value||$(k).value===s[j])&&(!$('smoking').value||$('smoking').value==s[4])&&(!$('tumor').value||$('tumor').value==s[10])&&(!$('site').value||s[3].toLowerCase().includes($('site').value.trim().toLowerCase()))&&(!$('lo').value||Number(s[5])>=Number($('lo').value))&&(!$('hi').value||Number(s[5])<=Number($('hi').value))}
+function supporting(r){return (support.get(r.id)||[]).filter(matchSupport)}
+function filter(){
+ const qs=$('q').value.toLowerCase().trim().split(/\s+/),need=['smoking','tumor','site','lo','hi',...Object.keys(extraFields)].some(k=>!!$(k).value);
+ ordered=items.filter(r=>['stage','model','study','kind','grade'].every(k=>!$(k).value||$(k).value==r[k])&&(!$('lineage').value||$('lineage').value==r.cellclass)&&(!$('parent').value||r.parents.includes($('parent').value))&&qs.every(q=>r.search.includes(q))&&(!need||supporting(r).length));
+ visible=60;$('results').scrollTop=0;
+ if(!ordered.includes(selected))selected=ordered[0];render()
+}
+function list(){
+ $('matches').textContent=num(ordered.length)+' 条匹配';
+ $('results').innerHTML=ordered.slice(0,visible).map((r,i)=>'<button class="row '+(r==selected?'active':'')+'" data-i="'+i+'"><b>'+esc(r.name)+'</b><small>'+esc([r.study,D.models[r.model],r.condition,txt(r.stage)].join(' · '))+'</small></button>').join('')+(visible<ordered.length?'<button id="more" class="row">加载更多…</button>':'');
+ if($('more'))$('more').onclick=()=>{visible+=100;list()}
+}
+const link=(url,label)=>/^https?:\/\//.test(url||'')?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':'';
+function table(head,rows){return '<div class="wrap"><table><thead><tr>'+head.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function card(r,pin){
+ if(!r)return pin?'<h2>固定对照</h2><p>在左侧选择条目并点击“固定对照”。切换研究后，这里会保留已固定的定义与表达。</p>':'<h2>没有匹配条目</h2><p>可减少筛选条件。没有逐细胞回连的文献签名不参与供体条件筛选。</p>';
+ const src=studies.get(r.study)||{},rows=pin?(support.get(r.id)||[]):supporting(r),co=sub.get(r.id),groups=unique(rows.map(s=>txt(s[4]))),g=(names,neg)=>names.map(x=>'<button class="gene '+(neg?'neg':'')+'" data-gene="'+esc(x)+'">'+esc(x)+'</button>').join('');
+ const d=rows.length?'<details><summary>查看'+(pin?'全部':'匹配')+(D.aggregate?'支持分组':'支持记录')+' · '+num(rows.length)+'</summary>'+
+ (D.aggregate?table(['单位类型','条件','吸烟','停烟月数','戒烟年份','戒烟依据','肿瘤背景','部位','技术','严重度','观测数','样本块数','取材','富集'],
+ rows.map(s=>[txt(s[16]),s[2],txt(s[4]),s[5],s[18],txt(s[19]),txt(s[10]),s[3],s[11],s[12],s[13],s[23],s[15],s[17]].map(x=>!x||x.startsWith('unknown')?'—':x)))
+ :table(['供体或聚合单位','单位类型','样本','条件','吸烟','停烟月数','戒烟年份','戒烟依据','包年','组均包年','年龄','性别','肿瘤背景','部位','技术','严重度','观测数','取材','富集'],rows.map(s=>[s[1],txt(s[16]),s[14],s[2],txt(s[4]),s[5],s[18],txt(s[19]),s[6],s[22],s[7]+' '+s[8],s[9],txt(s[10]),s[3],s[11],s[12],s[13],s[15],s[17]].map(x=>!x||x.startsWith('unknown')?'—':x))))+'</details>':'';
+ const nBlocks=(support.get(r.id)||[]).reduce((total,s)=>total+(D.aggregate?Number(s[23]):1),0);
+ return '<div class="spread"><b>'+(pin?'B　已固定':'A　当前选择')+'</b><button class="slim '+(pin?'':'pin')+'" data-pin="'+(pin?'no':'yes')+'">'+(pin?'取消固定':'固定对照')+'</button></div><h3>'+esc(r.name)+'</h3><div>'+[txt(r.stage),D.models[r.model],txt(r.grade),txt(r.kind)].map((x,i)=>'<span class="tag '+(i==2?'orange':'')+'">'+esc(x)+'</span>').join('')+'</div><p><b>'+esc(r.study)+'</b> · '+esc(r.assay)+' · '+esc(r.condition)+'</p><p>'+esc(txt(r.cellclass))+' / '+esc(r.parents.join(' / '))+'</p><small>'+esc(r.id)+'</small>'+
+ '<div class="stat"><span><strong>'+num(r.donors)+'</strong>供体数</span><span><strong>'+num(nBlocks||null)+'</strong>样本块数</span><span><strong>'+num(r.cells)+'</strong>'+(r.unit_type=='meta_sample'?'聚合观测':'细胞或核')+'</span></div>'+
+ (r.limit?'<p class="note">'+esc(r.limit)+'</p>':'')+'<p class="muted">统计数与表达为整条定义。筛选只限定支持记录。'+esc(groups.join('、'))+'</p>'+d+
+ '<details open><summary>正向 marker · '+r.positive.length+'</summary>'+g(r.positive,false)+'</details>'+
+ (r.negative.length?'<details><summary>负向 marker · '+r.negative.length+'</summary>'+g(r.negative,true)+'</details>':'')+
+ '<details><summary>研究与定义</summary><p>'+esc(r.detail)+'</p><p>'+esc(r.source)+'</p><p>'+esc(src.data_note)+'</p><p>'+esc(src.citation)+' · '+link(src.paper,'原文')+'　'+link(src.data_url,'数据')+'</p><p>'+esc(r.comparison)+'</p>'+(co?'<p>研究内判定 '+(co.calibrated=='True'?'可用':'未通过校准')+'</p>':'')+'</details>'
+}
+function expr(){
+ const v=$('gene').value.trim(),a=selected,b=pinned;
+ const names=v?[...new Set(v.toUpperCase().split(/[\s，,;；]+/).filter(Boolean))]:[...new Set([...(a?.positive.slice(0,7)||[]),...(b?.positive.slice(0,7)||[])])];
+ function value(r,x){let i=profiles.get(r?.id),j=genes.get(x.toUpperCase());if(i==null||j==null)return NaN;const u=flat[i*D.genes.length+j],e=(u>>10)&31,m=u&1023;return e==31?NaN:(e?Math.pow(2,e-15)*(1+m/1024):m*Math.pow(2,-24))}
+ $('expr').innerHTML='<div class="gline"><b>基因</b><b>A　'+esc(a?.name||'—')+'</b><b>B　'+esc(b?.name||'—')+'</b></div>'+names.slice(0,100).map(x=>{
+ let vals=[value(a,x),value(b,x)],top=Math.max(.001,...vals.filter(Number.isFinite));
+ return '<div class="gline"><b>'+esc(x)+'</b>'+vals.map(y=>'<div class="meter"><span>'+(isFinite(y)?y.toFixed(3):'—')+'</span><i style="width:'+(isFinite(y)?(y/top*70):0)+'%"></i></div>').join('')+'</div>'}).join('')+'<small>— 表示没有实测表达、缺测基因或未收录进精简矩阵。最多展示 100 个基因。</small>'
+}
+function render(){list();$('a').innerHTML=card(selected,false);$('b').innerHTML=card(pinned,true);$('b').classList.toggle('empty',!pinned);expr()}
+function modal(title,body){$('dlgTitle').textContent=title;$('dlgBody').innerHTML=body;$('box').showModal()}
+async function start(){
+ if(!window.DecompressionStream)throw Error('请使用支持 DecompressionStream 的现代浏览器。');
+ const bin=unpack($('packed').textContent.trim());$('packed').remove();
+ D=JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+ flat=new Uint16Array(unpack(D.mu).buffer);delete D.mu;
+ D.keys.forEach((v,i)=>profiles.set(v,i));D.genes.forEach((v,i)=>genes.set(v.toUpperCase(),i));D.studies.forEach(r=>studies.set(r.study,r));D.sub.forEach(r=>sub.set(r.id,r));
+ D.meta.forEach(v=>{if(!support.has(v[0]))support.set(v[0],[]);support.get(v[0]).push(v)});
+ items=D.entries;items.forEach(r=>r.search=[r.name,r.study,r.dataset,r.original,r.id,r.condition,r.model,D.models[r.model],...r.parents,...r.aliases,...r.accessions,...r.positive,...r.negative].join(' ').toLowerCase());
+ items.sort((a,b)=>a.name.localeCompare(b.name)||a.dataset.localeCompare(b.dataset));
+ for(let k of ['stage','kind','grade','study'])options(k,items.map(r=>r[k]));
+ options('model',items.map(r=>r.model),k=>D.models[k]);options('parent',items.flatMap(r=>r.parents));options('lineage',items.map(r=>r.cellclass));options('smoking',D.meta.map(s=>s[4]));options('tumor',D.meta.map(s=>s[10]));for(let [k,j] of Object.entries(extraFields))options(k,D.meta.map(s=>s[j]).filter(v=>v&&!(k=='year'&&v=='unknown')));
+ $('stats').textContent='v'+D.version+'　·　'+num(items.length)+' 条定义　·　'+num(D.keys.length)+' 条实测表达谱'+(D.aggregate?'　·　汇总版':'');
+ $('digest').textContent='manifest.json　SHA-256　'+D.sha;$('digest').style.overflowWrap='anywhere';
+ $('loading').remove();$('layout').hidden=false;$('layout').style.display='';
+ $('filters').oninput=filter;$('clear').onclick=()=>{document.querySelectorAll('#filters input,#filters select').forEach(x=>x.value='');filter()};
+ $('results').onclick=e=>{let b=e.target.closest('[data-i]');if(b){selected=ordered[+b.dataset.i];render()}};
+ document.addEventListener('click',e=>{let t=e.target.dataset;if(t.pin){pinned=t.pin=='yes'?selected:null;render()}if(t.gene){$('gene').value=($('gene').value+' '+t.gene).trim();expr()}});
+ $('gene').oninput=expr;$('close').onclick=()=>$('box').close();
+ $('calib').onclick=()=>modal('身份模型 · 供体校准与留研究检验','<p>校准精确率用于选阈值。留研究召回只汇总其他队列能训练该类型的折。外部结果的分母只包括作者标签能直接对照的细胞。新生儿细分标签须复核。</p>'+table(['独立队列','阶段','层级','可对照 / 总计','已判定一致率','召回率'],D.external.filter(r=>r.unit==='Overall').map(r=>[r.dataset,txt(r.stage),r.level,num(r.comparable)+' / '+num(r.total),...[r.precision,r.recall].map(v=>v?(100*v).toFixed(1)+'%':'—')]))+'<h3>逐类型外测</h3><p>已判定一致率仅在可比标签内计算。召回率包含拒识。不同平台、年龄和取材不能互相代替。</p>'+unique(D.externalLabels.map(v=>v.dataset)).map(ds=>'<details><summary>'+esc(ds)+' · 类型与分母</summary>'+table(['层级','标签','供体','作者标注','模型调用','一致','拒识','已判定一致率','召回率'],D.externalLabels.filter(v=>v.dataset===ds).map(r=>[r.level,r.label,r.donors,r.actual,r.called,r.correct,r.rejected,...[r.precision,r.recall].map(v=>v!==''?(100*v).toFixed(1)+'%':'—')]))+'</details>').join('')+'<h3>供体校准及留研究检验</h3>'+table(['阶段','层级','身份','资格','来源单位','校准精确率','留研究召回'],D.cal.map(r=>[txt(r.stage),r.level,r.label,txt(r.evidence),r.units,...[r.precision,r.transfer_recall].map(v=>v?(100*v).toFixed(1)+'%':'—')])));
+ $('about').onclick=()=>modal('来源与使用','<div class="aboutgrid">'+D.studies.map(r=>'<div><b>'+esc(r.study)+'</b> · '+esc(r.citation)+'<br>'+esc(r.data_note)+'<br>'+link(r.paper,'原文')+'　'+link(r.data_url,'数据入口')+'</div>').join('')+'</div><pre>'+esc(D.notice)+'</pre>');
+ $('download').onclick=()=>{let keys=['id','study','dataset','stage','model','condition','name','grade','parents','positive','negative','source','limit'];const data=[keys,...ordered.map(r=>keys.map(k=>String(r[k]).replace(/[\t\n\r]/g,' ').replace(/^[=+@-]/,"'$&")))].map(row=>row.join('\t')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',data],{type:'text/tab-separated-values'}));a.download='human_lung_reference.tsv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ selected=items.find(r=>r.dataset==='Banovich'&&r.stage==='adult'&&r.original==='AT2');filter()
+}
+start().catch(e=>{if($('loading'))$('loading').textContent='无法打开参考。'+e.message;console.error(e)});
+</script></body></html>

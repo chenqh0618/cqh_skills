@@ -1,6 +1,7 @@
 """Structural mouse lung panels and the shared selector contract."""
 import copy
 import hashlib
+from itertools import combinations
 import json
 from pathlib import Path
 import subprocess
@@ -22,9 +23,14 @@ class StructuralPanels(unittest.TestCase):
         self.assertNotIn("Traceback", run.stderr)
         return run.stdout
 
-    def test_primary_names_and_compatibility(self):
-        self.assertEqual(PRESET.name, "mouse_lung_epithelial.json")
+    def test_legacy_mouse_access(self):
+        self.assertEqual(PRESET, PANELS["epithelial"])
         self.assertEqual(PRESET.read_bytes(), PRESET.with_name("mouse_lung.json").read_bytes())
+        legacy = select_panels(["AT2", "AM"])
+        for key in ("related_pmids", "symbol_notes", "review_date", "symbol_reference"):
+            self.assertEqual(legacy["provenance"][key], self.raw["immune"]["provenance"][key])
+
+    def test_preset_names_and_class_exports(self):
         expected = {
             "stromal": ["Alveolar_fibroblast", "Adventitial_fibroblast", "Myofibroblast",
                         "Pericyte", "Smooth_muscle", "Mesothelial"],
@@ -34,10 +40,12 @@ class StructuralPanels(unittest.TestCase):
         listing = json.loads(self.cli("--list"))
         for key, panel in self.raw.items():
             self.assertEqual(panel["preset"], "mouse_lung_" + key)
+            self.assertEqual(PANELS[key].name, panel["preset"] + ".json")
             self.assertEqual(listing[key], list(panel["by_celltype"]))
             self.assertEqual(panel["cellclass_identity"], self.raw["epithelial"]["cellclass_identity"])
             full = json.loads(self.cli("--" + key))
             self.assertEqual(full, select_panels(listing[key]))
+            self.assertEqual(full["provenance"], panel["provenance"])
             for field in ("genes", "modules", "expression_only"):
                 self.assertEqual(list(full[field]), list(panel[field]))
         for key, names in expected.items():
@@ -121,10 +129,33 @@ class StructuralPanels(unittest.TestCase):
             with self.assertRaises(ValueError):
                 select_panels([name])
 
+    def test_mixed_provenance_by_component(self):
+        scoped = {"review_date", "curation", "symbol_reference", "review_scope", "symbol_notes"}
+        for size in range(2, len(self.raw) + 1):
+            for groups in combinations(self.raw, size):
+                with self.subTest(groups=groups):
+                    panels = [self.raw[g] for g in groups]
+                    mixed = select_panels([next(iter(p["by_celltype"])) for p in panels])
+                    self.assertEqual(mixed["preset"], "mouse_lung")
+                    self.assertEqual(mixed["components"], [p["preset"] for p in panels])
+                    prov = mixed["provenance"]
+                    for key in scoped:
+                        values = [p["provenance"][key] for p in panels if key in p["provenance"]]
+                        if values and all(v == values[0] for v in values):
+                            self.assertEqual(prov[key], values[0])
+                        else:
+                            self.assertNotIn(key, prov)
+                    self.assertEqual(list(prov["by_component"]), mixed["components"])
+                    for panel in panels:
+                        expected = {k: v for k, v in panel["provenance"].items() if k != "sources"}
+                        self.assertEqual(prov["by_component"][panel["preset"]], expected)
+                    for field in ("sources", "related_pmids"):
+                        combined = {}
+                        for panel in panels:
+                            combined.update(panel["provenance"].get(field, {}))
+                        self.assertEqual(prov[field], combined)
+
     def test_mixed_selection_and_conflicts(self):
-        legacy = select_panels(["AT2", "AM"])
-        for key in ("related_pmids", "symbol_notes", "review_date", "symbol_reference"):
-            self.assertEqual(legacy["provenance"][key], self.raw["immune"]["provenance"][key])
         mixed = select_panels(["aCap", "AM", "AT2", "VSMC"])
         self.assertEqual(mixed["celltypes"], ["Aerocyte_capillary_EC", "AM", "AT2", "Vascular_smooth_muscle"])
         self.assertEqual(mixed["components"], list(mixed["provenance"]["by_component"]))
@@ -133,7 +164,8 @@ class StructuralPanels(unittest.TestCase):
         for key in ("EC_aCap", "AM_mature", "AT2_surfactant", "SMC_vascular"):
             self.assertIn(key, mixed["modules"])
         all_classes = json.loads(self.cli("--stromal", "--endothelial", "--epithelial", "--immune"))
-        self.assertEqual(len(all_classes["celltypes"]), 29)
+        fields = ("celltypes", "genes", "modules", "expression_only")
+        self.assertEqual([len(all_classes[k]) for k in fields], [29, 540, 270, 72])
         for m in all_classes["modules"].values():
             self.assertLessEqual(set(m["sources"] + m.get("context_sources", [])), set(all_classes["provenance"]["sources"]))
         rel = all_classes["provenance"]["gene_set_release"]

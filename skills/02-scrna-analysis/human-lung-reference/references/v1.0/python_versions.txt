@@ -1,0 +1,10 @@
+3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]
+
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.6
+h5py==3.16.0
+anndata==0.13.4
+scikit-learn==1.9.1
+threadpoolctl==3.7.0
+matplotlib==3.11.2

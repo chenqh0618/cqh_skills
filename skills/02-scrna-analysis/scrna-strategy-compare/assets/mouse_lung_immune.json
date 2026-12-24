@@ -5015,6 +5015,243 @@
       "collection": "MH",
       "url": "https://www.gsea-msigdb.org/gsea/msigdb/mouse/geneset/HALLMARK_OXIDATIVE_PHOSPHORYLATION"
     },
+    "Mac_Mm_M01": {
+      "label": "Inflammatory AM",
+      "label_zh": "促炎型 AM",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "提示炎症相关转录，AM 身份需另行核对。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Il1b",
+        "Il1a",
+        "Cxcl5"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M01",
+      "excluded_human_genes": [
+        "CXCL3",
+        "CCL2"
+      ]
+    },
+    "Mac_Mm_M02": {
+      "label": "Tnf / Ccl3",
+      "label_zh": "促炎趋化型巨噬细胞",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "仅保留 Tnf 和 Ccl3。需分别核查检出和贡献，趋化覆盖有限。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Tnf",
+        "Ccl3"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M02",
+      "excluded_human_genes": [
+        "CXCL8",
+        "CXCL2"
+      ]
+    },
+    "Mac_Mm_M03": {
+      "label": "Monocyte-like inflammation",
+      "label_zh": "单核来源炎症型",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "需对照单核细胞信号，不能据此确定单核来源。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Vcan",
+        "S100a8",
+        "Chit1"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M03",
+      "excluded_human_genes": [
+        "CCL2"
+      ]
+    },
+    "Mac_Mm_M04": {
+      "label": "Protective IM (ICM)",
+      "label_zh": "抗炎保护型 IM（ICM）",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "抗炎保护为候选解释，需另行验证 IM 定位与功能。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Lgmn",
+        "Apoe",
+        "Marco"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M04",
+      "excluded_human_genes": []
+    },
+    "Mac_Mm_M05": {
+      "label": "Immunoregulatory IM",
+      "label_zh": "免疫调节型 IM",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "结合单核与 IM 身份信号判读，不能直接推断免疫抑制。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Il10",
+        "Il1rn"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M05",
+      "excluded_human_genes": [
+        "LILRB4"
+      ]
+    },
+    "Mac_Mm_M06": {
+      "label": "Efferocytosis & resolution",
+      "label_zh": "胞葬与炎症消退型",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "提示胞葬及炎症消退相关转录，不能量化清除效率。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Mertk",
+        "Cd44",
+        "Pparg",
+        "Fabp5",
+        "Me1"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M06",
+      "excluded_human_genes": []
+    },
+    "Mac_Mm_M07": {
+      "label": "C1q complement",
+      "label_zh": "补体及抗蛋白酶型",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "仅保留 C1qa、C1qb、C1qc，缺少 SERPINA1 对应成员。此分数只反映 C1q 相关转录，不能代表抗蛋白酶程序。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "C1qa",
+        "C1qb",
+        "C1qc"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M07",
+      "excluded_human_genes": [
+        "SERPINA1"
+      ]
+    },
+    "Mac_Mm_M08": {
+      "label": "IM repair & remodeling",
+      "label_zh": "异常修复／重塑型 IM",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "提示修复与重塑相关转录，不能单独判定 IM 定位或组织重塑。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM",
+        "MGI_CHI3L1"
+      ],
+      "genes": [
+        "Chit1",
+        "Chil1",
+        "Pla2g7",
+        "Gpnmb",
+        "Mmp9",
+        "Spp1"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M08",
+      "excluded_human_genes": []
+    },
+    "Mac_Mm_M09": {
+      "label": "Proteolytic injury",
+      "label_zh": "蛋白水解损伤型",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "分别核查 Mmp9 和 Mmp12 的贡献，不能据此量化蛋白酶活性或损伤。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Mmp9",
+        "Mmp12"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M09",
+      "excluded_human_genes": []
+    },
+    "Mac_Mm_M10": {
+      "label": "M1-like",
+      "label_zh": "M1-like",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "连续候选状态，可与 M2-like 同时出现。核查 Nos2 的实际检出。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Nos2",
+        "Cd40",
+        "Il1b",
+        "Tnf"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M10",
+      "excluded_human_genes": []
+    },
+    "Mac_Mm_M11": {
+      "label": "M2-like",
+      "label_zh": "M2-like",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "user_supplied_human_orthologs",
+      "interpretation": "连续候选状态，可与 M1-like 同时出现。注意与巨噬身份标志的重叠。",
+      "sources": [
+        "MAC_USER",
+        "MGI_HOM"
+      ],
+      "genes": [
+        "Mrc1",
+        "Cd163",
+        "Msr1",
+        "Trem2"
+      ],
+      "negative_context": [],
+      "human_module": "Mac_Hs_M11",
+      "excluded_human_genes": []
+    },
     "Mono_core": {
       "label": "Monocytes",
       "category": "identity",
@@ -8150,7 +8387,18 @@
         "HALLMARK_INFLAMMATORY_RESPONSE",
         "HALLMARK_IL6_JAK_STAT3_SIGNALING",
         "HALLMARK_GLYCOLYSIS",
-        "HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+        "Mac_Mm_M01",
+        "Mac_Mm_M02",
+        "Mac_Mm_M03",
+        "Mac_Mm_M04",
+        "Mac_Mm_M05",
+        "Mac_Mm_M06",
+        "Mac_Mm_M07",
+        "Mac_Mm_M08",
+        "Mac_Mm_M09",
+        "Mac_Mm_M10",
+        "Mac_Mm_M11"
       ],
       "identity_module": "Mac_core",
       "expression_only": [
@@ -12632,7 +12880,15 @@
         "HALLMARK_INFLAMMATORY_RESPONSE",
         "HALLMARK_IL6_JAK_STAT3_SIGNALING",
         "HALLMARK_GLYCOLYSIS",
-        "HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+        "Mac_Mm_M01",
+        "Mac_Mm_M02",
+        "Mac_Mm_M03",
+        "Mac_Mm_M06",
+        "Mac_Mm_M07",
+        "Mac_Mm_M09",
+        "Mac_Mm_M10",
+        "Mac_Mm_M11"
       ],
       "identity_module": "AM_mature",
       "expression_only": [
@@ -12745,7 +13001,17 @@
         "HALLMARK_INFLAMMATORY_RESPONSE",
         "HALLMARK_IL6_JAK_STAT3_SIGNALING",
         "HALLMARK_GLYCOLYSIS",
-        "HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+        "HALLMARK_OXIDATIVE_PHOSPHORYLATION",
+        "Mac_Mm_M02",
+        "Mac_Mm_M03",
+        "Mac_Mm_M04",
+        "Mac_Mm_M05",
+        "Mac_Mm_M06",
+        "Mac_Mm_M07",
+        "Mac_Mm_M08",
+        "Mac_Mm_M09",
+        "Mac_Mm_M10",
+        "Mac_Mm_M11"
       ],
       "identity_module": "IM_core",
       "expression_only": [
@@ -14676,6 +14942,24 @@
         "model": "小鼠肺嗜酸细胞，单一批次",
         "locator": "Fig4a_sc_lung.rds，RNA/counts，1,195 个 Eosinophil，MD5 174c007a0436ffc746ab8abacdca4606。只核对检出。",
         "citation": "Hu et al. Figshare 29816303.v1. PMID 41514064."
+      },
+      "MAC_USER": {
+        "origin": "user_supplied",
+        "model": "人肺巨噬细胞候选 UCell 状态模块",
+        "locator": "用户提供的 M01–M11 原始配方。按原顺序保留名称及正向成员。",
+        "sha256": "6bc2a36a503873bb29ac10a384b3ba5e6ca83d9a48eb771d65a39982096fa17b"
+      },
+      "MGI_HOM": {
+        "url": "https://www.informatics.jax.org/downloads/reports/HOM_MouseHumanSequence.rpt",
+        "model": "MGI 人鼠同源组，Alliance of Genome Resources",
+        "locator": "按 DB Class Key 关联 9606 与 10090，合并同一人基因出现的所有组。仅收录去重后恰有一个小鼠目标的成员。",
+        "last_modified": "2026-12-14",
+        "sha256": "6682da058a9459a6236a65dd0c99d1f7ac02fa04d1ea0f68f6b2875f6e34457b"
+      },
+      "MGI_CHI3L1": {
+        "url": "https://www.informatics.jax.org/marker/MGI:1340899",
+        "model": "Mus musculus，MGI:1340899",
+        "locator": "MGI Chi3l1，别名 Chil1。Cell Ranger GRCm39-2024-A 注释中 ENSMUSG00000064246 使用 Chil1。"
       }
     },
     "curation": "Literature-guided, unweighted positive markers. References describe programs, biological context or markers, not a claim that the entire curated vector was published or validated. negative_context is interpretive only. Official sets retain all annotated members and may include negative regulators.",
@@ -14748,6 +15032,159 @@
       "DENISENKO2020": "32487174",
       "OFLANAGAN2019": "31623682"
     },
-    "review_scope": "Targeted narrative review, not systematic. Mouse lung first. Other tissues, publications that use human material, developmental stage, technical context and gene-set evidence are distinguished in sources. Tabula Muris and LungMAP are plausibility checks, not independent proof of ontogeny."
+    "review_scope": "Targeted narrative review, not systematic. Mouse lung first. Other tissues, publications that use human material, developmental stage, technical context and gene-set evidence are distinguished in sources. Tabula Muris and LungMAP are plausibility checks, not independent proof of ontogeny.",
+    "macrophage_orthology": {
+      "human_preset": "human_lung_macrophage",
+      "source": "MGI_HOM",
+      "policy": "每个人基因仅保留唯一的小鼠目标。空列表表示报告未列出对应关系，多个目标全部排除。反向允许多个同源人基因。",
+      "targets": {
+        "IL1B": [
+          "Il1b"
+        ],
+        "IL1A": [
+          "Il1a"
+        ],
+        "CXCL3": [
+          "Cxcl1",
+          "Cxcl2",
+          "Cxcl3"
+        ],
+        "CXCL5": [
+          "Cxcl5"
+        ],
+        "CCL2": [
+          "Ccl12",
+          "Ccl2"
+        ],
+        "TNF": [
+          "Tnf"
+        ],
+        "CXCL8": [],
+        "CXCL2": [
+          "Cxcl1",
+          "Cxcl2",
+          "Cxcl3"
+        ],
+        "CCL3": [
+          "Ccl3"
+        ],
+        "VCAN": [
+          "Vcan"
+        ],
+        "S100A8": [
+          "S100a8"
+        ],
+        "CHIT1": [
+          "Chit1"
+        ],
+        "LGMN": [
+          "Lgmn"
+        ],
+        "APOE": [
+          "Apoe"
+        ],
+        "MARCO": [
+          "Marco"
+        ],
+        "LILRB4": [],
+        "IL10": [
+          "Il10"
+        ],
+        "IL1RN": [
+          "Il1rn"
+        ],
+        "MERTK": [
+          "Mertk"
+        ],
+        "CD44": [
+          "Cd44"
+        ],
+        "PPARG": [
+          "Pparg"
+        ],
+        "FABP5": [
+          "Fabp5"
+        ],
+        "ME1": [
+          "Me1"
+        ],
+        "C1QA": [
+          "C1qa"
+        ],
+        "C1QB": [
+          "C1qb"
+        ],
+        "C1QC": [
+          "C1qc"
+        ],
+        "SERPINA1": [
+          "Serpina1a",
+          "Serpina1b",
+          "Serpina1c",
+          "Serpina1d",
+          "Serpina1e"
+        ],
+        "CHI3L1": [
+          "Chi3l1"
+        ],
+        "PLA2G7": [
+          "Pla2g7"
+        ],
+        "GPNMB": [
+          "Gpnmb"
+        ],
+        "MMP9": [
+          "Mmp9"
+        ],
+        "SPP1": [
+          "Spp1"
+        ],
+        "MMP12": [
+          "Mmp12"
+        ],
+        "NOS2": [
+          "Nos2"
+        ],
+        "CD40": [
+          "Cd40"
+        ],
+        "MRC1": [
+          "Mrc1"
+        ],
+        "CD163": [
+          "Cd163"
+        ],
+        "MSR1": [
+          "Msr1"
+        ],
+        "TREM2": [
+          "Trem2"
+        ]
+      },
+      "retained_with_multiple_human_genes": {
+        "Cxcl5": [
+          "CXCL5",
+          "CXCL6"
+        ],
+        "Ccl3": [
+          "CCL18",
+          "CCL3",
+          "CCL3L1",
+          "CCL3L3"
+        ],
+        "Fabp5": [
+          "FABP5",
+          "FABP5P3"
+        ]
+      },
+      "reference_symbols": {
+        "Chi3l1": {
+          "symbol": "Chil1",
+          "ensembl": "ENSMUSG00000064246",
+          "mgi": "MGI:1340899",
+          "source": "MGI_CHI3L1"
+        }
+      }
+    }
   }
 }

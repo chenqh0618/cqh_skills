@@ -5,7 +5,7 @@ import sys
 import unittest
 from pathlib import Path
 
-from select_mouse_lung_panels import IMMUNE_PRESET, PRESET, select_panels
+from select_mouse_lung_panels import EPITHELIAL_PRESET, IMMUNE_PRESET, select_panels
 
 
 class ImmunePanels(unittest.TestCase):
@@ -21,19 +21,19 @@ class ImmunePanels(unittest.TestCase):
         self.assertEqual(run.returncode == 0, valid, run.stderr)
         return run.stdout
 
-    def test_inventory_and_compatibility(self):
+    def test_inventory_and_shared_definitions(self):
         raw = self.raw
         self.assertEqual((len(self.base), len(self.fine)), (12, 15))
         selected = select_panels(self.base)
-        self.assertEqual([len(selected[k]) for k in ("genes", "modules", "expression_only")], [240, 124, 18])
+        self.assertEqual([len(selected[k]) for k in ("genes", "modules", "expression_only")], [240, 135, 18])
         for k in ("genes", "modules", "expression_only"):
             self.assertEqual(list(selected[k]), list(raw[k]))
         # Lock ordering, membership, role and evidence links. The original epithelial snapshot is separate.
         fixed = {k: raw[k] for k in ("genes", "by_celltype", "subsets", "modules", "expression_only")}
         payload = json.dumps(fixed, ensure_ascii=False, separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(payload).hexdigest(),
-                         "5b73c2b175a4d86a6c3a1d6c0412aed21af04fa5c10781a6c79222af1ef37604")
-        ep = json.loads(PRESET.read_text(encoding="utf-8"))
+                         "2180cb641bf50215d07bdaa439692022a51b1a61e0c1ed9f3f3658a87d8befc9")
+        ep = json.loads(EPITHELIAL_PRESET.read_text(encoding="utf-8"))
         self.assertEqual(raw["cellclass_identity"], ep["cellclass_identity"])
         self.assertEqual(raw["provenance"]["gene_set_release"]["gmt_sha256"],
                          ep["provenance"]["gene_set_release"]["gmt_sha256"])
@@ -57,7 +57,12 @@ class ImmunePanels(unittest.TestCase):
                 self.assertTrue(spec["sources"])
                 for ref in spec["sources"] + spec.get("context_sources", []):
                     source = panel["provenance"]["sources"][ref]
-                    self.assertTrue(source["locator"] and source["model"] and source["url"].startswith("https://"))
+                    self.assertTrue(source["locator"] and source["model"])
+                    if ref == "MAC_USER":
+                        self.assertEqual(source["origin"], "user_supplied")
+                        self.assertEqual(len(source["sha256"]), 64)
+                    else:
+                        self.assertTrue(source["url"].startswith("https://"))
             for key, item in panel["expression_only"].items():
                 self.assertNotIn(key, panel["modules"])
                 self.assertEqual(len(item["genes"]), 1)

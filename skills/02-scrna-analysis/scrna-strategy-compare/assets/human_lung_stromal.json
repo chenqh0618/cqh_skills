@@ -1,0 +1,2136 @@
+{
+  "preset": "human_lung_stromal",
+  "species": "Homo sapiens",
+  "feature_id_type": "gene_symbol",
+  "scope": "Adult human lung, stromal. Check clinical context and tissue site. RNA scores do not establish lineage, anatomic location or function.",
+  "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "TCF21", "LIMCH1", "NPNT", "SPINT2", "FMO2", "INMT", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C7", "C1S", "CFD", "ADH1B", "PTGDS", "SELENOP", "CCL2", "CXCL10", "CCL19", "IL33", "PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248", "FGF7", "CXCL13", "CR2", "CR1", "CCL21", "CXCL12", "VCAM1", "CCDC80", "FBLN2", "EFEMP1", "COL15A1", "CXCL14", "DIO2", "FIBIN", "SPON1", "LGR5", "APOE", "SRPX", "PLA2G2A", "MARCKSL1", "UPK3B", "CALB2", "ITLN1", "PRG4", "ASPN", "LTBP2", "ITGBL1", "COL8A1", "ELN", "ACTA2", "TAGLN", "LTBP1", "CNN1", "ACTG2", "LMOD1", "MYL9", "RGS5", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3", "KCNK3", "PTN", "COL4A1", "COL4A2", "NOTCH3", "INPP4B", "GUCY1A2", "FHL5", "TINAGL1", "TPM2", "DES", "PRUNE2", "SYNPO2", "SORBS1", "KRT8", "KRT18", "KRT19", "SLPI", "HP"],
+  "modules": {
+    "Fib_alveolar": {
+      "label": "Alveolar fibroblast",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "肺泡区域成纤维样，结合远端肺取材与结构标志。",
+      "sources": ["Madissoon2022"],
+      "genes": ["TCF21", "LIMCH1", "NPNT", "SPINT2", "FMO2", "INMT"],
+      "negative_context": ["PI16", "MYH11"]
+    },
+    "Fib_matrix": {
+      "label": "Fibroblast matrix",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "成纤维细胞背景，基质相关群体也可共享。",
+      "sources": ["Rustam"],
+      "genes": ["DCN", "LUM", "COL1A2", "COL6A3", "MFAP4"],
+      "negative_context": []
+    },
+    "Fib_inflamed": {
+      "label": "Inflamed fibroblast context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "来自人肺炎性肺泡及外膜成纤维细胞，不能直接推断疾病效应。",
+      "sources": ["Zhang_FB"],
+      "genes": ["IRF1", "PLAUR", "ADAMTS4", "CD44"],
+      "negative_context": []
+    },
+    "Fib_CTHRC1": {
+      "label": "CTHRC1 matrix program",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "基质重塑候选，亦见于非 COPD 肺，不能用作纤维化诊断。",
+      "sources": ["Madissoon2022", "GSE135893", "LTRC"],
+      "genes": ["CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1"],
+      "negative_context": []
+    },
+    "Fib_turnover": {
+      "label": "Matrix turnover",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "基质合成、加工与降解共存，分数无净方向。",
+      "sources": ["Madissoon2022"],
+      "genes": ["MMP2", "VCAN", "COL3A1", "MFAP2"],
+      "negative_context": []
+    },
+    "Fib_complement": {
+      "label": "Stromal complement",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "补体转录背景，区分基质和髓系。",
+      "sources": ["Madissoon2022"],
+      "genes": ["C3", "C7", "C1S", "CFD"],
+      "negative_context": []
+    },
+    "GOBP_FIBROBLAST_ACTIVATION": {
+      "label": "Fibroblast activation",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "成纤维细胞激活相关，包含调控成分。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ACTA2", "AKAP12", "CYGB", "DDR2", "GCLC", "GCLM", "IL10RA", "IL17A", "IL17RA", "LEP", "MDM2", "MYB", "RGCC", "RPS6KA1", "ULK3", "ZNF416"],
+      "negative_context": [],
+      "msigdb_id": "M24593",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_FIBROBLAST_ACTIVATION",
+      "exact_source": "GO:0072537"
+    },
+    "GOBP_FIBROBLAST_PROLIFERATION": {
+      "label": "Fibroblast proliferation",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "成纤维细胞增殖调控，联合周期信号。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ABL1", "AGT", "AQP1", "B4GALT7", "BMI1", "BTC", "CCNA2", "CD300A", "CD74", "CDC6", "CDC73", "CDK4", "CDK6", "CDKN1A", "COL3A1", "CREB1", "CTNNB1", "DAB2IP", "DDR2", "DHX9", "E2F1", "EGFR", "EMD", "EREG", "FBLN1", "FN1", "FTH1", "GAS6", "GSTP1", "HTN3", "IGF1", "IL13", "LIG4", "LTA", "MED25", "MIF", "MIR17", "MIR494", "MORC3", "MYB", "MYC", "NF1", "NLRC3", "PARP10", "PAWR", "PDGFA", "PDGFB", "PDGFC", "PDGFD", "PDGFRA", "PEX2", "PLA2G1B", "PML", "S100A6", "SFRP1", "SIRT6", "SKI", "SPHK1", "TP53", "TP53INP1", "TRIM32", "WNT1", "WNT2", "WNT5A", "WNT7B", "ZNF416"],
+      "negative_context": [],
+      "msigdb_id": "M23833",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_FIBROBLAST_PROLIFERATION",
+      "exact_source": "GO:0048144"
+    },
+    "REACTOME_SIGNALING_BY_PDGF": {
+      "label": "PDGF signaling",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "PDGF 信号相关，核对受体和细胞背景。",
+      "sources": ["MSIG_RE"],
+      "genes": ["BCAR1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL5A1", "COL5A2", "COL5A3", "COL6A1", "COL6A2", "COL6A3", "COL6A5", "COL6A6", "COL9A1", "COL9A2", "COL9A3", "CRK", "CRKL", "FURIN", "GRB2", "GRB7", "HRAS", "KRAS", "NCK1", "NCK2", "NRAS", "PDGFA", "PDGFB", "PDGFC", "PDGFD", "PDGFRA", "PDGFRB", "PIK3CA", "PIK3CB", "PIK3R1", "PIK3R2", "PLAT", "PLCG1", "PLG", "PTPN11", "PTPN12", "RAPGEF1", "RASA1", "SOS1", "SPP1", "SRC", "STAT1", "STAT3", "STAT5A", "STAT5B", "STAT6", "THBS1", "THBS2", "THBS3", "THBS4"],
+      "negative_context": [],
+      "msigdb_id": "M2049",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_SIGNALING_BY_PDGF",
+      "exact_source": "R-HSA-186797"
+    },
+    "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX": {
+      "label": "ECM degradation",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "基质降解相关，不能推断净重塑方向。",
+      "sources": ["MSIG_RE"],
+      "genes": ["A2M", "ACAN", "ADAM10", "ADAM15", "ADAM17", "ADAM8", "ADAM9", "ADAMTS1", "ADAMTS16", "ADAMTS18", "ADAMTS4", "ADAMTS5", "ADAMTS8", "ADAMTS9", "BCAN", "BMP1", "BSG", "CAPN1", "CAPN10", "CAPN11", "CAPN12", "CAPN13", "CAPN14", "CAPN15", "CAPN2", "CAPN3", "CAPN5", "CAPN6", "CAPN7", "CAPN8", "CAPN9", "CAPNS1", "CAPNS2", "CASP3", "CAST", "CD44", "CDH1", "CMA1", "COL10A1", "COL11A1", "COL11A2", "COL12A1", "COL13A1", "COL14A1", "COL15A1", "COL16A1", "COL17A1", "COL18A1", "COL19A1", "COL1A1", "COL1A2", "COL23A1", "COL25A1", "COL26A1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL4A6", "COL5A1", "COL5A2", "COL5A3", "COL6A1", "COL6A2", "COL6A3", "COL6A5", "COL6A6", "COL7A1", "COL8A1", "COL8A2", "COL9A1", "COL9A2", "COL9A3", "CTRB1", "CTRB2", "CTSB", "CTSD", "CTSG", "CTSK", "CTSL", "CTSS", "CTSV", "DCN", "ELANE", "ELN", "FBN1", "FBN2", "FBN3", "FN1", "FURIN", "HSPG2", "HTRA1", "KLK2", "KLK7", "KLKB1", "LAMA3", "LAMA5", "LAMB1", "LAMB3", "LAMC1", "LAMC2", "MMP1", "MMP10", "MMP11", "MMP12", "MMP13", "MMP14", "MMP15", "MMP16", "MMP17", "MMP19", "MMP2", "MMP20", "MMP24", "MMP25", "MMP3", "MMP7", "MMP8", "MMP9", "NCSTN", "NID1", "OPTC", "PHYKPL", "PLG", "PRSS1", "PRSS2", "PSEN1", "SCUBE1", "SCUBE3", "SPOCK3", "SPP1", "TIMP1", "TIMP2", "TLL1", "TLL2", "TMPRSS6", "TPSAB1"],
+      "negative_context": [],
+      "msigdb_id": "M587",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX",
+      "exact_source": "R-HSA-1474228"
+    },
+    "Fib_lipid": {
+      "label": "Alveolar lipid context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "肺泡成纤维代谢相关背景，不能由此确定脂滴含量。",
+      "sources": ["Rustam"],
+      "genes": ["FMO2", "ADH1B", "INMT", "PTGDS", "SELENOP"],
+      "negative_context": []
+    },
+    "Fib_IR": {
+      "label": "Immune-regulatory context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "LTRC 免疫调节样基质信号，需复核供体和趋化因子单基因贡献。",
+      "sources": ["Zhang_IR"],
+      "genes": ["IRF1", "CCL2", "CXCL10", "CCL19", "IL33"],
+      "negative_context": []
+    },
+    "Fib_adventitial": {
+      "label": "Adventitial fibroblast",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "外膜相关基质信号，和支气管周围群有交叠。",
+      "sources": ["Madissoon2022"],
+      "genes": ["PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248"],
+      "negative_context": ["TCF21", "MYH11"]
+    },
+    "HALLMARK_FATTY_ACID_METABOLISM": {
+      "label": "Fatty acid metabolism",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "脂肪酸代谢相关转录，不能推断氧化通量。",
+      "sources": ["MSIG_H"],
+      "genes": ["AADAT", "ACAA1", "ACAA2", "ACADL", "ACADM", "ACADS", "ACADVL", "ACAT2", "ACO2", "ACOT2", "ACOT8", "ACOX1", "ACSL1", "ACSL4", "ACSL5", "ACSM3", "ACSS1", "ADH1C", "ADH7", "ADIPOR2", "ADSL", "ALAD", "ALDH1A1", "ALDH3A1", "ALDH3A2", "ALDH9A1", "ALDOA", "AOC3", "APEX1", "AQP7", "AUH", "BCKDHB", "BLVRA", "BMPR1B", "BPHL", "CA2", "CA4", "CA6", "CBR1", "CBR3", "CD1D", "CD36", "CEL", "CIDEA", "CPOX", "CPT1A", "CPT2", "CRAT", "CRYZ", "CYP1A1", "CYP4A11", "CYP4A22", "D2HGDH", "DECR1", "DHCR24", "DLD", "DLST", "ECH1", "ECHS1", "ECI1", "ECI2", "EHHADH", "ELOVL5", "ENO2", "ENO3", "EPHX1", "ERP29", "ETFDH", "FABP1", "FABP2", "FASN", "FH", "FMO1", "G0S2", "GABARAPL1", "GAD2", "GAPDHS", "GCDH", "GLUL", "GPD1", "GPD2", "GRHPR", "GSTZ1", "H2AZ1", "HADH", "HADHB", "HAO2", "HCCS", "HIBCH", "HMGCL", "HMGCS1", "HMGCS2", "HPGD", "HSD17B10", "HSD17B11", "HSD17B4", "HSD17B7", "HSDL2", "HSP90AA1", "HSPH1", "IDH1", "IDH3B", "IDH3G", "IDI1", "IL4I1", "INMT", "KMT5A", "LDHA", "LGALS1", "LTC4S", "MAOA", "MCEE", "MDH1", "MDH2", "ME1", "METAP1", "MGLL", "MIF", "MIX23", "MLYCD", "NBN", "NCAPH2", "NSDHL", "NTHL1", "ODC1", "OSTC", "PCBD1", "PDHA1", "PDHB", "PPARA", "PRDX6", "PSME1", "PTPRG", "PTS", "RAP1GDS1", "RDH11", "RDH16", "REEP6", "RETSAT", "S100A10", "SDHA", "SDHC", "SDHD", "SERINC1", "SLC22A5", "SMS", "SUCLA2", "SUCLG1", "SUCLG2", "TDO2", "TP53INP2", "UBE2L6", "UGDH", "UROD", "UROS", "VNN1", "XIST", "YWHAH"],
+      "negative_context": [],
+      "msigdb_id": "M5935",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_FATTY_ACID_METABOLISM"
+    },
+    "HALLMARK_WNT_BETA_CATENIN_SIGNALING": {
+      "label": "WNT / beta-catenin",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "Wnt 相关转录，在给定细胞背景内解释。",
+      "sources": ["MSIG_H"],
+      "genes": ["ADAM17", "AXIN1", "AXIN2", "CCND2", "CSNK1E", "CTNNB1", "CUL1", "DKK1", "DKK4", "DLL1", "DVL2", "FRAT1", "FZD1", "FZD8", "GNAI1", "HDAC11", "HDAC2", "HDAC5", "HEY1", "HEY2", "JAG1", "JAG2", "KAT2A", "LEF1", "MAML1", "MYC", "NCOR2", "NCSTN", "NKD1", "NOTCH1", "NOTCH4", "NUMB", "PPARD", "PSEN2", "PTCH1", "RBPJ", "SKP2", "TCF7", "TP53", "WNT1", "WNT5B", "WNT6"],
+      "negative_context": [],
+      "msigdb_id": "M5895",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_WNT_BETA_CATENIN_SIGNALING"
+    },
+    "REACTOME_ELASTIC_FIBRE_FORMATION": {
+      "label": "Elastic fibers",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "弹性纤维形成相关，不能测量组织弹性。",
+      "sources": ["MSIG_RE"],
+      "genes": ["BMP10", "BMP2", "BMP4", "BMP7", "EFEMP1", "EFEMP2", "ELN", "EMILIN1", "EMILIN2", "EMILIN3", "FBLN1", "FBLN2", "FBLN5", "FBN1", "FBN2", "FBN3", "FN1", "FURIN", "GDF5", "ITGA5", "ITGA8", "ITGAV", "ITGB1", "ITGB3", "ITGB5", "ITGB6", "ITGB8", "LOX", "LOXL1", "LOXL2", "LOXL3", "LOXL4", "LTBP1", "LTBP2", "LTBP3", "LTBP4", "MFAP2", "MFAP3", "MFAP4", "MFAP5", "TGFB1", "TGFB2", "TGFB3", "VTN"],
+      "negative_context": [],
+      "msigdb_id": "M26969",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_ELASTIC_FIBRE_FORMATION",
+      "exact_source": "R-HSA-1566948"
+    },
+    "GOBP_LUNG_ALVEOLUS_DEVELOPMENT": {
+      "label": "Alveolar development",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "在成人用于观察发育相关基因复用，不判定再生方向。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ATP7A", "BLOC1S6", "BMP4", "BMPR2", "CLDN18", "ERRFI1", "FBN1", "FGF10", "FGFR2", "IGFBP5", "PDGFA", "PHF14", "PKDCC", "SFTPD", "STRA6", "TCF21", "TGFB3", "WFDC2"],
+      "negative_context": [],
+      "msigdb_id": "M16792",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_LUNG_ALVEOLUS_DEVELOPMENT",
+      "exact_source": "GO:0048286"
+    },
+    "IEG": {
+      "label": "Immediate early response",
+      "category": "common_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "即时早期反应可受组织解离和处理时长影响。",
+      "sources": ["HLCA_S6"],
+      "genes": ["EGR1", "ATF3", "FOSB"],
+      "negative_context": []
+    },
+    "Heat_shock": {
+      "label": "Heat shock",
+      "category": "common_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "热休克反应可伴随离体应激，按样本和取材核查。",
+      "sources": ["LTRC"],
+      "genes": ["HSP90AA1", "DNAJB1", "DNAJA1"],
+      "negative_context": []
+    },
+    "HALLMARK_E2F_TARGETS": {
+      "label": "E2F targets",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "细胞周期相关转录，联合增殖基因核对。",
+      "sources": ["MSIG_H"],
+      "genes": ["AK2", "ANP32E", "ASF1A", "ASF1B", "ATAD2", "AURKA", "AURKB", "BARD1", "BIRC5", "BRCA1", "BRCA2", "BRMS1L", "BUB1B", "CBX5", "CCNB2", "CCNE1", "CCP110", "CDC20", "CDC25A", "CDC25B", "CDCA3", "CDCA8", "CDK1", "CDK4", "CDKN1A", "CDKN1B", "CDKN2A", "CDKN2C", "CDKN3", "CENPE", "CENPM", "CHEK1", "CHEK2", "CIT", "CKS1B", "CKS2", "CNOT9", "CSE1L", "CTCF", "CTPS1", "DCK", "DCLRE1B", "DCTPP1", "DDX39A", "DEK", "DEPDC1", "DIAPH3", "DLGAP5", "DNMT1", "DONSON", "DSCC1", "DUT", "E2F8", "EED", "EIF2S1", "ESPL1", "EXOSC8", "EZH2", "FASTKD4", "GINS1", "GINS3", "GINS4", "GSPT1", "H2AX", "H2AZ1", "HELLS", "HMGA1", "HMGB2", "HMGB3", "HMMR", "HNRNPD", "HUS1", "ILF3", "ING3", "IPO7", "JPT1", "KIF18B", "KIF22", "KIF2C", "KIF4A", "KPNA2", "LBR", "LIG1", "LMNB1", "LUC7L3", "LYAR", "MAD2L1", "MCM2", "MCM3", "MCM4", "MCM5", "MCM6", "MCM7", "MELK", "MKI67", "MLH1", "MMS22L", "MRE11", "MSH2", "MTHFD2", "MXD3", "MYBL2", "MYC", "NAA38", "NAP1L1", "NASP", "NBN", "NCAPD2", "NME1", "NOLC1", "NOP56", "NUDT21", "NUP107", "NUP153", "NUP205", "ORC2", "ORC6", "PA2G4", "PAICS", "PAN2", "PCNA", "PDS5B", "PHF5A", "PLK1", "PLK4", "PMS2", "PNN", "POLA2", "POLD1", "POLD2", "POLD3", "POLE", "POLE4", "POP7", "PPM1D", "PPP1R8", "PRDX4", "PRIM2", "PRKDC", "PRPS1", "PSIP1", "PSMC3IP", "PTTG1", "RACGAP1", "RAD1", "RAD21", "RAD50", "RAD51AP1", "RAD51C", "RAN", "RANBP1", "RBBP7", "RFC1", "RFC2", "RFC3", "RNASEH2A", "RPA1", "RPA2", "RPA3", "RRM2", "SHMT1", "SLBP", "SMC1A", "SMC3", "SMC4", "SMC6", "SNRPB", "SPAG5", "SPC24", "SPC25", "SRSF1", "SRSF2", "SSRP1", "STAG1", "STMN1", "SUV39H1", "SYNCRIP", "TACC3", "TCF19", "TFRC", "TIMELESS", "TIPIN", "TK1", "TMPO", "TOP2A", "TP53", "TRA2B", "TRIP13", "TUBB", "TUBG1", "UBE2S", "UBE2T", "UBR7", "UNG", "USP1", "WDR90", "WEE1", "XPO1", "XRCC6", "ZW10"],
+      "negative_context": [],
+      "msigdb_id": "M5925",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_E2F_TARGETS"
+    },
+    "HALLMARK_G2M_CHECKPOINT": {
+      "label": "G2/M checkpoint",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "G2/M 相关转录，和 E2F 有重叠。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABL1", "AMD1", "ARID4A", "ATF5", "ATRX", "AURKA", "AURKB", "BARD1", "BCL3", "BIRC5", "BRCA2", "BUB1", "BUB3", "CASP8AP2", "CBX1", "CCNA2", "CCNB2", "CCND1", "CCNF", "CCNT1", "CDC20", "CDC25A", "CDC25B", "CDC27", "CDC45", "CDC6", "CDC7", "CDK1", "CDK4", "CDKN1B", "CDKN2C", "CDKN3", "CENPA", "CENPE", "CENPF", "CHAF1A", "CHEK1", "CHMP1A", "CKS1B", "CKS2", "CTCF", "CUL1", "CUL3", "CUL4A", "CUL5", "DBF4", "DDX39A", "DKC1", "DMD", "DR1", "DTYMK", "E2F1", "E2F2", "E2F3", "E2F4", "EFNA5", "EGF", "ESPL1", "EWSR1", "EXO1", "EZH2", "FANCC", "FBXO5", "FOXN3", "G3BP1", "GINS2", "GSPT1", "H2AX", "H2AZ1", "H2AZ2", "H2BC12", "HIF1A", "HIRA", "HMGA1", "HMGB3", "HMGN2", "HMMR", "HNRNPD", "HNRNPU", "HOXC10", "HSPA8", "HUS1", "ILF3", "INCENP", "JPT1", "KATNA1", "KIF11", "KIF15", "KIF20B", "KIF22", "KIF23", "KIF2C", "KIF4A", "KIF5B", "KMT5A", "KNL1", "KPNA2", "KPNB1", "LBR", "LIG3", "LMNB1", "MAD2L1", "MAP3K20", "MAPK14", "MARCKS", "MCM2", "MCM3", "MCM5", "MCM6", "MEIS1", "MEIS2", "MKI67", "MNAT1", "MT2A", "MTF2", "MYBL2", "MYC", "NASP", "NDC80", "NEK2", "NOLC1", "NOTCH2", "NSD2", "NUCLEOLIN", "NUMA1", "NUP50", "NUP98", "NUSAP1", "ODC1", "ODF2", "ORC5", "ORC6", "PAFAH1B1", "PBK", "PDS5B", "PLK1", "PLK4", "PML", "POLA2", "POLE", "POLQ", "PRC1", "PRIM2", "PRMT5", "PRP4K", "PTTG1", "PTTG3P", "PURA", "RACGAP1", "RAD21", "RAD23B", "RAD54L", "RASAL2", "RBL1", "RBM14", "RPA2", "RPS6KA5", "SAP30", "SFPQ", "SLC12A2", "SLC38A1", "SLC7A1", "SLC7A5", "SMAD3", "SMARCC1", "SMC1A", "SMC2", "SMC4", "SNRPD1", "SQLE", "SRSF1", "SRSF10", "SRSF2", "SS18", "STAG1", "STIL", "STMN1", "SUV39H1", "SYNCRIP", "TACC3", "TENT4A", "TFDP1", "TGFB1", "TLE3", "TMPO", "TNPO2", "TOP1", "TOP2A", "TPX2", "TRA2B", "TRAIP", "TROAP", "TTK", "UBE2C", "UBE2S", "UCK2", "UPF1", "WRN", "XPO1", "YTHDC1"],
+      "negative_context": [],
+      "msigdb_id": "M5901",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_G2M_CHECKPOINT"
+    },
+    "HALLMARK_INTERFERON_ALPHA_RESPONSE": {
+      "label": "IFN-alpha response",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "I 型干扰素应答相关转录，和 IFN-γ 应答交叠。",
+      "sources": ["MSIG_H"],
+      "genes": ["ADAR", "B2M", "BATF2", "BST2", "C1S", "CASP1", "CASP8", "CCRL2", "CD47", "CD74", "CMPK2", "CMTR1", "CNP", "CSF1", "CXCL10", "CXCL11", "DDX60", "DHX58", "EIF2AK2", "ELF1", "EPSTI1", "GBP2", "GBP4", "GMPR", "HELZ2", "HERC6", "HLA-C", "IFI27", "IFI30", "IFI35", "IFI44", "IFI44L", "IFIH1", "IFIT2", "IFIT3", "IFITM1", "IFITM2", "IFITM3", "IL15", "IL4R", "IL7", "IRF1", "IRF2", "IRF7", "IRF9", "ISG15", "ISG20", "LAMP3", "LAP3", "LGALS3BP", "LPAR6", "LY6E", "MOV10", "MVB12A", "MX1", "NCOA7", "NMI", "NUB1", "OAS1", "OASL", "OGFR", "PARP12", "PARP14", "PARP9", "PLSCR1", "PNPT1", "PROCR", "PSMA3", "PSMB8", "PSMB9", "PSME1", "PSME2", "RIPK2", "RNF31", "RSAD2", "RTP4", "SAMD9", "SAMD9L", "SELL", "SLC25A28", "SP110", "STAT2", "TAP1", "TDRD7", "TENT5A", "TMEM140", "TRAFD1", "TRIM14", "TRIM21", "TRIM25", "TRIM26", "TRIM5", "TXNIP", "UBA7", "UBE2L6", "USP18", "WARS1"],
+      "negative_context": [],
+      "msigdb_id": "M5911",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_INTERFERON_ALPHA_RESPONSE"
+    },
+    "HALLMARK_INTERFERON_GAMMA_RESPONSE": {
+      "label": "IFN-gamma response",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "II 型干扰素应答相关转录，不能直接推断配体来源。",
+      "sources": ["MSIG_H"],
+      "genes": ["ADAR", "APOL6", "ARID5B", "ARL4A", "AUTS2", "B2M", "BANK1", "BATF2", "BPGM", "BST2", "BTG1", "C1R", "C1S", "CASP1", "CASP3", "CASP4", "CASP7", "CASP8", "CCL2", "CCL5", "CCL7", "CD274", "CD38", "CD40", "CD69", "CD74", "CD86", "CDKN1A", "CFB", "CFH", "CIITA", "CMKLR1", "CMPK2", "CMTR1", "CSF2RB", "CXCL10", "CXCL11", "CXCL9", "DDX60", "DHX58", "EIF2AK2", "EIF4E3", "EPSTI1", "FAS", "FCGR1A", "FGL2", "FPR1", "GBP4", "GBP6", "GCH1", "GPR18", "GZMA", "HELZ2", "HERC6", "HIF1A", "HLA-A", "HLA-B", "HLA-DMA", "HLA-DQA1", "HLA-DRB1", "HLA-G", "ICAM1", "IDO1", "IFI27", "IFI30", "IFI35", "IFI44", "IFI44L", "IFIH1", "IFIT1", "IFIT2", "IFIT3", "IFITM2", "IFITM3", "IFNAR2", "IL10RA", "IL15", "IL15RA", "IL18BP", "IL2RB", "IL4R", "IL6", "IL7", "IRF1", "IRF2", "IRF4", "IRF5", "IRF7", "IRF8", "IRF9", "ISG15", "ISG20", "ISOC1", "ITGB7", "JAK2", "KLRK1", "LAP3", "LATS2", "LCP2", "LGALS3BP", "LY6E", "LYSMD2", "MARCHF1", "MT2A", "MTHFD2", "MVP", "MX1", "MX2", "MYD88", "NAMPT", "NCOA3", "NFKB1", "NFKBIA", "NLRC5", "NMI", "NOD1", "NUP93", "OAS2", "OAS3", "OASL", "OGFR", "P2RY14", "PARP12", "PARP14", "PDE4B", "PELI1", "PFKP", "PIM1", "PLA2G4A", "PLSCR1", "PML", "PNP", "PNPT1", "PSMA2", "PSMA3", "PSMB10", "PSMB2", "PSMB8", "PSMB9", "PSME1", "PSME2", "PTGS2", "PTPN1", "PTPN2", "PTPN6", "RAPGEF6", "RBCK1", "RIGI", "RIPK1", "RIPK2", "RNF213", "RNF31", "RSAD2", "RTP4", "SAMD9L", "SAMHD1", "SECTM1", "SELP", "SERPING1", "SLAMF7", "SLC25A28", "SOCS1", "SOCS3", "SOD2", "SP110", "SPPL2A", "SRI", "SSPN", "ST3GAL5", "ST8SIA4", "STAT1", "STAT2", "STAT3", "STAT4", "TAP1", "TAPBP", "TDRD7", "TMT1B", "TNFAIP2", "TNFAIP3", "TNFAIP6", "TNFSF10", "TOR1B", "TRAFD1", "TRIM14", "TRIM21", "TRIM25", "TRIM26", "TXNIP", "UBE2L6", "UPP1", "USP18", "VAMP5", "VAMP8", "VCAM1", "WARS1", "XAF1", "XCL1", "ZBP1", "ZNFX1"],
+      "negative_context": [],
+      "msigdb_id": "M5913",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_INTERFERON_GAMMA_RESPONSE"
+    },
+    "HALLMARK_TNFA_SIGNALING_VIA_NFKB": {
+      "label": "TNF via NF-kB",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "炎症与应激共用 NF-κB 靶程序。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABCA1", "ACKR3", "AREG", "ATF3", "ATP2B1", "B4GALT1", "B4GALT5", "BCL2A1", "BCL3", "BCL6", "BHLHE40", "BIRC2", "BIRC3", "BMP2", "BTG1", "BTG2", "BTG3", "CCL2", "CCL20", "CCL4", "CCL5", "CCN1", "CCND1", "CCNL1", "CCRL2", "CD44", "CD69", "CD80", "CD83", "CDKN1A", "CEBPB", "CEBPD", "CFLAR", "CLCF1", "CSF1", "CSF2", "CXCL1", "CXCL10", "CXCL11", "CXCL2", "CXCL3", "CXCL6", "DENND5A", "DNAJB4", "DRAM1", "DUSP1", "DUSP2", "DUSP4", "DUSP5", "EDN1", "EFNA1", "EGR1", "EGR2", "EGR3", "EHD1", "EIF1", "ETS2", "F2RL1", "F3", "FJX1", "FOS", "FOSB", "FOSL1", "FOSL2", "FUT4", "G0S2", "GADD45A", "GADD45B", "GCH1", "GEM", "GFPT2", "GPR183", "HBEGF", "HES1", "ICAM1", "ICOSLG", "ID2", "IER2", "IER3", "IER5", "IFIH1", "IFIT2", "IFNGR2", "IL12B", "IL15RA", "IL18", "IL1A", "IL1B", "IL23A", "IL6", "IL6ST", "IL7R", "INHBA", "IRF1", "IRS2", "JAG1", "JUN", "JUNB", "KDM6B", "KLF10", "KLF2", "KLF4", "KLF6", "KLF9", "KYNU", "LAMB3", "LDLR", "LIF", "LITAF", "MAFF", "MAP2K3", "MAP3K8", "MARCKS", "MCL1", "MSC", "MXD1", "MYC", "NAMPT", "NFAT5", "NFE2L2", "NFIL3", "NFKB1", "NFKB2", "NFKBIA", "NFKBIE", "NINJ1", "NR4A1", "NR4A2", "NR4A3", "OLR1", "PANX1", "PDE4B", "PDLIM5", "PER1", "PFKFB3", "PHLDA1", "PHLDA2", "PLAU", "PLAUR", "PLEK", "PLK2", "PLPP3", "PMEPA1", "PNRC1", "PPP1R15A", "PTGER4", "PTGS2", "PTPRE", "PTX3", "RCAN1", "REL", "RELA", "RELB", "RHOB", "RIGI", "RIPK2", "RNF19B", "SAT1", "SDC4", "SERPINB2", "SERPINB8", "SERPINE1", "SGK1", "SIK1", "SLC16A6", "SLC2A3", "SLC2A6", "SMAD3", "SNN", "SOCS3", "SOD2", "SPHK1", "SPSB1", "SQSTM1", "STAT5A", "TANK", "TAP1", "TGIF1", "TIPARP", "TLR2", "TNC", "TNF", "TNFAIP2", "TNFAIP3", "TNFAIP6", "TNFAIP8", "TNFRSF9", "TNFSF9", "TNIP1", "TNIP2", "TRAF1", "TRIB1", "TRIP10", "TSC22D1", "TUBB2A", "VEGFA", "YRDC", "ZBTB10", "ZC3H12A", "ZFP36"],
+      "negative_context": [],
+      "msigdb_id": "M5890",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_TNFA_SIGNALING_VIA_NFKB"
+    },
+    "HALLMARK_HYPOXIA": {
+      "label": "Hypoxia",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "缺氧响应相关程序，需排查离体时间。",
+      "sources": ["MSIG_H"],
+      "genes": ["ACKR3", "ADM", "ADORA2B", "AK4", "AKAP12", "ALDOA", "ALDOB", "ALDOC", "AMPD3", "ANGPTL4", "ANKZF1", "ANXA2", "ATF3", "ATP7A", "B3GALT6", "B4GALNT2", "BCAN", "BCL2", "BGN", "BHLHE40", "BNIP3L", "BRS3", "BTG1", "CA12", "CASP6", "CAV1", "CAVIN1", "CAVIN3", "CCN1", "CCN2", "CCN5", "CCNG2", "CDKN1A", "CDKN1B", "CDKN1C", "CHST2", "CHST3", "CITED2", "COL5A1", "CP", "CSRP2", "CXCR4", "DCN", "DDIT3", "DDIT4", "DPYSL4", "DTNA", "DUSP1", "EDN2", "EFNA1", "EFNA3", "EGFR", "ENO1", "ENO2", "ENO3", "ERO1A", "ERRFI1", "ETS1", "EXT1", "F3", "FAM162A", "FBP1", "FOS", "FOSL2", "FOXO3", "GAA", "GALK1", "GAPDH", "GAPDHS", "GBE1", "GCK", "GCNT2", "GLRX", "GPC1", "GPC3", "GPC4", "GPI", "GRHPR", "GYS1", "HACL2", "HAS1", "HDLBP", "HEXA", "HK1", "HK2", "HMOX1", "HOXB9", "HS3ST1", "HSPA5", "IDS", "IER3", "IGFBP1", "IGFBP3", "IL6", "INHA", "IRS2", "ISG20", "JMJD6", "JUN", "KDELR3", "KDM3A", "KIF5A", "KLF6", "KLF7", "KLHL24", "LALBA", "LARGE1", "LDHA", "LDHC", "LOX", "LXN", "MAFF", "MAP3K1", "MIF", "MT1E", "MT2A", "MXI1", "MYH9", "NAGK", "NCAN", "NDRG1", "NDST1", "NDST2", "NEDD4L", "NFIL3", "NOCT", "NR3C1", "P4HA1", "P4HA2", "PAM", "PCK1", "PDGFB", "PDK1", "PDK3", "PFKFB3", "PFKL", "PFKP", "PGAM2", "PGF", "PGK1", "PGM1", "PGM2", "PHKG1", "PIM1", "PKLR", "PKP1", "PLAC8", "PLAUR", "PLIN2", "PNRC1", "PPARGC1A", "PPFIA4", "PPP1R15A", "PPP1R3C", "PRDX5", "PRKCA", "PYGM", "RBPJ", "RORA", "RRAGD", "S100A4", "SAP30", "SCARB1", "SDC2", "SDC3", "SDC4", "SELENBP1", "SERPINE1", "SIAH2", "SLC25A1", "SLC2A1", "SLC2A3", "SLC2A5", "SLC37A4", "SLC6A6", "SRPX", "STBD1", "STC1", "STC2", "SULT2B1", "TES", "TGFB3", "TGFBI", "TGM2", "TIPARP", "TKTL1", "TMEM45A", "TNFAIP3", "TPBG", "TPD52", "TPI1", "TPST2", "UGP2", "VEGFA", "VHL", "VLDLR", "WSB1", "XPNPEP1", "ZFP36", "ZNF292"],
+      "negative_context": [],
+      "msigdb_id": "M5891",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_HYPOXIA"
+    },
+    "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY": {
+      "label": "ROS response",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "氧化应激及防御相关转录，不能量化活性氧。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABCC1", "ATOX1", "CAT", "CDKN2D", "EGLN2", "ERCC2", "FES", "FTL", "G6PD", "GCLC", "GCLM", "GLRX", "GLRX2", "GPX3", "GPX4", "GSR", "HHEX", "HMOX2", "IPCEF1", "JUNB", "LAMTOR5", "LSP1", "MBP", "MGST1", "MPO", "MSRA", "NDUFA6", "NDUFB4", "NDUFS2", "NQO1", "OXSR1", "PDLIM1", "PFKP", "PRDX1", "PRDX2", "PRDX4", "PRDX6", "PRNP", "PTPA", "SBNO2", "SCAF4", "SELENOS", "SOD1", "SOD2", "SRXN1", "STK25", "TXN", "TXNRD1", "TXNRD2"],
+      "negative_context": [],
+      "msigdb_id": "M5938",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY"
+    },
+    "HALLMARK_OXIDATIVE_PHOSPHORYLATION": {
+      "label": "Oxidative phosphorylation",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "氧化磷酸化相关转录，需核对深度和线粒体比例。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABCB7", "ACAA1", "ACAA2", "ACADM", "ACADSB", "ACADVL", "ACAT1", "ACO2", "AFG3L2", "AIFM1", "ALAS1", "ALDH6A1", "ATP1B1", "ATP5F1A", "ATP5F1B", "ATP5F1C", "ATP5F1D", "ATP5F1E", "ATP5MC1", "ATP5MC2", "ATP5MC3", "ATP5ME", "ATP5MF", "ATP5MG", "ATP5PB", "ATP5PD", "ATP5PF", "ATP5PO", "ATP6AP1", "ATP6V0B", "ATP6V0C", "ATP6V0E1", "ATP6V1C1", "ATP6V1D", "ATP6V1E1", "ATP6V1F", "ATP6V1G1", "ATP6V1H", "BAX", "BCKDHA", "BDH2", "CASP7", "COX10", "COX11", "COX15", "COX17", "COX4I1", "COX5A", "COX5B", "COX6A1", "COX6B1", "COX6C", "COX7A2", "COX7A2L", "COX7B", "COX7C", "COX8A", "COXFA4", "CPT1A", "CS", "CYB5A", "CYB5R3", "CYC1", "CYCS", "DECR1", "DLAT", "DLD", "DLST", "ECH1", "ECHS1", "ECI1", "ETFA", "ETFB", "ETFDH", "FDX1", "FH", "FXN", "GLUD1", "GOT2", "GPI", "GPX4", "GRPEL1", "HADHA", "HADHB", "HCCS", "HSD17B10", "HSPA9", "HTRA2", "IDH1", "IDH2", "IDH3A", "IDH3B", "IDH3G", "IMMT", "ISCA1", "ISCU", "LDHA", "LDHB", "LRPPRC", "MAOB", "MDH1", "MDH2", "MFN2", "MGST3", "MPC1", "MRPL11", "MRPL15", "MRPL34", "MRPL35", "MRPS11", "MRPS12", "MRPS15", "MRPS22", "MRPS30", "MTRF1", "MTRR", "MTX2", "NDUFA1", "NDUFA2", "NDUFA3", "NDUFA5", "NDUFA6", "NDUFA7", "NDUFA8", "NDUFA9", "NDUFAB1", "NDUFB1", "NDUFB2", "NDUFB3", "NDUFB4", "NDUFB5", "NDUFB6", "NDUFB7", "NDUFB8", "NDUFC1", "NDUFC2", "NDUFS1", "NDUFS2", "NDUFS3", "NDUFS4", "NDUFS6", "NDUFS7", "NDUFS8", "NDUFV1", "NDUFV2", "NNT", "NQO2", "OAT", "OGDH", "OPA1", "OXA1L", "PDHA1", "PDHB", "PDHX", "PDK4", "PDP1", "PHB2", "PHYH", "PMPCA", "POLR2F", "POR", "PRDX3", "RETSAT", "RHOT1", "RHOT2", "SDHA", "SDHB", "SDHC", "SDHD", "SLC25A11", "SLC25A12", "SLC25A20", "SLC25A3", "SLC25A4", "SLC25A5", "SLC25A6", "SUCLA2", "SUCLG1", "SUPV3L1", "SURF1", "TCIRG1", "TIMM10", "TIMM13", "TIMM17A", "TIMM50", "TIMM8B", "TIMM9", "TOMM22", "TOMM70", "UQCR10", "UQCR11", "UQCRB", "UQCRC1", "UQCRC2", "UQCRFS1", "UQCRH", "UQCRQ", "VDAC1", "VDAC2", "VDAC3"],
+      "negative_context": [],
+      "msigdb_id": "M5936",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_OXIDATIVE_PHOSPHORYLATION"
+    },
+    "HALLMARK_TGF_BETA_SIGNALING": {
+      "label": "TGF-beta signaling",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "TGF-β 应答背景，不能由分数推断细胞转化。",
+      "sources": ["MSIG_H"],
+      "genes": ["ACVR1", "APC", "ARID4B", "BCAR3", "BMP2", "BMPR1A", "BMPR2", "CDH1", "CDK9", "CDKN1C", "CTNNB1", "ENG", "FKBP1A", "FNTA", "FURIN", "HDAC1", "HIPK2", "ID1", "ID2", "ID3", "IFNGR2", "JUNB", "KLF10", "LEFTY2", "LTBP2", "MAP3K7", "NCOR2", "NOG", "PMEPA1", "PPM1A", "PPP1CA", "PPP1R15A", "RAB31", "RHOA", "SERPINE1", "SKI", "SKIL", "SLC20A1", "SMAD1", "SMAD3", "SMAD6", "SMAD7", "SMURF1", "SMURF2", "SPTBN1", "TGFB1", "TGFBR1", "TGIF1", "THBS1", "TJP1", "TRIM33", "UBE2D3", "WWTR1", "XIAP"],
+      "negative_context": [],
+      "msigdb_id": "M5896",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_TGF_BETA_SIGNALING"
+    },
+    "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION": {
+      "label": "ECM organization",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "细胞外基质组装与调控，不能量化沉积。",
+      "sources": ["MSIG_RE"],
+      "genes": ["A2M", "ACAN", "ACTA1", "ACTA2", "ACTB", "ACTC1", "ACTG1", "ACTG2", "ACTN1", "ADAM10", "ADAM12", "ADAM15", "ADAM17", "ADAM19", "ADAM8", "ADAM9", "ADAMTS1", "ADAMTS14", "ADAMTS16", "ADAMTS18", "ADAMTS2", "ADAMTS3", "ADAMTS4", "ADAMTS5", "ADAMTS8", "ADAMTS9", "AGRN", "APP", "ASPN", "BCAN", "BGN", "BMP1", "BMP10", "BMP2", "BMP4", "BMP7", "BSG", "CAPN1", "CAPN10", "CAPN11", "CAPN12", "CAPN13", "CAPN14", "CAPN15", "CAPN2", "CAPN3", "CAPN5", "CAPN6", "CAPN7", "CAPN8", "CAPN9", "CAPNS1", "CAPNS2", "CASK", "CASP3", "CAST", "CD151", "CD44", "CD47", "CDH1", "CEACAM1", "CEACAM6", "CEACAM8", "CMA1", "COL10A1", "COL11A1", "COL11A2", "COL12A1", "COL13A1", "COL14A1", "COL15A1", "COL16A1", "COL17A1", "COL18A1", "COL19A1", "COL1A1", "COL1A2", "COL20A1", "COL21A1", "COL22A1", "COL23A1", "COL24A1", "COL25A1", "COL26A1", "COL27A1", "COL28A1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL4A6", "COL5A1", "COL5A2", "COL5A3", "COL6A1", "COL6A2", "COL6A3", "COL6A5", "COL6A6", "COL7A1", "COL8A1", "COL8A2", "COL9A1", "COL9A2", "COL9A3", "COLGALT1", "COLGALT2", "COMP", "CRTAP", "CTRB1", "CTRB2", "CTSB", "CTSD", "CTSG", "CTSK", "CTSL", "CTSS", "CTSV", "DAG1", "DCN", "DDR1", "DDR2", "DMD", "DMP1", "DRP2", "DSPP", "DST", "DTNA", "DTNB", "EFEMP1", "EFEMP2", "ELANE", "ELN", "EMILIN1", "EMILIN2", "EMILIN3", "F11R", "FBLN1", "FBLN2", "FBLN5", "FBN1", "FBN2", "FBN3", "FGA", "FGB", "FGF2", "FGG", "FMOD", "FN1", "FURIN", "GDF5", "HAPLN1", "HSPG2", "HTRA1", "IBSP", "ICAM1", "ICAM2", "ICAM3", "ICAM4", "ICAM5", "ITGA1", "ITGA10", "ITGA11", "ITGA2", "ITGA2B", "ITGA3", "ITGA4", "ITGA5", "ITGA6", "ITGA7", "ITGA8", "ITGA9", "ITGAD", "ITGAE", "ITGAL", "ITGAM", "ITGAV", "ITGAX", "ITGB1", "ITGB2", "ITGB3", "ITGB4", "ITGB5", "ITGB6", "ITGB7", "ITGB8", "JAM2", "JAM3", "KDR", "KLK2", "KLK7", "KLKB1", "LAMA1", "LAMA2", "LAMA3", "LAMA4", "LAMA5", "LAMB1", "LAMB2", "LAMB3", "LAMC1", "LAMC2", "LAMC3", "LOX", "LOXL1", "LOXL2", "LOXL3", "LOXL4", "LRP4", "LTBP1", "LTBP2", "LTBP3", "LTBP4", "LUM", "MADCAM1", "MATN1", "MATN3", "MATN4", "MFAP2", "MFAP3", "MFAP4", "MFAP5", "MMP1", "MMP10", "MMP11", "MMP12", "MMP13", "MMP14", "MMP15", "MMP16", "MMP17", "MMP19", "MMP2", "MMP20", "MMP24", "MMP25", "MMP3", "MMP7", "MMP8", "MMP9", "MUSK", "NCAM1", "NCAN", "NCSTN", "NID1", "NID2", "NRXN1", "NTN4", "OPTC", "P3H1", "P3H2", "P3H3", "P4HA1", "P4HA2", "P4HA3", "P4HB", "PCOLCE", "PCOLCE2", "PDGFA", "PDGFB", "PECAM1", "PHYKPL", "PLEC", "PLG", "PLOD1", "PLOD2", "PLOD3", "PPIB", "PRKCA", "PRSS1", "PRSS2", "PSEN1", "PTPRS", "PXDN", "SCUBE1", "SCUBE3", "SDC1", "SDC2", "SDC3", "SDC4", "SERPINE1", "SERPINH1", "SGCA", "SGCB", "SGCD", "SGCE", "SGCG", "SGCZ", "SH3PXD2A", "SNTA1", "SNTB1", "SNTB2", "SNTG2", "SPARC", "SPOCK3", "SPP1", "SSPN", "TGFB1", "TGFB2", "TGFB3", "THBS1", "TIMP1", "TIMP2", "TLL1", "TLL2", "TMPRSS6", "TNC", "TNN", "TNR", "TNXB", "TPSAB1", "TRAPPC4", "TTR", "UTRN", "VCAM1", "VCAN", "VTN", "VWF"],
+      "negative_context": [],
+      "msigdb_id": "M610",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION",
+      "exact_source": "R-HSA-1474244"
+    },
+    "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS": {
+      "label": "Integrin interactions",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "整合素与细胞外环境相关。",
+      "sources": ["MSIG_RE"],
+      "genes": ["AGRN", "BSG", "CD44", "CD47", "CDH1", "COL10A1", "COL13A1", "COL16A1", "COL18A1", "COL1A1", "COL1A2", "COL23A1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL4A6", "COL5A1", "COL5A2", "COL5A3", "COL6A1", "COL6A2", "COL6A3", "COL6A5", "COL6A6", "COL7A1", "COL8A1", "COL8A2", "COL9A1", "COL9A2", "COL9A3", "COMP", "F11R", "FBN1", "FGA", "FGB", "FGG", "FN1", "HSPG2", "IBSP", "ICAM1", "ICAM2", "ICAM3", "ICAM4", "ICAM5", "ITGA1", "ITGA10", "ITGA11", "ITGA2", "ITGA2B", "ITGA3", "ITGA4", "ITGA5", "ITGA6", "ITGA7", "ITGA8", "ITGA9", "ITGAD", "ITGAE", "ITGAL", "ITGAM", "ITGAV", "ITGAX", "ITGB1", "ITGB2", "ITGB3", "ITGB5", "ITGB6", "ITGB7", "ITGB8", "JAM2", "JAM3", "KDR", "LUM", "MADCAM1", "PECAM1", "SPP1", "THBS1", "TNC", "VCAM1", "VTN", "VWF"],
+      "negative_context": [],
+      "msigdb_id": "M16441",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS",
+      "exact_source": "R-HSA-216083"
+    },
+    "Fib_FRC": {
+      "label": "Reticular-like context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "淋巴组织相关网状细胞线索，需排查 B 细胞和淋巴结构。",
+      "sources": ["Zhang_IR", "LTRC_S1"],
+      "genes": ["CXCL13", "CR2", "CR1"],
+      "negative_context": ["MS4A1"]
+    },
+    "Fib_lymphoid": {
+      "label": "Lymphoid stromal context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "人肺募集免疫细胞样成纤维信号，CCL21 也见于淋巴内皮。",
+      "sources": ["Madissoon2022"],
+      "genes": ["CCL19", "CCL21", "CXCL12", "VCAM1"],
+      "negative_context": ["PROX1"]
+    },
+    "GOBP_LYMPHOCYTE_CHEMOTAXIS": {
+      "label": "Lymphocyte chemotaxis",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "包含趋化信号产生者和响应者。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ADAM10", "ADAM17", "ADAM8", "CCL2", "CCL21", "CCL26", "CCL3", "CCL4", "CCL5", "CCL7", "CCR2", "CH25H", "CKLF", "CXCL10", "CXCL11", "CXCL12", "CXCL13", "CXCL16", "CXCL17", "CXCR3", "CYP7B1", "DEFA1", "DEFA1B", "DEFA4", "GAS6", "GPR15LG", "GPR183", "GPR25", "HSD3B7", "KLRC4-KLRK1", "KLRK1", "MSMP", "NEDD9", "OXSR1", "PADI2", "PIK3CD", "PIK3CG", "PLEC", "PTK2B", "S100A7", "SAA1", "SLC12A2", "SLC8B1", "STK39", "WNK1", "WNT5A", "XCL1"],
+      "negative_context": [],
+      "msigdb_id": "M14280",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_LYMPHOCYTE_CHEMOTAXIS",
+      "exact_source": "GO:0048247"
+    },
+    "HALLMARK_INFLAMMATORY_RESPONSE": {
+      "label": "Inflammatory response",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "跨类型炎症反应，核对混合细胞和供体效应。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABCA1", "ABI1", "ACVR1B", "ACVR2A", "ADGRE1", "ADM", "ADORA2B", "ADRM1", "AHR", "APLNR", "AQP9", "ATP2A2", "ATP2B1", "ATP2C1", "AXL", "BDKRB1", "BEST1", "BST2", "BTG2", "C3AR1", "C5AR1", "CALCRL", "CCL17", "CCL2", "CCL20", "CCL22", "CCL24", "CCL5", "CCL7", "CCR7", "CCRL2", "CD14", "CD40", "CD48", "CD55", "CD69", "CD70", "CD82", "CDKN1A", "CHST2", "CLEC5A", "CMKLR1", "CSF1", "CSF3", "CSF3R", "CX3CL1", "CXCL10", "CXCL11", "CXCL6", "CXCL8", "CXCL9", "CXCR6", "CYBB", "DCBLD2", "EBI3", "EDN1", "EIF2AK2", "EMP3", "EREG", "F3", "FFAR2", "FPR1", "FZD5", "GABBR1", "GCH1", "GNA15", "GNAI3", "GP1BA", "GPC3", "GPR132", "GPR183", "HAS2", "HBEGF", "HIF1A", "HPN", "HRH1", "ICAM1", "ICAM4", "ICOSLG", "IFITM1", "IFNAR1", "IFNGR2", "IL10", "IL10RA", "IL12B", "IL15", "IL15RA", "IL18", "IL18R1", "IL18RAP", "IL1A", "IL1B", "IL1R1", "IL2RB", "IL4R", "IL6", "IL7R", "INHBA", "IRAK2", "IRF1", "IRF7", "ITGA5", "ITGB3", "ITGB8", "KCNA3", "KCNJ2", "KCNMB2", "KIF1B", "KLF6", "LAMP3", "LCK", "LCP2", "LDLR", "LIF", "LPAR1", "LTA", "LY6E", "LYN", "MARCO", "MEFV", "MEP1A", "MET", "MMP14", "MSR1", "MXD1", "MYC", "NAMPT", "NDP", "NFKB1", "NFKBIA", "NLRP3", "NMI", "NMUR1", "NOD2", "NPFFR2", "OLR1", "OPRK1", "OSM", "OSMR", "P2RX4", "P2RX7", "P2RY2", "PCDH7", "PDE4B", "PDPN", "PIK3R5", "PLAUR", "PROK2", "PSEN1", "PTAFR", "PTGER2", "PTGER4", "PTGIR", "PTPRE", "PVR", "RAF1", "RASGRP1", "RELA", "RGS1", "RGS16", "RHOG", "RIPK2", "RNF144B", "ROS1", "RTP4", "SCARF1", "SCN1B", "SELE", "SELENOS", "SELL", "SEMA4D", "SERPINE1", "SGMS2", "SLAMF1", "SLC11A2", "SLC1A2", "SLC28A2", "SLC31A1", "SLC31A2", "SLC4A4", "SLC7A1", "SLC7A2", "SPHK1", "SRI", "STAB1", "TACR1", "TACR3", "TAPBP", "TIMP1", "TLR1", "TLR2", "TLR3", "TNFAIP6", "TNFRSF1B", "TNFRSF9", "TNFSF10", "TNFSF15", "TNFSF9", "TPBG", "VIP"],
+      "negative_context": [],
+      "msigdb_id": "M5932",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_INFLAMMATORY_RESPONSE"
+    },
+    "HALLMARK_COMPLEMENT": {
+      "label": "Complement",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "包含补体及相关免疫成分，不能推断蛋白级联反应。",
+      "sources": ["MSIG_H"],
+      "genes": ["ACTN2", "ADAM9", "ADRA2B", "AKAP10", "ANG", "ANXA5", "APOA4", "APOBEC3F", "APOBEC3G", "APOC1", "ATOX1", "BRPF3", "C1QA", "C1QC", "C1R", "C1S", "C2", "C3", "C4BPB", "C9", "CA2", "CALM1", "CALM3", "CASP1", "CASP10", "CASP3", "CASP4", "CASP5", "CASP7", "CASP9", "CBLB", "CCL5", "CD36", "CD40LG", "CD46", "CD55", "CD59", "CDA", "CDH13", "CDK5R1", "CEBPB", "CFB", "CFH", "CLU", "COL4A2", "CP", "CPM", "CPQ", "CR1", "CR2", "CSRP1", "CTSB", "CTSC", "CTSD", "CTSH", "CTSL", "CTSO", "CTSS", "CTSV", "CXCL1", "DGKG", "DGKH", "DOCK10", "DOCK4", "DOCK9", "DPP4", "DUSP5", "DUSP6", "DYRK2", "EHD1", "ERAP2", "F10", "F2", "F3", "F5", "F7", "F8", "FCER1G", "FCN1", "FDX1", "FN1", "FYN", "GATA3", "GCA", "GMFB", "GNAI2", "GNAI3", "GNB2", "GNB4", "GNG2", "GNGT2", "GP1BA", "GP9", "GPD2", "GRB2", "GZMA", "GZMB", "GZMK", "HNF4A", "HPCAL4", "HSPA1A", "HSPA5", "IL6", "IRF1", "IRF2", "IRF7", "ITGAM", "ITIH1", "JAK2", "KCNIP2", "KCNIP3", "KIF2A", "KLK1", "KLKB1", "KYNU", "L3MBTL4", "LAMP2", "LAP3", "LCK", "LCP2", "LGALS3", "LGMN", "LIPA", "LRP1", "LTA4H", "LTF", "LYN", "MAFF", "ME1", "MMP12", "MMP13", "MMP14", "MMP15", "MMP8", "MSRB1", "MT3", "NOTCH4", "OLR1", "PCLO", "PCSK9", "PDGFB", "PDP1", "PFN1", "PHEX", "PIK3CA", "PIK3CG", "PIK3R5", "PIM1", "PLA2G4A", "PLA2G7", "PLAT", "PLAUR", "PLEK", "PLG", "PLSCR1", "PPP2CB", "PPP4C", "PRCP", "PRDM4", "PREP", "PRKCD", "PRSS3", "PRSS36", "PSEN1", "PSMB9", "RABIF", "RAF1", "RASGRP1", "RBSN", "RCE1", "RHOG", "RNF4", "S100A12", "S100A13", "S100A9", "SCG3", "SERPINA1", "SERPINB2", "SERPINC1", "SERPINE1", "SERPING1", "SH2B3", "SIRT6", "SPOCK2", "SRC", "STX4", "TFPI2", "TIMP1", "TIMP2", "TMPRSS6", "TNFAIP3", "USP14", "USP15", "USP16", "USP8", "VCPIP1", "WAS", "XPNPEP1", "ZEB1", "ZFPM2"],
+      "negative_context": [],
+      "msigdb_id": "M5921",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_COMPLEMENT"
+    },
+    "Fib_adventitial_matrix": {
+      "label": "Adventitial matrix",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "外膜相关基质组分，在多种间质群查看。",
+      "sources": ["Madissoon2022"],
+      "genes": ["CCDC80", "FBLN1", "FBLN2", "MFAP5", "EFEMP1"],
+      "negative_context": []
+    },
+    "GOBP_COLLAGEN_FIBRIL_ORGANIZATION": {
+      "label": "Collagen fibrils",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "胶原原纤维装配及组织。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ADAMTS12", "ADAMTS14", "ADAMTS19", "ADAMTS2", "ADAMTS3", "ADAMTS7", "AEBP1", "ATP7A", "BMP1", "CCN3", "CHADL", "COL11A1", "COL11A2", "COL12A1", "COL14A1", "COL1A1", "COL1A2", "COL28A1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL4A6", "COL5A1", "COL5A2", "COL5A3", "COL7A1", "COLGALT1", "COLGALT2", "COMP", "CRTAP", "CYP1B1", "DDR2", "DPT", "EFEMP2", "EMILIN1", "FBN1", "FMOD", "GREM1", "LOX", "LOXL1", "LOXL2", "LOXL3", "LOXL4", "LUM", "MIR29B1", "NF1", "OPTC", "P3H4", "P4HA1", "PLOD1", "PLOD2", "PLOD3", "PXDN", "RB1", "SCX", "SERPINF2", "SERPINH1", "TGFB2", "TGFBR1", "TLL1", "TLL2", "TNXB"],
+      "negative_context": [],
+      "msigdb_id": "M10505",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_COLLAGEN_FIBRIL_ORGANIZATION",
+      "exact_source": "GO:0030199"
+    },
+    "Fib_peribronchial": {
+      "label": "Peribronchial fibroblast",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "支气管周围相关组合，结合血管内皮标志区分 COL15A1 信号。",
+      "sources": ["HLCA_S6", "Madissoon2022", "Travaglini", "GSE178360"],
+      "genes": ["COL15A1", "CXCL14", "DIO2", "FIBIN", "SPON1", "LGR5"],
+      "negative_context": ["CLDN5", "PI16"]
+    },
+    "GOBP_FIBROBLAST_MIGRATION": {
+      "label": "Fibroblast migration",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "迁移调控相关转录。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ACTA2", "AKAP12", "AKT1", "APPL1", "APPL2", "ARHGAP4", "ARHGEF7", "BAG4", "CCN3", "CLN3", "CORO1C", "CYGB", "DDR2", "DMTN", "FER", "FGF2", "GNA12", "HAS1", "HYAL2", "IQGAP1", "ITGB1", "ITGB1BP1", "ITGB3", "MACIR", "MIR145", "MIR19A", "MIR19B1", "MTA2", "PAK1", "PDLIM1", "PLEC", "PML", "PRKCE", "PRR5L", "PTK2", "RAC1", "RCC2", "RFFL", "SDC4", "TGFB1", "THBS1", "TNS1"],
+      "negative_context": [],
+      "msigdb_id": "M22676",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_FIBROBLAST_MIGRATION",
+      "exact_source": "GO:0010761"
+    },
+    "Fib_subpleural": {
+      "label": "Subpleural fibroblast",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "胸膜下间质候选，APOE 可由巨噬细胞贡献，需空间复核。",
+      "sources": ["Banovich"],
+      "genes": ["APOE", "C7", "SRPX", "PLA2G2A", "PTGDS", "MARCKSL1"],
+      "negative_context": ["MSLN", "C1QA"]
+    },
+    "Mesothelial_core": {
+      "label": "Mesothelial",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "胸膜间皮相关，角蛋白不专属于气道上皮。",
+      "sources": ["Madissoon2022"],
+      "genes": ["MSLN", "UPK3B", "CALB2", "ITLN1", "PRG4"],
+      "negative_context": ["EPCAM", "PTPRC"]
+    },
+    "MyoF_core": {
+      "label": "Myofibroblast",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "肌成纤维细胞基质特征，结合收缩和 ECM 信号，区分平滑肌。",
+      "sources": ["Madissoon2022"],
+      "genes": ["ASPN", "LTBP2", "ITGBL1", "POSTN", "COL8A1", "ELN"],
+      "negative_context": ["MYH11", "RGS5"]
+    },
+    "Fib_contractile": {
+      "label": "Contractile matrix",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "收缩与胶原背景，检查平滑肌混入及同细胞共表达。",
+      "sources": ["LTRC_S1"],
+      "genes": ["ACTA2", "TAGLN", "COL1A1", "LTBP1"],
+      "negative_context": []
+    },
+    "SMC_core": {
+      "label": "Smooth muscle",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "平滑肌收缩装置相关，需对照肌成纤维和周细胞。",
+      "sources": ["Madissoon2022"],
+      "genes": ["MYH11", "CNN1", "ACTG2", "TAGLN", "LMOD1", "MYL9"],
+      "negative_context": ["HIGD1B", "DCN"]
+    },
+    "REACTOME_COLLAGEN_BIOSYNTHESIS_AND_MODIFYING_ENZYMES": {
+      "label": "Collagen synthesis",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "胶原合成及修饰相关转录。",
+      "sources": ["MSIG_RE"],
+      "genes": ["ADAMTS14", "ADAMTS2", "ADAMTS3", "BMP1", "COL10A1", "COL11A1", "COL11A2", "COL12A1", "COL13A1", "COL14A1", "COL15A1", "COL16A1", "COL17A1", "COL18A1", "COL19A1", "COL1A1", "COL1A2", "COL20A1", "COL21A1", "COL22A1", "COL23A1", "COL24A1", "COL25A1", "COL26A1", "COL27A1", "COL28A1", "COL2A1", "COL3A1", "COL4A1", "COL4A2", "COL4A3", "COL4A4", "COL4A5", "COL4A6", "COL5A1", "COL5A2", "COL5A3", "COL6A1", "COL6A2", "COL6A3", "COL6A5", "COL6A6", "COL7A1", "COL8A1", "COL8A2", "COL9A1", "COL9A2", "COL9A3", "COLGALT1", "COLGALT2", "CRTAP", "P3H1", "P3H2", "P3H3", "P4HA1", "P4HA2", "P4HA3", "P4HB", "PCOLCE", "PCOLCE2", "PLOD1", "PLOD2", "PLOD3", "PPIB", "SERPINH1", "TLL1", "TLL2"],
+      "negative_context": [],
+      "msigdb_id": "M26999",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_COLLAGEN_BIOSYNTHESIS_AND_MODIFYING_ENZYMES",
+      "exact_source": "R-HSA-1650814"
+    },
+    "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION": {
+      "label": "EMT / matrix context",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "包含大量基质基因，不能单凭高分认定 EMT 或 EndMT。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABI3BP", "ACTA2", "ADAM12", "ANPEP", "APLP1", "AREG", "BASP1", "BDNF", "BGN", "BMP1", "CADM1", "CALD1", "CALU", "CAP2", "CAPG", "CCN1", "CCN2", "CD44", "CD59", "CDH11", "CDH2", "CDH6", "COL11A1", "COL12A1", "COL16A1", "COL1A1", "COL1A2", "COL3A1", "COL4A1", "COL4A2", "COL5A1", "COL5A2", "COL5A3", "COL6A2", "COL6A3", "COL7A1", "COL8A2", "COLGALT1", "COMP", "COPA", "CRLF1", "CTHRC1", "CXCL1", "CXCL12", "CXCL6", "CXCL8", "DAB2", "DCN", "DKK1", "DPYSL3", "DST", "ECM1", "ECM2", "EDIL3", "EFEMP2", "ELN", "EMP3", "ENO2", "FAP", "FAS", "FBLN1", "FBLN2", "FBLN5", "FBN1", "FBN2", "FERMT2", "FGF2", "FLNA", "FMOD", "FN1", "FOXC2", "FSTL1", "FSTL3", "FUCA1", "FZD8", "GADD45A", "GADD45B", "GAS1", "GEM", "GJA1", "GLIPR1", "GPC1", "GPX7", "GREM1", "HTRA1", "ID2", "IGFBP2", "IGFBP3", "IGFBP4", "IL15", "IL32", "IL6", "INHBA", "ITGA2", "ITGA5", "ITGAV", "ITGB1", "ITGB3", "ITGB5", "JUN", "LAMA1", "LAMA2", "LAMA3", "LAMC1", "LAMC2", "LGALS1", "LOX", "LOXL1", "LOXL2", "LRP1", "LRRC15", "LUM", "MAGEE1", "MATN2", "MATN3", "MCM7", "MEST", "MFAP5", "MGP", "MMP1", "MMP14", "MMP2", "MMP3", "MSX1", "MXRA5", "MYL9", "MYLK", "NID2", "NNMT", "NOTCH2", "NT5E", "NTM", "OXTR", "P3H1", "PCOLCE", "PCOLCE2", "PDGFRB", "PDLIM4", "PFN2", "PLAUR", "PLOD1", "PLOD2", "PLOD3", "PMEPA1", "PMP22", "POSTN", "PPIB", "PRRX1", "PRSS2", "PTHLH", "PTX3", "PVR", "QSOX1", "RGS4", "RHOB", "SAT1", "SCG2", "SDC1", "SDC4", "SERPINE1", "SERPINE2", "SERPINH1", "SFRP1", "SFRP4", "SGCB", "SGCD", "SGCG", "SLC6A8", "SLIT2", "SLIT3", "SNAI2", "SNTB1", "SPARC", "SPOCK1", "SPP1", "TAGLN", "TFPI2", "TGFB1", "TGFBI", "TGFBR3", "TGM2", "THBS1", "THBS2", "THY1", "TIMP1", "TIMP3", "TNC", "TNFAIP3", "TNFRSF11B", "TNFRSF12A", "TPM1", "TPM2", "TPM4", "VCAM1", "VCAN", "VEGFA", "VEGFC", "VIM", "WIPF1", "WNT5A"],
+      "negative_context": [],
+      "msigdb_id": "M5930",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION"
+    },
+    "Pericyte_core": {
+      "label": "Pericyte",
+      "category": "identity",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "周细胞样壁细胞，部分信号与血管平滑肌及缺氧共享。",
+      "sources": ["Madissoon2022"],
+      "genes": ["RGS5", "PDGFRB", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3"],
+      "negative_context": ["MYH11", "PECAM1"]
+    },
+    "Pericyte_vascular": {
+      "label": "Capillary wall context",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "人肺血管周细胞相关，注意局部含氧状态。",
+      "sources": ["Madissoon2022"],
+      "genes": ["KCNK3", "PTN", "COX4I2", "HIGD1B", "LAMC3"],
+      "negative_context": []
+    },
+    "Pericyte_bm": {
+      "label": "Vascular basement membrane",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "血管基底膜相关表达，多种细胞可参与。",
+      "sources": ["Madissoon2022"],
+      "genes": ["COL4A1", "COL4A2", "LAMC3"],
+      "negative_context": []
+    },
+    "SMC_vascular": {
+      "label": "Vascular smooth muscle",
+      "category": "subtype",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "血管壁平滑肌候选，联合周细胞和气道平滑肌标志复核。",
+      "sources": ["Rustam"],
+      "genes": ["NOTCH3", "INPP4B", "GUCY1A2", "FHL5", "TINAGL1"],
+      "negative_context": ["HIGD1B"]
+    },
+    "REACTOME_SIGNALING_BY_NOTCH3": {
+      "label": "NOTCH3 signaling",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "壁细胞相关受体通路转录，不能确认蛋白活性。",
+      "sources": ["MSIG_RE"],
+      "genes": ["ADAM10", "APH1A", "APH1B", "CREBBP", "DLGAP5", "DLL1", "DLL4", "EGF", "EGFR", "EP300", "FABP7", "HES1", "HES5", "HEY1", "HEY2", "HEYL", "IKZF1", "JAG1", "JAG2", "KAT2A", "KAT2B", "MAML1", "MAML2", "MAML3", "MAMLD1", "MIB1", "MIB2", "NCSTN", "NEURL1", "NEURL1B", "NOTCH1", "NOTCH3", "PBX1", "PLXND1", "PSEN1", "PSEN2", "PSENEN", "PTCRA", "RBPJ", "RPS27A", "SNW1", "STAT1", "TACC3", "UBA52", "UBB", "UBC", "WWC1", "WWP2", "YBX1"],
+      "negative_context": [],
+      "msigdb_id": "M618",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_SIGNALING_BY_NOTCH3",
+      "exact_source": "R-HSA-9012852"
+    },
+    "HALLMARK_ANGIOGENESIS": {
+      "label": "Angiogenesis",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "血管生成相关转录，需结合细胞身份和空间信息。",
+      "sources": ["MSIG_H"],
+      "genes": ["APOH", "APP", "CCND2", "COL3A1", "COL5A2", "CXCL6", "FGFR1", "FSTL1", "ITGAV", "JAG1", "JAG2", "KCNJ8", "LPL", "LRPAP1", "LUM", "MSX1", "NRP1", "OLR1", "PDGFA", "PF4", "PGLYRP1", "POSTN", "PRG2", "PTK2", "S100A4", "SERPINA5", "SLCO2A1", "SPP1", "STC1", "THBD", "TIMP1", "TNFRSF21", "VAV2", "VCAN", "VEGFA", "VTN"],
+      "negative_context": [],
+      "msigdb_id": "M5944",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_ANGIOGENESIS"
+    },
+    "GOBP_REGULATION_OF_VASCULAR_PERMEABILITY": {
+      "label": "Vascular permeability",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "包含相反方向调节因子，不从分数推断渗漏方向。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ABCC8", "ADM", "ADORA2A", "AKAP12", "AMOT", "ANGPT1", "APOE", "AZU1", "BCR", "BDKRB2", "BMP6", "C2CD4A", "C2CD4B", "CDH5", "CEACAM1", "CLDN5", "CTNNBIP1", "DDAH1", "EHF", "FERMT2", "FGFBP3", "GPR4", "HRH1", "MIR23A", "NPPB", "NPR1", "OCLN", "PDE2A", "PDE3A", "PLEC", "PLVAP", "PRKAA1", "PRKG1", "PTPRJ", "RAMP2", "SH3GL2", "SLIT2", "SPRY1", "SRC", "TACR1", "TACR2", "TEK", "TGFB1", "TJP1", "TJP2", "TJP3", "TRPV4", "UCN", "VEGFA", "YES1", "ZG16B"],
+      "negative_context": [],
+      "msigdb_id": "M16377",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_REGULATION_OF_VASCULAR_PERMEABILITY",
+      "exact_source": "GO:0043114"
+    },
+    "SMC_tone": {
+      "label": "Smooth muscle apparatus",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "收缩结构成分，与肌成纤维表达可重叠。",
+      "sources": ["Madissoon2022"],
+      "genes": ["ACTA2", "TPM2", "MYH11", "TAGLN", "DES"],
+      "negative_context": []
+    },
+    "GOBP_SMOOTH_MUSCLE_CONTRACTION": {
+      "label": "Smooth muscle contraction",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "收缩相关基因，不能估算张力。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ABAT", "ADRA1A", "ADRA2A", "ADRA2B", "ADRA2C", "ADRB2", "ADRB3", "APBB1", "APBB2", "ATP2B1", "ATP2B4", "BDKRB2", "CALCA", "CALHM5", "CAV1", "CD38", "CHRM2", "CHRM3", "CHRNA3", "CHRNB2", "CNN1", "CTTN", "DAPK3", "DCANP1", "DOCK4", "DOCK5", "DRD2", "EDN1", "EDN2", "EDN3", "EDNRA", "EDNRB", "F2R", "GDNF", "GHRL", "GHSR", "GPER1", "HTR1D", "HTR2A", "HTR2B", "HTR7", "INS", "ITGA2", "KCNB2", "KCNMA1", "KIT", "MAP2K1", "MIR143", "MIR145", "MIR153-1", "MIR21", "MYH11", "MYL9", "MYLK", "MYOCD", "NEUROG1", "NMU", "NMUR2", "OXGR1", "OXT", "OXTR", "PIK3C2A", "PRKG1", "PROK2", "PTGER3", "RAP1GDS1", "RGS2", "ROCK1", "ROCK2", "SCN11A", "SETD3", "SLC8A1", "SMTN", "SOD1", "SPHK1", "SPX", "SRF", "STUB1", "SULF1", "SULF2", "TACR1", "TACR2", "TACR3", "TIFAB", "TNNI3", "TPCN2", "TRPA1", "ZDHHC21"],
+      "negative_context": [],
+      "msigdb_id": "M13593",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_SMOOTH_MUSCLE_CONTRACTION",
+      "exact_source": "GO:0006939"
+    },
+    "GOBP_SMOOTH_MUSCLE_CELL_PROLIFERATION": {
+      "label": "SMC proliferation",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "平滑肌增殖调控，不作为周期判定。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ACE2", "ADAMTS1", "ADIPOQ", "AIF1", "AKT1", "ANG", "APLN", "APOD", "APOE", "BMP2", "BMP4", "BMPR1A", "BMPR2", "CCL5", "CCN3", "CCN4", "CDH13", "CDKN1A", "CDKN1B", "CNN1", "CTNNB1", "CTNNBIP1", "CX3CL1", "CYBA", "DDIT3", "DDR2", "DNMT1", "EDN1", "EFEMP2", "ELANE", "ELN", "EREG", "ERN1", "FGF2", "FGF9", "FGFR2", "FOXJ2", "FOXP1", "GJA1", "GNAI2", "GPER1", "GSTP1", "HBEGF", "HDAC1", "HES5", "HMOX1", "HPGD", "HTR1B", "ID2", "IFNG", "IGF1", "IGFBP3", "IGFBP5", "IL10", "IL12A", "IL12B", "IL13", "IL18", "IL6", "IL6R", "IRAK1", "IRAK4", "ITGA2", "ITGB3", "JAK2", "JUN", "KLF4", "LDLRAP1", "MAP3K7", "MDM2", "MEF2C", "MEF2D", "MFN2", "MIR1-1", "MIR1298", "MIR130A", "MIR133A1", "MIR135B", "MIR137", "MIR140", "MIR143", "MIR145", "MIR146A", "MIR15A", "MIR17", "MIR182", "MIR185", "MIR208A", "MIR20A", "MIR21", "MIR214", "MIR221", "MIR222", "MIR223", "MIR26A1", "MIR27A", "MIR27B", "MIR301A", "MIR339", "MIR34A", "MIR362", "MIR424", "MIR448", "MIR4632", "MIR499A", "MIR503", "MIR638", "MIR665", "MIR96", "MMP2", "MMP9", "MNAT1", "MYB", "MYD88", "MYOCD", "NAA35", "NDRG4", "NOTCH3", "NOX1", "NPPC", "NPR1", "NPY5R", "NR4A3", "OGN", "P2RY6", "PAK1", "PDCD4", "PDE1A", "PDGFB", "PDGFD", "PDGFRB", "PHB1", "PIK3CA", "PIK3R1", "PPARD", "PPARG", "PPARGC1A", "PRKCA", "PRKDC", "PRKG1", "PRNP", "PTEN", "PTGIR", "RBPMS2", "RGCC", "RGS5", "S1PR1", "SERPINF2", "SF1", "SOD2", "TACR1", "TAFA5", "TCF7L2", "TERT", "TGFB1", "TGFB3", "THBS1", "TNF", "TNFAIP3", "TPM1", "TRIB1", "XBP1", "XRCC5", "XRCC6"],
+      "negative_context": [],
+      "msigdb_id": "M23873",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_SMOOTH_MUSCLE_CELL_PROLIFERATION",
+      "exact_source": "GO:0048659"
+    },
+    "SMC_airway": {
+      "label": "Airway smooth muscle",
+      "category": "subtype",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "在平滑肌内复核气道样背景，不能仅按 DES 定位。",
+      "sources": ["Rustam"],
+      "genes": ["DES", "PRUNE2", "SYNPO2", "SORBS1", "MYH11"],
+      "negative_context": ["NOTCH3", "RGS5"]
+    },
+    "GOBP_REGULATION_OF_VASOCONSTRICTION": {
+      "label": "Vasoconstriction control",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "血管收缩调控，方向需要生理测定。",
+      "sources": ["MSIG_GO"],
+      "genes": ["ABL1", "ACE", "ACE2", "ADM", "ADRA1A", "ADRA1B", "ADRA1D", "ADRA2A", "ADRA2B", "ADRA2C", "AGT", "AGTR1", "ATP2B1", "AVP", "AVPR1A", "AVPR1B", "AVPR2", "BDKRB2", "BMPR2", "CALHM5", "CASR", "CAV1", "CD38", "DOCK4", "DOCK5", "ECE1", "EDN1", "EDN2", "EDN3", "F2R", "FAAH", "FGA", "FGB", "FGG", "GJA5", "HRH1", "HRH2", "HTR1A", "HTR2A", "ITGA4", "ITGA9", "ITGB1", "KCNMB2", "KCNMB4", "LEP", "MAP2K1", "MIR21", "MMP2", "MTNR1B", "MYLK", "OXGR1", "OXTR", "PER2", "SMTNL1", "STUB1", "SVEP1", "TACR1", "TBXA2R", "TBXAS1", "TRPM4", "ZDHHC21"],
+      "negative_context": [],
+      "msigdb_id": "M14342",
+      "collection": "C5:GO:BP",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/GOBP_REGULATION_OF_VASOCONSTRICTION",
+      "exact_source": "GO:0019229"
+    },
+    "Mesothelial_surface": {
+      "label": "Mesothelial surface",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "间皮表面相关，不能仅凭角蛋白给出上皮或转化结论。",
+      "sources": ["Madissoon2022"],
+      "genes": ["KRT8", "KRT18", "KRT19", "UPK3B", "MSLN"],
+      "negative_context": []
+    },
+    "Mesothelial_secretory": {
+      "label": "Mesothelial secretion",
+      "category": "type_state",
+      "tier": "main",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "分泌相关，核对胸膜成分及气道污染。",
+      "sources": ["Madissoon2022"],
+      "genes": ["PRG4", "ITLN1", "SLPI", "HP"],
+      "negative_context": []
+    },
+    "HALLMARK_APICAL_JUNCTION": {
+      "label": "Apical junction",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "细胞连接相关程序，不能代替屏障功能检测。",
+      "sources": ["MSIG_H"],
+      "genes": ["ACTA1", "ACTB", "ACTC1", "ACTG1", "ACTG2", "ACTN1", "ACTN2", "ACTN3", "ACTN4", "ADAM15", "ADAM23", "ADAM9", "ADAMTS5", "ADRA1B", "AKT2", "AKT3", "ALOX15B", "AMH", "AMIGO1", "AMIGO2", "ARHGEF6", "ARPC2", "ATP1A3", "B4GALT1", "BAIAP2", "BMP1", "CADM2", "CADM3", "CALB2", "CAP1", "CD209", "CD274", "CD276", "CD34", "CD86", "CD99", "CDH1", "CDH11", "CDH15", "CDH3", "CDH4", "CDH6", "CDH8", "CDK8", "CDSN", "CERCAM", "CLDN11", "CLDN14", "CLDN15", "CLDN18", "CLDN19", "CLDN4", "CLDN5", "CLDN6", "CLDN7", "CLDN8", "CLDN9", "CNN2", "CNTN1", "COL16A1", "COL17A1", "COL9A1", "CRAT", "CRB3", "CTNNA1", "CTNND1", "CX3CL1", "DHX16", "DLG1", "DMP1", "DSC1", "DSC3", "EGFR", "EPB41L2", "EVL", "EXOC4", "FBN1", "FLNC", "FSCN1", "FYB1", "GAMT", "GNAI1", "GNAI2", "GRB7", "GTF2F1", "HADH", "HRAS", "ICAM1", "ICAM2", "ICAM4", "ICAM5", "IKBKG", "INPPL1", "INSIG1", "IRS1", "ITGA10", "ITGA2", "ITGA3", "ITGA9", "ITGB1", "ITGB4", "JAM3", "JUP", "KCNH2", "KRT31", "LAMA3", "LAMB3", "LAMC2", "LAYN", "LDLRAP1", "LIMA1", "MADCAM1", "MAP3K20", "MAP4K2", "MAPK11", "MAPK13", "MAPK14", "MDK", "MMP2", "MMP9", "MPZL1", "MPZL2", "MSN", "MVD", "MYH10", "MYH9", "MYL12B", "MYL9", "NECTIN1", "NECTIN2", "NECTIN3", "NECTIN4", "NEGR1", "NEXN", "NF1", "NF2", "NFASC", "NHERF4", "NLGN2", "NLGN3", "NRAP", "NRTN", "NRXN2", "PALS1", "PARD6G", "PARVA", "PBX2", "PCDH1", "PECAM1", "PFN1", "PIK3CB", "PIK3R3", "PKD1", "PLCG1", "PPP2R2C", "PTEN", "PTK2", "PTPRC", "RAC2", "RASA1", "RHOF", "RRAS", "RSU1", "SDC3", "SGCE", "SHC1", "SHROOM2", "SIRPA", "SKAP2", "SLC30A3", "SLIT2", "SORBS3", "SPEG", "SRC", "STX4", "SYK", "SYMPK", "TAOK2", "TGFBI", "THBS3", "THY1", "TIAL1", "TJP1", "TMEM8B", "TNFRSF11B", "TRAF1", "TRO", "TSC1", "TSPAN4", "TUBG1", "VASP", "VAV2", "VCAM1", "VCAN", "VCL", "VWF", "WASL", "WNK4", "YWHAH", "ZYX"],
+      "negative_context": [],
+      "msigdb_id": "M5915",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_APICAL_JUNCTION"
+    },
+    "HALLMARK_PROTEIN_SECRETION": {
+      "label": "Protein secretion",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "分泌装置转录，不能量化分泌速率。",
+      "sources": ["MSIG_H"],
+      "genes": ["ABCA1", "ADAM10", "ANP32E", "AP1G1", "AP2B1", "AP2M1", "AP2S1", "AP3B1", "AP3S1", "ARCN1", "ARF1", "ARFGAP3", "ARFGEF1", "ARFGEF2", "ARFIP1", "ATP1A1", "ATP6V1B1", "ATP6V1H", "ATP7A", "BET1", "BNIP3", "CAV2", "CD63", "CLCN3", "CLN5", "CLTA", "CLTC", "COG2", "COPB1", "COPB2", "COPE", "CTSC", "DNM1L", "DOP1A", "DST", "EGFR", "ERGIC3", "GALC", "GBF1", "GLA", "GNAS", "GOLGA4", "GOSR2", "ICA1", "IGF2R", "KIF1B", "KRT18", "LAMP2", "LMAN1", "M6PR", "MAPK1", "MON2", "NAPA", "NAPG", "OCRL", "PAM", "PPT1", "RAB14", "RAB22A", "RAB2A", "RAB5A", "RAB9A", "RER1", "RPS6KA3", "SCAMP1", "SCAMP3", "SCRN1", "SEC22B", "SEC24D", "SEC31A", "SGMS1", "SH3GL2", "SNAP23", "SNX2", "SOD1", "SSPN", "STAM", "STX12", "STX16", "STX7", "TMED10", "TMED2", "TMX1", "TOM1L1", "TPD52", "TSG101", "TSPAN8", "USO1", "VAMP3", "VAMP4", "VAMP7", "VPS45", "VPS4B", "YIPF6", "YKT6", "ZW10"],
+      "negative_context": [],
+      "msigdb_id": "M5910",
+      "collection": "H",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/HALLMARK_PROTEIN_SECRETION"
+    },
+    "REACTOME_CELL_JUNCTION_ORGANIZATION": {
+      "label": "Cell junction organization",
+      "category": "pathway",
+      "tier": "appendix",
+      "origin": "official_human_msigdb",
+      "interpretation": "细胞连接组织，联合屏障和基质信号查看。",
+      "sources": ["MSIG_RE"],
+      "genes": ["ACTA1", "ACTA2", "ACTB", "ACTC1", "ACTG1", "ACTG2", "ACTN1", "ADAM19", "ADAM33", "ADRM1", "AFDN", "AGO1", "AGO2", "AGO3", "AGO4", "AMOT", "ANG", "ANGPTL4", "ANK3", "ARHGAP32", "ARHGEF4", "ARHGEF6", "ARID1A", "BANP", "BHLHE22", "BIRC2", "CADM1", "CADM2", "CADM3", "CANX", "CBLL1", "CD151", "CDC42", "CDH1", "CDH10", "CDH11", "CDH12", "CDH13", "CDH15", "CDH17", "CDH18", "CDH19", "CDH2", "CDH24", "CDH3", "CDH4", "CDH5", "CDH6", "CDH7", "CDH8", "CDH9", "CLDN1", "CLDN10", "CLDN11", "CLDN12", "CLDN14", "CLDN15", "CLDN16", "CLDN17", "CLDN18", "CLDN19", "CLDN2", "CLDN20", "CLDN22", "CLDN23", "CLDN3", "CLDN4", "CLDN5", "CLDN6", "CLDN7", "CLDN8", "CLDN9", "COL17A1", "CRB3", "CSNK2A1", "CSNK2A2", "CSNK2A3", "CSNK2B", "CTBP1", "CTBP2", "CTNNA1", "CTNNB1", "CTNND1", "CTSB", "CTSL", "CTSS", "DAD1", "DDOST", "DNM2", "DNTTIP1", "DOCK1", "DST", "EED", "ELMO1", "EPS15", "EZH2", "F11R", "FARP2", "FBLIM1", "FERMT2", "FLNA", "FLNC", "FOXA2", "FOXF1", "FOXJ2", "FOXP2", "FOXQ1", "FURIN", "FYN", "GANAB", "H2AB1", "H2AC14", "H2AC18", "H2AC19", "H2AC20", "H2AC4", "H2AC6", "H2AC7", "H2AC8", "H2AJ", "H2AX", "H2AZ2", "H2BC1", "H2BC10", "H2BC11", "H2BC12", "H2BC12L", "H2BC13", "H2BC14", "H2BC15", "H2BC17", "H2BC21", "H2BC26", "H2BC3", "H2BC4", "H2BC5", "H2BC6", "H2BC7", "H2BC8", "H2BC9", "H3-3A", "H3-3B", "H3C1", "H3C10", "H3C11", "H3C12", "H3C13", "H3C14", "H3C15", "H3C2", "H3C3", "H3C4", "H3C6", "H3C7", "H3C8", "H4C1", "H4C11", "H4C12", "H4C13", "H4C14", "H4C15", "H4C16", "H4C2", "H4C3", "H4C4", "H4C5", "H4C6", "H4C8", "H4C9", "HACE1", "HDAC1", "HDAC2", "HEYL", "HOXC8", "IL6", "IL6R", "IL6ST", "ILF3", "ILK", "ITGA6", "ITGB1", "ITGB4", "JAK1", "JAK2", "JUP", "KDM1A", "KLF4", "KLF9", "KMT5A", "KRT14", "KRT5", "LAMA3", "LAMB3", "LAMC2", "LIMS1", "LIMS2", "MAPK1", "MAPK3", "MCRIP1", "MDM2", "MIR10B", "MIR200C", "MIR9-1", "MIR9-2", "MIR9-3", "MOGS", "MOV10", "MPHOSPH8", "MTBP", "MYC", "MYCN", "NECTIN1", "NECTIN2", "NECTIN3", "NECTIN4", "NFKB1", "OST4", "OSTC", "PALS1", "PARD3", "PARD6A", "PARD6B", "PARD6G", "PARVA", "PARVB", "PATJ", "PCSK6", "PCSK7", "PIP5K1C", "PKM", "PLEC", "POMT1", "POMT2", "PRDM8", "PRKCI", "PRKCSH", "PSMA1", "PSMA2", "PSMA3", "PSMA4", "PSMA5", "PSMA6", "PSMA7", "PSMB1", "PSMB2", "PSMB3", "PSMB4", "PSMB5", "PSMB6", "PSMB7", "PSMC1", "PSMC2", "PSMC3", "PSMC4", "PSMC5", "PSMC6", "PSMD1", "PSMD11", "PSMD12", "PSMD13", "PSMD14", "PSMD2", "PSMD3", "PSMD6", "PSMD7", "PSMD8", "PVR", "PXN", "RAC1", "RACK1", "RB1", "RBBP4", "RBBP7", "RELA", "RNF19B", "RPN1", "RPN2", "RPS27A", "RSU1", "SDK1", "SDK2", "SEC11A", "SEC11C", "SEM1", "SIRT1", "SMARCA4", "SNAI1", "SNAI2", "SOX10", "SP1", "SPCS1", "SPCS2", "SPCS3", "SRC", "STAT3", "STRAP", "STT3A", "SUZ12", "TCF12", "TCF3", "TESK1", "TFAP2A", "TGIF2", "TIAM1", "TLE1", "TMEM258", "TNRC6A", "TNRC6B", "TNRC6C", "TRAF7", "TWIST1", "TWIST2", "TYK2", "UBA52", "UBB", "UBC", "VASP", "VAV2", "VCL", "WT1", "XIAP", "ZBTB33", "ZC3H12A", "ZEB1", "ZEB2", "ZMYM2", "ZNF217"],
+      "negative_context": [],
+      "msigdb_id": "M19248",
+      "collection": "C2:CP:REACTOME",
+      "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/REACTOME_CELL_JUNCTION_ORGANIZATION",
+      "exact_source": "R-HSA-446728"
+    }
+  },
+  "expression_only": {
+    "Hs_NPNT": {
+      "label": "Alveolar matrix cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "结合 TCF21 和 LIMCH1。",
+      "sources": ["Madissoon2022"],
+      "genes": ["NPNT"],
+      "negative_context": []
+    },
+    "Hs_FGF7": {
+      "label": "Stromal FGF7",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "配体表达不等于上皮响应。",
+      "sources": ["Madissoon2022"],
+      "genes": ["FGF7"],
+      "negative_context": []
+    },
+    "Hs_CTHRC1": {
+      "label": "Remodeling cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "需联合基质合成及来源背景。",
+      "sources": ["Madissoon2022"],
+      "genes": ["CTHRC1"],
+      "negative_context": []
+    },
+    "Hs_PI16": {
+      "label": "Adventitial cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "外膜与支气管周围群体需联合判读。",
+      "sources": ["HLCA_S6"],
+      "genes": ["PI16"],
+      "negative_context": []
+    },
+    "Hs_IL33": {
+      "label": "Stromal IL33",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "上皮和血管亦可表达。",
+      "sources": ["Zhang_IR"],
+      "genes": ["IL33"],
+      "negative_context": []
+    },
+    "Hs_CXCL13": {
+      "label": "Reticular cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "与 B/T 细胞背景和淋巴结构联合核对。",
+      "sources": ["Zhang_IR"],
+      "genes": ["CXCL13"],
+      "negative_context": []
+    },
+    "Hs_LGR5": {
+      "label": "Airway niche cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "低表达需复核，不由此推断干性。",
+      "sources": ["Madissoon2022"],
+      "genes": ["LGR5"],
+      "negative_context": []
+    },
+    "Hs_COL15A1": {
+      "label": "COL15A1 context",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "成纤维及体循环样血管均可表达。",
+      "sources": ["HLCA_S6"],
+      "genes": ["COL15A1"],
+      "negative_context": [],
+      "context_sources": ["Schupp_EC"]
+    },
+    "Hs_APOE": {
+      "label": "Subpleural APOE",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "先排除髓系细胞。",
+      "sources": ["Madissoon2019"],
+      "genes": ["APOE"],
+      "negative_context": []
+    },
+    "Hs_UPK3B": {
+      "label": "Pleural surface cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "核对胸膜取材。",
+      "sources": ["HLCA_S6"],
+      "genes": ["UPK3B"],
+      "negative_context": []
+    },
+    "Hs_POSTN": {
+      "label": "Periostin",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "多类基质细胞和内皮均可能贡献。",
+      "sources": ["Madissoon2022"],
+      "genes": ["POSTN"],
+      "negative_context": []
+    },
+    "Hs_ACTA2": {
+      "label": "Contractile cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "单独不足以判别肌成纤维与平滑肌。",
+      "sources": ["Travaglini"],
+      "genes": ["ACTA2"],
+      "negative_context": []
+    },
+    "Hs_RGS5": {
+      "label": "Mural cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "需排查其他血管相关细胞。",
+      "sources": ["Madissoon2022"],
+      "genes": ["RGS5"],
+      "negative_context": []
+    },
+    "Hs_PDGFRB": {
+      "label": "Mural receptor",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "表达不代表受体活性。",
+      "sources": ["Madissoon2022"],
+      "genes": ["PDGFRB"],
+      "negative_context": []
+    },
+    "Hs_NOTCH3": {
+      "label": "Vascular muscle context",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "在其他壁细胞亦可表达。",
+      "sources": ["Madissoon2022"],
+      "genes": ["NOTCH3"],
+      "negative_context": []
+    },
+    "Hs_MYH11": {
+      "label": "Smooth muscle cue",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "在气道和血管平滑肌均可表达。",
+      "sources": ["HLCA_S6"],
+      "genes": ["MYH11"],
+      "negative_context": []
+    },
+    "Hs_DES": {
+      "label": "Airway muscle context",
+      "category": "single_gene",
+      "tier": "appendix",
+      "origin": "curated_positive_marker_panel",
+      "interpretation": "非气道平滑肌专属。",
+      "sources": ["Rustam"],
+      "genes": ["DES"],
+      "negative_context": []
+    }
+  },
+  "by_celltype": {
+    "Alveolar_fibroblast": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "TCF21", "LIMCH1", "NPNT", "SPINT2", "FMO2", "INMT", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C7", "C1S", "CFD", "ADH1B", "PTGDS", "SELENOP", "CCL2", "CXCL10", "CCL19", "IL33", "PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248", "FGF7"],
+      "modules": ["Fib_alveolar", "Fib_matrix", "Fib_inflamed", "Fib_CTHRC1", "Fib_turnover", "Fib_complement", "GOBP_FIBROBLAST_ACTIVATION", "GOBP_FIBROBLAST_PROLIFERATION", "REACTOME_SIGNALING_BY_PDGF", "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX", "Fib_lipid", "Fib_IR", "Fib_adventitial", "HALLMARK_FATTY_ACID_METABOLISM", "HALLMARK_WNT_BETA_CATENIN_SIGNALING", "REACTOME_ELASTIC_FIBRE_FORMATION", "GOBP_LUNG_ALVEOLUS_DEVELOPMENT", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Fib_alveolar",
+      "expression_only": ["Hs_NPNT", "Hs_FGF7", "Hs_CTHRC1"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "TCF21": {"group": "identity", "sources": ["Madissoon2022"]},
+        "LIMCH1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "NPNT": {"group": "identity", "sources": ["Madissoon2022"]},
+        "SPINT2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "FMO2": {"group": "identity", "sources": ["Madissoon2022", "Rustam"]},
+        "INMT": {"group": "identity", "sources": ["Madissoon2022", "Rustam"]},
+        "COL6A3": {"group": "program", "sources": ["Rustam"]},
+        "MFAP4": {"group": "program", "sources": ["Rustam"]},
+        "IRF1": {"group": "program", "sources": ["Zhang_FB", "Zhang_IR"]},
+        "PLAUR": {"group": "program", "sources": ["Zhang_FB"]},
+        "ADAMTS4": {"group": "program", "sources": ["Zhang_FB"]},
+        "CD44": {"group": "program", "sources": ["Zhang_FB"]},
+        "CTHRC1": {"group": "single", "sources": ["Madissoon2022"]},
+        "COL1A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL3A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "THBS2": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL5A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MMP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAN": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "C3": {"group": "program", "sources": ["Madissoon2022"]},
+        "C7": {"group": "program", "sources": ["Madissoon2022"]},
+        "C1S": {"group": "program", "sources": ["Madissoon2022"]},
+        "CFD": {"group": "program", "sources": ["Madissoon2022", "Rustam"]},
+        "ADH1B": {"group": "program", "sources": ["Rustam"]},
+        "PTGDS": {"group": "program", "sources": ["Rustam"]},
+        "SELENOP": {"group": "program", "sources": ["Rustam"]},
+        "CCL2": {"group": "program", "sources": ["Zhang_IR"]},
+        "CXCL10": {"group": "program", "sources": ["Zhang_IR"]},
+        "CCL19": {"group": "program", "sources": ["Zhang_IR"]},
+        "IL33": {"group": "program", "sources": ["Zhang_IR"]},
+        "PI16": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP5": {"group": "program", "sources": ["Madissoon2022"]},
+        "SCARA5": {"group": "program", "sources": ["Madissoon2022"]},
+        "SFRP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "FBLN1": {"group": "program", "sources": ["Madissoon2022"]},
+        "CD248": {"group": "program", "sources": ["Madissoon2022"]},
+        "FGF7": {"group": "single", "sources": ["Madissoon2022"]}
+      },
+      "lineage": {
+        "label_zh": "肺泡成纤维细胞",
+        "summary": "肺泡间质相关细胞，包含代谢和炎性表达差异。",
+        "caution": "脂质相关程序不自动等价于独立脂成纤维谱系。",
+        "sources": ["HLCA", "Travaglini", "LTRC", "Madissoon2022"]
+      }
+    },
+    "Adventitial_fibroblast": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C7", "C1S", "CFD", "CCL2", "CXCL10", "CCL19", "IL33", "CXCL13", "CR2", "CR1", "CCL21", "CXCL12", "VCAM1", "CCDC80", "FBLN2", "EFEMP1", "TCF21", "LIMCH1", "NPNT", "SPINT2", "FMO2", "INMT"],
+      "modules": ["Fib_adventitial", "Fib_matrix", "Fib_inflamed", "Fib_CTHRC1", "Fib_turnover", "Fib_complement", "GOBP_FIBROBLAST_ACTIVATION", "GOBP_FIBROBLAST_PROLIFERATION", "REACTOME_SIGNALING_BY_PDGF", "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX", "Fib_IR", "Fib_FRC", "Fib_lymphoid", "GOBP_LYMPHOCYTE_CHEMOTAXIS", "HALLMARK_INFLAMMATORY_RESPONSE", "HALLMARK_COMPLEMENT", "Fib_adventitial_matrix", "Fib_alveolar", "GOBP_COLLAGEN_FIBRIL_ORGANIZATION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Fib_adventitial",
+      "expression_only": ["Hs_PI16", "Hs_IL33", "Hs_CXCL13", "Hs_CTHRC1"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "PI16": {"group": "identity", "sources": ["Madissoon2022", "HLCA_S6"]},
+        "MFAP5": {"group": "identity", "sources": ["Madissoon2022"]},
+        "SCARA5": {"group": "identity", "sources": ["Madissoon2022"]},
+        "SFRP2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "FBLN1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "CD248": {"group": "identity", "sources": ["Madissoon2022"]},
+        "COL6A3": {"group": "program", "sources": ["Rustam"]},
+        "MFAP4": {"group": "program", "sources": ["Rustam"]},
+        "IRF1": {"group": "program", "sources": ["Zhang_FB", "Zhang_IR"]},
+        "PLAUR": {"group": "program", "sources": ["Zhang_FB"]},
+        "ADAMTS4": {"group": "program", "sources": ["Zhang_FB"]},
+        "CD44": {"group": "program", "sources": ["Zhang_FB"]},
+        "CTHRC1": {"group": "single", "sources": ["Madissoon2022"]},
+        "COL1A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL3A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "THBS2": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL5A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MMP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAN": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "C3": {"group": "program", "sources": ["Madissoon2022"]},
+        "C7": {"group": "program", "sources": ["Madissoon2022"]},
+        "C1S": {"group": "program", "sources": ["Madissoon2022"]},
+        "CFD": {"group": "program", "sources": ["Madissoon2022", "Rustam"]},
+        "CCL2": {"group": "program", "sources": ["Zhang_IR"]},
+        "CXCL10": {"group": "program", "sources": ["Zhang_IR"]},
+        "CCL19": {"group": "program", "sources": ["Zhang_IR", "Madissoon2022"]},
+        "IL33": {"group": "single", "sources": ["Zhang_IR"]},
+        "CXCL13": {"group": "single", "sources": ["Zhang_IR"]},
+        "CR2": {"group": "program", "sources": ["LTRC_S1"]},
+        "CR1": {"group": "program", "sources": ["LTRC_S1"]},
+        "CCL21": {"group": "program", "sources": ["Madissoon2022"]},
+        "CXCL12": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAM1": {"group": "program", "sources": ["Madissoon2022"]},
+        "CCDC80": {"group": "program", "sources": ["Madissoon2022"]},
+        "FBLN2": {"group": "program", "sources": ["Madissoon2022"]},
+        "EFEMP1": {"group": "program", "sources": ["Madissoon2022"]},
+        "TCF21": {"group": "program", "sources": ["Madissoon2022"]},
+        "LIMCH1": {"group": "program", "sources": ["Madissoon2022"]},
+        "NPNT": {"group": "program", "sources": ["Madissoon2022"]},
+        "SPINT2": {"group": "program", "sources": ["Madissoon2022"]},
+        "FMO2": {"group": "program", "sources": ["Madissoon2022"]},
+        "INMT": {"group": "program", "sources": ["Madissoon2022"]}
+      },
+      "lineage": {
+        "label_zh": "外膜成纤维细胞",
+        "summary": "支气管血管束外膜相关基质，关注淋巴结构和炎性应答。",
+        "caution": "与支气管周围状态重叠，低覆盖保留上级注释。",
+        "sources": ["HLCA", "Travaglini", "Madissoon2022", "LTRC"]
+      }
+    },
+    "Peribronchial_fibroblast": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "COL15A1", "CXCL14", "DIO2", "FIBIN", "SPON1", "LGR5", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C7", "C1S", "CFD", "CCL2", "CXCL10", "CCL19", "IL33", "CXCL13", "CR2", "CR1", "CCL21", "CXCL12", "VCAM1", "PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248", "FGF7"],
+      "modules": ["Fib_peribronchial", "Fib_matrix", "Fib_inflamed", "Fib_CTHRC1", "Fib_turnover", "Fib_complement", "GOBP_FIBROBLAST_ACTIVATION", "GOBP_FIBROBLAST_PROLIFERATION", "REACTOME_SIGNALING_BY_PDGF", "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX", "Fib_IR", "Fib_FRC", "Fib_lymphoid", "GOBP_LYMPHOCYTE_CHEMOTAXIS", "HALLMARK_INFLAMMATORY_RESPONSE", "HALLMARK_COMPLEMENT", "Fib_adventitial", "GOBP_FIBROBLAST_MIGRATION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Fib_peribronchial",
+      "expression_only": ["Hs_LGR5", "Hs_COL15A1", "Hs_CXCL13", "Hs_FGF7"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "COL15A1": {"group": "identity", "sources": ["HLCA_S6"]},
+        "CXCL14": {"group": "identity", "sources": ["HLCA_S6"]},
+        "DIO2": {"group": "identity", "sources": ["HLCA_S6"]},
+        "FIBIN": {"group": "identity", "sources": ["Travaglini"]},
+        "SPON1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "LGR5": {"group": "identity", "sources": ["Madissoon2022"]},
+        "COL6A3": {"group": "program", "sources": ["Rustam"]},
+        "MFAP4": {"group": "program", "sources": ["Rustam"]},
+        "IRF1": {"group": "program", "sources": ["Zhang_FB", "Zhang_IR"]},
+        "PLAUR": {"group": "program", "sources": ["Zhang_FB"]},
+        "ADAMTS4": {"group": "program", "sources": ["Zhang_FB"]},
+        "CD44": {"group": "program", "sources": ["Zhang_FB"]},
+        "CTHRC1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL1A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL3A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "THBS2": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL5A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MMP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAN": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "C3": {"group": "program", "sources": ["Madissoon2022"]},
+        "C7": {"group": "program", "sources": ["Madissoon2022"]},
+        "C1S": {"group": "program", "sources": ["Madissoon2022"]},
+        "CFD": {"group": "program", "sources": ["Madissoon2022", "Rustam"]},
+        "CCL2": {"group": "program", "sources": ["Zhang_IR"]},
+        "CXCL10": {"group": "program", "sources": ["Zhang_IR"]},
+        "CCL19": {"group": "program", "sources": ["Zhang_IR", "Madissoon2022"]},
+        "IL33": {"group": "program", "sources": ["Zhang_IR"]},
+        "CXCL13": {"group": "single", "sources": ["Zhang_IR"]},
+        "CR2": {"group": "program", "sources": ["LTRC_S1"]},
+        "CR1": {"group": "program", "sources": ["LTRC_S1"]},
+        "CCL21": {"group": "program", "sources": ["Madissoon2022"]},
+        "CXCL12": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAM1": {"group": "program", "sources": ["Madissoon2022"]},
+        "PI16": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP5": {"group": "program", "sources": ["Madissoon2022"]},
+        "SCARA5": {"group": "program", "sources": ["Madissoon2022"]},
+        "SFRP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "FBLN1": {"group": "program", "sources": ["Madissoon2022"]},
+        "CD248": {"group": "program", "sources": ["Madissoon2022"]},
+        "FGF7": {"group": "single", "sources": ["Madissoon2022"]}
+      },
+      "lineage": {
+        "label_zh": "支气管周围成纤维细胞",
+        "summary": "支气管周围区域成纤维细胞，含 LGR5 等局部标志。",
+        "caution": "位置需空间验证，避免把所有 LGR5 或 COL15A1 阳性群合并。",
+        "sources": ["HLCA", "Madissoon2022", "GSE178360", "LTRC"]
+      }
+    },
+    "Subpleural_fibroblast": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "APOE", "C7", "SRPX", "PLA2G2A", "PTGDS", "MARCKSL1", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C1S", "CFD", "UPK3B", "CALB2", "ITLN1", "PRG4"],
+      "modules": ["Fib_subpleural", "Fib_matrix", "Fib_inflamed", "Fib_CTHRC1", "Fib_turnover", "Fib_complement", "GOBP_FIBROBLAST_ACTIVATION", "GOBP_FIBROBLAST_PROLIFERATION", "REACTOME_SIGNALING_BY_PDGF", "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX", "Mesothelial_core", "HALLMARK_COMPLEMENT", "GOBP_COLLAGEN_FIBRIL_ORGANIZATION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Fib_subpleural",
+      "expression_only": ["Hs_APOE", "Hs_UPK3B", "Hs_CTHRC1"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "APOE": {"group": "identity", "sources": ["Banovich", "Madissoon2019"]},
+        "C7": {"group": "identity", "sources": ["Banovich", "Madissoon2022"]},
+        "SRPX": {"group": "identity", "sources": ["Banovich"]},
+        "PLA2G2A": {"group": "identity", "sources": ["Banovich"]},
+        "PTGDS": {"group": "identity", "sources": ["Banovich"]},
+        "MARCKSL1": {"group": "identity", "sources": ["Banovich"]},
+        "COL6A3": {"group": "program", "sources": ["Rustam"]},
+        "MFAP4": {"group": "program", "sources": ["Rustam"]},
+        "IRF1": {"group": "program", "sources": ["Zhang_FB"]},
+        "PLAUR": {"group": "program", "sources": ["Zhang_FB"]},
+        "ADAMTS4": {"group": "program", "sources": ["Zhang_FB"]},
+        "CD44": {"group": "program", "sources": ["Zhang_FB"]},
+        "CTHRC1": {"group": "single", "sources": ["Madissoon2022"]},
+        "COL1A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL3A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "THBS2": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL5A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MMP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAN": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "C3": {"group": "program", "sources": ["Madissoon2022"]},
+        "C1S": {"group": "program", "sources": ["Madissoon2022"]},
+        "CFD": {"group": "program", "sources": ["Madissoon2022", "Rustam"]},
+        "UPK3B": {"group": "single", "sources": ["Madissoon2022", "HLCA_S6"]},
+        "CALB2": {"group": "program", "sources": ["Madissoon2022"]},
+        "ITLN1": {"group": "program", "sources": ["Madissoon2022"]},
+        "PRG4": {"group": "program", "sources": ["Madissoon2022"]}
+      },
+      "lineage": {"label_zh": "胸膜下成纤维细胞", "summary": "胸膜邻近的间质参考。", "caution": "组织取材限制明显，需排查巨噬细胞与间皮。", "sources": ["HLCA", "Travaglini"]}
+    },
+    "Myofibroblast": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "ASPN", "LTBP2", "ITGBL1", "POSTN", "COL8A1", "ELN", "COL6A3", "MFAP4", "IRF1", "PLAUR", "ADAMTS4", "CD44", "CTHRC1", "COL1A1", "COL3A1", "THBS2", "COL5A1", "MMP2", "VCAN", "MFAP2", "C3", "C7", "C1S", "CFD", "ACTA2", "TAGLN", "LTBP1", "CNN1", "ACTG2", "LMOD1", "MYL9"],
+      "modules": ["MyoF_core", "Fib_matrix", "Fib_inflamed", "Fib_CTHRC1", "Fib_turnover", "Fib_complement", "GOBP_FIBROBLAST_ACTIVATION", "GOBP_FIBROBLAST_PROLIFERATION", "REACTOME_SIGNALING_BY_PDGF", "REACTOME_DEGRADATION_OF_THE_EXTRACELLULAR_MATRIX", "Fib_contractile", "SMC_core", "GOBP_COLLAGEN_FIBRIL_ORGANIZATION", "REACTOME_COLLAGEN_BIOSYNTHESIS_AND_MODIFYING_ENZYMES", "REACTOME_ELASTIC_FIBRE_FORMATION", "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "MyoF_core",
+      "expression_only": ["Hs_CTHRC1", "Hs_POSTN", "Hs_ACTA2"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Madissoon2022", "Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "ASPN": {"group": "identity", "sources": ["Madissoon2022"]},
+        "LTBP2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "ITGBL1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "identity", "sources": ["Madissoon2022"]},
+        "COL8A1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "ELN": {"group": "identity", "sources": ["Madissoon2022"]},
+        "COL6A3": {"group": "program", "sources": ["Rustam"]},
+        "MFAP4": {"group": "program", "sources": ["Rustam"]},
+        "IRF1": {"group": "program", "sources": ["Zhang_FB"]},
+        "PLAUR": {"group": "program", "sources": ["Zhang_FB"]},
+        "ADAMTS4": {"group": "program", "sources": ["Zhang_FB"]},
+        "CD44": {"group": "program", "sources": ["Zhang_FB"]},
+        "CTHRC1": {"group": "single", "sources": ["Madissoon2022"]},
+        "COL1A1": {"group": "program", "sources": ["Madissoon2022", "LTRC_S1"]},
+        "COL3A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "THBS2": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL5A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MMP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "VCAN": {"group": "program", "sources": ["Madissoon2022"]},
+        "MFAP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "C3": {"group": "program", "sources": ["Madissoon2022"]},
+        "C7": {"group": "program", "sources": ["Madissoon2022"]},
+        "C1S": {"group": "program", "sources": ["Madissoon2022"]},
+        "CFD": {"group": "program", "sources": ["Madissoon2022", "Rustam"]},
+        "ACTA2": {"group": "single", "sources": ["LTRC_S1", "Travaglini"]},
+        "TAGLN": {"group": "program", "sources": ["LTRC_S1", "Madissoon2022", "Travaglini"]},
+        "LTBP1": {"group": "program", "sources": ["LTRC_S1"]},
+        "CNN1": {"group": "program", "sources": ["Madissoon2022"]},
+        "ACTG2": {"group": "program", "sources": ["Madissoon2022"]},
+        "LMOD1": {"group": "program", "sources": ["Madissoon2022"]},
+        "MYL9": {"group": "program", "sources": ["Madissoon2022"]}
+      },
+      "lineage": {
+        "label_zh": "肌成纤维细胞",
+        "summary": "表达收缩或基质重塑相关转录本的间质群。",
+        "caution": "区分外膜、平滑肌及损伤相关细胞，EMT 分数不证明上皮来源。",
+        "sources": ["HLCA", "GSE135893", "Madissoon2022", "LTRC"]
+      }
+    },
+    "Pericyte": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "RGS5", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3", "KCNK3", "PTN", "COL4A1", "COL4A2", "NOTCH3", "INPP4B", "GUCY1A2", "FHL5", "TINAGL1", "ACTA2", "TAGLN", "COL1A1", "LTBP1"],
+      "modules": ["Pericyte_core", "Pericyte_vascular", "Pericyte_bm", "SMC_vascular", "Fib_contractile", "REACTOME_SIGNALING_BY_NOTCH3", "REACTOME_SIGNALING_BY_PDGF", "HALLMARK_ANGIOGENESIS", "GOBP_REGULATION_OF_VASCULAR_PERMEABILITY", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Pericyte_core",
+      "expression_only": ["Hs_RGS5", "Hs_PDGFRB", "Hs_NOTCH3"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "identity", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "RGS5": {"group": "identity", "sources": ["Madissoon2022"]},
+        "HIGD1B": {"group": "identity", "sources": ["Madissoon2022"]},
+        "COX4I2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "NDUFA4L2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "LAMC3": {"group": "identity", "sources": ["Madissoon2022"]},
+        "KCNK3": {"group": "program", "sources": ["Madissoon2022"]},
+        "PTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL4A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL4A2": {"group": "program", "sources": ["Madissoon2022"]},
+        "NOTCH3": {"group": "single", "sources": ["Rustam", "Madissoon2022"]},
+        "INPP4B": {"group": "program", "sources": ["Rustam"]},
+        "GUCY1A2": {"group": "program", "sources": ["Rustam"]},
+        "FHL5": {"group": "program", "sources": ["Rustam"]},
+        "TINAGL1": {"group": "program", "sources": ["Rustam"]},
+        "ACTA2": {"group": "program", "sources": ["LTRC_S1", "Travaglini"]},
+        "TAGLN": {"group": "program", "sources": ["LTRC_S1", "Travaglini"]},
+        "COL1A1": {"group": "program", "sources": ["LTRC_S1"]},
+        "LTBP1": {"group": "program", "sources": ["LTRC_S1"]}
+      },
+      "lineage": {"label_zh": "周细胞", "summary": "血管周围壁细胞，关注基底膜和收缩信号。", "caution": "需与血管平滑肌和内皮混合区别。", "sources": ["Travaglini", "Madissoon2022", "HLCA"]}
+    },
+    "Smooth_muscle": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "CNN1", "ACTG2", "TAGLN", "LMOD1", "MYL9", "ACTA2", "TPM2", "DES", "COL1A1", "LTBP1", "RGS5", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3", "ASPN", "LTBP2", "ITGBL1", "POSTN", "COL8A1", "ELN", "PRUNE2", "SYNPO2", "SORBS1", "NOTCH3", "INPP4B", "GUCY1A2", "FHL5", "TINAGL1"],
+      "modules": ["SMC_core", "SMC_tone", "Fib_contractile", "GOBP_SMOOTH_MUSCLE_CONTRACTION", "GOBP_SMOOTH_MUSCLE_CELL_PROLIFERATION", "Pericyte_core", "MyoF_core", "REACTOME_ELASTIC_FIBRE_FORMATION", "REACTOME_SIGNALING_BY_PDGF", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS", "SMC_airway", "SMC_vascular", "GOBP_REGULATION_OF_VASOCONSTRICTION", "REACTOME_SIGNALING_BY_NOTCH3"],
+      "identity_module": "SMC_core",
+      "expression_only": ["Hs_MYH11", "Hs_ACTA2", "Hs_DES", "Hs_NOTCH3"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "identity", "sources": ["Madissoon2022", "Rustam", "HLCA_S6", "Travaglini"]},
+        "MSLN": {"group": "shared", "sources": ["Madissoon2022"]},
+        "CNN1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "ACTG2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "TAGLN": {"group": "identity", "sources": ["Madissoon2022", "LTRC_S1", "Travaglini"]},
+        "LMOD1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "MYL9": {"group": "identity", "sources": ["Madissoon2022"]},
+        "ACTA2": {"group": "single", "sources": ["Madissoon2022", "LTRC_S1", "Travaglini"]},
+        "TPM2": {"group": "program", "sources": ["Madissoon2022"]},
+        "DES": {"group": "single", "sources": ["Madissoon2022", "Rustam"]},
+        "COL1A1": {"group": "program", "sources": ["LTRC_S1"]},
+        "LTBP1": {"group": "program", "sources": ["LTRC_S1"]},
+        "RGS5": {"group": "program", "sources": ["Madissoon2022"]},
+        "HIGD1B": {"group": "program", "sources": ["Madissoon2022"]},
+        "COX4I2": {"group": "program", "sources": ["Madissoon2022"]},
+        "NDUFA4L2": {"group": "program", "sources": ["Madissoon2022"]},
+        "LAMC3": {"group": "program", "sources": ["Madissoon2022"]},
+        "ASPN": {"group": "program", "sources": ["Madissoon2022"]},
+        "LTBP2": {"group": "program", "sources": ["Madissoon2022"]},
+        "ITGBL1": {"group": "program", "sources": ["Madissoon2022"]},
+        "POSTN": {"group": "program", "sources": ["Madissoon2022"]},
+        "COL8A1": {"group": "program", "sources": ["Madissoon2022"]},
+        "ELN": {"group": "program", "sources": ["Madissoon2022"]},
+        "PRUNE2": {"group": "program", "sources": ["Rustam"]},
+        "SYNPO2": {"group": "program", "sources": ["Rustam"]},
+        "SORBS1": {"group": "program", "sources": ["Rustam"]},
+        "NOTCH3": {"group": "single", "sources": ["Rustam", "Madissoon2022"]},
+        "INPP4B": {"group": "program", "sources": ["Rustam"]},
+        "GUCY1A2": {"group": "program", "sources": ["Rustam"]},
+        "FHL5": {"group": "program", "sources": ["Rustam"]},
+        "TINAGL1": {"group": "program", "sources": ["Rustam"]}
+      },
+      "lineage": {"label_zh": "平滑肌细胞", "summary": "肺内气道和血管平滑肌的共同入口。", "caution": "气道与血管相关信号重叠，需结合解剖信息。", "sources": ["Madissoon2022", "HLCA", "LTRC"]}
+    },
+    "Mesothelial": {
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "UPK3B", "CALB2", "ITLN1", "PRG4", "KRT8", "KRT18", "KRT19", "SLPI", "HP", "APOE", "C7", "SRPX", "PLA2G2A", "PTGDS", "MARCKSL1"],
+      "modules": ["Mesothelial_core", "Mesothelial_surface", "Mesothelial_secretory", "Fib_subpleural", "HALLMARK_APICAL_JUNCTION", "HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION", "HALLMARK_PROTEIN_SECRETION", "REACTOME_CELL_JUNCTION_ORGANIZATION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "Mesothelial_core",
+      "expression_only": ["Hs_UPK3B"],
+      "gene_info": {
+        "DCN": {"group": "shared", "sources": ["Rustam"]},
+        "LUM": {"group": "shared", "sources": ["Rustam"]},
+        "COL1A2": {"group": "shared", "sources": ["Rustam"]},
+        "PDGFRB": {"group": "shared", "sources": ["Madissoon2022"]},
+        "MYH11": {"group": "shared", "sources": ["Travaglini"]},
+        "MSLN": {"group": "identity", "sources": ["Madissoon2022"]},
+        "UPK3B": {"group": "identity", "sources": ["Madissoon2022", "HLCA_S6"]},
+        "CALB2": {"group": "identity", "sources": ["Madissoon2022"]},
+        "ITLN1": {"group": "identity", "sources": ["Madissoon2022"]},
+        "PRG4": {"group": "identity", "sources": ["Madissoon2022"]},
+        "KRT8": {"group": "program", "sources": ["Madissoon2022", "Schiller2020"]},
+        "KRT18": {"group": "program", "sources": ["Madissoon2022", "Schiller2020"]},
+        "KRT19": {"group": "program", "sources": ["Madissoon2022", "Schiller2020"]},
+        "SLPI": {"group": "program", "sources": ["Madissoon2022"]},
+        "HP": {"group": "program", "sources": ["Madissoon2022"]},
+        "APOE": {"group": "program", "sources": ["Banovich"]},
+        "C7": {"group": "program", "sources": ["Banovich"]},
+        "SRPX": {"group": "program", "sources": ["Banovich"]},
+        "PLA2G2A": {"group": "program", "sources": ["Banovich"]},
+        "PTGDS": {"group": "program", "sources": ["Banovich"]},
+        "MARCKSL1": {"group": "program", "sources": ["Banovich"]}
+      },
+      "lineage": {
+        "label_zh": "间皮细胞",
+        "summary": "肺脏层胸膜表面相关间皮。",
+        "caution": "注意 KRT8 和 KRT19 共享，不由分数推断间皮向基质转换。",
+        "sources": ["HLCA", "Travaglini", "Madissoon2022"]
+      }
+    }
+  },
+  "subsets": {
+    "Airway_smooth_muscle": {
+      "parent": "Smooth_muscle",
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "DES", "PRUNE2", "SYNPO2", "SORBS1", "CNN1", "ACTG2", "TAGLN", "LMOD1", "MYL9", "ACTA2", "TPM2", "COL1A1", "LTBP1"],
+      "modules": ["SMC_airway", "SMC_core", "SMC_tone", "Fib_contractile", "GOBP_SMOOTH_MUSCLE_CONTRACTION", "GOBP_SMOOTH_MUSCLE_CELL_PROLIFERATION", "REACTOME_ELASTIC_FIBRE_FORMATION", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "SMC_airway",
+      "expression_only": ["Hs_MYH11", "Hs_DES"],
+      "lineage": {"label_zh": "气道平滑肌", "summary": "气道周围肌束相关表达。", "caution": "定位不能由单一肌丝转录本确认。", "sources": ["Rustam", "Madissoon2022", "LTRC"]}
+    },
+    "Vascular_smooth_muscle": {
+      "parent": "Smooth_muscle",
+      "genes": ["DCN", "LUM", "COL1A2", "PDGFRB", "MYH11", "MSLN", "NOTCH3", "INPP4B", "GUCY1A2", "FHL5", "TINAGL1", "CNN1", "ACTG2", "TAGLN", "LMOD1", "MYL9", "ACTA2", "TPM2", "DES", "COL1A1", "LTBP1", "RGS5", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3"],
+      "modules": ["SMC_vascular", "SMC_core", "SMC_tone", "Fib_contractile", "GOBP_SMOOTH_MUSCLE_CONTRACTION", "GOBP_SMOOTH_MUSCLE_CELL_PROLIFERATION", "Pericyte_core", "GOBP_REGULATION_OF_VASOCONSTRICTION", "REACTOME_SIGNALING_BY_NOTCH3", "IEG", "Heat_shock", "HALLMARK_E2F_TARGETS", "HALLMARK_G2M_CHECKPOINT", "HALLMARK_INTERFERON_ALPHA_RESPONSE", "HALLMARK_INTERFERON_GAMMA_RESPONSE", "HALLMARK_TNFA_SIGNALING_VIA_NFKB", "HALLMARK_HYPOXIA", "HALLMARK_REACTIVE_OXYGEN_SPECIES_PATHWAY", "HALLMARK_OXIDATIVE_PHOSPHORYLATION", "HALLMARK_TGF_BETA_SIGNALING", "REACTOME_EXTRACELLULAR_MATRIX_ORGANIZATION", "REACTOME_INTEGRIN_CELL_SURFACE_INTERACTIONS"],
+      "identity_module": "SMC_vascular",
+      "expression_only": ["Hs_MYH11", "Hs_NOTCH3"],
+      "lineage": {"label_zh": "血管平滑肌", "summary": "血管壁平滑肌转录表型。", "caution": "先核实 MYH11、CNN1 背景，再复核周细胞交叉和血管位置。", "sources": ["Rustam", "Madissoon2022", "LTRC"]}
+    }
+  },
+  "aliases": {
+    "Alveolar_FB": "Alveolar_fibroblast",
+    "Adventitial_FB": "Adventitial_fibroblast",
+    "Peribronchial_FB": "Peribronchial_fibroblast",
+    "Subpleural_FB": "Subpleural_fibroblast",
+    "MyoFB": "Myofibroblast",
+    "SMC": "Smooth_muscle",
+    "ASMC": "Airway_smooth_muscle",
+    "Airway_SMC": "Airway_smooth_muscle",
+    "VSMC": "Vascular_smooth_muscle",
+    "Vascular_SMC": "Vascular_smooth_muscle",
+    "Mesothelium": "Mesothelial"
+  },
+  "cellclass_identity": {
+    "source": "human_lung_cellclass",
+    "method": "UCell",
+    "note": "Adult human RNA markers. Three stromal axes are scored separately. Verify ambient RNA, doublets and signal overlap.",
+    "panels": {
+      "Epithelial_pan": ["EPCAM", "ELF3", "FXYD3", "KRT8", "KRT18", "KRT19"],
+      "Endothelial_pan": ["CLDN5", "ECSCR", "CLEC14A", "PECAM1", "CDH5", "PTPRB"],
+      "Immune_pan": ["PTPRC", "CD53", "CORO1A", "LCP1", "CD37"],
+      "Stromal_fibroblast": ["DCN", "COL1A2", "LUM", "MFAP4", "COL6A3", "CFD"],
+      "Stromal_mural": ["PDGFRB", "RGS5", "NOTCH3", "ACTA2", "MYH11", "TAGLN"],
+      "Stromal_mesothelial": ["MSLN", "UPK3B", "ITLN1", "KLK11", "KRT19"]
+    }
+  },
+  "provenance": {
+    "sources": {
+      "human_lung_cellclass": {
+        "origin": "skill_curated_marker_panel",
+        "model": "Adult human lung",
+        "locator": "cellclass_identity.panels; provenance.marker_evidence for each broad panel"
+      },
+      "HLCA": {
+        "citation": "Sikkema L 2023",
+        "url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "accession": "HLCA",
+        "model": "人肺组织",
+        "locator": "Human lung tissue, HLCA · HLCA",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/37291214/"
+      },
+      "Madissoon2022": {
+        "citation": "Madissoon E 2023",
+        "url": "https://doi.org/10.1038/s41588-022-01243-4",
+        "accession": "CX:c1241244-b22d-483d-875b-75699efb9f3c",
+        "model": "肺实质与肺内支气管",
+        "locator": "Human lung tissue, Madissoon2022 · CX:c1241244-b22d-483d-875b-75699efb9f3c",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/36543915/"
+      },
+      "Rustam": {
+        "citation": "Rustam S 2023",
+        "url": "https://doi.org/10.1164/rccm.202207-1384OC",
+        "accession": "CX:4f30b962-d49b-4624-a233-64f048cf8632",
+        "model": "远端细支气管",
+        "locator": "Human lung tissue, Rustam · CX:4f30b962-d49b-4624-a233-64f048cf8632",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/36796082/"
+      },
+      "Zhang_FB": {
+        "citation": "Zhang Y 2026",
+        "url": "https://doi.org/10.1038/s41588-025-02480-z",
+        "accession": "GSE310058|LMEX0000009416|GSE313006",
+        "model": "肺组织",
+        "locator": "Human alveolar and adventitial fibroblasts, Fig. 1f–h. Text on inflamed fibroblasts.",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41578022/"
+      },
+      "GSE135893": {
+        "citation": "Habermann AC 2020",
+        "url": "https://doi.org/10.1126/sciadv.aba1972",
+        "accession": "GSE135893",
+        "model": "肺组织",
+        "locator": "Human lung tissue, GSE135893 · GSE135893",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32832598/"
+      },
+      "LTRC": {
+        "citation": "Zhang Y 2026",
+        "url": "https://doi.org/10.1038/s41588-025-02480-z",
+        "accession": "GSE310058|LMEX0000009416|GSE313006",
+        "model": "肺组织",
+        "locator": "Human lung tissue, LTRC · GSE310058|LMEX0000009416|GSE313006",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41578022/"
+      },
+      "MSIG_GO": {
+        "origin": "official_human_msigdb",
+        "citation": "MSigDB 2026.2.Hs C5:GO:BP",
+        "model": "Homo sapiens",
+        "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp",
+        "locator": "c5.go.bp.v2026.2.Hs.symbols.gmt, exact named sets and symbols."
+      },
+      "MSIG_RE": {
+        "origin": "official_human_msigdb",
+        "citation": "MSigDB 2026.2.Hs C2:CP:REACTOME",
+        "model": "Homo sapiens",
+        "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp",
+        "locator": "c2.cp.reactome.v2026.2.Hs.symbols.gmt, exact named sets and symbols."
+      },
+      "Zhang_IR": {
+        "citation": "Zhang Y 2026",
+        "url": "https://doi.org/10.1038/s41588-025-02480-z",
+        "accession": "GSE310058|LMEX0000009416|GSE313006",
+        "model": "肺组织",
+        "locator": "Human lung, Fig. 1f,g and Fig. 3n,o. IR fibroblast and CXCL13-positive FRC descriptions.",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41578022/"
+      },
+      "MSIG_H": {
+        "origin": "official_human_msigdb",
+        "citation": "MSigDB 2026.2.Hs H",
+        "model": "Homo sapiens",
+        "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp",
+        "locator": "h.all.v2026.2.Hs.symbols.gmt, exact named sets and symbols."
+      },
+      "HLCA_S6": {
+        "citation": "Sikkema L 2023",
+        "url": "https://doi.org/10.1038/s41591-023-02327-2",
+        "accession": "HLCA",
+        "model": "人肺组织",
+        "locator": "Supplementary Table 6 (6 - marker genes), marker_for at the stated level. Non-nasal rows only.",
+        "origin": "human_supplement",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/37291214/",
+        "table_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-023-02327-2/MediaObjects/41591_2023_2327_MOESM3_ESM.xlsx",
+        "sha256": "26fc604e18d788335498432396afbe2556af58ca4e1b63cad29a59251848097f"
+      },
+      "LTRC_S1": {
+        "citation": "Zhang Y 2026",
+        "url": "https://doi.org/10.1038/s41588-025-02480-z",
+        "accession": "GSE310058|LMEX0000009416|GSE313006",
+        "model": "肺组织",
+        "locator": "Supplemental Table 1, cell-type markers with adjusted P < 0.05, avg_log2FC >= 0.25 and pct.1 > pct.2.",
+        "origin": "human_supplement",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/41578022/",
+        "table_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41588-025-02480-z/MediaObjects/41588_2025_2480_MOESM4_ESM.xlsx",
+        "sha256": "10df865c94d68139a03422db748a62a05be016dd97269d800cece5a89ae5193c"
+      },
+      "Travaglini": {
+        "citation": "Travaglini KJ 2020",
+        "url": "https://doi.org/10.1038/s41586-020-2922-4",
+        "accession": "HLCA|EGAS00001004344",
+        "model": "肺泡与肺内支气管",
+        "locator": "Human lung tissue, Travaglini · HLCA|EGAS00001004344",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/33208946/"
+      },
+      "GSE178360": {
+        "citation": "Kadur Lakshminarasimha Murthy P 2022",
+        "url": "https://doi.org/10.1038/s41586-022-04541-3",
+        "accession": "GSE178360",
+        "model": "显微解剖远端气道",
+        "locator": "Human lung tissue, GSE178360 · GSE178360",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/35355018/"
+      },
+      "Banovich": {
+        "citation": "Habermann AC 2020",
+        "url": "https://doi.org/10.1126/sciadv.aba1972",
+        "accession": "HLCA|GSE135893",
+        "model": "肺实质",
+        "locator": "Human lung tissue, Banovich · HLCA|GSE135893",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/32832598/"
+      },
+      "Madissoon2019": {
+        "citation": "Madissoon E 2019",
+        "url": "https://doi.org/10.1186/s13059-019-1906-x",
+        "accession": "HLCA",
+        "model": "肺实质",
+        "locator": "Human lung tissue, Madissoon2019 · HLCA",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/31892341/"
+      },
+      "Schiller2020": {
+        "citation": "Mayr CH 2021",
+        "url": "https://doi.org/10.15252/emmm.202012871",
+        "accession": "HLCA",
+        "model": "人肺组织",
+        "locator": "Human lung tissue, Schiller2020 · HLCA",
+        "origin": "human_study",
+        "pubmed": "https://pubmed.ncbi.nlm.nih.gov/33650774/"
+      },
+      "Schupp_EC": {
+        "origin": "human_study",
+        "model": "人肺血管及淋巴内皮",
+        "citation": "Schupp et al. 2021",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8300155/",
+        "locator": "Human lung EC marker analysis, Figs. 1–5 and Data Supplement."
+      }
+    },
+    "gene_set_release": {
+      "source_id": "MSIG_H",
+      "version": "2026.2.Hs",
+      "attribution": "Human MSigDB. Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California. Complete named H, C5 GO:BP and C2 CP:REACTOME sets. Only display annotations are added.",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+      "collections": {"H": "MSIG_H", "C5:GO:BP": "MSIG_GO", "C2:CP:REACTOME": "MSIG_RE"},
+      "verified_releases": {
+        "h": {
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.symbols.gmt",
+          "sha256": "56bba1300555fb6302844fc8cdca63406eb50fa1a2472ec86468747efb3fb89b",
+          "json_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/h.all.v2026.2.Hs.json",
+          "json_sha256": "eb967473e7e77c80f6d12731ff92ef2eccb2e2af82bc4ddd475a155f9a18b594",
+          "n_verified": 17
+        },
+        "c5.go.bp": {
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c5.go.bp.v2026.2.Hs.symbols.gmt",
+          "sha256": "c52dedc2e3aa722406a2a0829b29e11d22deb962714a90b763a0f8cc45c17c9e",
+          "json_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c5.go.bp.v2026.2.Hs.json",
+          "json_sha256": "3125bd1fd6228fc3d13024d0b4c0285b592cb975e6ad2094a3f5b5eee6dedc5f",
+          "n_verified": 10
+        },
+        "c2.cp.reactome": {
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c2.cp.reactome.v2026.2.Hs.symbols.gmt",
+          "sha256": "a54f00e2016a90dfbfb33569ee45fed81633eaa2cac6da36be10ac4c3c106708",
+          "json_url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2026.2.Hs/c2.cp.reactome.v2026.2.Hs.json",
+          "json_sha256": "07d619fc55f8b5343927acb8d0d377284ad399bafc1ee2cce6bfdbf10a4a6f86",
+          "n_verified": 8
+        }
+      }
+    },
+    "review_date": "2026-12-18",
+    "curation": "Adult human lung. Positive marker subsets selected for UCell. Negative context is descriptive only. See references/human-lung-panels.md for inclusion rules, original tables and validation.",
+    "symbol_reference": "Homo sapiens Cell Ranger GRCh38-2024-A genes.gtf.gz sha256 f589e2e8f31221c715548a84b1db12797624ce9f40c371d1544e5116962d5139",
+    "review_scope": "Lung tissue, adult RNA identity and state proxies. Source cohorts and atlas reanalyses can overlap. Counts and ranks are not inferred cell proportions or independent replication.",
+    "human_lung_reference": {
+      "version": "1.0",
+      "public_manifest_sha256": "c469d10ccc7b03cc3c78084e2fb4bebf5b630a00246d670220c2c241bd323d7e",
+      "manifest_sha256": "72ee561e28f99e2120fa3bf5d93b9b21d5d03aa88a75d691b567861d5b537c0d",
+      "registry_sha256": "e92f3b429c5aa3c6194848f69b90f47cdd4e9f28054fd2ed9315ca1e7be67673",
+      "markers_sha256": "cf2a8880528ae31cf41ec611de91ae40bec62ff3d45bfe24e19630cde0b8d0c8",
+      "filter": "Adult human tissue, author or atlas labels, + marker ranks up to 55. Selected positive members only. See marker_evidence for exact ids. Use the addresses in each named spreadsheet tab."
+    },
+    "marker_evidence": {
+      "Epithelial_pan": [
+        {"source": "HLCA_S6", "label": "Epithelial", "genes": ["EPCAM", "ELF3", "FXYD3"], "addresses": ["B4", "B5", "B3"]},
+        {
+          "source": "Schiller2020",
+          "label": "AT-1 cells",
+          "genes": ["KRT8", "KRT18", "KRT19"],
+          "entry": "HLR1_1c98dc038f3ec0",
+          "ranks": [15, 28, 25],
+          "dataset": "Schiller2020",
+          "condition": "PF_other",
+          "assay": "scRNA"
+        }
+      ],
+      "Endothelial_pan": [
+        {"source": "Schupp_EC", "genes": ["CLDN5", "PECAM1", "CDH5"]},
+        {"source": "HLCA_S6", "label": "Endothelial", "genes": ["ECSCR", "CLEC14A"], "addresses": ["BJ4", "BJ5"]},
+        {
+          "source": "Madissoon2022",
+          "label": "Endothelia_vascular_arterial_pulmonary",
+          "genes": ["PTPRB"],
+          "entry": "HLR1_dee8c8e3657e19",
+          "ranks": [12],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Immune_pan": [
+        {"source": "HLCA_S6", "label": "Immune", "genes": ["PTPRC", "CD53", "CORO1A"], "addresses": ["Q4", "Q3", "Q5"]},
+        {
+          "source": "Madissoon2022",
+          "label": "B_memory",
+          "genes": ["CD37"],
+          "entry": "HLR1_5e6b5534fc6e93",
+          "ranks": [5],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        },
+        {
+          "source": "Rustam",
+          "label": "Neutrophils",
+          "genes": ["LCP1"],
+          "entry": "HLR1_f3cb6666baa6ce",
+          "ranks": [34],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Stromal_fibroblast": [
+        {
+          "source": "Rustam",
+          "label": "Fibroblasts, common subtype",
+          "genes": ["DCN", "COL1A2", "LUM", "MFAP4", "COL6A3", "CFD"],
+          "entry": "HLR1_296792063ea641",
+          "ranks": [5, 49, 14, 35, 28, 3],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Stromal_mural": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["PDGFRB", "RGS5", "NOTCH3"],
+          "entry": "HLR1_5ab2ab1a194250",
+          "ranks": [8, 32, 13],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        },
+        {
+          "source": "Travaglini",
+          "label": "SM activated stress response",
+          "genes": ["ACTA2", "MYH11", "TAGLN"],
+          "entry": "HLR1_c9daac1ab550ed",
+          "ranks": [1, 5, 2],
+          "dataset": "Travaglini",
+          "condition": "NonTumor",
+          "assay": "scRNA"
+        }
+      ],
+      "Stromal_mesothelial": [
+        {
+          "source": "Madissoon2022",
+          "label": "Mesothelia",
+          "genes": ["MSLN", "UPK3B", "ITLN1", "KLK11", "KRT19"],
+          "entry": "HLR1_870ef049d3b3a1",
+          "ranks": [12, 6, 4, 55, 8],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_alveolar": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_alveolar",
+          "genes": ["TCF21", "LIMCH1", "NPNT", "SPINT2", "FMO2", "INMT"],
+          "entry": "HLR1_31c211ebe2270f",
+          "ranks": [4, 6, 36, 55, 5, 25],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_matrix": [
+        {
+          "source": "Rustam",
+          "label": "Fibroblasts, common subtype",
+          "genes": ["DCN", "LUM", "COL1A2", "COL6A3", "MFAP4"],
+          "entry": "HLR1_296792063ea641",
+          "ranks": [5, 14, 49, 28, 35],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_inflamed": [{"source": "Zhang_FB", "genes": ["IRF1", "PLAUR", "ADAMTS4", "CD44"]}],
+      "Fib_CTHRC1": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_myofibroblast",
+          "genes": ["CTHRC1", "COL1A1", "COL3A1", "POSTN", "THBS2", "COL5A1"],
+          "entry": "HLR1_8c1723d16ff203",
+          "ranks": [4, 1, 2, 5, 10, 11],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_turnover": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_myofibroblast",
+          "genes": ["MMP2", "VCAN", "COL3A1", "MFAP2"],
+          "entry": "HLR1_27eaa4308495e3",
+          "ranks": [5, 16, 1, 7],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_complement": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_adventitial",
+          "genes": ["C3", "C7", "C1S", "CFD"],
+          "entry": "HLR1_43c0803fb097c5",
+          "ranks": [5, 50, 36, 1],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_lipid": [
+        {
+          "source": "Rustam",
+          "label": "Fibroblasts, alveolar-enriched",
+          "genes": ["FMO2", "ADH1B", "INMT", "PTGDS", "SELENOP"],
+          "entry": "HLR1_1774c62925f7ae",
+          "ranks": [6, 8, 12, 3, 5],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_IR": [{"source": "Zhang_IR", "genes": ["IRF1", "CCL2", "CXCL10", "CCL19", "IL33"]}],
+      "Fib_adventitial": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_adventitial",
+          "genes": ["PI16", "MFAP5", "SCARA5", "SFRP2", "FBLN1", "CD248"],
+          "entry": "HLR1_090bc2f59d7256",
+          "ranks": [11, 8, 19, 3, 2, 15],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "IEG": [{"source": "HLCA_S6", "label": "SM activated stress response", "genes": ["EGR1", "ATF3", "FOSB"], "addresses": ["ES9", "ES11", "ES10"]}],
+      "Heat_shock": [
+        {
+          "source": "LTRC",
+          "label": "AM_HSP",
+          "genes": ["HSP90AA1", "DNAJB1", "DNAJA1"],
+          "entry": "HLR1_2e3f4e2de03e6d",
+          "ranks": [3, 6, 14],
+          "dataset": "GSE310058",
+          "condition": "COPD_mixed",
+          "assay": "snRNA"
+        }
+      ],
+      "Fib_FRC": [
+        {"source": "Zhang_IR", "genes": ["CXCL13"]},
+        {"source": "LTRC_S1", "label": "Fibroblast_FRC", "genes": ["CR2", "CR1"], "addresses": ["A28654", "A28736"]}
+      ],
+      "Fib_lymphoid": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_immune_recruiting",
+          "genes": ["CCL19", "CCL21", "CXCL12", "VCAM1"],
+          "entry": "HLR1_707587c261bc17",
+          "ranks": [2, 1, 4, 12],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_adventitial_matrix": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_adventitial",
+          "genes": ["CCDC80", "FBLN1", "FBLN2", "MFAP5", "EFEMP1"],
+          "entry": "HLR1_090bc2f59d7256",
+          "ranks": [4, 2, 16, 8, 13],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_peribronchial": [
+        {
+          "source": "HLCA_S6",
+          "label": "Peribronchial fibroblasts (poss. lowly expressed, non-unique)",
+          "genes": ["COL15A1", "CXCL14", "DIO2"],
+          "addresses": ["EG9", "EG10", "EG11"]
+        },
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_peribronchial",
+          "genes": ["SPON1", "LGR5"],
+          "entry": "HLR1_667475a68d7109",
+          "ranks": [11, 51],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "snRNA"
+        },
+        {
+          "source": "Travaglini",
+          "label": "Peribronchial fibroblasts",
+          "genes": ["FIBIN"],
+          "entry": "HLR1_9e4eca8fd78b2d",
+          "ranks": [7],
+          "dataset": "Travaglini",
+          "condition": "NonTumor",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_subpleural": [
+        {
+          "source": "Banovich",
+          "label": "Subpleural fibroblasts",
+          "genes": ["APOE", "C7", "SRPX", "PLA2G2A", "PTGDS", "MARCKSL1"],
+          "entry": "HLR1_2fbd0622b69321",
+          "ranks": [3, 8, 14, 2, 17, 7],
+          "dataset": "Banovich",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Mesothelial_core": [
+        {
+          "source": "Madissoon2022",
+          "label": "Mesothelia",
+          "genes": ["MSLN", "UPK3B", "CALB2", "ITLN1", "PRG4"],
+          "entry": "HLR1_870ef049d3b3a1",
+          "ranks": [12, 6, 10, 4, 2],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "MyoF_core": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_myofibroblast",
+          "genes": ["ASPN", "LTBP2", "ITGBL1", "POSTN", "COL8A1", "ELN"],
+          "entry": "HLR1_27eaa4308495e3",
+          "ranks": [14, 35, 21, 6, 9, 12],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Fib_contractile": [
+        {
+          "source": "LTRC_S1",
+          "label": "Myofibroblast",
+          "genes": ["ACTA2", "TAGLN", "COL1A1", "LTBP1"],
+          "addresses": ["A44595", "A45016", "A44650", "A44550"]
+        }
+      ],
+      "SMC_core": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_smooth_arterial_systemic",
+          "genes": ["MYH11", "CNN1", "ACTG2", "TAGLN", "LMOD1", "MYL9"],
+          "entry": "HLR1_073a0436badf8e",
+          "ranks": [1, 16, 20, 2, 38, 4],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Pericyte_core": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["RGS5", "PDGFRB", "HIGD1B", "COX4I2", "NDUFA4L2", "LAMC3"],
+          "entry": "HLR1_5ab2ab1a194250",
+          "ranks": [32, 8, 1, 5, 4, 2],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Pericyte_vascular": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["KCNK3", "PTN", "COX4I2", "HIGD1B", "LAMC3"],
+          "entry": "HLR1_5ab2ab1a194250",
+          "ranks": [3, 6, 5, 1, 2],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Pericyte_bm": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["COL4A1", "COL4A2", "LAMC3"],
+          "entry": "HLR1_0e26be18bc81b6",
+          "ranks": [13, 18, 5],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "SMC_vascular": [
+        {
+          "source": "Rustam",
+          "label": "Smooth muscle cells, vascular enriched 1",
+          "genes": ["NOTCH3", "INPP4B", "FHL5", "TINAGL1"],
+          "entry": "HLR1_f3f15b148fed4f",
+          "ranks": [28, 16, 38, 2],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        },
+        {
+          "source": "Rustam",
+          "label": "Smooth muscle cells, vascular enriched 1",
+          "genes": ["GUCY1A2"],
+          "entry": "HLR1_9cdb2c1a1f57fe",
+          "ranks": [26],
+          "dataset": "Rustam_T",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "SMC_tone": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_smooth_arterial_systemic",
+          "genes": ["ACTA2", "TPM2", "MYH11", "TAGLN", "DES"],
+          "entry": "HLR1_073a0436badf8e",
+          "ranks": [3, 6, 1, 2, 7],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "SMC_airway": [
+        {
+          "source": "Rustam",
+          "label": "Smooth muscle cells, airway-enriched",
+          "genes": ["DES", "PRUNE2", "SYNPO2", "SORBS1", "MYH11"],
+          "entry": "HLR1_c9651f39bde084",
+          "ranks": [1, 15, 8, 35, 3],
+          "dataset": "Rustam_preT",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Mesothelial_surface": [
+        {
+          "source": "Madissoon2022",
+          "label": "Mesothelia",
+          "genes": ["KRT8", "KRT18", "KRT19", "UPK3B", "MSLN"],
+          "entry": "HLR1_1ee0026323f6a3",
+          "ranks": [8, 3, 9, 6, 21],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Mesothelial_secretory": [
+        {
+          "source": "Madissoon2022",
+          "label": "Mesothelia",
+          "genes": ["PRG4", "ITLN1", "SLPI", "HP"],
+          "entry": "HLR1_870ef049d3b3a1",
+          "ranks": [2, 4, 5, 1],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_NPNT": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_alveolar",
+          "genes": ["NPNT"],
+          "entry": "HLR1_31c211ebe2270f",
+          "ranks": [36],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_FGF7": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_immune_recruiting",
+          "genes": ["FGF7"],
+          "entry": "HLR1_7286607e577550",
+          "ranks": [12],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_CTHRC1": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_myofibroblast",
+          "genes": ["CTHRC1"],
+          "entry": "HLR1_27eaa4308495e3",
+          "ranks": [3],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_PI16": [{"source": "HLCA_S6", "label": "Adventitial fibroblasts", "genes": ["PI16"], "addresses": ["N11"]}],
+      "Hs_IL33": [{"source": "Zhang_IR", "genes": ["IL33"]}],
+      "Hs_CXCL13": [{"source": "Zhang_IR", "genes": ["CXCL13"]}],
+      "Hs_LGR5": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_peribronchial",
+          "genes": ["LGR5"],
+          "entry": "HLR1_667475a68d7109",
+          "ranks": [51],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "snRNA"
+        }
+      ],
+      "Hs_COL15A1": [{"source": "HLCA_S6", "label": "Peribronchial fibroblasts (poss. lowly expressed, non-unique)", "genes": ["COL15A1"], "addresses": ["EG9"]}],
+      "Hs_APOE": [
+        {
+          "source": "Madissoon2019",
+          "label": "Subpleural fibroblasts",
+          "genes": ["APOE"],
+          "entry": "HLR1_55cf0c2444e245",
+          "ranks": [4],
+          "dataset": "Madissoon2019",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_UPK3B": [{"source": "HLCA_S6", "label": "Mesothelium", "genes": ["UPK3B"], "addresses": ["DF7"]}],
+      "Hs_POSTN": [
+        {
+          "source": "Madissoon2022",
+          "label": "Fibro_myofibroblast",
+          "genes": ["POSTN"],
+          "entry": "HLR1_8c1723d16ff203",
+          "ranks": [5],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_ACTA2": [
+        {
+          "source": "Travaglini",
+          "label": "Myofibroblasts",
+          "genes": ["ACTA2"],
+          "entry": "HLR1_2d049aab1de9f0",
+          "ranks": [53],
+          "dataset": "Travaglini",
+          "condition": "NonTumor",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_RGS5": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["RGS5"],
+          "entry": "HLR1_0e26be18bc81b6",
+          "ranks": [31],
+          "dataset": "Madissoon2022_lobe",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_PDGFRB": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_pericyte_pulmonary",
+          "genes": ["PDGFRB"],
+          "entry": "HLR1_5ab2ab1a194250",
+          "ranks": [8],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_NOTCH3": [
+        {
+          "source": "Madissoon2022",
+          "label": "Muscle_smooth_arterial_systemic",
+          "genes": ["NOTCH3"],
+          "entry": "HLR1_2c2762ffc54c38",
+          "ranks": [47],
+          "dataset": "Madissoon2022_bronchus",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ],
+      "Hs_MYH11": [{"source": "HLCA_S6", "label": "Smooth muscle", "genes": ["MYH11"], "addresses": ["ES6"]}],
+      "Hs_DES": [
+        {
+          "source": "Rustam",
+          "label": "Smooth muscle cells, airway-enriched",
+          "genes": ["DES"],
+          "entry": "HLR1_d6df59f2d9e282",
+          "ranks": [1],
+          "dataset": "Rustam_T",
+          "condition": "Healthy",
+          "assay": "scRNA"
+        }
+      ]
+    }
+  }
+}

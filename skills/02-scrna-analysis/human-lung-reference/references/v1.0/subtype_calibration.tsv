@@ -1,0 +1,482 @@
+key	id	original	calibrated	cells	donors	positives	calls	precision	recall	min_score	min_gap	parent_eligible	limitation
+BPD|pediatric|snRNA|BPD_active_evolving|Alveolar_fibroblast	HLR1_d94f55c6727758	AF1	False	500	5	329	362	0.90883978	0.658	-0.77948589	0.39451786	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_active_evolving|Alveolar_fibroblast	HLR1_8f88df0eb766c9	AF2	False	460	5	263	292	0.90068493	0.57173913	-1.0806801	0.4801269	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_active_evolving|Secretory	HLR1_c95752c8f4e563	Goblet/Mucous/Serous/Secretory	False	398	5	300	333	0.9009009	0.75376884	-0.34967947	0.11051879	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_active_evolving|Secretory	HLR1_2c0e6ed488185d	RAS	False	500	5	398	442	0.90045249	0.796	-0.18351894	0.51420588	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_chronic|Alveolar_fibroblast	HLR1_54a968ccb86590	AF1	False	400	4	325	357	0.91036415	0.8125	-1.9330856	0.0085180436	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_chronic|Alveolar_fibroblast	HLR1_dcc72cc349943a	AF2	False	304	4	200	222	0.9009009	0.65789474	-0.31358857	1.1401127	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_chronic|Secretory	HLR1_6299ab5629668e	Goblet/Mucous/Serous/Secretory	False	348	4	232	257	0.90272374	0.66666667	0.22617237	0.09595094	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_chronic|Secretory	HLR1_8404c1ffabcbc0	RAS	False	400	4	284	314	0.9044586	0.71	0.17554057	0.11033781	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_healed|Alveolar_fibroblast	HLR1_a6aa9d9bf80a45	AF1	False	399	4	376	393	0.956743	0.94235589	-0.97084694	0.002930259	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_healed|Alveolar_fibroblast	HLR1_09e1182851c04c	AF2	False	222	4	200	217	0.92165899	0.9009009	-1.0114947	0.29103482	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_healed|Secretory	HLR1_488253215fbf98	Goblet/Mucous/Serous/Secretory	False	130	4	58	64	0.90625	0.44615385	-0.70757502	1.8016333	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|BPD_healed|Secretory	HLR1_9096fb00ce5421	RAS	False	380	4	270	279	0.96774194	0.71052632	-1.5114371	0.00095446803	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|Healthy|Alveolar_fibroblast	HLR1_7f3528db86f5a2	AF1	False	800	8	764	813	0.9397294	0.955	-1.7376925	0.0052574837	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|Healthy|Alveolar_fibroblast	HLR1_eb82f3d5256ed4	AF2	False	627	8	578	614	0.94136808	0.92185008	-2.3895657	0.0016552999	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|Healthy|Secretory	HLR1_24b781d1f25dbd	Goblet/Mucous/Serous/Secretory	False	603	8	442	489	0.90388548	0.73300166	-1.4543159	0.14146083	False	Within-study markers; leave-donor scaling only.
+BPD|pediatric|snRNA|Healthy|Secretory	HLR1_0f68fd5de4eb84	RAS	False	800	8	586	648	0.90432099	0.7325	-1.3437436	0.7837917	False	Within-study markers; leave-donor scaling only.
+Banovich|adult|scRNA|Healthy|Lymphatic_EC	HLR1_ea498cbbfacab5	Lymphatic EC differentiating	True	131	18	58	64	0.90625	0.44274809	0.10584804	1.5347863	True	Within-study markers; leave-donor scaling only.
+Banovich|adult|scRNA|Healthy|Lymphatic_EC	HLR1_5f5ca3eec59a92	Lymphatic EC mature	True	1057	30	656	662	0.99093656	0.62062441	-3.0989259	0.0013768082	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|Macrophage	HLR1_0f9e2c14a69558	APOE+ MΦ	False	21	7	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|Macrophage	HLR1_0639850c47355d	CXCL9+ MΦ	True	106	11	93	96	0.96875	0.87735849	-1.3814844	1.813127	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|Macrophage	HLR1_146d8634429437	MΦ	True	877	18	445	445	1	0.50741163	-1.8866319	0.0025320807	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|NK	HLR1_863f3fdcf88b4e	CD16+ NK	True	1230	19	316	349	0.90544413	0.25691057	0.50702602	0.21833663	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|NK	HLR1_e416c68e598a4f	CD56bright NK	True	1256	19	182	202	0.9009901	0.14490446	0.22100841	0.55279294	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|NK	HLR1_807c8b17e51d6b	Intermediate NK	False	1390	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|NK	HLR1_abcc1931756a0f	aNK	True	266	16	36	40	0.9	0.13533835	0.46893884	0.92274531	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|CD4_T	HLR1_c4a471a7bfd76d	CD4 T	False	1049	16	922	1017	0.906588	0.87893232	-4.8919544	0.0042938243	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|CD4_T	HLR1_cc9a1d592ede6a	Treg	False	773	15	605	670	0.90298507	0.78266494	-1.3865841	0.21585842	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_317824b34d47dd	CD5+ Mature B	True	888	18	519	575	0.9026087	0.58445946	0.50800211	0.039038365	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_f8bfc96e2421f9	CD5- Mature B	False	782	17	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_8239cf81b129a3	Immature B	True	316	13	55	61	0.90163934	0.17405063	1.6147754	0.28727746	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_cbbefb93bb9c22	Large pre-B	True	474	16	164	182	0.9010989	0.34599156	1.4785652	0.46242517	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_807ba6998cbbc7	Late pre-B	False	188	14	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_2bbc8d74d11f73	Late pro-B	True	266	12	224	246	0.91056911	0.84210526	0.46033826	0.22134526	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_47cccdeb3d1d06	Pre-pro-B	True	233	12	221	245	0.90204082	0.94849785	0.73298622	0.61712669	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_1f471d66be9f31	Pro-B	True	328	14	130	143	0.90909091	0.39634146	0.14493505	0.17870988	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_a3b403da55b5fb	κ small pre-B	True	204	12	46	51	0.90196078	0.2254902	1.0200375	0.30448658	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|B_cell	HLR1_817017cdcebd49	λ small pre-B	False	65	9	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_dd3642ef6de07d	CMP	False	84	9	45	50	0.9	0.53571429	0.8114321	0.13656026	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_a95000ac7c62e6	GMP	False	41	7	34	36	0.94444444	0.82926829	0.40363577	0.67059313	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_29781bd3a377a9	HSC/MPP	False	66	12	65	71	0.91549296	0.98484848	-0.29243788	0.13200912	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_6c2ca8791e0e2a	LMPP/ELP	False	309	14	227	231	0.98268398	0.73462783	-1.4052376	0.003750628	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_166ca4a010a09b	MEP	False	255	12	233	234	0.9957265	0.91372549	-1.0443909	0.013746156	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|HSPC	HLR1_92e3b7c80cd6cc	T progenitors	False	44	4	44	44	1	1	0.44561629	0.74884383	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|ILC	HLR1_16dd55d16083d0	ILC2	True	847	18	835	886	0.94243792	0.98583235	-4.1857353	0.0036098501	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|ILC	HLR1_f96d3200a19453	ILC3	True	747	18	325	361	0.90027701	0.43507363	0.67161531	0.52697258	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|ILC	HLR1_10278baf3b437c	ILCP	True	1174	19	937	1026	0.91325536	0.79812606	-3.4236729	0.0012914974	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|DC	HLR1_d3492381d52552	Pre-pDC/DC5	True	341	14	289	289	1	0.84750733	-0.91426833	0.0075748443	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|DC	HLR1_af403f75ce0a00	aDC	True	50	12	50	50	1	1	-0.55930029	1.4889057	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|Classical_monocyte	HLR1_59f0b3cee6dd60	S100A12-hi CD14+ mono	True	437	15	292	294	0.99319728	0.66819222	-2.0895313	0.0043742363	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|Classical_monocyte	HLR1_43f9aad19cb3f4	S100A12-lo CD14+ mono	True	164	9	110	122	0.90163934	0.67073171	0.043985831	1.3791798	True	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|T_cell	HLR1_2d1c35758c34de	Type 1 innate T	False	801	18	716	776	0.92268041	0.89388265	-3.7369913	0.0014551176	False	Within-study markers; leave-donor scaling only.
+Barnes|fetal|scRNA|Healthy|T_cell	HLR1_06edeb57019ed1	Type 3 innate T	False	860	18	800	885	0.9039548	0.93023256	-4.8299117	0.00035908675	False	Within-study markers; leave-donor scaling only.
+Deprez|adult|scRNA|Healthy|Smooth_muscle	HLR1_a0f52760ea6cf1	Smooth muscle	True	139	8	139	140	0.99285714	1	-1.54006	0.050803829	True	Within-study markers; leave-donor scaling only.
+Deprez|adult|scRNA|Healthy|Smooth_muscle	HLR1_b8f587f8de454e	Smooth muscle FAM83D+	True	229	6	228	228	1	0.99563319	-1.2554273	0.060709943	True	Within-study markers; leave-donor scaling only.
+Emphysema_AT2|adult|scRNA|Emphysema|AT2	HLR1_2377e32c7fd352	 AT2-bulk	True	300	3	256	284	0.90140845	0.85333333	-0.069838514	0.33389879	True	Within-study markers; leave-donor scaling only.
+Emphysema_AT2|adult|scRNA|Emphysema|AT2	HLR1_af58cc3cb132c5	AT2-signaling	True	235	3	181	196	0.92346939	0.77021277	-0.0084297109	0.0030729491	True	Within-study markers; leave-donor scaling only.
+Emphysema_AT2|adult|scRNA|Healthy|AT2	HLR1_71632e6ef562cb	 AT2-bulk	True	300	3	182	201	0.90547264	0.60666667	0.50014861	1.0754788	True	Within-study markers; leave-donor scaling only.
+Emphysema_AT2|adult|scRNA|Healthy|AT2	HLR1_23d47107e92c5d	AT2-signaling	True	300	3	161	177	0.90960452	0.53666667	0.48661378	0.00065837629	True	Within-study markers; leave-donor scaling only.
+Emphysema_structural|adult|scRNA|Emphysema|Fibroblast	HLR1_66941212930505	Distal fibroblast	True	300	3	273	291	0.93814433	0.91	-0.88359324	0.015833248	True	Within-study markers; leave-donor scaling only.
+Emphysema_structural|adult|scRNA|Emphysema|Fibroblast	HLR1_4516b2a0209e60	Proximal fibroblast	True	300	3	282	309	0.91262136	0.94	-0.90771723	0.0044491503	True	Within-study markers; leave-donor scaling only.
+Emphysema_structural|adult|scRNA|Healthy|Fibroblast	HLR1_7de6da9632c869	Distal fibroblast	True	300	3	278	290	0.95862069	0.92666667	-1.3830857	0.0053788447	True	Within-study markers; leave-donor scaling only.
+Emphysema_structural|adult|scRNA|Healthy|Fibroblast	HLR1_b6dc86ef7f0615	Proximal fibroblast	True	296	3	284	306	0.92810458	0.95945946	-1.8156947	0.010291059	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD4_T	HLR1_311a3e40e146a6	CD4+ Th	True	1100	11	669	679	0.98527246	0.60818182	-2.0081838	0.00017362704	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD4_T	HLR1_3b04240c6f4e8a	Naive CD4+ T	True	280	11	41	45	0.91111111	0.14642857	0.48596481	1.6994333	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD4_T	HLR1_3ff8e377ac204e	Treg	True	196	11	158	175	0.90285714	0.80612245	0.66166561	0.78221	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD8_T	HLR1_a33f1e58a03cdb	CD8 low T	False	671	11	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD8_T	HLR1_165284dbb99e51	Cytotoxic CD8+ T	True	1050	11	284	315	0.9015873	0.27047619	0.10491662	0.00084848716	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD8_T	HLR1_b163c71bc100c1	Exhausted CD8+ T	True	177	11	12	13	0.92307692	0.06779661	1.953678	1.3748863	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|CD8_T	HLR1_1f3acf3c608232	Naive CD8+ T	False	61	10	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Fibroblast	HLR1_96aa6d51d42543	COL13A1+ matrix FBs	True	259	10	246	263	0.93536122	0.94980695	-1.7362068	0.012730186	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Fibroblast	HLR1_9247006d09d470	COL14A1+ matrix FBs	True	436	10	419	432	0.96990741	0.96100917	-1.0328922	0.017836689	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Endothelial_other	HLR1_47843edb88b47f	EPCs	False	65	8	63	70	0.9	0.96923077	0.82783527	0.70161228	False	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Endothelial_other	HLR1_82b83f4a8394bf	Stalk-like ECs	False	322	11	255	271	0.94095941	0.79192547	-0.20117218	8.9013467e-06	False	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Endothelial_other	HLR1_2ba40fb01d99a9	Tip-like ECs	False	480	11	335	338	0.99112426	0.69791667	-0.12496222	0.00056899435	False	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|Endothelial_other	HLR1_278a441fc64711	Tumor ECs	False	47	8	8	8	1	0.17021277	2.6452072	2.2676257	False	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|B_cell	HLR1_ab491a3094de55	Follicular B cells	True	332	11	276	277	0.99638989	0.8313253	-0.68985532	0.037402081	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|B_cell	HLR1_bc1b6bee0c2e35	GrB-secreting B cells	True	186	11	173	191	0.90575916	0.93010753	-1.8290066	0.16848428	True	Within-study markers; leave-donor scaling only.
+GSE131907|adult|scRNA|NonTumor|B_cell	HLR1_21ca5e811f9af5	MALT B cells	True	76	11	76	77	0.98701299	1	0.6561598	1.2718567	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|IPF|Fibroblast	HLR1_f5e3889fc8cc16	Fibroblasts	True	152	11	110	122	0.90163934	0.72368421	0.21777574	0.76798494	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|IPF|Fibroblast	HLR1_6bbcab91b9afbb	PLIN2+ Fibroblasts	True	287	8	195	215	0.90697674	0.67944251	-1.4197148	0.07019202	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|IPF|Secretory	HLR1_546812e63b77b8	MUC5B+	True	674	12	447	495	0.9030303	0.66320475	0.041438167	0.55768387	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|IPF|Secretory	HLR1_b6819232e9cb64	SCGB3A2+	True	869	12	688	764	0.90052356	0.79171461	-0.33553456	0.26528405	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|IPF|Secretory	HLR1_b7185e0b788a59	SCGB3A2+ SCGB1A1+	True	646	12	271	301	0.90033223	0.41950464	-1.1911341	0.44270858	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|NSIP|Secretory	HLR1_661fc538e1a4b4	MUC5B+	True	42	2	42	44	0.95454545	1	-0.41994009	0.55801091	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|NSIP|Secretory	HLR1_6492786b755a97	SCGB3A2+	True	20	2	13	14	0.92857143	0.65	-0.95642302	1.1268953	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|NSIP|Secretory	HLR1_1d5b809ff6a7ee	SCGB3A2+ SCGB1A1+	True	58	3	39	39	1	0.67241379	-0.5491966	0.010326217	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|Sarcoidosis|Secretory	HLR1_55c78427b924ce	SCGB3A2+	True	26	2	23	24	0.95833333	0.88461538	-0.095554173	0.28157014	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|Sarcoidosis|Secretory	HLR1_e902ce7685c145	SCGB3A2+ SCGB1A1+	True	106	2	105	108	0.97222222	0.99056604	-1.0051117	0.0085441665	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|cHP|Secretory	HLR1_2b20a091412844	MUC5B+	False	103	2	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|cHP|Secretory	HLR1_8534d5d3d20933	SCGB3A2+	True	111	2	79	83	0.95180723	0.71171171	-1.9068753	0.16033269	True	Within-study markers; leave-donor scaling only.
+GSE135893|adult|scRNA|cHP|Secretory	HLR1_f660c09e4870db	SCGB3A2+ SCGB1A1+	False	34	2	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|COPD|ILC	HLR1_bb2c2e7aa36536	ILC_A	False	235	17	198	212	0.93396226	0.84255319	-2.6984801	0.0096833333	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|COPD|ILC	HLR1_f1ecd721203fca	ILC_B	False	165	16	136	151	0.90066225	0.82424242	-0.46776799	0.42611702	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|COPD|Capillary_EC	HLR1_29926d6cd20c9b	VE_Capillary_A	True	121	13	121	125	0.968	1	-0.37672072	0.86231099	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|COPD|Capillary_EC	HLR1_a7593822786403	VE_Capillary_B	True	313	16	278	278	1	0.88817891	-1.2117124	0.016148717	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|Healthy|ILC	HLR1_3c1393307fda5d	ILC_A	False	276	25	221	229	0.9650655	0.80072464	-1.9945953	0.015670316	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|Healthy|ILC	HLR1_59adfa723d9304	ILC_B	False	137	20	109	120	0.90833333	0.79562044	-0.34275605	0.90885895	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|Healthy|Capillary_EC	HLR1_42271f830a6f55	VE_Capillary_A	True	192	17	191	198	0.96464646	0.99479167	-1.5558643	0.62797766	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|Healthy|Capillary_EC	HLR1_ee755547235874	VE_Capillary_B	True	395	23	345	345	1	0.87341772	-1.6375987	0.042907855	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|IPF|ILC	HLR1_7dcd6318226754	ILC_A	False	230	31	188	197	0.95431472	0.8173913	-3.2047151	0.036132591	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|IPF|ILC	HLR1_a7bff47b52e826	ILC_B	False	169	29	141	156	0.90384615	0.83431953	-2.8823408	0.61664474	False	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|IPF|Capillary_EC	HLR1_a434e1ce09be1a	VE_Capillary_A	True	206	24	203	211	0.96208531	0.98543689	0.22635232	0.48395884	True	Within-study markers; leave-donor scaling only.
+GSE136831|adult|scRNA|IPF|Capillary_EC	HLR1_6a3db1d6b4dadb	VE_Capillary_B	True	462	26	401	403	0.99503722	0.86796537	-1.5058078	0.0055305246	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Epithelial_other	HLR1_277745a95c4110	Airway mucous	False	250	18	173	192	0.90104167	0.692	0.033561093	0.23672077	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Epithelial_other	HLR1_63ff4282e2b3f9	ECM-high epithelial	False	353	18	299	329	0.90881459	0.8470255	-0.24053202	0.080780098	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|CD4_T	HLR1_62d0a31d9a460c	CD4+ T cells	True	1501	18	1052	1064	0.9887218	0.70086609	-2.953442	0.0085167008	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|CD4_T	HLR1_5ff7f0e4af27b6	Tregs	True	403	16	237	262	0.90458015	0.58808933	0.38695224	1.2684316	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Endothelial_other	HLR1_b86ebaccc08d18	Endothelial cells (general)	False	702	18	391	433	0.90300231	0.55698006	-1.405933	0.080045243	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Endothelial_other	HLR1_77aafd74eb928f	Endothelial cells (other)	False	162	18	68	75	0.90666667	0.41975309	1.5425983	1.4640287	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Endothelial_other	HLR1_55a555b1710510	Inflamed endothelial cells	False	446	17	74	82	0.90243902	0.16591928	0.78468755	0.94687223	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Fibroblast	HLR1_b89ac3867b5c73	Intermediate pathological FB	True	1725	18	216	240	0.9	0.12521739	-0.26287974	0.72135699	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Fibroblast	HLR1_cde11462bd5561	Mesothelial FB	True	178	15	168	184	0.91304348	0.94382022	1.5776707	1.5309271	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Fibroblast	HLR1_8cdf971c92ff44	Other FB	True	677	18	140	154	0.90909091	0.20679468	1.18726	1.16758	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|COVID-19|Fibroblast	HLR1_751819bf74a99d	Pathological FB	True	1135	18	782	866	0.90300231	0.68898678	-0.57578384	0.13639133	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Epithelial_other	HLR1_e45088d3d18288	Airway mucous	False	160	7	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Epithelial_other	HLR1_acc6295c6b4105	ECM-high epithelial	False	331	7	235	240	0.97916667	0.70996979	-0.6444516	0.016378069	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|CD4_T	HLR1_e4663be248e648	CD4+ T cells	True	700	7	523	532	0.98308271	0.74714286	-2.0300766	0.0013810003	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|CD4_T	HLR1_45c9a7eefcac30	Tregs	True	216	7	157	174	0.90229885	0.72685185	-0.95425083	1.2718762	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Endothelial_other	HLR1_fb45c9076c0164	Endothelial cells (general)	False	462	7	252	272	0.92647059	0.54545455	-0.75582992	0.0042899948	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Endothelial_other	HLR1_7c3bd83d49307d	Endothelial cells (other)	False	208	7	54	59	0.91525424	0.25961538	-2.6313384	1.1500798	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Endothelial_other	HLR1_dfb15d1119370f	Inflamed endothelial cells	False	50	7	12	13	0.92307692	0.24	1.2008566	1.1245782	False	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Fibroblast	HLR1_23bfcdc95128c6	Intermediate pathological FB	True	556	7	246	261	0.94252874	0.44244604	-0.82009841	0.0030301959	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Fibroblast	HLR1_e6176463a031c9	Mesothelial FB	True	36	4	23	24	0.95833333	0.63888889	2.0123869	0.45928461	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Fibroblast	HLR1_135b480b0af631	Other FB	True	269	7	56	62	0.90322581	0.20817844	0.74425031	0.92132806	True	Within-study markers; leave-donor scaling only.
+GSE171524|adult|snRNA|Healthy|Fibroblast	HLR1_078dacc847c01c	Pathological FB	True	120	6	71	77	0.92207792	0.59166667	1.9015684	0.47143143	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|Basal	HLR1_246a5fc86098ac	Differentiating Basal	True	88	3	48	50	0.96	0.54545455	-2.0499527	2.4653401	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|Basal	HLR1_9c74de510cb1e7	SFTPB+ KRT5- Basal	False	122	3	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|Basal	HLR1_c69a0945c4462c	SFTPB+ KRT5_low Basal	False	264	3	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|Basal	HLR1_d48c3d7d040206	SFTPB- KRT5+ Basal	True	294	3	99	110	0.9	0.33673469	0.83706491	0.006383107	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|TRB_secretory	HLR1_90b92e608af800	SFTPB+ SCGB3A2+ SCGB1A1+	True	274	3	131	145	0.90344828	0.47810219	-3.5221353	0.55111896	True	Within-study markers; leave-donor scaling only.
+GSE178360|adult|scRNA|Healthy|TRB_secretory	HLR1_432e8db72e8757	SFTPB+ SCGB3A2+ SCGB1A1-	True	240	3	110	118	0.93220339	0.45833333	-2.7965329	0.89053064	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Arterial_EC	HLR1_20aae83a3a1f99	endo_arterial_(9)	True	268	16	241	264	0.91287879	0.89925373	0.45358448	0.055938694	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Arterial_EC	HLR1_6f8d13ffdf18c0	endo_immature_arterial1_(12)	True	251	16	194	210	0.92380952	0.77290837	-0.24291204	1.3522478	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Arterial_EC	HLR1_3ca986db7c078e	endo_immature_arterial2_(6)	True	430	16	207	230	0.9	0.48139535	0.046291283	0.014009558	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immature_EC	HLR1_be4a6d217082b9	endo_immature1_(0)	False	822	16	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immature_EC	HLR1_9ecae09ffc58b1	endo_immature2_(1)	False	766	16	146	162	0.90123457	0.19060052	0.63158934	0.64124495	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immature_EC	HLR1_b5b519aa9103e4	endo_immature3_(11)	False	254	16	40	44	0.90909091	0.15748031	1.5955427	1.3474078	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immature_EC	HLR1_c69c892c34206e	endo_immature4_(5)	False	447	16	103	113	0.91150442	0.23042506	0.79025772	1.1283601	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Venous_EC	HLR1_c913eb90b9ed78	endo_immature_venous_(4)	True	490	16	247	272	0.90808824	0.50408163	-1.5628673	0.26816214	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Venous_EC	HLR1_1b1b7a053d8338	endo_venous_(13)	True	201	16	91	101	0.9009901	0.45273632	1.0306752	0.26107718	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|PNEC	HLR1_13652cb3b9335e	epi_NE_progenitor_(7)	True	475	16	466	474	0.98312236	0.98105263	-0.66149919	0.024033575	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|PNEC	HLR1_d86cf64e16b3fa	epi_neuroendocrine1[NE1]_(11)	True	347	15	307	308	0.99675325	0.88472622	0.23885839	0.011356357	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|PNEC	HLR1_3bde089b3519b9	epi_neuroendocrine2[NE2]_(12)	True	225	15	211	229	0.92139738	0.93777778	-0.81704393	0.27053575	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Bud_tip	HLR1_5ff23d46969214	epi_SOX9^high_Etv5^high_distal_(10)	True	425	16	95	105	0.9047619	0.22352941	-5.8782765	1.6972646	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Bud_tip	HLR1_e9726a8094a53c	epi_SOX9^high_Etv5^medium_distal_(2)	True	1086	16	731	768	0.95182292	0.67311234	-3.8571198	0.0023955089	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_airway	HLR1_cf4bb3220d3193	epi_proximal_progenitor1_(6)	True	606	16	525	583	0.90051458	0.86633663	-1.2635443	0.72714051	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_airway	HLR1_d496d9c1613eb3	epi_proximal_progenitor2_(4)	True	730	16	626	661	0.94704992	0.85753425	-1.8997502	0.00060864501	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|ILC	HLR1_17984257ad63e9	im_ILC2_(21)	True	51	9	25	27	0.92592593	0.49019608	-1.1104633	1.3357646	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|ILC	HLR1_597cb852265c35	im_ILC3_(12)	True	154	13	115	122	0.94262295	0.74675325	-2.2053799	0.011606333	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|DC	HLR1_06788eddab0747	im_conventional_dendritic_(19)	True	52	13	45	50	0.9	0.86538462	-2.3902728	0.9729583	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|DC	HLR1_374bad3ef2373e	im_dendritic_(11)	True	168	15	127	128	0.9921875	0.75595238	-2.0527936	0.0024455304	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Macrophage	HLR1_53b533f0ddb9e2	im_immature_macrophage1_(2)	True	389	16	47	51	0.92156863	0.12082262	-1.3167431	0.78013146	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Macrophage	HLR1_5cd38799e600e3	im_immature_macrophage2_(0)	True	327	14	13	14	0.92857143	0.039755352	0.29493093	0.32061091	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Macrophage	HLR1_f861eca4340578	im_macrophage_(16)	True	77	10	10	11	0.90909091	0.12987013	2.0456738	1.8117392	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Monocyte	HLR1_738e31dd5473d8	im_immature_monocyte1_(10)	True	188	16	13	14	0.92857143	0.069148936	-1.8779969	2.3545692	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Monocyte	HLR1_10db434c999154	im_immature_monocyte2_(4)	True	251	15	21	22	0.95454545	0.083665339	-1.8631788	0.38022902	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Monocyte	HLR1_e47f635389a134	im_monocyte_(14)	True	133	14	47	50	0.94	0.35338346	1.2553531	0.011040037	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immune_other	HLR1_b86b95dd0fffc9	im_lymphoid_progenitor_(7)	False	214	16	193	197	0.97969543	0.90186916	-0.038540878	0.0020688094	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immune_other	HLR1_1f4ec500dbc3c3	im_mast/basophil_(18)	False	62	13	46	50	0.92	0.74193548	1.226767	0.75767592	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immune_other	HLR1_6841fe62cf0eb9	im_myeloid_progenitor1_(6)	False	221	12	24	26	0.92307692	0.10859729	0.47292845	0.2717669	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immune_other	HLR1_e94e65379165cc	im_myeloid_progenitor2_(3)	False	265	16	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Immune_other	HLR1_b1548d6cccc0c6	im_myeloid_progenitor3_(13)	False	147	13	45	47	0.95744681	0.30612245	0.69084105	0.67449714	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Airway_SMC	HLR1_76b2ade44397f4	mes_ASM_(13)	True	1508	16	1027	1123	0.91451469	0.68103448	0.64401829	0.0023896089	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Airway_SMC	HLR1_e27894657c58a9	mes_immature_ASM1_(8)	True	1581	16	1336	1464	0.91256831	0.84503479	-0.36339239	0.78238602	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Airway_SMC	HLR1_23058f1c5a0743	mes_immature_ASM2_(12)	True	1578	16	389	432	0.90046296	0.24651458	0.83050022	0.31020798	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Adventitial_fibroblast	HLR1_d01465f48e9f72	mes_adventitial_fibro_(10)	True	1538	16	1038	1152	0.90104167	0.67490247	-0.042417876	0.21955766	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Adventitial_fibroblast	HLR1_53e65d7c12a51e	mes_immature_adventitial_fibro_(9)	True	1435	16	1003	1104	0.90851449	0.6989547	-2.1361701	0.49145755	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_2987e928f62eb9	mes_immature1_(0)	False	1600	16	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_7d0096a8285c91	mes_immature2_(2)	False	1600	16	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_6c1f7b6404820b	mes_immature3_(17)	False	1009	16	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_1a2256588f390c	mes_immature4_(1)	False	1576	16	183	203	0.90147783	0.11611675	1.4232297	2.3184034	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_596c007c562e98	mes_immature5_(6)	False	1600	16	103	113	0.91150442	0.064375	1.6639726	0.73649022	False	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Fibroblast	HLR1_55164503e90f19	mes_immature_COL13A1^pos_fibro1_(4)	True	1600	16	1342	1486	0.90309556	0.83875	-1.939353	0.079277839	True	Within-study markers; leave-donor scaling only.
+GSE215895|fetal|scRNA|Healthy|Fibroblast	HLR1_0856fa412b5133	mes_immature_COL13A1^pos_fibro2_(5)	True	1600	16	1304	1420	0.91830986	0.815	-2.1084624	0.31658637	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Basal	HLR1_ac7d67a5e8e45d	Basal cells	False	110	10	110	110	1	1	-1.1817243	0.86926024	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Basal	HLR1_86145f412f518c	SMG basal cells	False	200	2	200	200	1	1	0.14885057	0.53264899	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Bud_tip	HLR1_3a76813f3fce5c	Budtip progenitors	True	865	19	715	773	0.92496766	0.8265896	-1.3696521	0.00080698736	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Bud_tip	HLR1_c0adb26982be75	Tip cells	True	860	19	679	749	0.90654206	0.78953488	-3.0746811	0.29611851	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Immune_other	HLR1_231806dc6e114d	Common lymphoid progenitor (CLP)	False	1363	19	951	952	0.99894958	0.69772561	-0.96276375	0.00030627855	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Immune_other	HLR1_1e849ee351ac23	Immature DP leukocytes	False	288	17	252	278	0.90647482	0.875	0.3755647	0.43981082	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Immune_other	HLR1_ddbe755afc8f33	Monocyte/macrophage precursor cells	False	680	19	678	702	0.96581197	0.99705882	-1.2538006	0.0037097111	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Fibroblast	HLR1_36b29c74071ea6	Early fibroblasts	True	1900	19	1355	1483	0.91368847	0.71315789	-0.85183615	0.00012471992	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Fibroblast	HLR1_ce4cc2858c6255	Lipofibroblast precursors	True	1900	19	1174	1302	0.90168971	0.61789474	-2.0556611	0.72348084	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Fibroblast	HLR1_0c1bb2fa525100	Lipofibroblasts	True	1900	19	1207	1332	0.90615616	0.63526316	-1.5065144	0.55839474	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Endothelial_other	HLR1_a09108c39dbcb8	Erythrocyte-like EC-1	False	1514	19	454	502	0.90438247	0.2998679	-2.0867471	1.338751	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Endothelial_other	HLR1_e487d4b38b1b32	Erythrocyte-like EC-2	False	1413	19	586	651	0.90015361	0.41472045	-0.091970115	0.85498292	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Lymphatic_EC	HLR1_c28af750384a09	Intermediate lymphatic EC	True	1212	19	581	632	0.9193038	0.47937294	-0.67333787	0.0010691776	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Lymphatic_EC	HLR1_538c11f9ba593c	Lymphatic EC	False	497	18	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Macrophage	HLR1_2f3dfd6c767269	Macrophage	True	750	18	698	758	0.92084433	0.93066667	-1.449447	1.4549172	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Macrophage	HLR1_62f2d6fad7ee10	aM-like cells	False	826	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Macrophage	HLR1_564fae56ddf140	aM1 cells	True	1024	19	336	373	0.90080429	0.328125	0.75185209	0.042250652	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Macrophage	HLR1_a9384ea0b70926	aM2 cells	True	923	19	513	569	0.90158172	0.55579632	-0.1245784	0.18077647	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Monocyte	HLR1_eb104a8d632221	Monocyte 1	True	1016	19	800	800	1	0.78740157	-1.4571912	0.0067837907	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Monocyte	HLR1_718909a1eb5e48	Monocyte 2	True	305	18	289	320	0.903125	0.94754098	-0.30665985	1.2267565	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Early_airway	HLR1_e02eebc9872eec	NKX2-1+SOX9+CFTR+ cells	True	616	19	280	311	0.90032154	0.45454545	-1.5605682	0.98685568	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Early_airway	HLR1_8536980a0159f5	SOX2highCFTR+ cells	True	703	19	360	399	0.90225564	0.51209104	-1.863545	0.43007804	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Early_airway	HLR1_50549d6a3b2ec4	SOX2lowCFTR+ cells	True	737	19	561	614	0.91368078	0.76119403	-1.9190823	0.13780871	True	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Epithelial_other	HLR1_a18652f71323e0	NRGN+ cells	False	448	19	426	471	0.9044586	0.95089286	-0.1682542	0.0052413817	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Epithelial_other	HLR1_ae6d6da40ec941	PTEN+STAT3+ cells	False	827	19	298	329	0.90577508	0.36033857	0.90717219	0.57648309	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Epithelial_other	HLR1_26283076497eeb	SCGB3A2+FOXJ1+ cells	False	328	17	302	334	0.90419162	0.92073171	0.7118628	0.0016472113	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Epithelial_other	HLR1_b1b9854f4be46b	Stromal-like cells 1	False	1248	19	266	291	0.91408935	0.21314103	-0.26891109	0.69325295	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Epithelial_other	HLR1_62ca7573a9b3c1	Stromal-like cells 2	False	528	18	277	307	0.90228013	0.52462121	0.87275585	0.91434367	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Secretory	HLR1_d56e9aea1fd485	SCGB3A2+SFTPB+CFTR+ cells	False	511	19	473	473	1	0.92563601	-0.38661111	0.0013373828	False	Within-study markers; leave-donor scaling only.
+GSE264407|fetal|scRNA|Healthy|Secretory	HLR1_51221080e890e1	SMG secretory cells	False	162	14	162	172	0.94186047	1	-0.52869162	0.41836117	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|NK	HLR1_cdff93b8570189	CD16+ NK	True	330	9	41	43	0.95348837	0.12424242	1.436961	0.13850341	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|NK	HLR1_0cb9a6f6b97d23	CD56bright NK	True	397	10	316	348	0.90804598	0.79596977	-3.3842163	0.57620115	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|NK	HLR1_12ef04f17cea85	Intermediate NK	True	540	11	35	37	0.94594595	0.064814815	-2.3978752	0.54408976	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|CD4_T	HLR1_6a4354e64cb43d	CD4 T	False	282	8	244	253	0.96442688	0.86524823	-3.4411109	0.00061066167	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|CD4_T	HLR1_ecb23fb65d46f5	Treg	False	119	8	91	101	0.9009901	0.76470588	-1.9465267	0.56249874	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_ef75bf3b34102b	CD5+ CCL22+ mature B	False	26	6	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_edc18fb87f1a35	CD5+ CCL22- mature B	False	99	9	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_3cfae29ba652bb	CD5- Mature B	True	273	9	56	61	0.91803279	0.20512821	-1.3560585	0.53238797	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_a479186dcea10a	Immature B	False	247	9	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_f659ea4ef2a477	Large pre-B	True	266	10	209	231	0.9047619	0.78571429	-0.16911217	0.0020992655	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_037632cc9ae3d5	Late pre-B	True	280	8	136	150	0.90666667	0.48571429	0.89342059	0.024823256	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_ad3dfd69cb0d61	Late pro-B	True	251	9	248	269	0.92193309	0.98804781	-0.38084404	0.027116063	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_6963f560e139e9	Pro-B	True	69	9	51	55	0.92727273	0.73913043	0.79852981	0.27229413	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_da2f5e862946cf	κ small pre-B	True	217	9	131	145	0.90344828	0.60368664	0.82884416	0.10946768	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|B_cell	HLR1_18310b0e46795c	λ small pre-B	True	269	9	173	192	0.90104167	0.64312268	0.93793181	0.28694506	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Macrophage	HLR1_6ae9303f2ff547	CX3CR1+ MΦ	False	304	10	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Macrophage	HLR1_79aa0fb95348e0	SPP1+ MΦ	True	858	12	525	542	0.96863469	0.61188811	-2.7068695	0.00024949368	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Ciliated	HLR1_9d2c63528b1245	Ciliated	True	501	9	258	258	1	0.51497006	-5.0623102	6.3088515e-05	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Ciliated	HLR1_1eb14954d2f75f	MUC16+ ciliated	False	22	6	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_airway	HLR1_8efbfd4f8d3c7d	Early airway progenitor	True	207	4	194	212	0.91509434	0.93719807	-0.53381947	0.16590031	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_airway	HLR1_cd79a335bcd3bd	Late airway progenitor	True	98	8	91	93	0.97849462	0.92857143	1.0760193	0.00069992261	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_airway	HLR1_8f032528aa3420	Mid airway progenitor	True	215	5	101	111	0.90990991	0.46976744	-0.025713987	0.045313616	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Capillary_EC	HLR1_6524c9a4d8f4ae	Early cap	True	200	2	200	222	0.9009009	1	-0.51268167	0.34313933	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Capillary_EC	HLR1_be18a1ff76688b	Late cap	True	253	10	30	33	0.90909091	0.11857708	-1.5022656	1.1528715	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Capillary_EC	HLR1_8a996b906ce901	Mid cap	True	498	11	219	243	0.90123457	0.43975904	0.14018086	0.00099004315	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_c7fb1ee37682f6	Early fibro	False	204	4	55	61	0.90163934	0.26960784	1.1626931	0.85018912	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_619ae5ec9e41e4	Mesenchymal 1	False	69	2	69	71	0.97183099	1	2.5201144	1.3206843	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_2c77882ea76008	Mesenchymal 3	False	104	2	88	97	0.90721649	0.84615385	1.7907106	0.067550669	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Early_mesenchyme	HLR1_51708e8aad03c2	Mid fibro	False	540	11	411	411	1	0.76111111	-0.61152964	0.0090216432	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Mesothelial	HLR1_7eeb1cc9aead38	Early mesothelial	True	175	2	175	177	0.98870056	1	-0.98878531	0.040828805	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Mesothelial	HLR1_f492093c8b0a6a	Late mesothelial	True	88	9	75	80	0.9375	0.85227273	-0.33968611	0.00031310484	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Mesothelial	HLR1_e5787c1cc3e50b	Mid mesothelial	True	72	5	64	71	0.90140845	0.88888889	-0.23256504	0.096376422	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Stalk	HLR1_5ca1248255af31	Early stalk	False	95	2	71	78	0.91025641	0.74736842	0.95345191	0.0059869019	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Stalk	HLR1_3c373a3417f5b0	Late stalk	False	207	4	206	215	0.95813953	0.99516908	-0.43639103	0.040432936	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Stalk	HLR1_804ee1b82bbed3	Mid stalk	False	201	3	23	25	0.92	0.11442786	-0.65836496	0.94737711	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Bud_tip	HLR1_7fb3428a02b353	Early tip	True	200	2	198	213	0.92957746	0.99	-1.0233657	0.0032110942	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Bud_tip	HLR1_56c93a429393c4	Mid tip	True	202	4	187	189	0.98941799	0.92574257	-1.5438143	0.025185275	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|PNEC	HLR1_282cca98cda840	GHRL+ NE precursor	True	90	4	65	71	0.91549296	0.72222222	-1.1414559	0.72637023	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|PNEC	HLR1_31e51ee7743702	GHRL+ neuroendocrine	True	65	9	22	24	0.91666667	0.33846154	1.2248865	0.15361104	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|PNEC	HLR1_49e8df4561828a	Interm neuroendocrine	True	48	5	21	22	0.95454545	0.4375	1.1011315	0.15144275	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|PNEC	HLR1_e80c557d3a07c7	Pulmonary NE precursor	True	54	5	14	14	1	0.25925926	-1.4439469	0.67229146	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|PNEC	HLR1_8b65d821bacccc	Pulmonary neuroendocrine	True	124	8	34	37	0.91891892	0.27419355	-0.76794624	0.0012339666	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|ILC	HLR1_fed86b7e015767	ILC2	True	83	10	80	80	1	0.96385542	-1.0349264	0.046885439	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|ILC	HLR1_5c7dbeb8943d22	ILC3	True	58	10	52	54	0.96296296	0.89655172	-0.37296725	0.00056901582	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|ILC	HLR1_8ccb5da29e05df	ILCP	True	52	9	51	56	0.91071429	0.98076923	-1.9337562	0.10605703	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Lymphatic_EC	HLR1_20bedc355a0be5	Intermediate lymphatic endo	False	75	8	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Lymphatic_EC	HLR1_dc10b195d2555e	Lymphatic endo	True	477	12	282	282	1	0.59119497	-1.0378397	0.009761071	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Lymphatic_EC	HLR1_bbc2884e4bb38e	SCG3+ lymphatic endothelial	True	54	7	50	55	0.90909091	0.92592593	0.88616471	0.88134147	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Airway_SMC	HLR1_833783079cc068	Late airway SMC	True	316	7	82	89	0.92134831	0.25949367	-1.3931372	0.39730632	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Airway_SMC	HLR1_e5d37eb6595d1b	Mid airway SMC 1	True	173	4	141	156	0.90384615	0.8150289	-0.32152535	1.0536175	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Airway_SMC	HLR1_224eaff96740ea	Mid airway SMC 2	True	206	5	86	95	0.90526316	0.41747573	0.58760765	0.54670891	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Immune_other	HLR1_2d9d60734c1bd0	Myelocyte-like	False	25	7	25	26	0.96153846	1	0.17013332	0.30747664	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Immune_other	HLR1_ffc52890710da0	NKT1	False	80	8	74	81	0.91358025	0.925	0.00039770176	0.010731053	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Immune_other	HLR1_b1808dbecac522	NKT2	False	80	9	72	77	0.93506494	0.9	-0.10394973	0.01961986	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Immune_other	HLR1_1bca77c5b063d7	Promyelocyte-like	False	23	6	23	24	0.95833333	1	0.63412237	0.60934794	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Myofibroblast	HLR1_88881922eb854b	Myofibro 1	False	259	7	135	148	0.91216216	0.52123552	-3.2211897	0.0018070358	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Myofibroblast	HLR1_eb65b73730b958	Myofibro 2	False	135	5	25	27	0.92592593	0.18518519	1.3244496	0.060613703	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Myofibroblast	HLR1_93da2f42530fab	Myofibro 3	False	40	4	14	15	0.93333333	0.35	1.2402947	1.4427933	False	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Monocyte	HLR1_2865b6e89be018	Non-cla. mono.	True	196	10	103	114	0.90350877	0.5255102	0.34820918	0.61756101	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Monocyte	HLR1_1fec4532ed1df6	Promonocyte-like	True	63	10	55	60	0.91666667	0.87301587	-1.5581879	1.8191817	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Monocyte	HLR1_7e3e2cc868c965	S100A12-hi cla. mono.	True	501	11	271	283	0.95759717	0.54091816	-0.26971926	0.0055790654	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Monocyte	HLR1_dda13661cf2ebd	S100A12-lo cla. mono.	True	213	11	200	219	0.91324201	0.93896714	-1.1945043	0.19411989	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Vascular_SMC	HLR1_31a4def3c7c69b	Vascular SMC 1	True	200	8	185	193	0.95854922	0.925	-2.2233853	0.0014610932	True	Within-study markers; leave-donor scaling only.
+HeFetal|fetal|scRNA|Healthy|Vascular_SMC	HLR1_c6a4e6d017918f	Vascular SMC 2	True	182	10	174	189	0.92063492	0.95604396	-1.3444626	0.015762445	True	Within-study markers; leave-donor scaling only.
+Lafyatis|adult|scRNA|Healthy|Lymphatic_EC	HLR1_ca46d96d7fae5b	Lymphatic EC differentiating	True	20	3	10	11	0.90909091	0.5	-0.098805191	1.46227	True	Within-study markers; leave-donor scaling only.
+Lafyatis|adult|scRNA|Healthy|Lymphatic_EC	HLR1_6adee17f09a463	Lymphatic EC mature	True	222	6	140	141	0.9929078	0.63063063	-3.0870996	0.0087731346	True	Within-study markers; leave-donor scaling only.
+LungMAP|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_5f2b0118539089	AF1	True	379	9	378	396	0.95454545	0.99736148	-0.89547476	0.012152654	True	Within-study markers; leave-donor scaling only.
+LungMAP|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_dfa8750d958d2a	AF2	True	437	9	419	420	0.99761905	0.95881007	-0.49647647	0.03537042	True	Within-study markers; leave-donor scaling only.
+LungMAP|adult|scRNA|Healthy|Secretory	HLR1_4d5b5fa3c61ac9	RAS	True	726	9	681	692	0.98410405	0.93801653	-2.0188625	0.014125928	True	Within-study markers; leave-donor scaling only.
+LungMAP|adult|scRNA|Healthy|Secretory	HLR1_92e45aefbbf01d	Secretory	True	574	9	563	608	0.92598684	0.98083624	-2.1263399	0.0060089329	True	Within-study markers; leave-donor scaling only.
+Madissoon2019|adult|scRNA|Healthy|Smooth_muscle	HLR1_4cb5562a40ff6a	Smooth muscle	True	216	3	125	127	0.98425197	0.5787037	-1.8454716	0.028180326	True	Within-study markers; leave-donor scaling only.
+Madissoon2019|adult|scRNA|Healthy|Smooth_muscle	HLR1_9d5a3180980f99	Smooth muscle FAM83D+	True	37	3	17	18	0.94444444	0.45945946	1.4428966	0.0054376879	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|B_cell	HLR1_5e6b5534fc6e93	B_memory	True	321	5	226	250	0.904	0.70404984	-2.1411602	0.095107834	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|B_cell	HLR1_71a1490d6fe02c	B_naive	True	242	5	155	171	0.90643275	0.64049587	0.097055619	0.04796398	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Plasma_cell	HLR1_c197707a2d95dd	B_plasma_IgA	False	91	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Plasma_cell	HLR1_615ef80186e8e3	B_plasma_IgG	True	115	5	48	53	0.90566038	0.4173913	-3.5832208	0.38488603	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Basal	HLR1_a6e15d83fd0af9	Basal	True	401	5	233	239	0.9748954	0.58104738	-7.1009827	0.0039542354	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Basal	HLR1_2c6d9f1a9d358b	SMG_Basal	True	48	4	10	11	0.90909091	0.20833333	0.47328766	1.0047522	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD4_T	HLR1_54a675551c1da7	CD4_EM/Effector	True	423	5	26	28	0.92857143	0.061465721	0.70087172	0.6560196	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD4_T	HLR1_4b0993eb0ad30b	CD4_TRM	True	237	5	17	18	0.94444444	0.071729958	-2.6076921	1.5277808	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD4_T	HLR1_e9e8c8f946b7b7	CD4_naive/CM	True	444	5	54	60	0.9	0.12162162	-0.4037112	0.62464373	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD4_T	HLR1_9d8bb6c0ccc73e	T_reg	True	124	5	12	13	0.92307692	0.096774194	0.36251888	1.6058664	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD8_T	HLR1_c7ac2052c20086	CD8_EM	True	421	5	69	76	0.90789474	0.16389549	1.1213114	0.19054506	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD8_T	HLR1_93aefbe571c489	CD8_EM/EMRA	True	270	5	90	98	0.91836735	0.33333333	1.1828187	0.55256144	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD8_T	HLR1_d266c788c6f562	CD8_TRM	True	261	5	11	12	0.91666667	0.042145594	0.63352186	0.77068791	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|CD8_T	HLR1_d927697f404fee	CD8_TRM/EM	True	352	5	101	110	0.91818182	0.28693182	-2.1645468	0.82824889	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Systemic_EC	HLR1_bba905975aebcd	Endothelia_vascular_arterial_systemic	True	43	5	43	45	0.95555556	1	0.22885554	1.7873302	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Systemic_EC	HLR1_aaad15f421efd1	Endothelia_vascular_venous_systemic	True	350	5	247	247	1	0.70571429	-0.8124589	0.0030179105	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|T_cell	HLR1_f554bf4a099586	MAIT	True	185	5	168	171	0.98245614	0.90810811	-1.5622581	0.0019335737	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|T_cell	HLR1_f166e03b136067	gdT	True	98	4	91	101	0.9009901	0.92857143	-1.2860689	0.32363945	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage	HLR1_ba215035e63bb3	Macro_AW_CX3CR1	True	103	5	11	11	1	0.10679612	1.4828244	1.3712721	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage	HLR1_af744cbdbd0e12	Macro_CCL	True	142	5	64	71	0.90140845	0.45070423	1.1138121	0.91530633	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage	HLR1_2136eac5f479d2	Macro_CHIT1	True	172	5	31	34	0.91176471	0.18023256	-2.0441893	1.9250625	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage	HLR1_13372c4747f8ae	Macro_intermediate	True	359	5	116	127	0.91338583	0.32311978	-1.4577499	0.26403215	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage	HLR1_d51e167501fd70	Macro_intravascular	True	449	5	228	249	0.91566265	0.5077951	-1.4884192	0.015472631	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|AM	HLR1_06606efa35eb55	Macro_alveolar	True	387	5	273	282	0.96808511	0.70542636	-2.5746341	0.0015102355	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|AM	HLR1_00849ccfe4e680	Macro_alveolar_metallothioneins	True	74	4	27	30	0.9	0.36486486	-0.053100322	1.2282625	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|NK	HLR1_2a2e2ac3e9ee15	NK_CD11d	True	154	4	14	15	0.93333333	0.090909091	-2.6948575	1.0752269	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|NK	HLR1_c34c20780129f6	NK_CD16hi	True	500	5	213	231	0.92207792	0.426	-1.7884482	0.00014371888	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_bronchus|adult|scRNA|Healthy|NK	HLR1_a0b55408073231	NK_CD56bright	True	202	5	109	121	0.90082645	0.53960396	-0.8811937	1.0806627	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|B_cell	HLR1_3a3aee0a2b8634	B_memory	True	382	7	247	272	0.90808824	0.64659686	-2.2500013	0.0030515461	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|B_cell	HLR1_ff0b342ca08f14	B_naive	True	204	6	138	151	0.91390728	0.67647059	0.45056723	0.049164891	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Plasma_cell	HLR1_882884eac4de52	B_plasma_IgA	True	153	7	23	25	0.92	0.1503268	-0.49438481	0.65750713	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Plasma_cell	HLR1_5d028dbced04a8	B_plasma_IgG	True	180	6	80	88	0.90909091	0.44444444	0.13497623	0.22590952	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Plasma_cell	HLR1_db1bd21aab4646	B_plasmablast	True	32	6	26	27	0.96296296	0.8125	-1.4284147	1.8343482	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD4_T	HLR1_7df956009a2d79	CD4_EM/Effector	True	612	7	16	17	0.94117647	0.026143791	-0.0043330085	0.86543565	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD4_T	HLR1_828e33b30898c7	CD4_TRM	True	446	7	59	65	0.90769231	0.132287	1.0649077	1.6121275	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD4_T	HLR1_74e2d8e1e2ebac	CD4_naive/CM	True	602	7	122	135	0.9037037	0.20265781	1.1631973	0.1059252	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD4_T	HLR1_965e321de571f4	T_reg	True	295	7	72	80	0.9	0.2440678	-2.0734653	1.3913283	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD8_T	HLR1_097a553bfb1ac7	CD8_EM	True	608	7	28	31	0.90322581	0.046052632	1.7203748	0.53119388	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD8_T	HLR1_f074a1b25a8a8d	CD8_EM/EMRA	True	365	7	138	151	0.91390728	0.37808219	0.26569751	0.85542044	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD8_T	HLR1_42e33d29842f5c	CD8_TRM	True	475	6	18	20	0.9	0.037894737	-3.2731847	0.78284973	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|CD8_T	HLR1_c6eb5fa5981cdb	CD8_TRM/EM	True	430	7	119	132	0.90151515	0.27674419	-0.10199102	0.68145249	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Systemic_EC	HLR1_eee2b56f235a5e	Endothelia_vascular_arterial_systemic	True	40	6	36	40	0.9	0.9	0.73157606	2.4448757	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Systemic_EC	HLR1_f329ac8d5b775b	Endothelia_vascular_venous_systemic	True	357	7	241	241	1	0.67507003	-1.7476024	0.011758407	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|T_cell	HLR1_de2bc07d52c1ca	MAIT	True	368	7	345	374	0.92245989	0.9375	-2.404511	0.013641444	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|T_cell	HLR1_2ba5e0942705f2	gdT	True	238	7	209	232	0.90086207	0.87815126	-1.5960651	0.015696402	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage	HLR1_3f03562520fe5c	Macro_AW_CX3CR1	True	82	6	11	12	0.91666667	0.13414634	0.46849979	1.408607	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage	HLR1_ef573399c69ae2	Macro_CCL	False	151	6	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage	HLR1_68e3806423ffbc	Macro_CHIT1	True	310	7	57	62	0.91935484	0.18387097	-1.7799956	1.3280645	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage	HLR1_bd3a5b74f38a8e	Macro_intermediate	True	479	6	16	16	1	0.033402923	-1.4048254	1.4265816	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage	HLR1_53bb8e2e7ad3de	Macro_intravascular	True	594	7	225	249	0.90361446	0.37878788	-1.3598899	0.14999885	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|AM	HLR1_8d3477e132c2ae	Macro_alveolar	True	625	7	503	518	0.97104247	0.8048	-3.6823916	0.00070706811	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|AM	HLR1_e05c3855a5d056	Macro_alveolar_metallothioneins	True	258	6	145	161	0.90062112	0.5620155	-1.2042472	0.40059513	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Vascular_SMC	HLR1_073a0436badf8e	Muscle_smooth_arterial_systemic	True	75	5	21	23	0.91304348	0.28	0.28491056	1.4842524	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|Vascular_SMC	HLR1_8e218ccedd3082	Muscle_smooth_pulmonary	True	343	7	205	214	0.95794393	0.59766764	-3.4413207	0.0046070229	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|NK	HLR1_bef3e32e0c2023	NK_CD11d	False	191	7	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|NK	HLR1_6a88f607404ee3	NK_CD16hi	True	615	7	135	150	0.9	0.2195122	0.8991252	0.0029317429	True	Within-study markers; leave-donor scaling only.
+Madissoon2022_lobe|adult|scRNA|Healthy|NK	HLR1_a22ee5702e00fd	NK_CD56bright	True	382	6	244	268	0.91044776	0.63874346	-2.7380123	0.62134926	True	Within-study markers; leave-donor scaling only.
+Misharin|adult|scRNA|Healthy|Lymphatic_EC	HLR1_1e3f519685c838	Lymphatic EC differentiating	True	101	2	98	106	0.9245283	0.97029703	-1.8449655	0.012672735	True	Within-study markers; leave-donor scaling only.
+Misharin|adult|scRNA|Healthy|Lymphatic_EC	HLR1_c743579d66b341	Lymphatic EC mature	True	111	2	97	100	0.97	0.87387387	-5.5630346	0.0089584183	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT1	HLR1_85cdc18ba89813	AT1_a	True	250	5	156	172	0.90697674	0.624	-3.1724814	0.10816959	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT1	HLR1_4c7ee065ceb80e	AT1_b	True	167	5	77	85	0.90588235	0.46107784	0.25012575	0.29489647	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT2	HLR1_a4b0c425d67a5a	AT2_a	True	250	5	9	10	0.9	0.036	0.94459012	0.3885869	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT2	HLR1_1b75877d4cbd22	AT2_b	False	222	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT2	HLR1_0508217341ab02	AT2_c	True	199	5	24	25	0.96	0.12060302	-3.6076495	0.92973876	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AT2	HLR1_476e21548d9655	AT2_d	False	189	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_4a353adc86ebbc	Alveolar_fibroblast_a	True	214	5	78	86	0.90697674	0.36448598	-0.58404148	0.27178265	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_f85076549c809d	Alveolar_fibroblast_b	True	83	5	28	30	0.93333333	0.3373494	-2.8193926	0.99590508	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_1a350162f92b83	Alveolar_fibroblast_c	True	96	5	10	11	0.90909091	0.10416667	-2.1559659	1.0381363	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Alveolar_fibroblast	HLR1_577b6798f3e61f	Alveolar_fibroblast_d	True	192	5	61	67	0.91044776	0.31770833	0.64866974	0.20943688	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|gCap	HLR1_e9b2ade9c31c73	CAP1_a	True	183	5	33	36	0.91666667	0.18032787	-2.1623329	0.93097051	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|gCap	HLR1_3bdf409bb12f04	CAP1_b	True	250	5	9	10	0.9	0.036	-2.1758223	1.0638695	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|gCap	HLR1_fb731e56138085	CAP1_c	True	135	5	19	21	0.9047619	0.14074074	0.56962782	0.85126372	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|T_cell	HLR1_caf95f18b3f2c1	CD4_T	False	122	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|T_cell	HLR1_6a20b1e216e9f1	CD8_T	True	121	5	93	103	0.90291262	0.76859504	-0.60785137	0.15846265	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|T_cell	HLR1_64c94894749f5f	naive_T	True	104	4	22	24	0.91666667	0.21153846	-0.42447824	0.59904351	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Ciliated	HLR1_22910bc84a7151	Ciliated_a	True	248	5	194	205	0.94634146	0.78225806	-3.9773852	0.0015254085	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Ciliated	HLR1_431c5992d14ba8	Ciliated_b	True	104	5	80	87	0.91954023	0.76923077	-3.5324254	0.31409155	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|NK	HLR1_356f319aeb5b80	NK_CD16neg	True	203	5	111	121	0.91735537	0.54679803	-4.0818694	0.47833173	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|NK	HLR1_cb8d39eae1be84	NK_CD16pos	True	183	5	121	134	0.90298507	0.66120219	-0.14200088	0.056710981	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Systemic_EC	HLR1_4caa6c288def57	SEC_a	True	168	5	139	139	1	0.82738095	-0.39445813	0.01561951	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Systemic_EC	HLR1_f162e7cc044713	SEC_b	True	27	4	27	30	0.9	1	0.69935421	1.225619	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Vascular_SMC	HLR1_6e5aea0803d098	VSMC_a	True	170	5	120	133	0.90225564	0.70588235	-0.45642163	0.07230442	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Vascular_SMC	HLR1_6bf4b67371c092	VSMC_b	True	208	5	123	136	0.90441176	0.59134615	-1.544326	0.0071599611	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Vascular_SMC	HLR1_6f25c573c3c37a	VSMC_c	True	20	4	8	8	1	0.4	1.8951667	1.829391	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_6a5350dde7a41d	aMAC_a	True	231	5	60	66	0.90909091	0.25974026	-3.5821574	0.60130253	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_7c5cc7ca0b960b	aMAC_b	False	250	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_ce21c22aadd4de	aMAC_c	False	229	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_3ecbd4e4baa7f8	aMAC_d	False	216	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_1ea628224ea92f	aMAC_e	False	250	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_d9d2bf73bd095b	aMAC_f	False	250	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_ce3c6a423f9122	aMAC_g	True	226	5	36	40	0.9	0.15929204	-0.32735428	0.61218212	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_85af2593ea85ac	aMAC_h	False	250	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|AM	HLR1_80524050238292	aMAC_i	True	227	5	63	66	0.95454545	0.27753304	-4.8628161	1.1887956	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Classical_monocyte	HLR1_e5a972f99748db	cMON_a	True	154	5	119	127	0.93700787	0.77272727	-1.5306298	0.011518032	True	Within-study markers; leave-donor scaling only.
+PedDev|adult|scRNA|Healthy|Classical_monocyte	HLR1_ecde491ce3feb0	cMON_b	True	126	4	37	41	0.90243902	0.29365079	-2.7349077	0.85454248	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Airway_SMC	HLR1_2b3e869d4dfac5	ASMC_a	True	1035	25	659	660	0.99848485	0.63671498	-2.3334799	0.0003947308	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Airway_SMC	HLR1_ecbdeb80d8cd4d	ASMC_b	True	114	15	86	95	0.90526316	0.75438596	0.090051591	1.3109374	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT1	HLR1_365bfdb1f11c7e	AT1_a	True	930	25	258	286	0.9020979	0.27741935	-1.5907953	0.42177591	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT1	HLR1_2f164d5b629f74	AT1_b	True	833	25	244	271	0.900369	0.29291717	-4.8685395	0.46800123	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT2	HLR1_458a66dde80c31	AT2_a	False	1069	25	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT2	HLR1_08ae4bfc996984	AT2_b	False	722	22	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT2	HLR1_105e8232e203da	AT2_c	False	922	24	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT2	HLR1_9a8c9d3b2dc0ad	AT2_d	False	578	25	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AT2	HLR1_5e3bf8320faf4c	AT2_e	True	68	8	52	52	1	0.76470588	-1.968812	6.6058162	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Adventitial_fibroblast	HLR1_a363a08736f111	Adventitial_fibroblast_a	False	1044	25	549	586	0.93686007	0.52586207	-2.0621009	2.7104034e-05	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Adventitial_fibroblast	HLR1_c6822f922d21b7	Adventitial_fibroblast_b	False	524	23	297	330	0.9	0.56679389	-1.2130098	0.56994875	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Adventitial_fibroblast	HLR1_0ed99269068895	Adventitial_fibroblast_c	False	152	21	0	0		0	0	0	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Alveolar_fibroblast	HLR1_4b577df7b96a85	Alveolar_fibroblast_a	False	1083	25	22	24	0.91666667	0.020313943	0.91664645	0.67146077	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Alveolar_fibroblast	HLR1_4712bc81cc38d5	Alveolar_fibroblast_b	False	994	25	510	560	0.91071429	0.51307847	-1.9791017	0.44135909	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Alveolar_fibroblast	HLR1_3d56a513d193a2	Alveolar_fibroblast_c	False	1074	25	598	655	0.9129771	0.55679702	-2.6811255	0.92501244	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Alveolar_fibroblast	HLR1_792aaabc3803de	Alveolar_fibroblast_d	False	928	25	102	112	0.91071429	0.10991379	1.5700694	0.10480854	False	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|gCap	HLR1_344827eb59ff69	CAP1_a	True	1047	24	172	191	0.90052356	0.16427889	-0.12561411	1.2170999	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|gCap	HLR1_f1c74d167bf453	CAP1_b	True	857	24	19	21	0.9047619	0.022170362	0.83405952	1.1522015	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|gCap	HLR1_1858b684eae3ad	CAP1_c	True	906	24	90	100	0.9	0.099337748	1.3675502	0.23658702	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|T_cell	HLR1_7edb6e2fdf05d0	CD4_T	True	525	19	117	130	0.9	0.22285714	0.46986845	0.48739879	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|T_cell	HLR1_02e4215bddd279	CD8_T	True	313	20	221	245	0.90204082	0.70607029	-0.25892935	1.2755077	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|T_cell	HLR1_d9d657bcaa6d7b	naive_T	True	585	22	465	515	0.90291262	0.79487179	-0.88780288	0.00018416228	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Ciliated	HLR1_97669742565e83	Ciliated_a	True	782	24	551	573	0.96160558	0.70460358	-5.1847872	0.00084651092	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Ciliated	HLR1_ee2e082e6b1341	Ciliated_b	True	260	22	174	193	0.9015544	0.66923077	-3.9470306	0.53853429	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|NK	HLR1_bc8b7968fc4fe5	NK_CD16neg	True	636	24	502	553	0.90777577	0.78930818	-3.4327389	0.32054068	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|NK	HLR1_c56a95d09bede3	NK_CD16pos	True	779	24	653	706	0.92492918	0.83825417	-1.2135119	0.00045048761	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Systemic_EC	HLR1_20ea03b920d556	SEC_a	True	708	23	449	462	0.97186147	0.63418079	-1.5343973	0.0015978613	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Systemic_EC	HLR1_63951782533d3c	SEC_b	True	132	20	64	71	0.90140845	0.48484848	-2.5602464	1.1330056	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Vascular_SMC	HLR1_0e82a627f02afb	VSMC_a	True	976	25	845	933	0.9056806	0.86577869	0.053916111	0.0021485221	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Vascular_SMC	HLR1_d2f2f255332089	VSMC_b	True	1048	25	703	778	0.90359897	0.67080153	-1.7351112	0.12173715	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Vascular_SMC	HLR1_8bc4e3ad513eb1	VSMC_c	True	661	24	538	585	0.91965812	0.81391831	-1.8208226	0.5762099	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_1a88692b30e454	aMAC_a	True	543	23	147	162	0.90740741	0.27071823	-4.001298	0.78898006	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_ac6cd5b7f9bd7c	aMAC_b	False	407	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_e28037930b2d79	aMAC_c	True	316	17	9	10	0.9	0.028481013	-0.13754272	0.4633331	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_78a4f797a64928	aMAC_d	False	452	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_18c2b8940af2fe	aMAC_e	False	409	17	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_0857f110c52394	aMAC_f	True	480	19	11	12	0.91666667	0.022916667	1.236448	0.20796603	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_68f8944c84ea61	aMAC_g	False	215	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_07e3bf28f1fd4d	aMAC_h	False	227	13	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|AM	HLR1_691ad6fbff8e34	aMAC_i	False	221	19	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Classical_monocyte	HLR1_506e54c6ca1a0e	cMON_a	True	743	21	534	592	0.90202703	0.71870794	-1.9131703	0.0023263609	True	Within-study markers; leave-donor scaling only.
+PedDev|pediatric|scRNA|Healthy|Classical_monocyte	HLR1_2a3c64b52cd410	cMON_b	True	525	19	136	150	0.90666667	0.25904762	-3.9820271	0.74107662	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|CD8_T	HLR1_f94f766aeb7c65	CD8+ enriched T, common subtype	True	391	6	217	217	1	0.55498721	-2.7673386	0.010524017	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|CD8_T	HLR1_aaac3264b21b71	T cells, resident memory	True	23	3	15	16	0.9375	0.65217391	1.6539207	1.2243445	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Ciliated	HLR1_936f3120efd16c	Ciliated cells, major (common) subtype	True	218	5	54	60	0.9	0.24770642	0.8586649	0.30542494	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Ciliated	HLR1_b1c0c72777272b	Ciliated cells, secretory-like	True	351	6	149	165	0.9030303	0.42450142	-3.547789	0.23356903	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Fibroblast	HLR1_2e58d429ae9ea8	Fibroblasts, common subtype	True	192	6	133	133	1	0.69270833	-2.4362309	0.010006033	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Fibroblast	HLR1_18591b29925ef9	Fibroblasts, matrix and myofibroblasts	False	46	2	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Macrophage	HLR1_687608b44a7c4f	Macrophages, M1-2 intermediate	True	411	6	191	211	0.90521327	0.46472019	-1.7527878	0.20797979	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Macrophage	HLR1_66366216b48889	Macrophages, inflammatory, M1-like	True	134	3	125	135	0.92592593	0.93283582	-2.0843725	1.3487345	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Macrophage	HLR1_3456226627d2d1	Macrophages, non-inflammatory, M2-like	True	416	6	334	357	0.93557423	0.80288462	-0.99731475	0.0030385869	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Vascular_SMC	HLR1_9cdb2c1a1f57fe	Smooth muscle cells, vascular enriched 1	True	280	6	227	230	0.98695652	0.81071429	-2.33217	0.0077080633	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|Vascular_SMC	HLR1_85e418529f3952	Smooth muscle cells, vascular enriched 2	True	145	6	124	137	0.90510949	0.85517241	-0.84987789	0.52509722	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|T_cell	HLR1_0d244a222a5102	T cells, central memory and naïve	True	514	6	397	397	1	0.77237354	-0.73416036	0.019844962	True	Within-study markers; leave-donor scaling only.
+Rustam_T|adult|scRNA|Healthy|T_cell	HLR1_9ee2acd380e242	T cells, undefined	True	213	4	151	167	0.90419162	0.70892019	0.63360724	2.0287474	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Ciliated	HLR1_f5687b36b02ba4	Ciliated cells, major (common) subtype	True	452	5	117	129	0.90697674	0.25884956	0.87074375	0.0010466757	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Ciliated	HLR1_f223d6fdcd5ad4	Ciliated cells, secretory-like	True	379	5	76	84	0.9047619	0.2005277	-3.0326107	0.37323076	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Fibroblast	HLR1_47daf53d28145b	Fibroblasts, common subtype	True	500	5	288	290	0.99310345	0.576	-3.7204717	0.0017016631	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Fibroblast	HLR1_0bd0041565694d	Fibroblasts, matrix and myofibroblasts	True	84	3	35	38	0.92105263	0.41666667	0.1544296	1.7261791	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Macrophage	HLR1_35dc01974f0367	Macrophages, M1-2 intermediate	True	261	5	203	214	0.94859813	0.77777778	-2.4488091	0.0027184729	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Macrophage	HLR1_a76ec48a4c8659	Macrophages, non-inflammatory, M2-like	True	305	4	279	309	0.90291262	0.9147541	-1.7545059	0.19861647	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Vascular_SMC	HLR1_9c2f2ac7b981ee	Smooth muscle cells, vascular enriched 1	True	378	5	306	312	0.98076923	0.80952381	-1.8443519	0.0044461966	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|Vascular_SMC	HLR1_807bff66d81ddf	Smooth muscle cells, vascular enriched 2	True	232	5	209	230	0.90869565	0.90086207	-2.4278404	0.49720659	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|T_cell	HLR1_681f3fba13ec2f	T cells, central memory and naïve	True	476	5	333	344	0.96802326	0.69957983	-1.3901083	0.0027536755	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|COPD|T_cell	HLR1_c90394903baeeb	T cells, undefined	True	178	5	65	72	0.90277778	0.36516854	1.4600023	1.8635566	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|CD8_T	HLR1_70424571d8cfaf	CD8+ enriched T, common subtype	True	670	8	355	357	0.99439776	0.52985075	-2.8117455	0.00047287254	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|CD8_T	HLR1_91a34f0141e08a	T cells, resident memory	False	22	5	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Ciliated	HLR1_c0ae59ae975d3e	Ciliated cells, major (common) subtype	True	618	9	40	44	0.90909091	0.064724919	1.1347201	0.31610583	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Ciliated	HLR1_f8fc5ba4dc56bb	Ciliated cells, secretory-like	True	769	10	279	310	0.9	0.36280884	-3.9654948	0.26602241	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Fibroblast	HLR1_296792063ea641	Fibroblasts, common subtype	True	702	10	415	431	0.96287703	0.59116809	-2.6892008	0.0020151327	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Fibroblast	HLR1_556847faaf504c	Fibroblasts, matrix and myofibroblasts	True	126	4	19	20	0.95	0.15079365	-2.5951945	1.9327106	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Macrophage	HLR1_f1043418b80049	Macrophages, M1-2 intermediate	True	596	10	282	295	0.9559322	0.47315436	-1.6076905	0.010908909	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Macrophage	HLR1_805cf55cf13307	Macrophages, inflammatory, M1-like	True	28	3	26	27	0.96296296	0.92857143	1.4996758	2.2234487	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Macrophage	HLR1_398064cad70536	Macrophages, non-inflammatory, M2-like	True	403	10	352	385	0.91428571	0.87344913	-1.9513354	0.0038620838	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Vascular_SMC	HLR1_f3f15b148fed4f	Smooth muscle cells, vascular enriched 1	True	814	10	656	659	0.99544765	0.80589681	-2.7853031	0.0015468045	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|Vascular_SMC	HLR1_d137384d2b7d4d	Smooth muscle cells, vascular enriched 2	True	391	10	361	398	0.90703518	0.92327366	-2.4341699	0.68949756	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|T_cell	HLR1_21674294cf8787	T cells, central memory and naïve	True	831	10	602	604	0.99668874	0.7244284	-1.6822027	0.0079652792	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|adult|scRNA|Healthy|T_cell	HLR1_091ebe3c1d71a8	T cells, undefined	True	325	8	184	203	0.90640394	0.56615385	-1.1426835	2.0953847	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Ciliated	HLR1_b1143cebf2506e	Ciliated cells, major (common) subtype	True	102	2	90	100	0.9	0.88235294	0.52714494	0.19485612	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Ciliated	HLR1_04519f33398b2a	Ciliated cells, secretory-like	True	200	2	127	130	0.97692308	0.635	-5.7532965	0.0033645444	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Macrophage	HLR1_1de6d285f62515	Macrophages, M1-2 intermediate	True	146	2	124	125	0.992	0.84931507	-2.7937494	0.058854037	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Macrophage	HLR1_a1dfa446c0c736	Macrophages, non-inflammatory, M2-like	True	110	2	109	113	0.96460177	0.99090909	-0.17307696	0.0078362241	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Vascular_SMC	HLR1_ca96cb0dad9ed6	Smooth muscle cells, vascular enriched 1	True	163	2	125	125	1	0.76687117	-1.1492364	0.01679807	True	Within-study markers; leave-donor scaling only.
+Rustam_preT|pediatric|scRNA|Healthy|Vascular_SMC	HLR1_84dcccb628ae77	Smooth muscle cells, vascular enriched 2	True	59	2	49	53	0.9245283	0.83050847	-2.5263788	1.3284208	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|Adventitial_fibroblast	HLR1_ce4d7fd3f86d4f	AdvF (PI16+)	True	39	8	39	43	0.90697674	1	-0.88788667	0.047367676	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|Adventitial_fibroblast	HLR1_f96e5715f2729d	AdvF (SFRP2+)	True	78	8	68	68	1	0.87179487	-0.99739271	0.024070927	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|CD4_T	HLR1_fe6da6fdb09be1	CD4 M/E	True	454	10	216	240	0.9	0.47577093	-0.7290637	0.39100857	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|CD4_T	HLR1_72ebea8f92b23d	CD4 Na	True	341	11	65	72	0.90277778	0.19061584	-2.8749898	1.3029182	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|CD8_T	HLR1_d71a6bd3387311	CD8 M/E	True	416	11	102	113	0.90265487	0.24519231	-2.524621	0.87123883	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|CD8_T	HLR1_428293e6023cfd	CD8 Na	True	364	10	144	159	0.90566038	0.3956044	-0.17732234	0.54751562	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|DC	HLR1_1bdefd411147e5	DC EREG	True	105	11	51	56	0.91071429	0.48571429	0.76340227	1.0445666	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|DC	HLR1_3ee8a421e9580b	DC IGSF21	True	339	11	246	249	0.98795181	0.72566372	-2.0005242	0.018520149	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|Fibroblast	HLR1_94c1ba5304d47c	Inflammatory fibroblast 1	True	45	8	38	39	0.97435897	0.84444444	-1.1111841	0.096074776	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|NonTumor|Fibroblast	HLR1_bfab7e20853f95	Inflammatory fibroblast 3	True	34	7	29	32	0.90625	0.85294118	0.029244152	0.2536262	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|Adventitial_fibroblast	HLR1_48519082c4ef12	AdvF (PI16+)	True	117	3	93	102	0.91176471	0.79487179	-2.2015842	0.64602037	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|Adventitial_fibroblast	HLR1_0e0b0f14ddb1ff	AdvF (SFRP2+)	True	141	3	113	118	0.95762712	0.80141844	-2.1087731	0.013182293	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|CD4_T	HLR1_7f11678dbe9bbd	CD4 M/E	True	267	3	76	84	0.9047619	0.28464419	-0.63498583	0.85259119	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|CD4_T	HLR1_5e86d15e30c415	CD4 Na	False	235	3	0	0		0	0	0	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|CD8_T	HLR1_301276e017d52a	CD8 M/E	True	293	3	169	176	0.96022727	0.57679181	-1.8747435	0.0018284609	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|CD8_T	HLR1_d1e480124ac80e	CD8 Na	True	73	3	13	14	0.92857143	0.17808219	0.099789761	1.7019618	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|DC	HLR1_c17fb897c5317f	DC EREG	True	170	3	118	131	0.90076336	0.69411765	-0.67851555	0.51152582	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|DC	HLR1_e95475b26e0e33	DC IGSF21	True	228	3	164	181	0.90607735	0.71929825	-1.5591218	0.017570329	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|Fibroblast	HLR1_3d9a5fabe0169e	Inflammatory fibroblast 1	True	113	3	82	91	0.9010989	0.72566372	-0.61788133	0.29912553	True	Within-study markers; leave-donor scaling only.
+Schiller2020|adult|scRNA|PF_other|Fibroblast	HLR1_488e1913888cd9	Inflammatory fibroblast 3	True	113	3	84	93	0.90322581	0.74336283	-0.64100393	0.1813438	True	Within-study markers; leave-donor scaling only.
+Schiller2021|adult|scRNA|NonTumor|CD8_T	HLR1_08686e37527aa7	Memory/Effector CD8 T-cells	True	700	7	604	664	0.90963855	0.86285714	-2.3094939	0.122281	True	Within-study markers; leave-donor scaling only.
+Schiller2021|adult|scRNA|NonTumor|CD8_T	HLR1_7f351565fd104c	Natural CD8 T-cells	True	693	7	616	665	0.92631579	0.88888889	-1.3357326	1.5724649e-06	True	Within-study markers; leave-donor scaling only.
+Wang|adult|snRNA|Healthy|Fibroblast	HLR1_31824863bb9069	matrix fibroblast 1	True	251	3	247	254	0.97244094	0.98406375	-0.69507913	0.064342711	True	Within-study markers; leave-donor scaling only.
+Wang|adult|snRNA|Healthy|Fibroblast	HLR1_b16ccb96236a08	matrix fibroblast 2	True	241	3	234	238	0.98319328	0.97095436	-0.41748329	0.064807971	True	Within-study markers; leave-donor scaling only.
+Wang|pediatric|snRNA|Healthy|Fibroblast	HLR1_912ac9aae6cd98	matrix fibroblast 1	False	600	6	571	606	0.94224422	0.95166667	-0.85901286	2.1712113e-05	False	Within-study markers; leave-donor scaling only.
+Wang|pediatric|snRNA|Healthy|Fibroblast	HLR1_dde8834bc6d49d	matrix fibroblast 2	False	600	6	565	594	0.95117845	0.94166667	-0.67940148	0.011988475	False	Within-study markers; leave-donor scaling only.

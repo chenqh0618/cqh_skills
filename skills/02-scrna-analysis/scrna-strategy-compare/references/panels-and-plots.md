@@ -20,11 +20,20 @@
 
 ## 按当前对象选择面板
 
-根据样本表、对象元数据或筛选记录填写 `input.species`、`input.tissue` 和 `input.celltypes`。通用模板将 `panels.preset` 留空。用户和项目定义仍有缺项，且有证据确认相应细胞为小鼠肺细胞时，按需提取 [上皮 mouse_lung_epithelial](mouse-lung-panels.md)、[免疫 mouse_lung_immune](mouse-lung-immune-panels.md)、[基质 mouse_lung_stromal](mouse-lung-stromal-panels.md) 或 [内皮 mouse_lung_endothelial](mouse-lung-endothelial-panels.md)。未覆盖类型按各自适用的来源补齐。组织或物种未明时保留未知值，沿用已有且适用的项目定义，记录待补项。解析后的配置登记实际使用的预设、补入的信号及类型归属。
+根据样本表、对象元数据或筛选记录填写 `input.species`、`input.tissue` 和 `input.celltypes`。通用模板将 `panels.preset` 留空。用户和项目定义优先，记录预设补入的信号及类型归属。物种、组织或适用范围不明时不自动选库。其余缺项按当前对象另查来源。
 
-小鼠肺选择器 `scripts/select_mouse_lung_panels.py` 的 `--list` 列出四套基础类型、细分入口对应的父类和别名。可组合整类参数（如 `--stromal --endothelial`），或只提供有序类型名（如 `AT2 AM ASMC VSMC aCap gCap`）。两种输入方式分开使用。先展开别名再检查重复，输出保留规范类型名与请求顺序。筛选不改变细胞集合。只选子入口时继承父类的逐基因依据，按子入口独立的清单提取，不带入其他子入口的全部程序。
+| 范围 | 选择器 | 单一大类的预设前缀 | 混选标识 |
+|---|---|---|---|
+| [成人肺](human-lung-panels.md) | [select_human_lung_panels.py](../scripts/select_human_lung_panels.py) | `human_lung_` | `human_lung` |
+| 小鼠肺 | [select_mouse_lung_panels.py](../scripts/select_mouse_lung_panels.py) | `mouse_lung_` | `mouse_lung` |
 
-混选结果用 `preset=mouse_lung` 并保存 `components`、`provenance.by_component` 和合并的来源表。旧版未分组的 `assets/mouse_lung.json` 仍指向上皮，不能用它替代混选输出。四套面板复用 7 组大类身份参考，定义相同的信号只计一次。整类参数只表示选择所有基础入口。用户未指定细分层级时，不把状态或子入口另计为基础类型。父子群同时展示须注明非互斥。
+单类后缀为 `epithelial`、`immune`、`stromal`、`endothelial`。小鼠肺各类说明见[上皮](mouse-lung-epithelial-panels.md)、[免疫](mouse-lung-immune-panels.md)、[基质](mouse-lung-stromal-panels.md)、[内皮](mouse-lung-endothelial-panels.md)。旧版 `assets/mouse_lung.json` 仅指向小鼠上皮。人肺仅使用人源定义。物种间的同名模块或同名细胞可有不同成员和层级。按物种、预设、实际成员、表达层和参数区分评分缓存，不能用基因大小写转换或混合字典补项。
+
+- `--list` 给出四类基础入口、子入口与父类型的对应关系及别名。可组合整类参数（如 `--stromal --endothelial`），或指定有序类型（如 `AT2 AM ASMC VSMC aCap gCap`）。两种输入方式分开使用。先展开别名再检查重复，返回规范类型名与请求顺序。使用规范名连接 `celltypes`、`by_celltype` 和图页，保留上游原名对照。
+- 整类展开基础入口，包含细分信号。单独选择子入口时按其清单提取，继承父入口对应的逐基因来源。选择不改变细胞集。父子类型同列时注明交叠。状态和组图中的对照标志不另计为细胞类型。
+- 默认完整 JSON 保留 `genes`、`modules`、`expression_only`、`by_celltype`、`cellclass_identity` 和 `provenance`。单基因提示项已在 Gene 中。连续 celltype 身份用各条目的 `identity_module`，同一模块只算一次。`negative_context` 只作鉴别提示。正向评分成员取 `modules[id].genes`。仅 `--format modules` 输出适合 `panels.modules_file` 的成员字典，`--format gmt` 逐行输出模块 ID、标签和成员。
+- 跨大类时，`components` 按请求顺序列出预设，`provenance.sources` 合并来源。每套预设自己的核查信息和标记依据在 `provenance.by_component[预设名]`，例如 `provenance.by_component.mouse_lung_immune.symbol_notes`。单一大类直接查看 `provenance`。小鼠混选时为兼容旧版保留取值无冲突的顶层核查字段，具体适用范围以各组件为准。发行文件的 `n_verified` 统计所用预设的完整目录，当前选出的模块按实际 `modules` 计数。
+- 各物种内部共享大类参考，定义相同的信号按 ID 去重。Gene、UCell、身份图及用于评价的信号按共用规则处理。将身份 `identity/subtype`、状态和通路分开，按任务预先指定可排名程序。避免将选参用的同一组基因再声明为独立验证。
 
 显式指定的范围优先。全局 `panels.genes` 列表整体替换默认 Gene 集，`modules_file` 为 `{模块名: [基因,...]}`，`modules_mode=replace` 整套替换，`merge` 按名合并，然后应用 `module_overrides` 和 `module_remove`。在用户保留的范围内标注逐类型归属，记录显式排除造成的缺项。明确给出空集合时关闭对应栏。null 表示使用上述默认解析流程。
 
@@ -37,6 +46,8 @@
 UCell 默认按已选归一化策略显式映射 assay：LogNormalize→RNA、SCT→SCT，读取 data；用户也可指定所有分支统一 RNA。锁定 `maxRank=1500`、ties.method=average、无 smoothing，单线程为参考值，实际支持参数以安装版本为准。输出保存原始 UCell 数值，而不是绘图缩放值。
 
 只在完整可用 assay 的 feature universe 上做秩评分；HVG 用于 PCA，不应用作评分截断。缺失面板基因先报告，再按声明的 intersection 口径计算；实际匹配少于2个基因则该模块记 NA 并说明不足，保留空面板占位，不填0。如果用户要求严格全覆盖，按该要求停止受影响评分。
+
+按固定 `maxRank` 复算时优先让 `UCell::ScoreSignatures_UCell` 直接读取完整表达矩阵并显式传入参数。复用预存秩时核对实际截断值。实测 UCell 2.14.0 的 `precalc.ranks` 路径使用秩矩阵最大值加一，平均并列秩可能使其偏离 1500。若不一致，改用原表达矩阵直接评分。
 
 复用上游分数前，核对固定细胞、实际匹配的成员、表达矩阵及其 assay/layer、参与排名的基因全集和评分参数。同名模块也需核对这些条件。相同的计算只做一次，按 cell ID 回接各分支。Harmony、RPCA、PC、k 或 resolution 改变时，只要评分输入相同即可共用分数。图注注明各图实际使用的 RNA 或 SCT 层及评分口径。
 

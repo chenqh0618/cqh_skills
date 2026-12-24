@@ -1,6 +1,6 @@
 ---
 name: scrna-strategy-compare
-description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固定细胞集比较 scRNA 整合、降维与聚类策略，绘制连续身份评分、基因、UCell、技术及样本组图，提供逐信号排名、分用途参数建议和离线对比 HTML。新建小鼠肺任务可接入分层参考。"
+description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固定细胞集比较 scRNA 整合、降维与聚类策略，绘制连续身份评分、基因、UCell、技术及样本组图，提供逐信号排名、分用途参数建议和离线对比 HTML。支持成人肺与小鼠肺面板，新建小鼠肺任务可接入分层参考。"
 ---
 
 # scRNA 多策略比较
@@ -29,9 +29,13 @@ description: "仅在用户明确指名 scrna-strategy-compare 时使用。对固
 
 从用户指定的对象、筛选记录和上游注释确定此次**共同整合**的基础 celltype，按展示顺序写入配置。单个基础类型内再分状态、亚簇或精细亚型时，省略 celltype 身份栏。分别整合多个独立子集时对每个对象单独判定。
 
-先取用户指定和当前项目已有的定义。多类型对象为**每个纳入类型**准备 Gene 和 UCell 面板，连同公共面板及适用的连续身份评分，在全部固定细胞上展示。模板的 `panels.preset` 默认为 `null`。只有已确认物种、组织和目标类型属于内置字典的适用范围时，才用它补齐对应类型的缺项。其余缺项按当前对象查找适用来源，并记录依据。[面板选择与评分](references/panels-and-plots.md) · [小鼠肺上皮](references/mouse-lung-panels.md) · [小鼠肺免疫](references/mouse-lung-immune-panels.md) · [小鼠肺基质](references/mouse-lung-stromal-panels.md) · [小鼠肺内皮](references/mouse-lung-endothelial-panels.md)
+先用用户和项目定义，为每个纳入类型准备 Gene、UCell 及适用的身份面板，在同一固定细胞集上展示。模板 `panels.preset` 默认为 `null`。核实物种、组织、发育阶段和目标类型后，按需用对应预设补缺。未覆盖项另查与对象匹配的来源，记录依据。[面板选择与评分](references/panels-and-plots.md)
 
-小鼠肺用 `scripts/select_mouse_lung_panels.py --list` 核对可选名称。四套预设为 `mouse_lung_epithelial`、`mouse_lung_immune`、`mouse_lung_stromal` 和 `mouse_lung_endothelial`。可按整类导出（`--epithelial`、`--immune`、`--stromal`、`--endothelial`，可组合），或按需指定有序类型，如 `AT2 AM Pericyte aCap`、`ASMC VSMC`。整类导出仅展开基础入口，覆盖其细分信号，不改变对象范围。将谱系证据、RNA 身份与功能状态分开记录。父类与子类不能重复用于组成统计，状态分数不能证明细胞来源。
+- [成人肺四类面板](references/human-lung-panels.md) 使用 `scripts/select_human_lung_panels.py`。四个 `human_lung_*` 预设采用人肺研究、图谱及 Human MSigDB，不引入小鼠同源程序。人肺 `--immune` 包括完整免疫面板，原有 [M01–M11](references/macrophage-ucell.md) 保留在巨噬细胞条目中。
+  需要分阶段的人肺身份映射或逐研究状态评分时，可另用 `human-lung-reference` 在固定 RNA 上计算。其输出与下方小鼠专用的 `mouse_lung_reference` 和 Reference 面板分开使用。
+- 小鼠肺的四个 `mouse_lung_*` 预设使用 `scripts/select_mouse_lung_panels.py`。[上皮](references/mouse-lung-epithelial-panels.md) · [免疫](references/mouse-lung-immune-panels.md) · [基质](references/mouse-lung-stromal-panels.md) · [内皮](references/mouse-lung-endothelial-panels.md)
+
+两个选择器都可用 `--list` 查名称。可组合 `--epithelial`、`--immune`、`--stromal`、`--endothelial`，也可按顺序指定类型，如 `AT2 AM Pericyte aCap`。整类只展开基础入口并覆盖细分信号。选择面板不改变对象范围。按物种分别核对成员和评分，沿用相同的绘图、逐信号排名及系统评价。父子群不能重复计数，状态分数不能证明来源。
 
 预设 Gene、UCell、cellclass 身份、celltype 身份组图统一按 2 行 × 3 列绘图，每页最多 6 项，尾页保留空位。用 `scripts/plot_signal_panels.py` 或等效实现从冻结的细胞值和坐标生成实际图片、色阶、信号 ID 和页码。技术、元数据和簇图使用其专用布局。
 

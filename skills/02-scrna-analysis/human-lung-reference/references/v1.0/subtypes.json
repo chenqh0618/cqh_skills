@@ -1,0 +1,6408 @@
+[
+  {
+    "key": "BPD|pediatric|snRNA|BPD_active_evolving|Alveolar_fibroblast",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_d94f55c6727758",
+      "HLR1_8f88df0eb766c9"
+    ],
+    "location": [
+      0.5507824947958537,
+      0.4921011956408134
+    ],
+    "scale": [
+      0.2445803682961667,
+      0.16236926596722415
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.7794858865478673,
+      -1.080680129268313
+    ],
+    "min_gap": [
+      0.39451786430053837,
+      0.4801269003870849
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|BPD_active_evolving|Secretory",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_c95752c8f4e563",
+      "HLR1_2c0e6ed488185d"
+    ],
+    "location": [
+      0.33012067751650376,
+      0.4670790227462739
+    ],
+    "scale": [
+      0.23670396718019132,
+      0.18241991857821888
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.34967947443441905,
+      -0.18351894133556246
+    ],
+    "min_gap": [
+      0.1105187850322315,
+      0.5142058805578532
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|BPD_chronic|Alveolar_fibroblast",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_54a968ccb86590",
+      "HLR1_dcc72cc349943a"
+    ],
+    "location": [
+      0.4182920285733264,
+      0.36376566796836196
+    ],
+    "scale": [
+      0.2563301635207644,
+      0.17985314373049463
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -1.9330855607360378,
+      -0.31358856720369854
+    ],
+    "min_gap": [
+      0.008518043600080016,
+      1.1401127157538784
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|BPD_chronic|Secretory",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_6299ab5629668e",
+      "HLR1_8404c1ffabcbc0"
+    ],
+    "location": [
+      0.1885261789041514,
+      0.4651892173782868
+    ],
+    "scale": [
+      0.29058326763255155,
+      0.19224048730095009
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      0.22617237470856574,
+      0.17554057151187552
+    ],
+    "min_gap": [
+      0.09595093973274264,
+      0.11033780777711125
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|BPD_healed|Alveolar_fibroblast",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_a6aa9d9bf80a45",
+      "HLR1_09e1182851c04c"
+    ],
+    "location": [
+      0.47790306103744007,
+      0.21282680450314603
+    ],
+    "scale": [
+      0.2713805348171437,
+      0.23956361353540712
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.9708469448981256,
+      -1.0114946893821306
+    ],
+    "min_gap": [
+      0.0029302589644061294,
+      0.2910348216960091
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|BPD_healed|Secretory",
+    "model": "BPD",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_488253215fbf98",
+      "HLR1_9096fb00ce5421"
+    ],
+    "location": [
+      0.2843821280888337,
+      0.4676066619638221
+    ],
+    "scale": [
+      0.15877357393635047,
+      0.1915161311380211
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.7075750247035075,
+      -1.511437086255234
+    ],
+    "min_gap": [
+      1.8016332859458586,
+      0.000954468032861755
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|Healthy|Alveolar_fibroblast",
+    "model": "Pediatric",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_7f3528db86f5a2",
+      "HLR1_eb82f3d5256ed4"
+    ],
+    "location": [
+      0.4083228094977256,
+      0.25369629566456026
+    ],
+    "scale": [
+      0.27860583706195396,
+      0.21780215195306984
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -1.737692521586225,
+      -2.3895657290600836
+    ],
+    "min_gap": [
+      0.005257483691307074,
+      0.001655299860699344
+    ]
+  },
+  {
+    "key": "BPD|pediatric|snRNA|Healthy|Secretory",
+    "model": "Pediatric",
+    "dataset": "BPD",
+    "stage": "pediatric",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_24b781d1f25dbd",
+      "HLR1_0f68fd5de4eb84"
+    ],
+    "location": [
+      0.3014609547094297,
+      0.5116036061376442
+    ],
+    "scale": [
+      0.23126426922041035,
+      0.18760038073163798
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -1.4543159396122618,
+      -1.343743592384211
+    ],
+    "min_gap": [
+      0.14146083258311237,
+      0.7837916992635107
+    ]
+  },
+  {
+    "key": "Banovich|adult|scRNA|Healthy|Lymphatic_EC",
+    "model": "Adult",
+    "dataset": "Banovich",
+    "stage": "adult",
+    "parent": "Lymphatic_EC",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_ea498cbbfacab5",
+      "HLR1_5f5ca3eec59a92"
+    ],
+    "location": [
+      0.22090369984635266,
+      0.4526217375951603
+    ],
+    "scale": [
+      0.16808274641962787,
+      0.16330655593273952
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.10584803792567836,
+      -3.098925945548363
+    ],
+    "min_gap": [
+      1.5347862687782103,
+      0.0013768082116347724
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|Macrophage",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_0f9e2c14a69558",
+      "HLR1_0639850c47355d",
+      "HLR1_146d8634429437"
+    ],
+    "location": [
+      0.5423057415989322,
+      0.4147554457742751,
+      0.5858495138663867
+    ],
+    "scale": [
+      0.16167449367883194,
+      0.17516976169385245,
+      0.21114555195590756
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -1.3814844145648286,
+      -1.8866319071646513
+    ],
+    "min_gap": [
+      0.0,
+      1.8131270131728516,
+      0.0025320806793043826
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|NK",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_863f3fdcf88b4e",
+      "HLR1_e416c68e598a4f",
+      "HLR1_807c8b17e51d6b",
+      "HLR1_abcc1931756a0f"
+    ],
+    "location": [
+      0.4379266881647857,
+      0.5113538259185203,
+      0.47576218481435306,
+      0.45355260061901526
+    ],
+    "scale": [
+      0.1717350027930644,
+      0.1693405415921969,
+      0.1623710080081016,
+      0.15010065320138674
+    ],
+    "enabled": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "min_score": [
+      0.5070260212631555,
+      0.22100840731001922,
+      0.0,
+      0.4689388372706787
+    ],
+    "min_gap": [
+      0.21833662816233756,
+      0.5527929383843847,
+      0.0,
+      0.922745306097935
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|CD4_T",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_c4a471a7bfd76d",
+      "HLR1_cc9a1d592ede6a"
+    ],
+    "location": [
+      0.3114510994380531,
+      0.2858678804192493
+    ],
+    "scale": [
+      0.17290192206345784,
+      0.1336943402990854
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -4.891954354242627,
+      -1.3865840933992368
+    ],
+    "min_gap": [
+      0.004293824296674076,
+      0.2158584248937051
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|B_cell",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "B_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_317824b34d47dd",
+      "HLR1_f8bfc96e2421f9",
+      "HLR1_8239cf81b129a3",
+      "HLR1_cbbefb93bb9c22",
+      "HLR1_807ba6998cbbc7",
+      "HLR1_2bbc8d74d11f73",
+      "HLR1_47cccdeb3d1d06",
+      "HLR1_1f471d66be9f31",
+      "HLR1_a3b403da55b5fb",
+      "HLR1_817017cdcebd49"
+    ],
+    "location": [
+      0.2198842067213492,
+      0.416420388880439,
+      0.2991899609309907,
+      0.26061882327896224,
+      0.19801062307347075,
+      0.12544007728890802,
+      -0.038291279926776146,
+      0.06994996949361168,
+      0.20533759733511064,
+      0.18145633561931918
+    ],
+    "scale": [
+      0.1975810469968746,
+      0.20097839729179653,
+      0.21767574761314418,
+      0.2185821611184581,
+      0.202622094368435,
+      0.22739142545298532,
+      0.1955166526238161,
+      0.2312119182042188,
+      0.22220292266560449,
+      0.19934747108812365
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "min_score": [
+      0.508002113258903,
+      0.0,
+      1.6147754286782068,
+      1.4785651648713227,
+      0.0,
+      0.4603382631271092,
+      0.7329862210611465,
+      0.14493504679153382,
+      1.0200374980350824,
+      0.0
+    ],
+    "min_gap": [
+      0.039038365324554465,
+      0.0,
+      0.2872774609946111,
+      0.46242517080930495,
+      0.0,
+      0.22134525906956784,
+      0.6171266934250205,
+      0.17870987649468645,
+      0.304486576415519,
+      0.0
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|HSPC",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "HSPC",
+    "grade": "author",
+    "ids": [
+      "HLR1_dd3642ef6de07d",
+      "HLR1_a95000ac7c62e6",
+      "HLR1_29781bd3a377a9",
+      "HLR1_6c2ca8791e0e2a",
+      "HLR1_166ca4a010a09b",
+      "HLR1_92e3b7c80cd6cc"
+    ],
+    "location": [
+      0.23789250127727798,
+      -0.11153602755591116,
+      -0.002460044353318909,
+      0.07968043374269737,
+      -0.08820436678452748,
+      -0.23759034349007038
+    ],
+    "scale": [
+      0.22994711617957891,
+      0.2631696402214745,
+      0.17637221426883032,
+      0.17437043395600824,
+      0.3825388349173802,
+      0.2505622092514674
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.8114320981635543,
+      0.40363577351438107,
+      -0.2924378772770939,
+      -1.4052375937994923,
+      -1.044390948707696,
+      0.445616286495051
+    ],
+    "min_gap": [
+      0.13656026152058703,
+      0.6705931284942188,
+      0.13200911518895933,
+      0.0037506280488678323,
+      0.013746156361424067,
+      0.7488438268192876
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|ILC",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_16dd55d16083d0",
+      "HLR1_f96d3200a19453",
+      "HLR1_10278baf3b437c"
+    ],
+    "location": [
+      0.20661863109568873,
+      0.35433387689920326,
+      0.21920650833216343
+    ],
+    "scale": [
+      0.1641043087256553,
+      0.17959076926633416,
+      0.1888849965745856
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -4.1857353422347945,
+      0.6716153120753044,
+      -3.4236728776368373
+    ],
+    "min_gap": [
+      0.0036098501025874086,
+      0.5269725780466036,
+      0.0012914974379593103
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|DC",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "DC",
+    "grade": "author",
+    "ids": [
+      "HLR1_d3492381d52552",
+      "HLR1_af403f75ce0a00"
+    ],
+    "location": [
+      0.47571359313586475,
+      -0.27513046250650847
+    ],
+    "scale": [
+      0.2144660806278146,
+      0.3491272917316774
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.9142683290216214,
+      -0.5593002927884252
+    ],
+    "min_gap": [
+      0.007574844294538918,
+      1.4889057490882496
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|Classical_monocyte",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "Monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_59f0b3cee6dd60",
+      "HLR1_43f9aad19cb3f4"
+    ],
+    "location": [
+      0.4988473580764223,
+      0.4403832813865776
+    ],
+    "scale": [
+      0.16804351153658714,
+      0.1531937606090062
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.0895313190850997,
+      0.04398583079524168
+    ],
+    "min_gap": [
+      0.004374236285462796,
+      1.3791798031044582
+    ]
+  },
+  {
+    "key": "Barnes|fetal|scRNA|Healthy|T_cell",
+    "model": "Fetal",
+    "dataset": "Barnes",
+    "stage": "fetal",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_2d1c35758c34de",
+      "HLR1_06edeb57019ed1"
+    ],
+    "location": [
+      0.3391607183494131,
+      0.300217321737899
+    ],
+    "scale": [
+      0.1786566290806989,
+      0.15558445236124308
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -3.736991301375222,
+      -4.829911684739395
+    ],
+    "min_gap": [
+      0.0014551176198702165,
+      0.0003590867511131246
+    ]
+  },
+  {
+    "key": "Deprez|adult|scRNA|Healthy|Smooth_muscle",
+    "model": "Adult",
+    "dataset": "Deprez",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_a0f52760ea6cf1",
+      "HLR1_b8f587f8de454e"
+    ],
+    "location": [
+      0.16896358677690626,
+      0.501572014682309
+    ],
+    "scale": [
+      0.279651096267079,
+      0.30346467586732606
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5400600161006148,
+      -1.2554272963186601
+    ],
+    "min_gap": [
+      0.05080382916950624,
+      0.060709943167501335
+    ]
+  },
+  {
+    "key": "Emphysema_AT2|adult|scRNA|Emphysema|AT2",
+    "model": "Emphysema",
+    "dataset": "Emphysema_AT2",
+    "stage": "adult",
+    "parent": "AT2",
+    "grade": "author",
+    "ids": [
+      "HLR1_2377e32c7fd352",
+      "HLR1_af58cc3cb132c5"
+    ],
+    "location": [
+      0.2264475645354812,
+      -0.32936229920262394
+    ],
+    "scale": [
+      0.30555727111429054,
+      0.2912270608841239
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.06983851427427881,
+      -0.008429710905693083
+    ],
+    "min_gap": [
+      0.33389878641763904,
+      0.0030729490958205097
+    ]
+  },
+  {
+    "key": "Emphysema_AT2|adult|scRNA|Healthy|AT2",
+    "model": "Adult",
+    "dataset": "Emphysema_AT2",
+    "stage": "adult",
+    "parent": "AT2",
+    "grade": "author",
+    "ids": [
+      "HLR1_71632e6ef562cb",
+      "HLR1_23d47107e92c5d"
+    ],
+    "location": [
+      0.20615275261958718,
+      -0.11440185900216238
+    ],
+    "scale": [
+      0.2691334734351716,
+      0.26521483268765883
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.5001486124943776,
+      0.4866137793741343
+    ],
+    "min_gap": [
+      1.0754787777843884,
+      0.0006583762894315365
+    ]
+  },
+  {
+    "key": "Emphysema_structural|adult|scRNA|Emphysema|Fibroblast",
+    "model": "Emphysema",
+    "dataset": "Emphysema_structural",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_66941212930505",
+      "HLR1_4516b2a0209e60"
+    ],
+    "location": [
+      0.5487473734397538,
+      0.4013837808355891
+    ],
+    "scale": [
+      0.17450632364707613,
+      0.20506084944470743
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.8835932416972176,
+      -0.9077172261948963
+    ],
+    "min_gap": [
+      0.015833247598403453,
+      0.004449150297009596
+    ]
+  },
+  {
+    "key": "Emphysema_structural|adult|scRNA|Healthy|Fibroblast",
+    "model": "Adult",
+    "dataset": "Emphysema_structural",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_7de6da9632c869",
+      "HLR1_b6dc86ef7f0615"
+    ],
+    "location": [
+      0.5542164785482393,
+      0.40400983197919077
+    ],
+    "scale": [
+      0.1835838355454801,
+      0.19199371452960887
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3830856938225433,
+      -1.8156946807867052
+    ],
+    "min_gap": [
+      0.005378844739929833,
+      0.010291059121936341
+    ]
+  },
+  {
+    "key": "GSE131907|adult|scRNA|NonTumor|CD4_T",
+    "model": "NonTumor",
+    "dataset": "GSE131907",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_311a3e40e146a6",
+      "HLR1_3b04240c6f4e8a",
+      "HLR1_3ff8e377ac204e"
+    ],
+    "location": [
+      0.38799023658562243,
+      0.080902994979183,
+      0.11866030938769186
+    ],
+    "scale": [
+      0.12457566598662902,
+      0.16626309378605042,
+      0.15462326080484456
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -2.008183802131412,
+      0.48596480608937415,
+      0.6616656135009432
+    ],
+    "min_gap": [
+      0.00017362704487111635,
+      1.6994333087963454,
+      0.7822100043974157
+    ]
+  },
+  {
+    "key": "GSE131907|adult|scRNA|NonTumor|CD8_T",
+    "model": "NonTumor",
+    "dataset": "GSE131907",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_a33f1e58a03cdb",
+      "HLR1_165284dbb99e51",
+      "HLR1_b163c71bc100c1",
+      "HLR1_1f3acf3c608232"
+    ],
+    "location": [
+      0.4673254100213729,
+      0.4554923026452423,
+      0.4420629159218737,
+      0.35358741695651996
+    ],
+    "scale": [
+      0.10840444360672133,
+      0.1232060479590929,
+      0.11414827810313438,
+      0.11834189184322266
+    ],
+    "enabled": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "min_score": [
+      0.0,
+      0.10491661748241679,
+      1.9536779653557892,
+      0.0
+    ],
+    "min_gap": [
+      0.0,
+      0.0008484871592617238,
+      1.3748862853926331,
+      0.0
+    ]
+  },
+  {
+    "key": "GSE131907|adult|scRNA|NonTumor|Fibroblast",
+    "model": "NonTumor",
+    "dataset": "GSE131907",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_96aa6d51d42543",
+      "HLR1_9247006d09d470"
+    ],
+    "location": [
+      0.4856747563571339,
+      0.5042626901389212
+    ],
+    "scale": [
+      0.19713629238675315,
+      0.25241629192216514
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.7362068159025925,
+      -1.0328922333944421
+    ],
+    "min_gap": [
+      0.01273018625663136,
+      0.017836688523243494
+    ]
+  },
+  {
+    "key": "GSE131907|adult|scRNA|NonTumor|Endothelial_other",
+    "model": "NonTumor",
+    "dataset": "GSE131907",
+    "stage": "adult",
+    "parent": "Endothelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_47843edb88b47f",
+      "HLR1_82b83f4a8394bf",
+      "HLR1_2ba40fb01d99a9",
+      "HLR1_278a441fc64711"
+    ],
+    "location": [
+      -0.12754192366947925,
+      0.16245842098989952,
+      0.23532963723848047,
+      0.066459262141357
+    ],
+    "scale": [
+      0.17941489068502323,
+      0.24381213067497554,
+      0.2601284138914358,
+      0.17585894965704948
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.827835271818259,
+      -0.20117218026760517,
+      -0.12496221712921346,
+      2.645207168874216
+    ],
+    "min_gap": [
+      0.701612279341814,
+      8.901346722267611e-06,
+      0.0005689943518770724,
+      2.267625704550888
+    ]
+  },
+  {
+    "key": "GSE131907|adult|scRNA|NonTumor|B_cell",
+    "model": "NonTumor",
+    "dataset": "GSE131907",
+    "stage": "adult",
+    "parent": "B_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_ab491a3094de55",
+      "HLR1_bc1b6bee0c2e35",
+      "HLR1_21ca5e811f9af5"
+    ],
+    "location": [
+      -0.026121372626196314,
+      0.15209469972540013,
+      -0.263872509525227
+    ],
+    "scale": [
+      0.24233020523682253,
+      0.2919493865351534,
+      0.28321727629802046
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.6898553206433428,
+      -1.829006615598827,
+      0.6561597991743455
+    ],
+    "min_gap": [
+      0.03740208079514129,
+      0.16848428105348198,
+      1.2718566609500834
+    ]
+  },
+  {
+    "key": "GSE135893|adult|scRNA|IPF|Fibroblast",
+    "model": "IPF",
+    "dataset": "GSE135893",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_f5e3889fc8cc16",
+      "HLR1_6bbcab91b9afbb"
+    ],
+    "location": [
+      0.48244526258692577,
+      0.45133584078394606
+    ],
+    "scale": [
+      0.19117764698161138,
+      0.14864281783904473
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.21777574150162252,
+      -1.4197148423809878
+    ],
+    "min_gap": [
+      0.7679849401936049,
+      0.07019201991593904
+    ]
+  },
+  {
+    "key": "GSE135893|adult|scRNA|IPF|Secretory",
+    "model": "IPF",
+    "dataset": "GSE135893",
+    "stage": "adult",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_546812e63b77b8",
+      "HLR1_b6819232e9cb64",
+      "HLR1_b7185e0b788a59"
+    ],
+    "location": [
+      0.2482760865626179,
+      0.5124176001970281,
+      0.36472222328798937
+    ],
+    "scale": [
+      0.29065342455555965,
+      0.18375567863160633,
+      0.19741292118013198
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.041438167183777797,
+      -0.3355345623448884,
+      -1.1911340993719184
+    ],
+    "min_gap": [
+      0.5576838704899724,
+      0.26528405433448177,
+      0.44270857730896374
+    ]
+  },
+  {
+    "key": "GSE135893|adult|scRNA|NSIP|Secretory",
+    "model": "ILD",
+    "dataset": "GSE135893",
+    "stage": "adult",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_661fc538e1a4b4",
+      "HLR1_6492786b755a97",
+      "HLR1_1d5b809ff6a7ee"
+    ],
+    "location": [
+      0.2606731129701585,
+      0.19328456663900526,
+      0.029882985819208417
+    ],
+    "scale": [
+      0.3080909947795153,
+      0.17785230359190426,
+      0.1742790804625472
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.41994009285655376,
+      -0.9564230159699443,
+      -0.54919660481226
+    ],
+    "min_gap": [
+      0.5580109054912693,
+      1.1268952881594883,
+      0.010326217037193941
+    ]
+  },
+  {
+    "key": "GSE135893|adult|scRNA|Sarcoidosis|Secretory",
+    "model": "ILD",
+    "dataset": "GSE135893",
+    "stage": "adult",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_55c78427b924ce",
+      "HLR1_e902ce7685c145"
+    ],
+    "location": [
+      0.17611172232539524,
+      0.47716017361427215
+    ],
+    "scale": [
+      0.16142401557995156,
+      0.1394100312309542
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.0955541728699298,
+      -1.0051116697405482
+    ],
+    "min_gap": [
+      0.2815701360107604,
+      0.008544166524169172
+    ]
+  },
+  {
+    "key": "GSE135893|adult|scRNA|cHP|Secretory",
+    "model": "ILD",
+    "dataset": "GSE135893",
+    "stage": "adult",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_2b20a091412844",
+      "HLR1_8534d5d3d20933",
+      "HLR1_f660c09e4870db"
+    ],
+    "location": [
+      0.33531814523059206,
+      0.3954308004229199,
+      0.26326381690286876
+    ],
+    "scale": [
+      0.2953371002424894,
+      0.1899308616596483,
+      0.1773619061474418
+    ],
+    "enabled": [
+      false,
+      true,
+      false
+    ],
+    "min_score": [
+      0.0,
+      -1.906875291569426,
+      0.0
+    ],
+    "min_gap": [
+      0.0,
+      0.1603326941524228,
+      0.0
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|COPD|ILC",
+    "model": "COPD",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_bb2c2e7aa36536",
+      "HLR1_f1ecd721203fca"
+    ],
+    "location": [
+      0.34809139790043764,
+      0.31162989091027327
+    ],
+    "scale": [
+      0.18341740529526776,
+      0.13548857486800395
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -2.6984800769438837,
+      -0.467767993315445
+    ],
+    "min_gap": [
+      0.009683333260839255,
+      0.4261170165332511
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|COPD|Capillary_EC",
+    "model": "COPD",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "Capillary_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_29926d6cd20c9b",
+      "HLR1_a7593822786403"
+    ],
+    "location": [
+      0.10776656549243645,
+      0.47404650035766366
+    ],
+    "scale": [
+      0.3040469518613847,
+      0.1863808988868797
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.37672071904870896,
+      -1.2117124021621957
+    ],
+    "min_gap": [
+      0.8623109932600614,
+      0.01614871654885086
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|Healthy|ILC",
+    "model": "Adult",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_3c1393307fda5d",
+      "HLR1_59adfa723d9304"
+    ],
+    "location": [
+      0.4008151842987341,
+      0.28258119685502064
+    ],
+    "scale": [
+      0.18117338331413246,
+      0.14946018854166004
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -1.9945952766997619,
+      -0.3427560543539286
+    ],
+    "min_gap": [
+      0.015670315830905723,
+      0.9088589524459074
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|Healthy|Capillary_EC",
+    "model": "Adult",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "Capillary_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_42271f830a6f55",
+      "HLR1_ee755547235874"
+    ],
+    "location": [
+      0.20637816455236427,
+      0.39894978182191515
+    ],
+    "scale": [
+      0.25445953431042456,
+      0.15701567688769666
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5558642944791252,
+      -1.6375987253650435
+    ],
+    "min_gap": [
+      0.6279776592501141,
+      0.04290785471333208
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|IPF|ILC",
+    "model": "IPF",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_7dcd6318226754",
+      "HLR1_a7bff47b52e826"
+    ],
+    "location": [
+      0.35557621213133117,
+      0.2581722942464377
+    ],
+    "scale": [
+      0.1982476876826762,
+      0.15213754194729232
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -3.2047151460663486,
+      -2.8823408306421103
+    ],
+    "min_gap": [
+      0.03613259095214852,
+      0.6166447374992859
+    ]
+  },
+  {
+    "key": "GSE136831|adult|scRNA|IPF|Capillary_EC",
+    "model": "IPF",
+    "dataset": "GSE136831",
+    "stage": "adult",
+    "parent": "Capillary_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_a434e1ce09be1a",
+      "HLR1_6a3db1d6b4dadb"
+    ],
+    "location": [
+      0.16474987823523485,
+      0.43658963709820214
+    ],
+    "scale": [
+      0.2989944566897204,
+      0.1603774528971741
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.2263523219821939,
+      -1.505807780688
+    ],
+    "min_gap": [
+      0.48395884283092244,
+      0.005530524591503716
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|COVID-19|Epithelial_other",
+    "model": "COVID-19",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Epithelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_277745a95c4110",
+      "HLR1_63ff4282e2b3f9"
+    ],
+    "location": [
+      -0.06978834587704302,
+      0.089182917072281
+    ],
+    "scale": [
+      0.16701597187707218,
+      0.19445077798763866
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      0.03356109256779735,
+      -0.24053201714418476
+    ],
+    "min_gap": [
+      0.23672076845087867,
+      0.08078009754585896
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|COVID-19|CD4_T",
+    "model": "COVID-19",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_62d0a31d9a460c",
+      "HLR1_5ff7f0e4af27b6"
+    ],
+    "location": [
+      0.4136886252867423,
+      0.3031552913197692
+    ],
+    "scale": [
+      0.12904370044871705,
+      0.121883026281775
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.9534420045317877,
+      0.3869522421644547
+    ],
+    "min_gap": [
+      0.008516700782261521,
+      1.2684315527294105
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|COVID-19|Endothelial_other",
+    "model": "COVID-19",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Endothelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_b86ebaccc08d18",
+      "HLR1_77aafd74eb928f",
+      "HLR1_55a555b1710510"
+    ],
+    "location": [
+      0.33115757308279087,
+      -0.01699635808437684,
+      0.22722554230570427
+    ],
+    "scale": [
+      0.18548183469660254,
+      0.07788347221230776,
+      0.16226778111307769
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -1.4059329850893834,
+      1.5425983476104772,
+      0.7846875529772974
+    ],
+    "min_gap": [
+      0.08004524313108022,
+      1.4640287141431798,
+      0.9468722349050699
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|COVID-19|Fibroblast",
+    "model": "COVID-19",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_b89ac3867b5c73",
+      "HLR1_cde11462bd5561",
+      "HLR1_8cdf971c92ff44",
+      "HLR1_751819bf74a99d"
+    ],
+    "location": [
+      0.44360601105732844,
+      -0.32342506392604436,
+      0.2390792104290292,
+      0.19767624280260063
+    ],
+    "scale": [
+      0.20328141015216258,
+      0.19435522306498992,
+      0.20373354503484284,
+      0.2760267114131287
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.26287974187278346,
+      1.5776707444090958,
+      1.1872600190189255,
+      -0.5757838424579762
+    ],
+    "min_gap": [
+      0.7213569853566367,
+      1.5309270593831867,
+      1.1675799693272495,
+      0.13639132751987693
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|Healthy|Epithelial_other",
+    "model": "Adult",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Epithelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_e45088d3d18288",
+      "HLR1_acc6295c6b4105"
+    ],
+    "location": [
+      -0.19381921022583476,
+      0.204753796951663
+    ],
+    "scale": [
+      0.24150790911394326,
+      0.3309431865794988
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      0.0,
+      -0.6444516029901308
+    ],
+    "min_gap": [
+      0.0,
+      0.016378069100282833
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|Healthy|CD4_T",
+    "model": "Adult",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_e4663be248e648",
+      "HLR1_45c9a7eefcac30"
+    ],
+    "location": [
+      0.4034410877304975,
+      0.28963880925646335
+    ],
+    "scale": [
+      0.12321317263694928,
+      0.10750077996934551
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.0300766381691373,
+      -0.9542508349838272
+    ],
+    "min_gap": [
+      0.0013810002660166742,
+      1.2718762083857913
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|Healthy|Endothelial_other",
+    "model": "Adult",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Endothelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_fb45c9076c0164",
+      "HLR1_7c3bd83d49307d",
+      "HLR1_dfb15d1119370f"
+    ],
+    "location": [
+      0.3241053450402783,
+      0.16168822898762653,
+      0.2331910364251474
+    ],
+    "scale": [
+      0.20794469552435532,
+      0.09509108154095976,
+      0.16767061872897887
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -0.7558299156468431,
+      -2.631338436387648,
+      1.2008566082884944
+    ],
+    "min_gap": [
+      0.004289994785228068,
+      1.1500798059338235,
+      1.1245781951508695
+    ]
+  },
+  {
+    "key": "GSE171524|adult|snRNA|Healthy|Fibroblast",
+    "model": "Adult",
+    "dataset": "GSE171524",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_23bfcdc95128c6",
+      "HLR1_e6176463a031c9",
+      "HLR1_135b480b0af631",
+      "HLR1_078dacc847c01c"
+    ],
+    "location": [
+      0.36742167820981964,
+      -0.34475264003799505,
+      0.30756737383782146,
+      0.042901516151408886
+    ],
+    "scale": [
+      0.18439868127492598,
+      0.17023930889442201,
+      0.161101826181594,
+      0.16413020143262835
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.8200984137280708,
+      2.0123868578386555,
+      0.7442503141354897,
+      1.9015683628228484
+    ],
+    "min_gap": [
+      0.00303019586502562,
+      0.4592846104396945,
+      0.9213280647032881,
+      0.4714314322096118
+    ]
+  },
+  {
+    "key": "GSE178360|adult|scRNA|Healthy|Basal",
+    "model": "Adult",
+    "dataset": "GSE178360",
+    "stage": "adult",
+    "parent": "Basal",
+    "grade": "author",
+    "ids": [
+      "HLR1_246a5fc86098ac",
+      "HLR1_9c74de510cb1e7",
+      "HLR1_c69a0945c4462c",
+      "HLR1_d48c3d7d040206"
+    ],
+    "location": [
+      0.2730787416919502,
+      0.2858417114297624,
+      0.39584185337177863,
+      0.3629630155848846
+    ],
+    "scale": [
+      0.161123088129275,
+      0.14256395218252052,
+      0.1275969966775893,
+      0.1740218521624416
+    ],
+    "enabled": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "min_score": [
+      -2.049952729249817,
+      0.0,
+      0.0,
+      0.8370649055566441
+    ],
+    "min_gap": [
+      2.4653401294435717,
+      0.0,
+      0.0,
+      0.0063831070336338724
+    ]
+  },
+  {
+    "key": "GSE178360|adult|scRNA|Healthy|TRB_secretory",
+    "model": "Adult",
+    "dataset": "GSE178360",
+    "stage": "adult",
+    "parent": "TRB_secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_90b92e608af800",
+      "HLR1_432e8db72e8757"
+    ],
+    "location": [
+      0.4932564213245417,
+      0.5152537008815764
+    ],
+    "scale": [
+      0.20418209508143018,
+      0.1871881437302484
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.5221353141840543,
+      -2.7965328518202672
+    ],
+    "min_gap": [
+      0.5511189553096063,
+      0.890530641732637
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Arterial_EC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Arterial_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_20aae83a3a1f99",
+      "HLR1_6f8d13ffdf18c0",
+      "HLR1_3ca986db7c078e"
+    ],
+    "location": [
+      0.1435632861899935,
+      0.27050116701508076,
+      0.35175440412003245
+    ],
+    "scale": [
+      0.3841973418122452,
+      0.27932249368817524,
+      0.20797497158039205
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.45358447955401043,
+      -0.24291204346636971,
+      0.04629128337050788
+    ],
+    "min_gap": [
+      0.055938693630683,
+      1.352247819558382,
+      0.01400955824650607
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Immature_EC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Immature_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_be4a6d217082b9",
+      "HLR1_9ecae09ffc58b1",
+      "HLR1_b5b519aa9103e4",
+      "HLR1_c69c892c34206e"
+    ],
+    "location": [
+      0.549769344138231,
+      0.49988961999661335,
+      0.4428767119042486,
+      0.49350576065274737
+    ],
+    "scale": [
+      0.11213971778104682,
+      0.13038096201744234,
+      0.11989066509180656,
+      0.18001872313168113
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.0,
+      0.6315893410697037,
+      1.5955427184595965,
+      0.7902577184295319
+    ],
+    "min_gap": [
+      0.0,
+      0.6412449511546406,
+      1.3474077601994447,
+      1.1283600528239384
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Venous_EC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Venous_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_c913eb90b9ed78",
+      "HLR1_1b1b7a053d8338"
+    ],
+    "location": [
+      0.5959916738008969,
+      0.29251557250263954
+    ],
+    "scale": [
+      0.1278793233956241,
+      0.2459809117228965
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5628673161539168,
+      1.030675204540205
+    ],
+    "min_gap": [
+      0.2681621350559398,
+      0.2610771765079088
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|PNEC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "PNEC",
+    "grade": "author",
+    "ids": [
+      "HLR1_13652cb3b9335e",
+      "HLR1_d86cf64e16b3fa",
+      "HLR1_3bde089b3519b9"
+    ],
+    "location": [
+      0.29049608831494433,
+      0.19444213771218855,
+      0.15691247932920885
+    ],
+    "scale": [
+      0.1987283922987614,
+      0.4317646873250664,
+      0.3888724766686781
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.6614991858569091,
+      0.2388583902504717,
+      -0.8170439263602443
+    ],
+    "min_gap": [
+      0.024033574603522567,
+      0.011356356926378375,
+      0.2705357532855655
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Bud_tip",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Bud_tip",
+    "grade": "author",
+    "ids": [
+      "HLR1_5ff23d46969214",
+      "HLR1_e9726a8094a53c"
+    ],
+    "location": [
+      0.5150795299177133,
+      0.41053894825999954
+    ],
+    "scale": [
+      0.16309907888093242,
+      0.12651678663023638
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -5.878276541942035,
+      -3.8571198378444653
+    ],
+    "min_gap": [
+      1.6972645603628096,
+      0.002395508855749684
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Early_airway",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Early_airway",
+    "grade": "author",
+    "ids": [
+      "HLR1_cf4bb3220d3193",
+      "HLR1_d496d9c1613eb3"
+    ],
+    "location": [
+      0.39390725065814636,
+      0.35608440310938444
+    ],
+    "scale": [
+      0.20648360565283375,
+      0.20646257840443694
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.263544341780758,
+      -1.89975019308686
+    ],
+    "min_gap": [
+      0.7271405130079771,
+      0.0006086450079866379
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|ILC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_17984257ad63e9",
+      "HLR1_597cb852265c35"
+    ],
+    "location": [
+      0.5303744852126918,
+      0.5147700628619878
+    ],
+    "scale": [
+      0.10792330348017745,
+      0.15025497613906255
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.1104632903054126,
+      -2.2053799496339144
+    ],
+    "min_gap": [
+      1.3357645862008845,
+      0.011606332625507962
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|DC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "DC",
+    "grade": "author",
+    "ids": [
+      "HLR1_06788eddab0747",
+      "HLR1_374bad3ef2373e"
+    ],
+    "location": [
+      0.408162311634062,
+      0.5798067836597093
+    ],
+    "scale": [
+      0.16570228433275358,
+      0.17601664775485895
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.3902727820239456,
+      -2.0527936232570414
+    ],
+    "min_gap": [
+      0.9729583026912321,
+      0.002445530418350196
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Macrophage",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_53b533f0ddb9e2",
+      "HLR1_5cd38799e600e3",
+      "HLR1_f861eca4340578"
+    ],
+    "location": [
+      0.5894716006725874,
+      0.5531046266901353,
+      0.38100099456059305
+    ],
+    "scale": [
+      0.20020325545652665,
+      0.17372855002431342,
+      0.28757897845530866
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3167431074379423,
+      0.29493093186913044,
+      2.045673760812195
+    ],
+    "min_gap": [
+      0.7801314630077062,
+      0.32061091013243237,
+      1.811739244374026
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Monocyte",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_738e31dd5473d8",
+      "HLR1_10db434c999154",
+      "HLR1_e47f635389a134"
+    ],
+    "location": [
+      0.4998827961790133,
+      0.49840193117280174,
+      0.2734521675648293
+    ],
+    "scale": [
+      0.10712194552144752,
+      0.2854225419987957,
+      0.39760016239618434
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8779968546506651,
+      -1.8631787600647352,
+      1.2553531348301181
+    ],
+    "min_gap": [
+      2.3545692227623043,
+      0.3802290197264859,
+      0.011040036945833998
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Immune_other",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Immune_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_b86b95dd0fffc9",
+      "HLR1_1f4ec500dbc3c3",
+      "HLR1_6841fe62cf0eb9",
+      "HLR1_e94e65379165cc",
+      "HLR1_b1548d6cccc0c6"
+    ],
+    "location": [
+      -0.2542357864503031,
+      -0.4012981921709955,
+      0.2887419659548626,
+      0.2507312958326955,
+      0.3062053648740888
+    ],
+    "scale": [
+      0.3698191531596297,
+      0.363689357315928,
+      0.38155380750760204,
+      0.40319437958046206,
+      0.3415833148736877
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -0.03854087783557698,
+      1.2267670004661706,
+      0.4729284514966021,
+      0.0,
+      0.6908410468039271
+    ],
+    "min_gap": [
+      0.0020688093772861516,
+      0.7576759155933729,
+      0.2717669026964595,
+      0.0,
+      0.6744971383448688
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Airway_SMC",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_76b2ade44397f4",
+      "HLR1_e27894657c58a9",
+      "HLR1_23058f1c5a0743"
+    ],
+    "location": [
+      0.1983539921409912,
+      0.2590940053224586,
+      0.31105554377757966
+    ],
+    "scale": [
+      0.3602668891678968,
+      0.22863859909511644,
+      0.288072531208937
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.644018294312263,
+      -0.3633923855442806,
+      0.8305002243401102
+    ],
+    "min_gap": [
+      0.0023896089343835025,
+      0.7823860239101686,
+      0.31020798389630716
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Adventitial_fibroblast",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Adventitial_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_d01465f48e9f72",
+      "HLR1_53e65d7c12a51e"
+    ],
+    "location": [
+      0.38701135890144855,
+      0.4918957222659469
+    ],
+    "scale": [
+      0.15033938660916557,
+      0.18433130362458144
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.04241787595470795,
+      -2.1361700817183467
+    ],
+    "min_gap": [
+      0.21955766428014495,
+      0.49145755403571895
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Early_mesenchyme",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Early_mesenchyme",
+    "grade": "author",
+    "ids": [
+      "HLR1_2987e928f62eb9",
+      "HLR1_7d0096a8285c91",
+      "HLR1_6c1f7b6404820b",
+      "HLR1_1a2256588f390c",
+      "HLR1_596c007c562e98"
+    ],
+    "location": [
+      0.5272905725819889,
+      0.5511761808527149,
+      0.5886308295111353,
+      0.2843475436318714,
+      0.4957280559171402
+    ],
+    "scale": [
+      0.19133777731167834,
+      0.16770137213694475,
+      0.18312730614149453,
+      0.14651890816911284,
+      0.1734811508385915
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.0,
+      0.0,
+      0.0,
+      1.4232297189994163,
+      1.6639725776299776
+    ],
+    "min_gap": [
+      0.0,
+      0.0,
+      0.0,
+      2.3184034070658486,
+      0.7364902174858712
+    ]
+  },
+  {
+    "key": "GSE215895|fetal|scRNA|Healthy|Fibroblast",
+    "model": "Fetal",
+    "dataset": "GSE215895",
+    "stage": "fetal",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_55164503e90f19",
+      "HLR1_0856fa412b5133"
+    ],
+    "location": [
+      0.43340838758397326,
+      0.34368880053485396
+    ],
+    "scale": [
+      0.19521262552769625,
+      0.17307550478203126
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.9393530405863901,
+      -2.108462397698248
+    ],
+    "min_gap": [
+      0.07927783925373114,
+      0.31658637088216784
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Basal",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Basal",
+    "grade": "author",
+    "ids": [
+      "HLR1_ac7d67a5e8e45d",
+      "HLR1_86145f412f518c"
+    ],
+    "location": [
+      -0.08236906095126689,
+      0.48217661506626597
+    ],
+    "scale": [
+      0.21383266542274695,
+      0.5211715685292372
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -1.1817243458716813,
+      0.14885056527515833
+    ],
+    "min_gap": [
+      0.8692602408140844,
+      0.5326489943178749
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Bud_tip",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Bud_tip",
+    "grade": "author",
+    "ids": [
+      "HLR1_3a76813f3fce5c",
+      "HLR1_c0adb26982be75"
+    ],
+    "location": [
+      0.35691622306175463,
+      0.3496283660004623
+    ],
+    "scale": [
+      0.17008957619830642,
+      0.13657516126016073
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3696520830898735,
+      -3.074681086795436
+    ],
+    "min_gap": [
+      0.0008069873579890363,
+      0.2961185131054278
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Immune_other",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Immune_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_231806dc6e114d",
+      "HLR1_1e849ee351ac23",
+      "HLR1_ddbe755afc8f33"
+    ],
+    "location": [
+      0.21887570482596666,
+      0.2045633002919736,
+      -0.002225932166213204
+    ],
+    "scale": [
+      0.3775281338744742,
+      0.3394780178184852,
+      0.21150875515689246
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -0.9627637457623225,
+      0.3755646991608276,
+      -1.253800617392077
+    ],
+    "min_gap": [
+      0.0003062785483029795,
+      0.43981082364508384,
+      0.0037097111427965568
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Fibroblast",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_36b29c74071ea6",
+      "HLR1_ce4cc2858c6255",
+      "HLR1_0c1bb2fa525100"
+    ],
+    "location": [
+      0.22479377088191232,
+      0.3749457462570418,
+      0.48795570734933297
+    ],
+    "scale": [
+      0.13027799352753328,
+      0.2229854970881405,
+      0.17657934347132107
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.8518361517984493,
+      -2.0556611378986918,
+      -1.5065143863235424
+    ],
+    "min_gap": [
+      0.00012471992276952282,
+      0.7234808411624495,
+      0.5583947374303745
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Endothelial_other",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Endothelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_a09108c39dbcb8",
+      "HLR1_e487d4b38b1b32"
+    ],
+    "location": [
+      0.3153174826344843,
+      0.24730391924540915
+    ],
+    "scale": [
+      0.16373123227980552,
+      0.12762685916396682
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -2.086747149507616,
+      -0.09197011546834903
+    ],
+    "min_gap": [
+      1.3387510301309145,
+      0.8549829175002444
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Lymphatic_EC",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Lymphatic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_c28af750384a09",
+      "HLR1_538c11f9ba593c"
+    ],
+    "location": [
+      0.44093958153215734,
+      0.4136132500920668
+    ],
+    "scale": [
+      0.19035964487222995,
+      0.16364146723858497
+    ],
+    "enabled": [
+      true,
+      false
+    ],
+    "min_score": [
+      -0.6733378728894521,
+      0.0
+    ],
+    "min_gap": [
+      0.0010691776128156638,
+      0.0
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Macrophage",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_2f3dfd6c767269",
+      "HLR1_62f2d6fad7ee10",
+      "HLR1_564fae56ddf140",
+      "HLR1_a9384ea0b70926"
+    ],
+    "location": [
+      0.00036156015441423224,
+      0.39645814390659034,
+      0.44557714491314915,
+      0.5137660237959548
+    ],
+    "scale": [
+      0.2207504704812938,
+      0.26238467084268635,
+      0.3114024367776836,
+      0.2914872749311032
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.4494469526146598,
+      0.0,
+      0.7518520908942652,
+      -0.12457840145044335
+    ],
+    "min_gap": [
+      1.4549171818712168,
+      0.0,
+      0.04225065182702945,
+      0.1807764690843836
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Monocyte",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_eb104a8d632221",
+      "HLR1_718909a1eb5e48"
+    ],
+    "location": [
+      0.6423694748419306,
+      0.04822518887398753
+    ],
+    "scale": [
+      0.16509293939368427,
+      0.425648061387579
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.4571911849027976,
+      -0.3066598450980774
+    ],
+    "min_gap": [
+      0.006783790696921921,
+      1.2267565226733146
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Early_airway",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Early_airway",
+    "grade": "author",
+    "ids": [
+      "HLR1_e02eebc9872eec",
+      "HLR1_8536980a0159f5",
+      "HLR1_50549d6a3b2ec4"
+    ],
+    "location": [
+      0.20760091142773812,
+      0.27035692234796865,
+      0.3710560035340156
+    ],
+    "scale": [
+      0.20408194789729686,
+      0.13986436502415722,
+      0.17700721794302082
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5605682286743046,
+      -1.8635450100119426,
+      -1.9190822555214009
+    ],
+    "min_gap": [
+      0.9868556839572697,
+      0.4300780375393235,
+      0.13780870933651174
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Epithelial_other",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Epithelial_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_a18652f71323e0",
+      "HLR1_ae6d6da40ec941",
+      "HLR1_26283076497eeb",
+      "HLR1_b1b9854f4be46b",
+      "HLR1_62ca7573a9b3c1"
+    ],
+    "location": [
+      -0.11306143605409216,
+      -0.19149272856384364,
+      -0.032043522149405826,
+      -0.12908023985552858,
+      0.11597935041698804
+    ],
+    "scale": [
+      0.3305144170495545,
+      0.2870877023136532,
+      0.23522039662956262,
+      0.1905855750859392,
+      0.2738198112571714
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -0.16825419702114142,
+      0.9071721868448688,
+      0.7118628026091071,
+      -0.2689110857212037,
+      0.8727558495109876
+    ],
+    "min_gap": [
+      0.005241381698466624,
+      0.5764830873921013,
+      0.0016472112911572467,
+      0.6932529458142561,
+      0.9143436700672697
+    ]
+  },
+  {
+    "key": "GSE264407|fetal|scRNA|Healthy|Secretory",
+    "model": "Fetal",
+    "dataset": "GSE264407",
+    "stage": "fetal",
+    "parent": "Secretory",
+    "grade": "author",
+    "ids": [
+      "HLR1_d56e9aea1fd485",
+      "HLR1_51221080e890e1"
+    ],
+    "location": [
+      0.2257651327278385,
+      -0.2086635655089483
+    ],
+    "scale": [
+      0.31382790071998595,
+      0.4378996724443107
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.38661111016098315,
+      -0.5286916239291434
+    ],
+    "min_gap": [
+      0.0013373827728409282,
+      0.4183611686458816
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|NK",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_cdff93b8570189",
+      "HLR1_0cb9a6f6b97d23",
+      "HLR1_12ef04f17cea85"
+    ],
+    "location": [
+      0.5642339467642988,
+      0.6793435409518219,
+      0.6366970281505945
+    ],
+    "scale": [
+      0.15407625647239256,
+      0.0972520805282834,
+      0.11160382849936079
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.4369609780064472,
+      -3.3842162734298595,
+      -2.3978751761152846
+    ],
+    "min_gap": [
+      0.13850340626587135,
+      0.5762011460086975,
+      0.5440897649784545
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|CD4_T",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_6a4354e64cb43d",
+      "HLR1_ecb23fb65d46f5"
+    ],
+    "location": [
+      0.5227034681153738,
+      0.4307082777252958
+    ],
+    "scale": [
+      0.13390912482918615,
+      0.09679873500327377
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -3.4411108890703836,
+      -1.9465267308656207
+    ],
+    "min_gap": [
+      0.0006106616712373558,
+      0.5624987351248754
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|B_cell",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "B_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_ef75bf3b34102b",
+      "HLR1_edc18fb87f1a35",
+      "HLR1_3cfae29ba652bb",
+      "HLR1_a479186dcea10a",
+      "HLR1_f659ea4ef2a477",
+      "HLR1_037632cc9ae3d5",
+      "HLR1_ad3dfd69cb0d61",
+      "HLR1_6963f560e139e9",
+      "HLR1_da2f5e862946cf",
+      "HLR1_18310b0e46795c"
+    ],
+    "location": [
+      0.30284303843749466,
+      0.39379656079187686,
+      0.4947952311987161,
+      0.4940616110291899,
+      0.37119055729427286,
+      0.48608825626307345,
+      0.32957054015525683,
+      0.2377017584522454,
+      0.38630277566319826,
+      0.3114766311482766
+    ],
+    "scale": [
+      0.12860175012472772,
+      0.14571026148998445,
+      0.15858969523910818,
+      0.16283011556069069,
+      0.18173577890064296,
+      0.1740407494295611,
+      0.22332507680715438,
+      0.21411929614974945,
+      0.19953156234737127,
+      0.21957065284043076
+    ],
+    "enabled": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      0.0,
+      -1.3560585294969565,
+      0.0,
+      -0.16911216591618033,
+      0.8934205941352691,
+      -0.38084404470536554,
+      0.7985298078393759,
+      0.8288441561466643,
+      0.9379318066611918
+    ],
+    "min_gap": [
+      0.0,
+      0.0,
+      0.5323879704787473,
+      0.0,
+      0.002099265497325309,
+      0.024823256163299504,
+      0.02711606290216584,
+      0.2722941300056705,
+      0.10946767697468612,
+      0.2869450588402169
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Macrophage",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_6ae9303f2ff547",
+      "HLR1_79aa0fb95348e0"
+    ],
+    "location": [
+      0.7846002644478927,
+      0.6633379527279072
+    ],
+    "scale": [
+      0.11456908915913468,
+      0.17603153317517187
+    ],
+    "enabled": [
+      false,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -2.7068695096708706
+    ],
+    "min_gap": [
+      0.0,
+      0.00024949368023574614
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Ciliated",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_9d2c63528b1245",
+      "HLR1_1eb14954d2f75f"
+    ],
+    "location": [
+      0.8828795132505198,
+      0.8416010773014321
+    ],
+    "scale": [
+      0.08640584571516874,
+      0.08457341411089818
+    ],
+    "enabled": [
+      true,
+      false
+    ],
+    "min_score": [
+      -5.062310195772387,
+      0.0
+    ],
+    "min_gap": [
+      6.308851480985034e-05,
+      0.0
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Early_airway",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Early_airway",
+    "grade": "author",
+    "ids": [
+      "HLR1_8efbfd4f8d3c7d",
+      "HLR1_cd79a335bcd3bd",
+      "HLR1_8f032528aa3420"
+    ],
+    "location": [
+      -0.09764894691700132,
+      0.06030729168873487,
+      0.0035722719267725824
+    ],
+    "scale": [
+      0.17435468575179677,
+      0.20418488312779765,
+      0.12968814784457308
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.5338194709988,
+      1.0760192595240663,
+      -0.025713986559967383
+    ],
+    "min_gap": [
+      0.16590031487837592,
+      0.0006999226056150221,
+      0.045313616128298734
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Capillary_EC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Capillary_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_6524c9a4d8f4ae",
+      "HLR1_be18a1ff76688b",
+      "HLR1_8a996b906ce901"
+    ],
+    "location": [
+      0.204950435646562,
+      0.5080963695918285,
+      0.5071364350608569
+    ],
+    "scale": [
+      0.20604456532149623,
+      0.11745692557188107,
+      0.11130318675920782
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.512681670929606,
+      -1.5022655960911773,
+      0.14018085770888966
+    ],
+    "min_gap": [
+      0.3431393332562961,
+      1.152871462502386,
+      0.0009900431466717263
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Early_mesenchyme",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Early_mesenchyme",
+    "grade": "author",
+    "ids": [
+      "HLR1_c7fb1ee37682f6",
+      "HLR1_619ae5ec9e41e4",
+      "HLR1_2c77882ea76008",
+      "HLR1_51708e8aad03c2"
+    ],
+    "location": [
+      -0.0889374508892481,
+      -0.10498379929390149,
+      0.007741674238807464,
+      0.2619485668144349
+    ],
+    "scale": [
+      0.11909275812531617,
+      0.24474583330970098,
+      0.21625975644776346,
+      0.2422377578678795
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      1.1626931320969303,
+      2.5201144016560493,
+      1.7907105820673341,
+      -0.6115296429241794
+    ],
+    "min_gap": [
+      0.85018912041304,
+      1.320684258669166,
+      0.06755066899285393,
+      0.009021643246977962
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Mesothelial",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Mesothelial",
+    "grade": "author",
+    "ids": [
+      "HLR1_7eeb1cc9aead38",
+      "HLR1_f492093c8b0a6a",
+      "HLR1_e5787c1cc3e50b"
+    ],
+    "location": [
+      0.4533915234745542,
+      0.34807182652668606,
+      0.5002860388221848
+    ],
+    "scale": [
+      0.18270489468863127,
+      0.31037870101507303,
+      0.19194132664466984
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.9887853143980936,
+      -0.33968611067694604,
+      -0.2325650374369756
+    ],
+    "min_gap": [
+      0.04082880459072208,
+      0.00031310483567348335,
+      0.09637642197165333
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Stalk",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Stalk",
+    "grade": "author",
+    "ids": [
+      "HLR1_5ca1248255af31",
+      "HLR1_3c373a3417f5b0",
+      "HLR1_804ee1b82bbed3"
+    ],
+    "location": [
+      0.11492637840736836,
+      0.2848259195141806,
+      0.1329585983721876
+    ],
+    "scale": [
+      0.32212433959095454,
+      0.2355625990952237,
+      0.14364251444227388
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.9534519053213166,
+      -0.4363910264666339,
+      -0.6583649587145236
+    ],
+    "min_gap": [
+      0.005986901935072703,
+      0.04043293605322959,
+      0.947377114724723
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Bud_tip",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Bud_tip",
+    "grade": "author",
+    "ids": [
+      "HLR1_7fb3428a02b353",
+      "HLR1_56c93a429393c4"
+    ],
+    "location": [
+      0.48746199979247457,
+      0.05524794786682317
+    ],
+    "scale": [
+      0.17491728180127236,
+      0.08890059577967184
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.0233656584655937,
+      -1.5438142606985095
+    ],
+    "min_gap": [
+      0.0032110941869970093,
+      0.02518527472665988
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|PNEC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "PNEC",
+    "grade": "author",
+    "ids": [
+      "HLR1_282cca98cda840",
+      "HLR1_31e51ee7743702",
+      "HLR1_49e8df4561828a",
+      "HLR1_e80c557d3a07c7",
+      "HLR1_8b65d821bacccc"
+    ],
+    "location": [
+      0.25551807032361173,
+      0.06515533613819723,
+      0.19082007173909366,
+      0.3529426201850005,
+      0.1477179773822667
+    ],
+    "scale": [
+      0.1112870395689521,
+      0.3103473557441035,
+      0.30418924867657365,
+      0.18836649292710872,
+      0.36210702988117593
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.141455931733913,
+      1.2248865147109425,
+      1.1011315424876993,
+      -1.4439469307042787,
+      -0.7679462443755628
+    ],
+    "min_gap": [
+      0.7263702298351523,
+      0.15361104435165035,
+      0.15144274827781704,
+      0.6722914630581907,
+      0.001233966628462868
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|ILC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "ILC",
+    "grade": "author",
+    "ids": [
+      "HLR1_fed86b7e015767",
+      "HLR1_5c7dbeb8943d22",
+      "HLR1_8ccb5da29e05df"
+    ],
+    "location": [
+      0.35513279274826776,
+      0.3868439802147649,
+      0.2842072305752499
+    ],
+    "scale": [
+      0.1867039237089969,
+      0.1469309951214723,
+      0.17988229986513196
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.0349263515574292,
+      -0.37296724943802884,
+      -1.9337562270727209
+    ],
+    "min_gap": [
+      0.046885439163183606,
+      0.0005690158181175242,
+      0.10605702658867745
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Lymphatic_EC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Lymphatic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_20bedc355a0be5",
+      "HLR1_dc10b195d2555e",
+      "HLR1_bbc2884e4bb38e"
+    ],
+    "location": [
+      0.48880744288823064,
+      0.5707825164357123,
+      0.27325682746027374
+    ],
+    "scale": [
+      0.13526833316374282,
+      0.1508643283872812,
+      0.15514779935517362
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -1.0378396725585004,
+      0.8861647119762837
+    ],
+    "min_gap": [
+      0.0,
+      0.00976107097481782,
+      0.8813414678582694
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Airway_SMC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_833783079cc068",
+      "HLR1_e5d37eb6595d1b",
+      "HLR1_224eaff96740ea"
+    ],
+    "location": [
+      0.49816396967622584,
+      0.06531649498923275,
+      0.510934348217163
+    ],
+    "scale": [
+      0.1613865612688991,
+      0.0760723485555132,
+      0.19571284877830028
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.393137207486616,
+      -0.32152535227650875,
+      0.5876076500958872
+    ],
+    "min_gap": [
+      0.39730632316933556,
+      1.0536174724156446,
+      0.5467089116980904
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Immune_other",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Immune_other",
+    "grade": "author",
+    "ids": [
+      "HLR1_2d9d60734c1bd0",
+      "HLR1_ffc52890710da0",
+      "HLR1_b1808dbecac522",
+      "HLR1_1bca77c5b063d7"
+    ],
+    "location": [
+      -0.3282172958316456,
+      0.34289986532601985,
+      0.31862515688077697,
+      -0.32166758008610913
+    ],
+    "scale": [
+      0.3414536670322056,
+      0.35690377956117414,
+      0.3374356333996712,
+      0.3922450590858278
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.17013332432243689,
+      0.00039770176090760486,
+      -0.10394973272450071,
+      0.6341223708841681
+    ],
+    "min_gap": [
+      0.30747664104476696,
+      0.010731053480550257,
+      0.019619859896329306,
+      0.6093479447199777
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Myofibroblast",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Myofibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_88881922eb854b",
+      "HLR1_eb65b73730b958",
+      "HLR1_93da2f42530fab"
+    ],
+    "location": [
+      0.3250874143410201,
+      0.3006141058019041,
+      0.26558425560894394
+    ],
+    "scale": [
+      0.10016163132405197,
+      0.1278038099558704,
+      0.1332100731246368
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -3.2211897387901116,
+      1.3244496223324698,
+      1.2402946523263982
+    ],
+    "min_gap": [
+      0.001807035833967685,
+      0.060613702775547,
+      1.4427932804364088
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Monocyte",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_2865b6e89be018",
+      "HLR1_1fec4532ed1df6",
+      "HLR1_7e3e2cc868c965",
+      "HLR1_dda13661cf2ebd"
+    ],
+    "location": [
+      0.6056915308763108,
+      0.3846764218906584,
+      0.6102453098077715,
+      0.44787421056987226
+    ],
+    "scale": [
+      0.14626951217905093,
+      0.15910270057747633,
+      0.16542449437392842,
+      0.15785823369486715
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.3482091833206827,
+      -1.5581879180460363,
+      -0.26971925885393583,
+      -1.1945042826031411
+    ],
+    "min_gap": [
+      0.617561013150244,
+      1.8191816610584626,
+      0.005579065441042141,
+      0.19411989084059106
+    ]
+  },
+  {
+    "key": "HeFetal|fetal|scRNA|Healthy|Vascular_SMC",
+    "model": "Fetal",
+    "dataset": "HeFetal",
+    "stage": "fetal",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_31a4def3c7c69b",
+      "HLR1_c6a4e6d017918f"
+    ],
+    "location": [
+      0.5660647819248622,
+      0.4407415737023377
+    ],
+    "scale": [
+      0.11203849449566666,
+      0.18845302322572938
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.223385299736379,
+      -1.344462567399659
+    ],
+    "min_gap": [
+      0.0014610931948663142,
+      0.015762444730805125
+    ]
+  },
+  {
+    "key": "Lafyatis|adult|scRNA|Healthy|Lymphatic_EC",
+    "model": "Adult",
+    "dataset": "Lafyatis",
+    "stage": "adult",
+    "parent": "Lymphatic_EC",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_ca46d96d7fae5b",
+      "HLR1_6adee17f09a463"
+    ],
+    "location": [
+      0.11687923063665705,
+      0.46769043452181674
+    ],
+    "scale": [
+      0.09554888447592694,
+      0.17025945682022153
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.09880519076624864,
+      -3.0870996356547193
+    ],
+    "min_gap": [
+      1.4622700226791674,
+      0.008773134554483975
+    ]
+  },
+  {
+    "key": "LungMAP|adult|scRNA|Healthy|Alveolar_fibroblast",
+    "model": "Adult",
+    "dataset": "LungMAP",
+    "stage": "adult",
+    "parent": "Alveolar_fibroblast",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_5f2b0118539089",
+      "HLR1_dfa8750d958d2a"
+    ],
+    "location": [
+      0.46589540092702547,
+      0.37781713592889105
+    ],
+    "scale": [
+      0.20244221714532123,
+      0.2633152793317039
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.8954747602449963,
+      -0.49647647247648474
+    ],
+    "min_gap": [
+      0.012152653568183958,
+      0.035370420367583866
+    ]
+  },
+  {
+    "key": "LungMAP|adult|scRNA|Healthy|Secretory",
+    "model": "Adult",
+    "dataset": "LungMAP",
+    "stage": "adult",
+    "parent": "Secretory",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_4d5b5fa3c61ac9",
+      "HLR1_92e45aefbbf01d"
+    ],
+    "location": [
+      0.40939453897394795,
+      0.29637151518927707
+    ],
+    "scale": [
+      0.16181300906961174,
+      0.2438823380033037
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.0188625330012253,
+      -2.126339895499219
+    ],
+    "min_gap": [
+      0.014125927675102234,
+      0.006008932899850161
+    ]
+  },
+  {
+    "key": "Madissoon2019|adult|scRNA|Healthy|Smooth_muscle",
+    "model": "Adult",
+    "dataset": "Madissoon2019",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_4cb5562a40ff6a",
+      "HLR1_9d5a3180980f99"
+    ],
+    "location": [
+      0.5269133742768558,
+      0.42319178292274107
+    ],
+    "scale": [
+      0.174090950901986,
+      0.20196555899225113
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8454715710878569,
+      1.4428965938877254
+    ],
+    "min_gap": [
+      0.028180325939827333,
+      0.005437687880835096
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|B_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "B_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_5e6b5534fc6e93",
+      "HLR1_71a1490d6fe02c"
+    ],
+    "location": [
+      0.3506996901351746,
+      0.28872333169402087
+    ],
+    "scale": [
+      0.10954852168949836,
+      0.13613407784255221
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.14116018951306,
+      0.09705561900135024
+    ],
+    "min_gap": [
+      0.09510783417815137,
+      0.047963980130674044
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|Plasma_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "Plasma_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_c197707a2d95dd",
+      "HLR1_615ef80186e8e3"
+    ],
+    "location": [
+      0.2727317637006991,
+      0.37256596555305155
+    ],
+    "scale": [
+      0.25858774933519624,
+      0.2016617396501759
+    ],
+    "enabled": [
+      false,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -3.583220789072143
+    ],
+    "min_gap": [
+      0.0,
+      0.3848860313153215
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|Basal",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "Basal",
+    "grade": "author",
+    "ids": [
+      "HLR1_a6e15d83fd0af9",
+      "HLR1_2c6d9f1a9d358b"
+    ],
+    "location": [
+      0.4737262146499294,
+      0.4562187374020855
+    ],
+    "scale": [
+      0.21576619028192845,
+      0.19560176372286744
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -7.100982704883189,
+      0.47328766342000483
+    ],
+    "min_gap": [
+      0.0039542354292249615,
+      1.0047522222925598
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|CD4_T",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_54a675551c1da7",
+      "HLR1_4b0993eb0ad30b",
+      "HLR1_e9e8c8f946b7b7",
+      "HLR1_9d8bb6c0ccc73e"
+    ],
+    "location": [
+      0.30810116491559303,
+      0.27026107661188564,
+      0.22711321562842476,
+      0.1299533991893011
+    ],
+    "scale": [
+      0.13573519301957632,
+      0.11034269376065428,
+      0.1447578554879732,
+      0.1135797333313031
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.7008717163404745,
+      -2.6076920673179997,
+      -0.4037112035705748,
+      0.36251888361402496
+    ],
+    "min_gap": [
+      0.6560196035772514,
+      1.52778078672795,
+      0.6246437256511561,
+      1.6058664120914694
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|CD8_T",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_c7ac2052c20086",
+      "HLR1_93aefbe571c489",
+      "HLR1_d266c788c6f562",
+      "HLR1_d927697f404fee"
+    ],
+    "location": [
+      0.3500564027569968,
+      0.32107382494924525,
+      0.3519216585661725,
+      0.3301457450363383
+    ],
+    "scale": [
+      0.14640099178425972,
+      0.14130026597582268,
+      0.13821736373374735,
+      0.11996251898636459
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.1213113526507454,
+      1.1828186746754754,
+      0.633521862597704,
+      -2.1645467734050716
+    ],
+    "min_gap": [
+      0.19054506366654123,
+      0.5525614437962221,
+      0.7706879100127666,
+      0.8282488880888417
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|Systemic_EC",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "Systemic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_bba905975aebcd",
+      "HLR1_aaad15f421efd1"
+    ],
+    "location": [
+      0.02300490581825246,
+      0.32633637519414466
+    ],
+    "scale": [
+      0.17939309182081203,
+      0.18221121690526704
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.2288555424570526,
+      -0.8124588961458693
+    ],
+    "min_gap": [
+      1.7873302387936347,
+      0.0030179104830656556
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|T_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_f554bf4a099586",
+      "HLR1_f166e03b136067"
+    ],
+    "location": [
+      0.3527050215853353,
+      0.2572826993432611
+    ],
+    "scale": [
+      0.14697287746723664,
+      0.1388493325690862
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.562258128721558,
+      -1.286068928729537
+    ],
+    "min_gap": [
+      0.0019335737240049333,
+      0.3236394471988203
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|Macrophage",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_ba215035e63bb3",
+      "HLR1_af744cbdbd0e12",
+      "HLR1_2136eac5f479d2",
+      "HLR1_13372c4747f8ae",
+      "HLR1_d51e167501fd70"
+    ],
+    "location": [
+      0.5458009645044282,
+      0.5164071573021533,
+      0.4782519417283663,
+      0.5607920023263371,
+      0.5212425255940758
+    ],
+    "scale": [
+      0.15275730818221636,
+      0.13770118551812977,
+      0.2197326244335508,
+      0.12926916209820705,
+      0.15769439602963384
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.4828243667238288,
+      1.1138120587554134,
+      -2.044189330625221,
+      -1.4577499415954027,
+      -1.4884192498459794
+    ],
+    "min_gap": [
+      1.3712720966466163,
+      0.9153063261800017,
+      1.9250625022139078,
+      0.26403215038899736,
+      0.01547263070765964
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|AM",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "AM",
+    "grade": "author",
+    "ids": [
+      "HLR1_06606efa35eb55",
+      "HLR1_00849ccfe4e680"
+    ],
+    "location": [
+      0.5795514135104649,
+      0.43121839717872323
+    ],
+    "scale": [
+      0.2734655581486601,
+      0.21030793758977373
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.574634064454069,
+      -0.05310032217914986
+    ],
+    "min_gap": [
+      0.001510235510686242,
+      1.2282624518131795
+    ]
+  },
+  {
+    "key": "Madissoon2022_bronchus|adult|scRNA|Healthy|NK",
+    "model": "Adult",
+    "dataset": "Madissoon2022_bronchus",
+    "stage": "adult",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_2a2e2ac3e9ee15",
+      "HLR1_c34c20780129f6",
+      "HLR1_a0b55408073231"
+    ],
+    "location": [
+      0.3572591667078143,
+      0.39630445937169245,
+      0.3412933143367464
+    ],
+    "scale": [
+      0.1381309860467326,
+      0.14751611770124265,
+      0.13704519605721355
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -2.6948574622086467,
+      -1.7884481977419378,
+      -0.8811936951885448
+    ],
+    "min_gap": [
+      1.0752269216731183,
+      0.00014371888413700074,
+      1.080662651427538
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|B_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "B_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_3a3aee0a2b8634",
+      "HLR1_ff0b342ca08f14"
+    ],
+    "location": [
+      0.2899118176788498,
+      0.1980578583425362
+    ],
+    "scale": [
+      0.13139745668664296,
+      0.15751609231792646
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.2500013239929704,
+      0.45056722994967713
+    ],
+    "min_gap": [
+      0.0030515460999467336,
+      0.04916489063601261
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|Plasma_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "Plasma_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_882884eac4de52",
+      "HLR1_5d028dbced04a8",
+      "HLR1_db1bd21aab4646"
+    ],
+    "location": [
+      0.22890470912632555,
+      0.2708697595063621,
+      0.1536519593311807
+    ],
+    "scale": [
+      0.15709464708467707,
+      0.17864352417763013,
+      0.14873604377318594
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.49438481186233596,
+      0.13497622523237635,
+      -1.428414658562852
+    ],
+    "min_gap": [
+      0.6575071322983973,
+      0.22590952456649338,
+      1.8343482037082213
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|CD4_T",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_7df956009a2d79",
+      "HLR1_828e33b30898c7",
+      "HLR1_74e2d8e1e2ebac",
+      "HLR1_965e321de571f4"
+    ],
+    "location": [
+      0.26918152709528825,
+      0.20563139901720742,
+      0.19639610465399085,
+      0.10265511827679277
+    ],
+    "scale": [
+      0.12961908969850955,
+      0.11634254613351185,
+      0.14034064897614826,
+      0.1059258799436747
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.004333008458562315,
+      1.0649077442052703,
+      1.1631972563874313,
+      -2.0734653204850644
+    ],
+    "min_gap": [
+      0.8654356547893531,
+      1.6121275366770509,
+      0.10592520253062601,
+      1.391328280944686
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|CD8_T",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_097a553bfb1ac7",
+      "HLR1_f074a1b25a8a8d",
+      "HLR1_42e33d29842f5c",
+      "HLR1_c6eb5fa5981cdb"
+    ],
+    "location": [
+      0.32383600261928597,
+      0.3350917390395841,
+      0.3692215850031485,
+      0.330935544172542
+    ],
+    "scale": [
+      0.12840562008370046,
+      0.1457925641066417,
+      0.1225983440105681,
+      0.1205332505383188
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      1.7203747963466614,
+      0.2656975089350931,
+      -3.273184742857917,
+      -0.1019910199454333
+    ],
+    "min_gap": [
+      0.5311938837905755,
+      0.8554204355105913,
+      0.7828497310499307,
+      0.681452489922137
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|Systemic_EC",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "Systemic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_eee2b56f235a5e",
+      "HLR1_f329ac8d5b775b"
+    ],
+    "location": [
+      -0.09935180097054641,
+      0.2965220035787553
+    ],
+    "scale": [
+      0.15148376028167293,
+      0.18436703919011907
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.7315760589918118,
+      -1.747602380730717
+    ],
+    "min_gap": [
+      2.444875661982979,
+      0.011758406791088638
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|T_cell",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_de2bc07d52c1ca",
+      "HLR1_2ba5e0942705f2"
+    ],
+    "location": [
+      0.2948998050864695,
+      0.24425925487512537
+    ],
+    "scale": [
+      0.19025795581889862,
+      0.11705450058982177
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.4045109765823898,
+      -1.5960651101136376
+    ],
+    "min_gap": [
+      0.013641444196207941,
+      0.015696402332555925
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|Macrophage",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_3f03562520fe5c",
+      "HLR1_ef573399c69ae2",
+      "HLR1_68e3806423ffbc",
+      "HLR1_bd3a5b74f38a8e",
+      "HLR1_53bb8e2e7ad3de"
+    ],
+    "location": [
+      0.4994731460062925,
+      0.3911746900238637,
+      0.4154990139976926,
+      0.503758490636011,
+      0.5467120798253869
+    ],
+    "scale": [
+      0.1452104033964288,
+      0.135622135129502,
+      0.23601107947367408,
+      0.12529765056452705,
+      0.15741319286810831
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.4684997907049174,
+      0.0,
+      -1.7799956417431133,
+      -1.4048253569054643,
+      -1.3598899231884138
+    ],
+    "min_gap": [
+      1.4086070026515793,
+      0.0,
+      1.3280645305809773,
+      1.4265815758894873,
+      0.1499988510575807
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|AM",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "AM",
+    "grade": "author",
+    "ids": [
+      "HLR1_8d3477e132c2ae",
+      "HLR1_e05c3855a5d056"
+    ],
+    "location": [
+      0.6528676070671382,
+      0.6070147928057439
+    ],
+    "scale": [
+      0.2752789396161148,
+      0.1918484508221626
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.6823916045958254,
+      -1.2042472187244506
+    ],
+    "min_gap": [
+      0.0007070681120171507,
+      0.4005951276340605
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|Vascular_SMC",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_073a0436badf8e",
+      "HLR1_8e218ccedd3082"
+    ],
+    "location": [
+      0.4030522724109036,
+      0.31517562937566584
+    ],
+    "scale": [
+      0.1857043060527791,
+      0.1263706020255279
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.2849105607019727,
+      -3.4413207315455048
+    ],
+    "min_gap": [
+      1.4842523838582158,
+      0.004607022942083372
+    ]
+  },
+  {
+    "key": "Madissoon2022_lobe|adult|scRNA|Healthy|NK",
+    "model": "Adult",
+    "dataset": "Madissoon2022_lobe",
+    "stage": "adult",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_bef3e32e0c2023",
+      "HLR1_6a88f607404ee3",
+      "HLR1_a22ee5702e00fd"
+    ],
+    "location": [
+      0.25600593985394143,
+      0.3791930777565309,
+      0.35252507177605374
+    ],
+    "scale": [
+      0.14362845131213836,
+      0.16938404974990004,
+      0.1622218819413962
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      0.8991251953125714,
+      -2.7380123159124
+    ],
+    "min_gap": [
+      0.0,
+      0.002931742855176389,
+      0.6213492617473202
+    ]
+  },
+  {
+    "key": "Misharin|adult|scRNA|Healthy|Lymphatic_EC",
+    "model": "Adult",
+    "dataset": "Misharin",
+    "stage": "adult",
+    "parent": "Lymphatic_EC",
+    "grade": "atlas",
+    "ids": [
+      "HLR1_1e3f519685c838",
+      "HLR1_c743579d66b341"
+    ],
+    "location": [
+      -0.23861361364804237,
+      0.3582033815581188
+    ],
+    "scale": [
+      0.2349083004233,
+      0.15868719997955566
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8449654583708208,
+      -5.563034612872202
+    ],
+    "min_gap": [
+      0.01267273502710875,
+      0.008958418336661556
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|AT1",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "AT1",
+    "grade": "author",
+    "ids": [
+      "HLR1_85cdc18ba89813",
+      "HLR1_4c7ee065ceb80e"
+    ],
+    "location": [
+      0.6738798245850203,
+      0.6178773979616243
+    ],
+    "scale": [
+      0.12470408124476838,
+      0.14449885934862702
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.1724813996065757,
+      0.25012575357184896
+    ],
+    "min_gap": [
+      0.1081695930239801,
+      0.2948964711074573
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|AT2",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "AT2",
+    "grade": "author",
+    "ids": [
+      "HLR1_a4b0c425d67a5a",
+      "HLR1_1b75877d4cbd22",
+      "HLR1_0508217341ab02",
+      "HLR1_476e21548d9655"
+    ],
+    "location": [
+      0.6522115870024142,
+      0.6897121594009802,
+      0.672153881084513,
+      0.6679197053017305
+    ],
+    "scale": [
+      0.11931383086098134,
+      0.11196778870138166,
+      0.09919825188802442,
+      0.11391206290383653
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "min_score": [
+      0.9445901152225654,
+      0.0,
+      -3.6076494823092764,
+      0.0
+    ],
+    "min_gap": [
+      0.38858690420861564,
+      0.0,
+      0.9297387557668764,
+      0.0
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|Alveolar_fibroblast",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_4a353adc86ebbc",
+      "HLR1_f85076549c809d",
+      "HLR1_1a350162f92b83",
+      "HLR1_577b6798f3e61f"
+    ],
+    "location": [
+      0.5135160209649865,
+      0.39113576060677774,
+      0.4679822685829079,
+      0.37413680764337254
+    ],
+    "scale": [
+      0.16939646921688445,
+      0.12516491236566002,
+      0.12970498871940386,
+      0.2262726602913756
+    ],
+    "enabled": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.5840414798290878,
+      -2.8193925991961373,
+      -2.155965919451185,
+      0.6486697409483634
+    ],
+    "min_gap": [
+      0.2717826473816628,
+      0.9959050766358553,
+      1.0381362782080892,
+      0.2094368833834275
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|gCap",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "gCap",
+    "grade": "author",
+    "ids": [
+      "HLR1_e9b2ade9c31c73",
+      "HLR1_3bdf409bb12f04",
+      "HLR1_fb731e56138085"
+    ],
+    "location": [
+      0.44408915093341994,
+      0.5786324166466323,
+      0.40351686975699225
+    ],
+    "scale": [
+      0.13404742427278113,
+      0.14874598465762,
+      0.1724699070920044
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -2.1623328687342926,
+      -2.1758223367393232,
+      0.5696278185122847
+    ],
+    "min_gap": [
+      0.9309705083630964,
+      1.0638695316635627,
+      0.8512637216050226
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|T_cell",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_caf95f18b3f2c1",
+      "HLR1_6a20b1e216e9f1",
+      "HLR1_64c94894749f5f"
+    ],
+    "location": [
+      0.21429084645696483,
+      0.24238985304868998,
+      0.21335233744801466
+    ],
+    "scale": [
+      0.16844185893675626,
+      0.19235683984651558,
+      0.18594233159635173
+    ],
+    "enabled": [
+      false,
+      true,
+      true
+    ],
+    "min_score": [
+      0.0,
+      -0.6078513705210529,
+      -0.4244782363013717
+    ],
+    "min_gap": [
+      0.0,
+      0.15846264866010532,
+      0.5990435101258782
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|Ciliated",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_22910bc84a7151",
+      "HLR1_431c5992d14ba8"
+    ],
+    "location": [
+      0.5662448107640489,
+      0.602322127891378
+    ],
+    "scale": [
+      0.318169009389548,
+      0.19305107635755087
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.977385235610019,
+      -3.5324253862953525
+    ],
+    "min_gap": [
+      0.0015254085148108665,
+      0.3140915450945033
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|NK",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_356f319aeb5b80",
+      "HLR1_cb8d39eae1be84"
+    ],
+    "location": [
+      0.40707290291625997,
+      0.3932984152583357
+    ],
+    "scale": [
+      0.15098381142419,
+      0.17119636800280158
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -4.081869396393627,
+      -0.1420008750376715
+    ],
+    "min_gap": [
+      0.4783317264568309,
+      0.056710980961564045
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|Systemic_EC",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "Systemic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_4caa6c288def57",
+      "HLR1_f162e7cc044713"
+    ],
+    "location": [
+      0.3256898113453296,
+      -0.12642223216432855
+    ],
+    "scale": [
+      0.27242887163394,
+      0.15290048111413676
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.3944581320955377,
+      0.6993542121893173
+    ],
+    "min_gap": [
+      0.01561950959710684,
+      1.2256189772691977
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|Vascular_SMC",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_6e5aea0803d098",
+      "HLR1_6bf4b67371c092",
+      "HLR1_6f25c573c3c37a"
+    ],
+    "location": [
+      0.5061664202505867,
+      0.500093810120266,
+      0.33669353258838086
+    ],
+    "scale": [
+      0.19812886460066156,
+      0.12255159581300402,
+      0.101897945968343
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.4564216305471084,
+      -1.5443260375750005,
+      1.8951667074068947
+    ],
+    "min_gap": [
+      0.07230441987463268,
+      0.007159961146980143,
+      1.8293909744692063
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|AM",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "AM",
+    "grade": "author",
+    "ids": [
+      "HLR1_6a5350dde7a41d",
+      "HLR1_7c5cc7ca0b960b",
+      "HLR1_ce21c22aadd4de",
+      "HLR1_3ecbd4e4baa7f8",
+      "HLR1_1ea628224ea92f",
+      "HLR1_d9d2bf73bd095b",
+      "HLR1_ce3c6a423f9122",
+      "HLR1_85af2593ea85ac",
+      "HLR1_80524050238292"
+    ],
+    "location": [
+      0.8242871438719136,
+      0.8561629607980259,
+      0.8386661108654824,
+      0.7925264707967187,
+      0.8003276106374803,
+      0.802984553875169,
+      0.7949374533206246,
+      0.759124813862771,
+      0.6535735321353487
+    ],
+    "scale": [
+      0.0808896078723834,
+      0.08658288971094104,
+      0.11772014385678381,
+      0.11237849525639734,
+      0.11740666265386354,
+      0.08834611183449066,
+      0.11120228973559937,
+      0.1338582987004167,
+      0.10287803326707379
+    ],
+    "enabled": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true
+    ],
+    "min_score": [
+      -3.5821573589161417,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.32735427531985006,
+      0.0,
+      -4.862816134150399
+    ],
+    "min_gap": [
+      0.6013025289703859,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.6121821207851375,
+      0.0,
+      1.1887955625637778
+    ]
+  },
+  {
+    "key": "PedDev|adult|scRNA|Healthy|Classical_monocyte",
+    "model": "Adult",
+    "dataset": "PedDev",
+    "stage": "adult",
+    "parent": "Classical_monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_e5a972f99748db",
+      "HLR1_ecde491ce3feb0"
+    ],
+    "location": [
+      0.6287823177579878,
+      0.5779230029671255
+    ],
+    "scale": [
+      0.18605274251843523,
+      0.16322383126737203
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5306298271094292,
+      -2.734907730958313
+    ],
+    "min_gap": [
+      0.011518032188561955,
+      0.8545424821325195
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Airway_SMC",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_2b3e869d4dfac5",
+      "HLR1_ecbdeb80d8cd4d"
+    ],
+    "location": [
+      0.4914273725795929,
+      0.4469475995582688
+    ],
+    "scale": [
+      0.15072463344656611,
+      0.16730158905720802
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.3334798849128355,
+      0.09005159100558832
+    ],
+    "min_gap": [
+      0.000394730799477383,
+      1.3109374240471146
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|AT1",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "AT1",
+    "grade": "author",
+    "ids": [
+      "HLR1_365bfdb1f11c7e",
+      "HLR1_2f164d5b629f74"
+    ],
+    "location": [
+      0.6891734597972641,
+      0.6226384313341324
+    ],
+    "scale": [
+      0.1500475130813944,
+      0.1699263401840596
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5907953139348006,
+      -4.868539466913005
+    ],
+    "min_gap": [
+      0.42177591484647403,
+      0.4680012284867992
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|AT2",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "AT2",
+    "grade": "author",
+    "ids": [
+      "HLR1_458a66dde80c31",
+      "HLR1_08ae4bfc996984",
+      "HLR1_105e8232e203da",
+      "HLR1_9a8c9d3b2dc0ad",
+      "HLR1_5e3bf8320faf4c"
+    ],
+    "location": [
+      0.691636044064244,
+      0.7056968277121031,
+      0.6896251949151468,
+      0.6820313766392905,
+      -0.3666898610383986
+    ],
+    "scale": [
+      0.11741658728702098,
+      0.12562211781743923,
+      0.11206978487531356,
+      0.1324577428999184,
+      0.20803304887917598
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "min_score": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -1.9688119981464365
+    ],
+    "min_gap": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      6.605816198370741
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Adventitial_fibroblast",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Adventitial_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_a363a08736f111",
+      "HLR1_c6822f922d21b7",
+      "HLR1_0ed99269068895"
+    ],
+    "location": [
+      0.5309182019509482,
+      0.5094918140057917,
+      0.39451943927578365
+    ],
+    "scale": [
+      0.16968742892598324,
+      0.16676337179414938,
+      0.1367628815428407
+    ],
+    "enabled": [
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -2.062100940780103,
+      -1.213009834265045,
+      0.0
+    ],
+    "min_gap": [
+      2.7104034025171586e-05,
+      0.5699487539878619,
+      0.0
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Alveolar_fibroblast",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Alveolar_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_4b577df7b96a85",
+      "HLR1_4712bc81cc38d5",
+      "HLR1_3d56a513d193a2",
+      "HLR1_792aaabc3803de"
+    ],
+    "location": [
+      0.42653809909614576,
+      0.4106294770213298,
+      0.5619881116188452,
+      0.30460462044630954
+    ],
+    "scale": [
+      0.22422616860422637,
+      0.13082361974727233,
+      0.1278053761782594,
+      0.2581848241438578
+    ],
+    "enabled": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      0.9166464537278246,
+      -1.9791016967129496,
+      -2.6811255191582677,
+      1.5700694362978629
+    ],
+    "min_gap": [
+      0.6714607673266368,
+      0.44135909042480276,
+      0.9250124434727061,
+      0.10480854354688146
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|gCap",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "gCap",
+    "grade": "author",
+    "ids": [
+      "HLR1_344827eb59ff69",
+      "HLR1_f1c74d167bf453",
+      "HLR1_1858b684eae3ad"
+    ],
+    "location": [
+      0.4517436083173811,
+      0.5297298504482566,
+      0.4851432250256796
+    ],
+    "scale": [
+      0.1231100514523694,
+      0.13233698866911292,
+      0.1551825267398026
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -0.1256141110392041,
+      0.8340595191767736,
+      1.3675502151734689
+    ],
+    "min_gap": [
+      1.2170998649271736,
+      1.1522015246894095,
+      0.23658701937818422
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|T_cell",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_7edb6e2fdf05d0",
+      "HLR1_02e4215bddd279",
+      "HLR1_d9d657bcaa6d7b"
+    ],
+    "location": [
+      0.38346937347946347,
+      0.24562117703062714,
+      0.34346121288872394
+    ],
+    "scale": [
+      0.12919470687759327,
+      0.14439753821587223,
+      0.1773634755688922
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.4698684524083137,
+      -0.25892934741091916,
+      -0.8878028821446615
+    ],
+    "min_gap": [
+      0.48739878922689567,
+      1.2755077171980727,
+      0.00018416227690398745
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Ciliated",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_97669742565e83",
+      "HLR1_ee2e082e6b1341"
+    ],
+    "location": [
+      0.6490651782900226,
+      0.69975464987637
+    ],
+    "scale": [
+      0.26342897156357753,
+      0.15276041394248896
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -5.1847872471672956,
+      -3.947030560753778
+    ],
+    "min_gap": [
+      0.0008465109200569421,
+      0.5385342878793958
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|NK",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "NK",
+    "grade": "author",
+    "ids": [
+      "HLR1_bc8b7968fc4fe5",
+      "HLR1_c56a95d09bede3"
+    ],
+    "location": [
+      0.4818268252772789,
+      0.4794308971174624
+    ],
+    "scale": [
+      0.12748457368794616,
+      0.15960820984566682
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.4327388947354356,
+      -1.213511860516644
+    ],
+    "min_gap": [
+      0.3205406787890667,
+      0.00045048760524897535
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Systemic_EC",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Systemic_EC",
+    "grade": "author",
+    "ids": [
+      "HLR1_20ea03b920d556",
+      "HLR1_63951782533d3c"
+    ],
+    "location": [
+      0.35502343647954976,
+      0.3004429170402054
+    ],
+    "scale": [
+      0.2132186145569397,
+      0.13494572552098438
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.5343973329992382,
+      -2.5602463941748264
+    ],
+    "min_gap": [
+      0.0015978612797084568,
+      1.1330056250505802
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Vascular_SMC",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_0e82a627f02afb",
+      "HLR1_d2f2f255332089",
+      "HLR1_8bc4e3ad513eb1"
+    ],
+    "location": [
+      0.38578123950904236,
+      0.4393919648907521,
+      0.2788295884845988
+    ],
+    "scale": [
+      0.21081180595052532,
+      0.15209874311898278,
+      0.17482097775236471
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      0.05391611064488534,
+      -1.7351112319280215,
+      -1.8208226001258987
+    ],
+    "min_gap": [
+      0.002148522118970708,
+      0.12173715366388332,
+      0.5762099046820919
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|AM",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_1a88692b30e454",
+      "HLR1_ac6cd5b7f9bd7c",
+      "HLR1_e28037930b2d79",
+      "HLR1_78a4f797a64928",
+      "HLR1_18c2b8940af2fe",
+      "HLR1_0857f110c52394",
+      "HLR1_68f8944c84ea61",
+      "HLR1_07e3bf28f1fd4d",
+      "HLR1_691ad6fbff8e34"
+    ],
+    "location": [
+      0.7474421449544834,
+      0.8205902452479026,
+      0.7664472771402181,
+      0.7679798261318942,
+      0.6983371320827322,
+      0.7590468437026586,
+      0.5216770611850078,
+      0.6857561813524933,
+      0.7476646838168571
+    ],
+    "scale": [
+      0.08272172974831425,
+      0.12538218817876945,
+      0.15840487240502737,
+      0.12707071862262195,
+      0.16300731979077523,
+      0.13239215881461883,
+      0.18662976273094284,
+      0.16744301713781962,
+      0.11891485431236272
+    ],
+    "enabled": [
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false
+    ],
+    "min_score": [
+      -4.001297966127574,
+      0.0,
+      -0.13754272196977962,
+      0.0,
+      0.0,
+      1.2364480473746347,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "min_gap": [
+      0.7889800568435857,
+      0.0,
+      0.463333096882813,
+      0.0,
+      0.0,
+      0.20796602671358902,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "key": "PedDev|pediatric|scRNA|Healthy|Classical_monocyte",
+    "model": "Pediatric",
+    "dataset": "PedDev",
+    "stage": "pediatric",
+    "parent": "Monocyte",
+    "grade": "author",
+    "ids": [
+      "HLR1_506e54c6ca1a0e",
+      "HLR1_2a3c64b52cd410"
+    ],
+    "location": [
+      0.6211666878666591,
+      0.6568268539992858
+    ],
+    "scale": [
+      0.1688450742915373,
+      0.12688559511197528
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.9131702597985927,
+      -3.9820271117064503
+    ],
+    "min_gap": [
+      0.002326360946184769,
+      0.74107661823377
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|CD8_T",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_f94f766aeb7c65",
+      "HLR1_aaac3264b21b71"
+    ],
+    "location": [
+      0.34544280601651,
+      0.016050079046382695
+    ],
+    "scale": [
+      0.12223360645425457,
+      0.11076295436168893
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.767338647658399,
+      1.6539207135274279
+    ],
+    "min_gap": [
+      0.010524017453346968,
+      1.2243444786406232
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|Ciliated",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_936f3120efd16c",
+      "HLR1_b1c0c72777272b"
+    ],
+    "location": [
+      0.6027954800396821,
+      0.6725191320191198
+    ],
+    "scale": [
+      0.1896371982483692,
+      0.20504285135664696
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.8586649018685713,
+      -3.5477890056199293
+    ],
+    "min_gap": [
+      0.30542494293512507,
+      0.23356903090590317
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|Fibroblast",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_2e58d429ae9ea8",
+      "HLR1_18591b29925ef9"
+    ],
+    "location": [
+      0.40716314792536223,
+      0.407660363011867
+    ],
+    "scale": [
+      0.1429513178596127,
+      0.1677115922541454
+    ],
+    "enabled": [
+      true,
+      false
+    ],
+    "min_score": [
+      -2.4362308581531193,
+      0.0
+    ],
+    "min_gap": [
+      0.010006032940912402,
+      0.0
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|Macrophage",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_687608b44a7c4f",
+      "HLR1_66366216b48889",
+      "HLR1_3456226627d2d1"
+    ],
+    "location": [
+      0.6828374467615851,
+      0.5167215392767774,
+      0.6049003654953998
+    ],
+    "scale": [
+      0.15262050807713462,
+      0.1652295957247688,
+      0.23052765252302435
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.7527877886625054,
+      -2.084372492786901,
+      -0.9973147517421551
+    ],
+    "min_gap": [
+      0.20797979298613747,
+      1.3487344924759772,
+      0.003038586944212218
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|Vascular_SMC",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_9cdb2c1a1f57fe",
+      "HLR1_85e418529f3952"
+    ],
+    "location": [
+      0.45874233624797706,
+      0.42309199344177273
+    ],
+    "scale": [
+      0.14248410209126133,
+      0.1930196124610845
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.332169992527168,
+      -0.8498778861245975
+    ],
+    "min_gap": [
+      0.007708063280521982,
+      0.5250972243391713
+    ]
+  },
+  {
+    "key": "Rustam_T|adult|scRNA|Healthy|T_cell",
+    "model": "Adult",
+    "dataset": "Rustam_T",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_0d244a222a5102",
+      "HLR1_9ee2acd380e242"
+    ],
+    "location": [
+      0.27867580667093683,
+      -0.012793742292535508
+    ],
+    "scale": [
+      0.17795397089731207,
+      0.2027906113626273
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.7341603611368925,
+      0.633607237094202
+    ],
+    "min_gap": [
+      0.01984496164422237,
+      2.0287473718185605
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|COPD|Ciliated",
+    "model": "COPD",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_f5687b36b02ba4",
+      "HLR1_f223d6fdcd5ad4"
+    ],
+    "location": [
+      0.7066655299693209,
+      0.7289152826941656
+    ],
+    "scale": [
+      0.20993847952093136,
+      0.20995405298428374
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.8707437492537662,
+      -3.03261071332927
+    ],
+    "min_gap": [
+      0.0010466757403606586,
+      0.37323075557669266
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|COPD|Fibroblast",
+    "model": "COPD",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_47daf53d28145b",
+      "HLR1_0bd0041565694d"
+    ],
+    "location": [
+      0.5267959423111047,
+      0.202376902735096
+    ],
+    "scale": [
+      0.17381791141032465,
+      0.15470137863895533
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -3.7204716656106958,
+      0.154429601794632
+    ],
+    "min_gap": [
+      0.0017016631346806754,
+      1.726179055655699
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|COPD|Macrophage",
+    "model": "COPD",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_35dc01974f0367",
+      "HLR1_a76ec48a4c8659"
+    ],
+    "location": [
+      0.5449691855422285,
+      0.5701323935303865
+    ],
+    "scale": [
+      0.17513973194550403,
+      0.2442088315104103
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.448809065246271,
+      -1.7545058510216835
+    ],
+    "min_gap": [
+      0.0027184728573844685,
+      0.19861646703772745
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|COPD|Vascular_SMC",
+    "model": "COPD",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_9c2f2ac7b981ee",
+      "HLR1_807bff66d81ddf"
+    ],
+    "location": [
+      0.3680324541620796,
+      0.44637173116574125
+    ],
+    "scale": [
+      0.17906872642324362,
+      0.20567144827641812
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8443519469377672,
+      -2.4278404344343443
+    ],
+    "min_gap": [
+      0.0044461965597029085,
+      0.4972065886255999
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|COPD|T_cell",
+    "model": "COPD",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_681f3fba13ec2f",
+      "HLR1_c90394903baeeb"
+    ],
+    "location": [
+      0.26271495844069037,
+      0.00784670622181232
+    ],
+    "scale": [
+      0.14444712738508927,
+      0.17354312478439657
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.3901083418297684,
+      1.4600023043564394
+    ],
+    "min_gap": [
+      0.0027536755074946684,
+      1.8635566027381911
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|CD8_T",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_70424571d8cfaf",
+      "HLR1_91a34f0141e08a"
+    ],
+    "location": [
+      0.3213668045519183,
+      -0.07859093552293878
+    ],
+    "scale": [
+      0.11268045616227652,
+      0.1087988787832371
+    ],
+    "enabled": [
+      true,
+      false
+    ],
+    "min_score": [
+      -2.8117455438129837,
+      0.0
+    ],
+    "min_gap": [
+      0.0004728725394612665,
+      0.0
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|Ciliated",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_c0ae59ae975d3e",
+      "HLR1_f8fc5ba4dc56bb"
+    ],
+    "location": [
+      0.6343549500027201,
+      0.6798577847255765
+    ],
+    "scale": [
+      0.19366174748100237,
+      0.19371336731202335
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      1.1347200630708294,
+      -3.9654947503231215
+    ],
+    "min_gap": [
+      0.31610583118244484,
+      0.2660224106196854
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|Fibroblast",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_296792063ea641",
+      "HLR1_556847faaf504c"
+    ],
+    "location": [
+      0.4638036646321869,
+      0.3887442248307843
+    ],
+    "scale": [
+      0.15998437516188016,
+      0.1344836267809653
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.689200778677253,
+      -2.595194514461175
+    ],
+    "min_gap": [
+      0.0020151326880328835,
+      1.9327105573526284
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|Macrophage",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_f1043418b80049",
+      "HLR1_805cf55cf13307",
+      "HLR1_398064cad70536"
+    ],
+    "location": [
+      0.6788683561695869,
+      0.3298824396292374,
+      0.5948368252919259
+    ],
+    "scale": [
+      0.14735362404696153,
+      0.14393029334094248,
+      0.22639418443720236
+    ],
+    "enabled": [
+      true,
+      true,
+      true
+    ],
+    "min_score": [
+      -1.6076904929354094,
+      1.499675828404326,
+      -1.9513354298037215
+    ],
+    "min_gap": [
+      0.010908908528708294,
+      2.223448725764414,
+      0.0038620837998566415
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|Vascular_SMC",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_f3f15b148fed4f",
+      "HLR1_d137384d2b7d4d"
+    ],
+    "location": [
+      0.4326528718946476,
+      0.42824266687926626
+    ],
+    "scale": [
+      0.1520389279700831,
+      0.20312089908343495
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.7853030655373847,
+      -2.4341698577241986
+    ],
+    "min_gap": [
+      0.0015468044669443293,
+      0.6894975636805293
+    ]
+  },
+  {
+    "key": "Rustam_preT|adult|scRNA|Healthy|T_cell",
+    "model": "Adult",
+    "dataset": "Rustam_preT",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_21674294cf8787",
+      "HLR1_091ebe3c1d71a8"
+    ],
+    "location": [
+      0.24744165766938098,
+      0.02162810541135404
+    ],
+    "scale": [
+      0.148378289434102,
+      0.19370015103074043
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.6822026597861195,
+      -1.1426835276306808
+    ],
+    "min_gap": [
+      0.00796527922442658,
+      2.0953846574658583
+    ]
+  },
+  {
+    "key": "Rustam_preT|pediatric|scRNA|Healthy|Ciliated",
+    "model": "Pediatric",
+    "dataset": "Rustam_preT",
+    "stage": "pediatric",
+    "parent": "Ciliated",
+    "grade": "author",
+    "ids": [
+      "HLR1_b1143cebf2506e",
+      "HLR1_04519f33398b2a"
+    ],
+    "location": [
+      0.6204481358923463,
+      0.7165504109441998
+    ],
+    "scale": [
+      0.15905143959582538,
+      0.16587786827563217
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.5271449379285561,
+      -5.75329652222903
+    ],
+    "min_gap": [
+      0.19485611641075687,
+      0.00336454444555101
+    ]
+  },
+  {
+    "key": "Rustam_preT|pediatric|scRNA|Healthy|Macrophage",
+    "model": "Pediatric",
+    "dataset": "Rustam_preT",
+    "stage": "pediatric",
+    "parent": "Macrophage",
+    "grade": "author",
+    "ids": [
+      "HLR1_1de6d285f62515",
+      "HLR1_a1dfa446c0c736"
+    ],
+    "location": [
+      0.5917754531291436,
+      0.4887237233512399
+    ],
+    "scale": [
+      0.14272774485610726,
+      0.304890013974387
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.7937493826492767,
+      -0.17307695762303252
+    ],
+    "min_gap": [
+      0.05885403714200166,
+      0.007836224088552363
+    ]
+  },
+  {
+    "key": "Rustam_preT|pediatric|scRNA|Healthy|Vascular_SMC",
+    "model": "Pediatric",
+    "dataset": "Rustam_preT",
+    "stage": "pediatric",
+    "parent": "Smooth_muscle",
+    "grade": "author",
+    "ids": [
+      "HLR1_ca96cb0dad9ed6",
+      "HLR1_84dcccb628ae77"
+    ],
+    "location": [
+      0.44371247163129424,
+      0.4137917174369136
+    ],
+    "scale": [
+      0.175727623084597,
+      0.19846968832661682
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.1492364494000686,
+      -2.5263788303326797
+    ],
+    "min_gap": [
+      0.01679806978655693,
+      1.3284207829758043
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|NonTumor|Adventitial_fibroblast",
+    "model": "NonTumor",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "Adventitial_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_ce4d7fd3f86d4f",
+      "HLR1_f96e5715f2729d"
+    ],
+    "location": [
+      0.3238815006247825,
+      0.3029497590322947
+    ],
+    "scale": [
+      0.1786275182984518,
+      0.1736010080757002
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.8878866741058037,
+      -0.9973927078242592
+    ],
+    "min_gap": [
+      0.04736767635259535,
+      0.02407092656519766
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|NonTumor|CD4_T",
+    "model": "NonTumor",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_fe6da6fdb09be1",
+      "HLR1_72ebea8f92b23d"
+    ],
+    "location": [
+      0.19808603858492066,
+      0.17103833556799639
+    ],
+    "scale": [
+      0.1140495416547591,
+      0.10957492063693856
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.7290637028100078,
+      -2.874989775543679
+    ],
+    "min_gap": [
+      0.3910085711923594,
+      1.3029182181115737
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|NonTumor|CD8_T",
+    "model": "NonTumor",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_d71a6bd3387311",
+      "HLR1_428293e6023cfd"
+    ],
+    "location": [
+      0.1951943486044532,
+      0.2278516272257475
+    ],
+    "scale": [
+      0.11098646885622106,
+      0.13427594932133105
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.5246210156848448,
+      -0.17732234436504443
+    ],
+    "min_gap": [
+      0.8712388340430414,
+      0.5475156186332618
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|NonTumor|DC",
+    "model": "NonTumor",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "DC",
+    "grade": "author",
+    "ids": [
+      "HLR1_1bdefd411147e5",
+      "HLR1_3ee8a421e9580b"
+    ],
+    "location": [
+      0.2725177650002834,
+      0.3226135347903562
+    ],
+    "scale": [
+      0.14955046473825326,
+      0.14678663899167896
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      0.7634022717467266,
+      -2.0005241641282074
+    ],
+    "min_gap": [
+      1.0445666246898473,
+      0.01852014905787769
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|NonTumor|Fibroblast",
+    "model": "NonTumor",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_94c1ba5304d47c",
+      "HLR1_bfab7e20853f95"
+    ],
+    "location": [
+      0.14789072846802778,
+      0.1564961270725046
+    ],
+    "scale": [
+      0.16426427581044628,
+      0.16183122207840908
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.111184139346523,
+      0.029244151653429883
+    ],
+    "min_gap": [
+      0.0960747762190259,
+      0.25362619514395457
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|PF_other|Adventitial_fibroblast",
+    "model": "ILD",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "Adventitial_fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_48519082c4ef12",
+      "HLR1_0e0b0f14ddb1ff"
+    ],
+    "location": [
+      0.3825979445593207,
+      0.3510838219262892
+    ],
+    "scale": [
+      0.1542438273723103,
+      0.18150802668441074
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.2015841600386628,
+      -2.1087731364993054
+    ],
+    "min_gap": [
+      0.6460203718972085,
+      0.013182292733050271
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|PF_other|CD4_T",
+    "model": "ILD",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_7f11678dbe9bbd",
+      "HLR1_5e86d15e30c415"
+    ],
+    "location": [
+      0.14040316406092698,
+      0.18482071534468933
+    ],
+    "scale": [
+      0.09958883780100128,
+      0.09467092528390562
+    ],
+    "enabled": [
+      true,
+      false
+    ],
+    "min_score": [
+      -0.6349858288268722,
+      0.0
+    ],
+    "min_gap": [
+      0.8525911887268118,
+      0.0
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|PF_other|CD8_T",
+    "model": "ILD",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_301276e017d52a",
+      "HLR1_d1e480124ac80e"
+    ],
+    "location": [
+      0.17110869277834467,
+      0.14362008544226978
+    ],
+    "scale": [
+      0.09811828212783495,
+      0.09847106692984178
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -1.8747435185978987,
+      0.09978976077399818
+    ],
+    "min_gap": [
+      0.0018284609410625374,
+      1.7019617794600432
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|PF_other|DC",
+    "model": "ILD",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "DC",
+    "grade": "author",
+    "ids": [
+      "HLR1_c17fb897c5317f",
+      "HLR1_e95475b26e0e33"
+    ],
+    "location": [
+      0.34965845908141835,
+      0.31600311723136726
+    ],
+    "scale": [
+      0.15227268924177714,
+      0.11942842984774796
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.6785155539396759,
+      -1.5591218286369886
+    ],
+    "min_gap": [
+      0.5115258222709455,
+      0.017570328688993886
+    ]
+  },
+  {
+    "key": "Schiller2020|adult|scRNA|PF_other|Fibroblast",
+    "model": "ILD",
+    "dataset": "Schiller2020",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_3d9a5fabe0169e",
+      "HLR1_488e1913888cd9"
+    ],
+    "location": [
+      0.2670159947211605,
+      0.3538382076419175
+    ],
+    "scale": [
+      0.168806766558436,
+      0.18187379615748878
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.6178813281971424,
+      -0.6410039266741513
+    ],
+    "min_gap": [
+      0.29912552983969326,
+      0.18134380492720775
+    ]
+  },
+  {
+    "key": "Schiller2021|adult|scRNA|NonTumor|CD8_T",
+    "model": "NonTumor",
+    "dataset": "Schiller2021",
+    "stage": "adult",
+    "parent": "T_cell",
+    "grade": "author",
+    "ids": [
+      "HLR1_08686e37527aa7",
+      "HLR1_7f351565fd104c"
+    ],
+    "location": [
+      0.42600545286631175,
+      0.4437683166431105
+    ],
+    "scale": [
+      0.13933090541759244,
+      0.20895732742307987
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -2.3094939327039508,
+      -1.335732628024883
+    ],
+    "min_gap": [
+      0.1222810008303927,
+      1.5724648723125512e-06
+    ]
+  },
+  {
+    "key": "Wang|adult|snRNA|Healthy|Fibroblast",
+    "model": "Adult",
+    "dataset": "Wang",
+    "stage": "adult",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_31824863bb9069",
+      "HLR1_b16ccb96236a08"
+    ],
+    "location": [
+      0.3401815200769508,
+      0.27912273618833927
+    ],
+    "scale": [
+      0.2903641847112788,
+      0.3238339170331605
+    ],
+    "enabled": [
+      true,
+      true
+    ],
+    "min_score": [
+      -0.6950791275070584,
+      -0.41748328985984956
+    ],
+    "min_gap": [
+      0.06434271109960171,
+      0.06480797118929071
+    ]
+  },
+  {
+    "key": "Wang|pediatric|snRNA|Healthy|Fibroblast",
+    "model": "Pediatric",
+    "dataset": "Wang",
+    "stage": "pediatric",
+    "parent": "Fibroblast",
+    "grade": "author",
+    "ids": [
+      "HLR1_912ac9aae6cd98",
+      "HLR1_dde8834bc6d49d"
+    ],
+    "location": [
+      0.35943260505137287,
+      0.2729405818720767
+    ],
+    "scale": [
+      0.2699374480794938,
+      0.27077294433918964
+    ],
+    "enabled": [
+      false,
+      false
+    ],
+    "min_score": [
+      -0.8590128616616041,
+      -0.6794014829181371
+    ],
+    "min_gap": [
+      2.171211296109199e-05,
+      0.01198847494449673
+    ]
+  }
+]
