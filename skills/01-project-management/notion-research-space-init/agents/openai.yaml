@@ -2,3 +2,6 @@ interface:
   display_name: "Notion 科研项目与知识库"
   short_description: "按样板或内置规范新建和升级科研空间，独立积累知识，共享文献与技术方法"
   default_prompt: "请用 $notion-research-space-init 在 Notion 创建科研项目或主题知识库，优先沿用现有样板，接入科研总览与两个通用资源库。"
+
+policy:
+  allow_implicit_invocation: false

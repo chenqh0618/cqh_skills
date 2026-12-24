@@ -1,0 +1,7 @@
+interface:
+  display_name: "Python scRNA 多策略比较"
+  short_description: "用 AnnData 和 Scanpy 比较整合、降维与聚类策略，交付逐样本证据和离线对比页"
+  default_prompt: "使用 $scrna-strategy-compare-python 对指定 H5AD 比较多种整合与 Leiden 参数，生成离线左右对比页和分用途建议。"
+
+policy:
+  allow_implicit_invocation: false

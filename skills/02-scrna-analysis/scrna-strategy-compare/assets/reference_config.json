@@ -18,6 +18,18 @@
     "sct_ncells": 5000,
     "regress_covariates": []
   },
+  "hvg_exclusions": {
+    "mitochondrial": {"enabled": true, "symbol_pattern": "^MT-"},
+    "ribosomal": {"enabled": true, "symbol_pattern": "^RP(LP[0-2]|SA2?|S4(X|Y[12])|S3A[1-3]|[LS][0-9]+(A|AL|L|L1)?)$"},
+    "sex_markers": {
+      "enabled": true,
+      "symbols_by_species": {
+        "Mus musculus": ["Xist", "Tsix", "Sry", "Ddx3y", "Kdm5d", "Eif2s3y", "Uty"],
+        "Homo sapiens": ["XIST", "TSIX", "SRY", "DDX3Y", "KDM5D", "EIF1AY", "UTY", "RPS4Y1", "RPS4Y2"]
+      }
+    },
+    "extra_symbols": []
+  },
   "integration": {
     "methods": ["none", "harmony", "rpca"],
     "dims": 50,

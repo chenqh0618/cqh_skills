@@ -11,7 +11,7 @@
 | 新建、交付、发表或归档分析单元 | [.project/WORKFLOW.md](.project/WORKFLOW.md) |
 | 参考数据、工具、环境与启动命令 | [.project/DEPENDENCIES.md](.project/DEPENDENCIES.md) |
 
-所有分析都从 `explore/` 的分析单元开始。`results/` 是经用户裁决发表的可靠结果，下游优先基于它；`_archived/` 默认不读。`UNITS.md`、`UNITS.html`、`HYPOTHESES.md` 由 `python3 .project/units.py index` 生成，不手改。
+所有分析都从 `explore/` 的分析单元开始。`results/` 是经用户裁决发表的可靠结果；`_archived/` 默认不读。`UNITS.md`、`UNITS.html`、`HYPOTHESES.md` 由 `python3 .project/units.py index` 生成，不手改。
 原始数据只读；先查 `mgmt/RESOURCES.md` 和元数据，不递归枚举大型数据目录。
 
 ## 分析哲学

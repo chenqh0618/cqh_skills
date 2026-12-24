@@ -32,6 +32,7 @@ compatibility: "Codex 或 Claude Code。项目脚手架使用 Python 和 Git。"
 - `.project/WORKFLOW.md` 说明单元拆分、交付、发表与归档；`python3 .project/units.py` 负责 `new / start / finish / check / publish / archive / restore / path / index`。
 - 每个单元：`ABSTRACT.md`、`AS_RUN.md`、`scripts/ logs/ outputs/`，以及 `reports/method.html`、`reports/results.html`；有假说时加 `hypotheses.toml`，由脚本渲染 `reports/hypothesis.html`。
 - 项目根的 `UNITS.md`、`UNITS.html` 和 `HYPOTHESES.md`（已发表单元的假说与证据）均由 `index` 生成。`UNITS.html` 顶部可按名称、问题或当前结论检索全部、活跃或已发表单元。总表列出当前范围的命中项，依赖图同时显示这些单元的直接上下游，可跨范围查看。关系图默认按层次展示，也可切换到自动分簇的星云图并拖动节点。
-- 三个状态的单元采用相同的 Git 规则，跟踪 `scripts/`、`config/`、`ABSTRACT.md`、`AS_RUN.md` 和可选的 `hypotheses.toml`。单元产物、报告、日志和缓存留在本地。
+- 按工作流精简保存。只留复现、证据追溯和下游复用所需的文件，避免保存大型中间对象，每张图默认只保存一份 PNG。交付前清理本次生成的无用临时文件。
+- 三个状态的单元采用相同的 Git 规则，跟踪 `scripts/`、`config/`、`ABSTRACT.md`、`AS_RUN.md` 和可选的 `hypotheses.toml`。单元产物、报告、日志和缓存不纳入 Git。
 
 本 skill 用于初始化新项目。已有 A/E 双入口项目如需迁移，应与用户逐项确认迁移范围。

@@ -37,6 +37,7 @@ fi
 |---|---|
 | [mouse-lung-reference](skills/02-scrna-analysis/mouse-lung-reference/SKILL.md) | 独立查询和映射小鼠肺分层参考，含离线目录与精简数据包。可[按服务器绑定完整参考](skills/02-scrna-analysis/mouse-lung-reference/references/interface.md)。搭配多策略比较时把两个技能并列安装。[来源与再使用说明](skills/02-scrna-analysis/mouse-lung-reference/references/NOTICE.md) |
 | [scrna-strategy-compare](skills/02-scrna-analysis/scrna-strategy-compare/SKILL.md) | 在固定细胞集上比较整合、降维和聚类策略，生成评价表和离线对比页面。 |
+| [scrna-strategy-compare-python](skills/02-scrna-analysis/scrna-strategy-compare-python/SKILL.md) | 从 H5AD 运行 Scanpy 整合与 Leiden 比较，按样本评价并生成离线双栏页面。 |
 | [scrna-integration-delivery](skills/02-scrna-analysis/scrna-integration-delivery/SKILL.md) | 组织 scRNA 整合与注释结果，整理身份面板、组成图和交付文件。 |
 
 ## CCS 条形码分析
@@ -93,11 +94,12 @@ fi
 
 | Skill | 用途 |
 |---|---|
-| [create-calendar-dida](skills/08-utilities/create-calendar-dida/SKILL.md) | 将用户指定的事项安排到滴答清单，设置日期、标签和优先级。 |
 | [claude-statusline](skills/08-utilities/claude-statusline/SKILL.md) | 配置 Claude Code 终端状态栏的显示字段、主题和颜色。 |
 | [cubox](skills/08-utilities/cubox/SKILL.md) | Cubox 官方 Skill，检索和阅读收藏、导出划线笔记、保存网页及整理标签。需安装 `cubox-cli`。 |
 | [gdrive-upload](skills/08-utilities/gdrive-upload/SKILL.md) | 仅点名时使用。通过 rclone 将本地文件分块上传到 Google Drive，检查同名文件并核对校验值。 |
 | [workflow-skill-creator](skills/08-utilities/workflow-skill-creator/SKILL.md) | 将已经完成的工作流提炼成可复用的 skill。 |
+
+旧版 [create-calendar-dida](https://github.com/chenqh0618/cqh_skills/tree/archive-create-calendar-dida-20261224/skills/08-utilities/create-calendar-dida) 已于 2026-12-24 归档。
 
 ### Cubox 官方版本同步
 
@@ -107,7 +109,7 @@ fi
 
 ## 文献运行环境与来源
 
-文献服务脚本通过 uv 读取内联 Python 依赖。引用抽取及全文论断核查使用已登录的 Codex CLI，`paper-finder` 在解析部分出版商页面时也调用 `codex exec`。凭据按数据源在本机配置。科研通、滴答清单和 Claude 状态栏等入口有各自的账户、工具或宿主要求，见对应说明。
+文献服务脚本通过 uv 读取内联 Python 依赖。引用抽取及全文论断核查使用已登录的 Codex CLI，`paper-finder` 在解析部分出版商页面时也调用 `codex exec`。凭据按数据源在本机配置。科研通和 Claude 状态栏等入口有各自的账户、工具或宿主要求，见对应说明。
 
 两个查看器均支持从结果文件启动本地浏览器页面，也支持单独注册 stdio MCP。打开、注册和刷新方式见[引用核查查看器](skills/04-paper-reading/citation-check-viewer/SKILL.md)和[文献数据查看器](skills/04-paper-reading/curated-dataset-viewer/SKILL.md)。已有审阅标记使用原任务目录识别。迁移旧插件时，可以将 `PLUGIN_DATA` 指向存有原 `reviews.sqlite3` 的目录。默认状态目录为 `$XDG_STATE_HOME/scientific-literature` 或 `~/.local/state/scientific-literature`。
 
