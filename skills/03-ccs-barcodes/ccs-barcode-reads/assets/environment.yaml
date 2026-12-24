@@ -1,0 +1,9 @@
+name: ccs-barcode-reads
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.11
+  - pysam
+  - pbmm2
+  - seqkit

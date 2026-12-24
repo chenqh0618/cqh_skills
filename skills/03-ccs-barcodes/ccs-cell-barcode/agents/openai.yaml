@@ -1,6 +1,0 @@
-interface:
-  display_name: "CCS 细胞 barcode 与两层共识"
-  short_description: "仅在点名时匹配 CCS，保留全部 UMI 内簇，按细胞最大簇的读数与占比生成共识并标记样本位点"
-  default_prompt: "使用 $ccs-cell-barcode 从 CCS、统一参考和白名单恢复逐细胞 HMF 共识。核对一次编辑上限、两层全簇支持、最大簇原始 reads ≥3、原始 reads 占比 ≥40%、一级共识占比 ≥30%、样本高频与富集位点。"
-policy:
-  allow_implicit_invocation: false

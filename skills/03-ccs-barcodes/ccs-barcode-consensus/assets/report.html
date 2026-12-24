@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>CCS · 细胞共识与证据</title><style>/*STYLE*/</style></head>
+<body>
+<header><div class="wrap">
+<div class="identity"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> CCS &nbsp;/&nbsp; CELL CONSENSUS</div>
+<h1>细胞共识与证据</h1><p id="intro"></p><p id="runLabel" hidden></p>
+</div></header>
+<div class="wrap">
+<form class="filters" onsubmit="return false">
+<label>靶标<select id="target"></select></label><label>样本<select id="sample"></select></label>
+<label>调用方法<select id="method"></select></label><label>证据与替换分层<select id="grade"></select></label>
+</form>
+<nav id="tabs" aria-label="报告章节">
+<button data-panel="overview" class="active">回收概览</button><button data-panel="quality">分子与位点</button>
+<button data-panel="variants">替换与热点</button><button data-panel="compare">方法对照</button>
+<button data-panel="downloads">文件与口径</button></nav>
+<main>
+<div id="warning"></div>
+<section id="overview">
+<div class="stats" id="summary"></div>
+<div class="grid"><article><h2>匹配到获码</h2><p>各步均以当前靶标的白名单细胞为分母</p><div id="funnel"></div></article>
+<article><h2>没有获得共识的原因</h2><p>每个失败细胞只计入一项，百分比以全部失败为分母</p><div id="reasons"></div></article></div>
+<article><h2>各样本的获码与置信度</h2><p>底色深浅反映各等级占该行白名单的比例。点击样本可查看明细。</p><div id="recovery"></div></article>
+<article><h2>同一样本的跨靶标回收</h2><p>任一通过按白名单并集，全部通过按交集。此表包含该样本所有已输入靶标。</p><div id="cross"></div></article>
+<article id="annotated"><h2>注释子集</h2><p>每个标签以同一样本、同一靶标的已注释白名单细胞为分母。</p><div id="annotations"></div></article>
+<details><summary>上游文库的 reads 流向</summary><p>未分配的 reads 留在文库层。选择样本时显示该样本所在文库的完整计数。</p><div id="flow"></div></details>
+</section>
+<section id="quality" hidden>
+<p class="scope"></p><div class="stats" id="qualitycards"></div>
+<div class="grid"><article><h2>深度与可判覆盖</h2><label>计数口径<select id="metric"></select></label><div id="hist"></div></article>
+<article><h2>逐位点支持</h2><p>仅统计完成逐位点判读的细胞。各条均以这些细胞的有效位置总数为分母。</p><div id="support"></div></article></div>
+<article><h2>每个样本的分子证据</h2><p>单 UMI 细胞与极端扩增可重叠。极端扩增指最大 UMI ≥100 reads 且占该细胞纳入 reads 的一半或更多。</p><div id="molecules"></div></article>
+<article id="clusterbox"><h2>聚类与通配符</h2><p>首轮最大集合并列时不获码。有判别位点时，若没有一个一级簇测完整套判别位点，记为缺少完整见证。</p><div id="clusters"></div></article>
+<article id="eventbox" hidden><h2>逐事件投票</h2><p id="eventNote"></p><div id="events"></div></article>
+</section>
+<section id="variants" hidden>
+<p class="scope"></p><div class="stats" id="variantcards"></div>
+<div class="grid"><article><h2>每细胞替换数</h2><label>显示范围<select id="burden"><option value="snvs">全部 SNV</option><option value="lineage">C→T 与 G→A</option></select></label><div id="burdenChart"></div></article>
+<article><h2>替换谱</h2><label>方向<select id="fold"><option value="6">互补折叠 6 类</option><option value="12">参考方向 12 类</option></select></label><div id="spectrum"></div></article></div>
+<article><h2>三核苷酸背景 · SBS96</h2><p>仅使用有效区内的连续三联体。中心位点可判时才计机会。点击色块查看计数与分母。</p>
+<label>色阶<select id="scale"><option value="counts">事件数</option><option value="rates">每百万机会</option></select></label>
+<div id="sbs"></div><p id="sbsdetail" aria-live="polite"></p></article>
+<article><h2>从 reads 到细胞的逐位点频率</h2>
+<p>各层显示有合格碱基的单位中携带替换的比例。各行共用纵轴，灰色代表无分母。选择样本后可点击曲线或输入原坐标。此处按下方队列筛选。</p>
+<div class="siteControls">
+<label>查阅样本<select id="focus"></select></label>
+<label>细胞队列<select id="cohort"></select></label>
+<label>替换范围<select id="direction"><option value="lineage">C→T 与 G→A</option><option value="snv">全部 SNV</option></select></label>
+<label>原坐标<input type="number" min="1" step="1" id="position"></label></div>
+<div id="curves"></div><p id="siteReadout" aria-live="polite"></p><div id="siteTable"></div>
+<h3>细胞层热点</h3><p>按基础通过细胞的携带数排序，每个样本最多列 12 项。点击位置查看各层分母。</p><div id="hot"></div></article>
+<article><h2>同样本的共享组合</h2><p>按对应覆盖子集统计全部获码细胞。缺测会使不同序列产生相同观测组合。共享组合不能证明克隆关系。</p>
+<label>覆盖要求<select id="combo"><option value="pass">所有获码</option><option value="full_effective">有效区完整</option><option value="lineage">至少一个可判谱系位点</option><option value="full_lineage">谱系位点完整</option></select></label><div id="sharing"></div></article>
+</section>
+<section id="compare" hidden>
+<p class="scope">对照组合独立选择，跟随上方样本和靶标。仅双方均获码的细胞进入序列比较，在原坐标上比较共同可判的 A/C/G/T。插入和删除不计作替换冲突。</p>
+<label>对照组合<select id="pair"></select></label>
+<div id="comparecards" class="stats"></div>
+<article><h2>双方均为 S3 的位点</h2><p id="strongNote"></p><div id="strongSites"></div></article>
+<article><h2>置信度变化</h2><p id="transitionNote"></p><div id="transitions"></div></article>
+<article><h2>逐样本差异</h2><div id="differences"></div>
+<p>逐位点核对碱基、支持 reads 与独立 UMI。涉及聚类时另列选簇前后深度。</p>
+<a id="discordances" download>下载所有冲突位点</a></article></section>
+<section id="downloads" hidden>
+<article><h2>汇总下载</h2><div id="qlinks" class="links"></div></article>
+<article><h2>样本文件</h2><p>共识 FASTA、序列证据和质控表按当前方法显示。下载时请保持原目录结构。</p><div id="links"></div></article>
+<article><h2>判定口径</h2><div id="rules"></div></article></section>
+</main>
+<footer>CCS · 逐细胞技术共识　/　置信层表示支持强度，未经真值校准。不同样本的参考和有效区可能不同。</footer></div>
+<noscript>请在浏览器启用 JavaScript 或直接打开 qc 目录中的 TSV。</noscript>
+<script type="application/json" id="data">/*DATA*/</script><script>/*SCRIPT*/</script>
+</body></html>

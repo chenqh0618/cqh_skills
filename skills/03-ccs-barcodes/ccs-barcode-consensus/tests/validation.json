@@ -1,0 +1,441 @@
+{
+  "files": {
+    "both_unchanged": 1834,
+    "both_compressed": 1297,
+    "both_vs_all": 1248,
+    "previous_vs_all": 720,
+    "previous_vs_all_compressed": 624,
+    "cross_recovery_files": 72,
+    "limit_64_disk_families": 40,
+    "limit_4096_disk_families": 0
+  },
+  "pilot": {
+    "fast": {
+      "per_target_totals": {
+        "whitelist": 958890,
+        "included": 3512,
+        "n_reads": 22550,
+        "n_umis": 6444,
+        "A": 263,
+        "B": 155,
+        "C": 91,
+        "D": 114,
+        "Fail": 958267,
+        "passed": 623,
+        "snvs": 1383,
+        "lineage": 895
+      },
+      "within_sample_unique": {
+        "whitelist_union": 479445,
+        "any": 562,
+        "all": 61
+      }
+    },
+    "cluster_based": {
+      "per_target_totals": {
+        "whitelist": 958890,
+        "included": 3512,
+        "n_reads": 22550,
+        "n_umis": 6444,
+        "A": 233,
+        "B": 117,
+        "C": 35,
+        "D": 88,
+        "Fail": 958417,
+        "passed": 473,
+        "snvs": 1076,
+        "lineage": 677
+      },
+      "within_sample_unique": {
+        "whitelist_union": 479445,
+        "any": 423,
+        "all": 50
+      }
+    },
+    "previous": {
+      "per_target_totals": {
+        "whitelist": 958890,
+        "included": 3512,
+        "n_reads": 22550,
+        "n_umis": 6444,
+        "A": 263,
+        "B": 155,
+        "C": 2639,
+        "D": 165,
+        "Fail": 955668,
+        "passed": 3222,
+        "snvs": 2109,
+        "lineage": 1855
+      },
+      "within_sample_unique": {
+        "whitelist_union": 479445,
+        "any": 3134,
+        "all": 88
+      }
+    },
+    "comparison": {
+      "fast_vs_cluster_based": {
+        "whitelist": 958890,
+        "both": 473,
+        "a_only": 150,
+        "b_only": 0,
+        "neither": 958267,
+        "common_bases": 411050,
+        "discordant_bases": 59,
+        "discordant_cells": 20,
+        "mask_only_cells": 53,
+        "no_overlap": 0,
+        "comparable_lineage": 203994,
+        "discordant_lineage": 31,
+        "directional_conflict_cells": 11,
+        "joint_S3_bases": 244253,
+        "joint_S3_discordant": 36,
+        "joint_S3_conflict_cells": 12,
+        "joint_S3_lineage_discordant": 22
+      },
+      "fast_vs_previous": {
+        "whitelist": 958890,
+        "both": 559,
+        "a_only": 64,
+        "b_only": 2663,
+        "neither": 955604,
+        "common_bases": 528036,
+        "discordant_bases": 1524,
+        "discordant_cells": 384,
+        "mask_only_cells": 83,
+        "no_overlap": 0,
+        "comparable_lineage": 262105,
+        "discordant_lineage": 1304,
+        "directional_conflict_cells": 348,
+        "joint_S3_bases": 273348,
+        "joint_S3_discordant": 99,
+        "joint_S3_conflict_cells": 36,
+        "joint_S3_lineage_discordant": 59
+      },
+      "cluster_based_vs_previous": {
+        "whitelist": 958890,
+        "both": 416,
+        "a_only": 57,
+        "b_only": 2806,
+        "neither": 955611,
+        "common_bases": 398067,
+        "discordant_bases": 1277,
+        "discordant_cells": 289,
+        "mask_only_cells": 40,
+        "no_overlap": 0,
+        "comparable_lineage": 197488,
+        "discordant_lineage": 1097,
+        "directional_conflict_cells": 262,
+        "joint_S3_bases": 242828,
+        "joint_S3_discordant": 118,
+        "joint_S3_conflict_cells": 36,
+        "joint_S3_lineage_discordant": 81
+      }
+    }
+  },
+  "g1": {
+    "fast": {
+      "per_target_totals": {
+        "whitelist": 192840,
+        "included": 507,
+        "n_reads": 3314,
+        "n_umis": 704,
+        "A": 22,
+        "B": 19,
+        "C": 21,
+        "D": 42,
+        "Fail": 192736,
+        "passed": 104,
+        "snvs": 244,
+        "lineage": 192
+      },
+      "within_sample_unique": {
+        "whitelist_union": 96420,
+        "any": 98,
+        "all": 6
+      }
+    },
+    "cluster_based": {
+      "per_target_totals": {
+        "whitelist": 192840,
+        "included": 507,
+        "n_reads": 3314,
+        "n_umis": 704,
+        "A": 17,
+        "B": 17,
+        "C": 9,
+        "D": 30,
+        "Fail": 192767,
+        "passed": 73,
+        "snvs": 141,
+        "lineage": 105
+      },
+      "within_sample_unique": {
+        "whitelist_union": 96420,
+        "any": 69,
+        "all": 4
+      }
+    },
+    "previous": {
+      "per_target_totals": {
+        "whitelist": 192840,
+        "included": 507,
+        "n_reads": 3314,
+        "n_umis": 704,
+        "A": 22,
+        "B": 19,
+        "C": 311,
+        "D": 43,
+        "Fail": 192445,
+        "passed": 395,
+        "snvs": 445,
+        "lineage": 418
+      },
+      "within_sample_unique": {
+        "whitelist_union": 96420,
+        "any": 389,
+        "all": 6
+      }
+    },
+    "comparison": {
+      "fast_vs_cluster_based": {
+        "whitelist": 192840,
+        "both": 73,
+        "a_only": 31,
+        "b_only": 0,
+        "neither": 192736,
+        "common_bases": 45431,
+        "discordant_bases": 20,
+        "discordant_cells": 2,
+        "mask_only_cells": 5,
+        "no_overlap": 0,
+        "comparable_lineage": 22650,
+        "discordant_lineage": 18,
+        "directional_conflict_cells": 2,
+        "joint_S3_bases": 19190,
+        "joint_S3_discordant": 18,
+        "joint_S3_conflict_cells": 1,
+        "joint_S3_lineage_discordant": 16
+      },
+      "fast_vs_previous": {
+        "whitelist": 192840,
+        "both": 80,
+        "a_only": 24,
+        "b_only": 315,
+        "neither": 192421,
+        "common_bases": 62249,
+        "discordant_bases": 303,
+        "discordant_cells": 58,
+        "mask_only_cells": 9,
+        "no_overlap": 0,
+        "comparable_lineage": 30979,
+        "discordant_lineage": 282,
+        "directional_conflict_cells": 52,
+        "joint_S3_bases": 22418,
+        "joint_S3_discordant": 20,
+        "joint_S3_conflict_cells": 4,
+        "joint_S3_lineage_discordant": 15
+      },
+      "cluster_based_vs_previous": {
+        "whitelist": 192840,
+        "both": 53,
+        "a_only": 20,
+        "b_only": 342,
+        "neither": 192425,
+        "common_bases": 41256,
+        "discordant_bases": 270,
+        "discordant_cells": 39,
+        "mask_only_cells": 4,
+        "no_overlap": 0,
+        "comparable_lineage": 20555,
+        "discordant_lineage": 251,
+        "directional_conflict_cells": 35,
+        "joint_S3_bases": 18561,
+        "joint_S3_discordant": 42,
+        "joint_S3_conflict_cells": 5,
+        "joint_S3_lineage_discordant": 38
+      }
+    }
+  },
+  "tested_at": "2026-12-24T03:50:06.497105+00:00",
+  "versions": {
+    "python": "3.13.18",
+    "pysam": "0.24.1"
+  },
+  "unittests": {
+    "passed": 27,
+    "skipped": 0
+  },
+  "scope": "Portable fixtures and small pilot libraries only. No full-scale run or truth-set calibration.",
+  "checks": {
+    "historical": {
+      "reads": 19274,
+      "umi_votes": 75753,
+      "umis": 4911,
+      "cell_votes": 35879,
+      "pass_insertions": 13,
+      "pass_deletions": 180,
+      "pass": 2326,
+      "matched_cell_targets": 2669,
+      "low_coverage": 339,
+      "libraries": 8,
+      "ambiguous": 4
+    },
+    "masked": {
+      "sample_targets": 48,
+      "reads": 22550,
+      "umis": 6444,
+      "umi_votes": 64690,
+      "pass_SNV": 2109,
+      "pass_lineage": 1855,
+      "pass": 3222,
+      "cell_votes": 30317,
+      "matched_targets": 3512,
+      "low_coverage": 286,
+      "pass_INS": 13,
+      "no_coverage": 4,
+      "pass_DEL": 4
+    },
+    "previous": {
+      "sample_targets": 48,
+      "reads": 22550,
+      "umis": 6444,
+      "umi_votes": 64690,
+      "cell_votes": 30317,
+      "checked_sites": 3437566,
+      "matched_targets": 3512,
+      "pass": 3222,
+      "pass_SNV": 2109,
+      "pass_lineage": 1855,
+      "low_coverage": 286,
+      "pass_INS": 13,
+      "no_coverage": 4,
+      "pass_DEL": 4
+    },
+    "pilot": {
+      "whitelist": 958890,
+      "pairs": 48,
+      "umi_consensus": 6444,
+      "checked_sites": 6675463,
+      "mixed_votes": 568,
+      "confident": 795333,
+      "fast": 623,
+      "snvs": 2459,
+      "umi_clusters": 7412,
+      "cluster_based": 473,
+      "common_bases": 411050,
+      "joint_S3": 244253,
+      "conflicts": 59,
+      "directional_conflicts": 31,
+      "both_S3_conflicts": 36,
+      "both_S3_lineage_conflicts": 22
+    },
+    "hotspots": {
+      "hotspot_rows": 1684800,
+      "sample_targets": 48
+    },
+    "paired_projection": {
+      "comparisons": 144,
+      "checked_common_bases": 1337153,
+      "checked_discordances": 2860
+    },
+    "g1_previous": {
+      "sample_targets": 12,
+      "reads": 3314,
+      "umis": 704,
+      "umi_votes": 7253,
+      "cell_votes": 4067,
+      "checked_sites": 469694,
+      "matched_targets": 507,
+      "low_coverage": 109,
+      "pass": 395,
+      "pass_lineage": 418,
+      "pass_SNV": 445,
+      "no_coverage": 3,
+      "pass_DEL": 3,
+      "pass_INS": 7
+    },
+    "g1_hotspots": {
+      "hotspot_rows": 421200,
+      "sample_targets": 12
+    }
+  },
+  "browser": {
+    "all": [
+      {
+        "width": 1280,
+        "calls": 18,
+        "pairs": 3,
+        "links": 611
+      },
+      {
+        "width": 390,
+        "calls": 18,
+        "pairs": 3,
+        "links": 611
+      }
+    ],
+    "both": [
+      {
+        "width": 1280,
+        "calls": 12,
+        "pairs": 1,
+        "links": 611
+      },
+      {
+        "width": 390,
+        "calls": 12,
+        "pairs": 1,
+        "links": 611
+      }
+    ],
+    "previous": [
+      {
+        "width": 1280,
+        "calls": 6,
+        "pairs": 0,
+        "links": 535
+      },
+      {
+        "width": 390,
+        "calls": 6,
+        "pairs": 0,
+        "links": 535
+      }
+    ]
+  },
+  "skill_sha256": {
+    "SKILL.md": "d293c3d968ab6ac2bffe75dace4ff07d3866dd21a680992f32f002eeb4b7b5a0",
+    "agents/openai.yaml": "c311aa192ed5c0ecf26c3c1a88908aac61833d1fba4581f9c748df2c2c9b80a5",
+    "assets/config.example.json": "a1656ea2d5844266563eb50c3f9eb0e0af5e9be92b5cdf8cb23d8caad4185fe7",
+    "assets/environment.yaml": "bccb2006b1f484d51f6e5d46624a12e51cc6045e89e26a53942afb5a73848fdf",
+    "assets/report.css": "ab5fd79188d3dd93ebbbc8a0e88a59303901866ed9e6e623deacc62eb3cc4042",
+    "assets/report.html": "923b59b2c23f7ac278632afbcb611962ef6a7fc0ed75c89e7666dba2b690d0e1",
+    "assets/report.js": "42fc48d40d3094a2d2183bd95c31beb562b5cfc0178b9c8592dc8d1cf9f431cc",
+    "references/consensus.md": "65fe33b429ac4bdc7fba74b74a368677cd49e49c9844cee8659a1c22e0a16d3a",
+    "references/outputs.md": "378fd9eee2be9bd27a70976c31c31eb3f172937bf19534296612c68a1f9fe281",
+    "references/previous.md": "b5655376443218a636e4a72be511c11a6f357094a1551251ee5d14172790b7f0",
+    "references/validation.md": "6de609b41ee5bf5416f62628b1597fd2f32db29b626e61e83ee8b4f105c83770",
+    "references/workflow.md": "ebaf0213e2032264ee287aba8b8e690721d7bad3e15a04f5ea38acd3a1291520",
+    "scripts/aggregate.py": "17d45ad78e729ab034fc1bcacf79a3ee1fce38202e9304868b4ea368725d7dcf",
+    "scripts/ballots.py": "f5245af01aaaa523ef2132244591e0fb468e21cb7ed199d65ec36c3a800492c6",
+    "scripts/calling.py": "b6106e13c7eaebad1e8e3ae61576a6498c40918be4c2a0d84d5d6d6d4a9367a9",
+    "scripts/ccs_barcode_consensus.py": "48228cc487be1769adc7865316aaa93262ae56704d8e1ada0c025cb9f8d6fcb7",
+    "scripts/clusters.py": "bf3c7627997fbd61b3c3e61b800dde23d19a9fc9070c8e0bed3d04e88e3c41b9",
+    "scripts/comparisons.py": "702c9a37886e2c0fc3377f6dda82abd6edf94e0b5574e1ec3fbb2914aa56e410",
+    "scripts/consensus.py": "4e9221bdbc603cc7464c8105d9812c52e6ecc249735a0f3bc402bbd096e8e7f9",
+    "scripts/evidence.py": "3f6c52f7426fd5105cb9f0d667603c6f9185157b6353f2d6aec90cdc39b25717",
+    "scripts/inputs.py": "3b6a38c72574cf83fbb1d36590038355cc85088e1120df330e4472ac9423f87d",
+    "scripts/previous.py": "7a0b6585a97b16c9cc554e02204543dd0a2f3f7f2cb64e21f13934b5980980b2",
+    "scripts/qc.py": "ed401c0b88286edbcc709cfb05dfa44ee809c3833420b970226eae40965a595d",
+    "scripts/reporting.py": "9d30ab80380968f838953b35d4a6a422b617c5252b82a25eb3eeaebfa3ed6bff",
+    "scripts/storage.py": "1fc476869951856ce173724dff6a911277f56cfad43fa285b36a914f0b072e9e",
+    "tests/check_report.js": "d2e5c9da713e29d417a01e0f0ec7e4e63cf82df5731c51788a0652aaf21986dd",
+    "tests/test_pipeline.py": "5f372939f12bde191d781590d5c8864a471a82e96fdf8a5497c902e67b5fc255",
+    "tests/test_previous.py": "eb4de4c176df8c9a4fb9e2a350061306f3d434be3ac1152f09791696737b8aec",
+    "tests/test_votes.py": "4d6232ec582c02c69584e55f1aaa71289e118883a92c21d85dee90e60a84e684",
+    "tests/verify_hotspots.py": "eab9cb13782edd7b86313de5de157a2af41deafee3d6de0b47034055284bafb7",
+    "tests/verify_pilot.py": "48ab2e066f33a44516127ce34c056015a8c35007b9c61a973f538807b2ac0204",
+    "tests/verify_previous.py": "b285f299f9515385f9142edeaf4a2f538c729b028024a60f0936f39901d5f077"
+  }
+}

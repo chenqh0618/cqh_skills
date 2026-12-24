@@ -1,0 +1,28 @@
+{
+  "runs": ["reads/library_a", "reads/library_b"],
+  "output_dir": "results/consensus",
+  "method": "fast",
+  "match_grade": "all",
+  "workers": 2,
+  "family_memory_limit": 4096,
+  "annotations": null,
+  "previous": {
+    "lineage_weight": 10,
+    "lineage_min_frac": 0.3,
+    "other_min_frac": 0.7,
+    "strong_umi_min_reads": 4,
+    "weak_min_umis": 3,
+    "min_covered_frac": 0.5
+  },
+  "thresholds": {
+    "marker_fraction": 0.1,
+    "min_support_units": 2,
+    "min_support_reads": 3,
+    "multi_umis": 2,
+    "strong_umis": 3,
+    "coverage": 0.8,
+    "qc_min_cluster_reads": 3,
+    "qc_min_read_fraction": 0.4,
+    "qc_min_cluster_fraction": 0.3
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "library": "lib_hmf9",
+  "inputs": [{"id": "ccs01", "path": "data/ccs.bam"}],
+  "reference": {"builtin": "hmf9"},
+  "sample_tags": {
+    "Fi1": "Mouse1",
+    "Fi2": "Mouse2",
+    "Fi3": "Mouse3",
+    "Fi4": "Mouse4",
+    "Fi5": "Mouse5",
+    "Fi6": "Mouse6"
+  },
+  "whitelist": "data/cell_whitelist.tsv",
+  "scratch_root": "/home/data/cqh/analysis_cache",
+  "output_dir": "results/lib_hmf9"
+}

@@ -1,0 +1,28 @@
+{
+  "library": "lib_hmf10",
+  "inputs": [{"id": "ccs01", "path": "data/ccs.bam", "sample": null}],
+  "reference": {"builtin": "hmf10"},
+  "whitelist": "data/cell_whitelist.tsv",
+  "sample_tags": "data/sample_tags.fa",
+  "filters": {
+    "min_mapq": 20,
+    "min_read_length": null,
+    "max_read_length": null,
+    "min_aligned_bases": null,
+    "sample_search_bases": 100,
+    "adapter_min_score": 5,
+    "min_base_quality": 20
+  },
+  "cell_rescue_max_edits": 1,
+  "reference_estimation": {
+    "trim_top_fraction": 0.10,
+    "min_coverage": 0.50,
+    "alt_frequency": 0.80,
+    "min_callable_umis": 100,
+    "min_alt_cells": 3
+  },
+  "threads": 4,
+  "execution": {"chunk_records": 20000, "ssd_reserve_bytes": 1073741824},
+  "scratch_root": "/home/data/cqh/analysis_cache",
+  "output_dir": "results/lib_hmf10"
+}

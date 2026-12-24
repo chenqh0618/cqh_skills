@@ -1,0 +1,7 @@
+interface:
+  display_name: "CCS 细胞共识与证据分层"
+  short_description: "从已归类的 CCS 读段生成逐细胞共识和谱系编码，支持三种方法及配对质控"
+  default_prompt: "使用 $ccs-barcode-consensus，从同一套 ccs-barcode-reads 输出生成逐细胞共识、谱系编码和质控报告。"
+
+policy:
+  allow_implicit_invocation: false

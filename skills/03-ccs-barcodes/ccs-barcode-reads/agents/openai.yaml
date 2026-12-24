@@ -1,0 +1,7 @@
+interface:
+  display_name: "CCS 条码读段与样本参考"
+  short_description: "按样本和记录靶标拆分 CCS，匹配细胞及 UMI，输出读段、样本参考和覆盖质控"
+  default_prompt: "使用 $ccs-barcode-reads 从原始 CCS BAM、靶标参考、结构参数、样本标签和细胞白名单生成分样 BAM、读段元数据、样本参考与质控报告。"
+
+policy:
+  allow_implicit_invocation: false
