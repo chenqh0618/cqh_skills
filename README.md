@@ -1,6 +1,6 @@
 # cqh_skills
 
-36 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
+37 个可单独复制的 skill，按 8 个研究和工具类别组织。每个名称链接到该 skill 的用途、宿主要求和运行说明。
 
 ## 安装一个 skill
 
@@ -37,6 +37,7 @@ fi
 |---|---|
 | [human-lung-reference](skills/02-scrna-analysis/human-lung-reference/SKILL.md) | 按成人、儿童、胎肺查询人肺组织参考，映射身份、评分并导出代表表达。含离线查看器与[公开汇总版](skills/02-scrna-analysis/human-lung-reference/references/interface.md)，逐样本查询需本机完整库。[来源与再使用说明](skills/02-scrna-analysis/human-lung-reference/references/NOTICE.md) |
 | [mouse-lung-reference](skills/02-scrna-analysis/mouse-lung-reference/SKILL.md) | 独立查询和映射小鼠肺分层参考，含离线目录与精简数据包。可[按服务器绑定完整参考](skills/02-scrna-analysis/mouse-lung-reference/references/interface.md)。搭配多策略比较时把两个技能并列安装。[来源与再使用说明](skills/02-scrna-analysis/mouse-lung-reference/references/NOTICE.md) |
+| [scrna-strategy-compare-unified](skills/02-scrna-analysis/scrna-strategy-compare-unified/SKILL.md) | 单独或联合运行 Seurat 与 Scanpy，共用固定 RNA、全量分区初筛和生物学评价，追踪簇与细胞归属变化，按用途推荐并生成离线双策略对比页。 |
 | [scrna-strategy-compare](skills/02-scrna-analysis/scrna-strategy-compare/SKILL.md) | 在固定细胞集上比较整合、降维和聚类策略，生成评价表和离线对比页面。支持[成人肺](skills/02-scrna-analysis/scrna-strategy-compare/references/human-lung-panels.md)、小鼠肺面板和小鼠肺分层参考。 |
 | [scrna-strategy-compare-python](skills/02-scrna-analysis/scrna-strategy-compare-python/SKILL.md) | 从 H5AD 运行 Scanpy 整合与 Leiden 比较，按样本评价并生成离线双栏页面。 |
 | [scrna-integration-delivery](skills/02-scrna-analysis/scrna-integration-delivery/SKILL.md) | 组织 scRNA 整合与注释结果，整理身份面板、组成图和交付文件。 |

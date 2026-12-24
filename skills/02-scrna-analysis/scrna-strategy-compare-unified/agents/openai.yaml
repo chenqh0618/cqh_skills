@@ -1,0 +1,4 @@
+interface:
+  display_name: "scRNA 整合策略比较"
+  short_description: "用 Seurat 和 Scanpy 比较整合与分区，追踪细胞归属变化并按研究用途选参"
+  default_prompt: "使用 $scrna-strategy-compare-unified 比较这批细胞的整合流程与参数，说明哪些细胞和信号发生变化，结合独立样本与已有知识给出分用途建议。"

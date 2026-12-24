@@ -1,0 +1,185 @@
+{
+  "title": "scRNA 多策略比较",
+  "input": {
+    "h5ad": null,
+    "counts_layer": "counts",
+    "cells_file": null,
+    "obs_filter": {},
+    "unit_key": "sample",
+    "batch_key": "batch",
+    "condition_keys": [],
+    "species": null,
+    "tissue": null,
+    "symbol_key": null,
+    "chromosome_key": null,
+    "celltypes": [],
+    "seurat_rds": null,
+    "assay": "RNA",
+    "stage": null
+  },
+  "hvg": {
+    "flavor": "seurat",
+    "batch_key": null
+  },
+  "hvg_exclusions": {
+    "mitochondrial": {
+      "enabled": true,
+      "symbol_pattern": "^MT-"
+    },
+    "ribosomal": {
+      "enabled": true,
+      "symbol_pattern": "^RP(LP[0-2]|SA2?|S4(X|Y[12])|S3A[1-3]|[LS][0-9]+(A|AL|L|L1)?)$"
+    },
+    "sex_markers": {
+      "enabled": true,
+      "symbols_by_species": {
+        "Mus musculus": [
+          "Xist",
+          "Tsix",
+          "Sry",
+          "Ddx3y",
+          "Kdm5d",
+          "Eif2s3y",
+          "Uty"
+        ],
+        "Homo sapiens": [
+          "XIST",
+          "TSIX",
+          "SRY",
+          "DDX3Y",
+          "KDM5D",
+          "EIF1AY",
+          "UTY",
+          "RPS4Y1",
+          "RPS4Y2"
+        ]
+      }
+    },
+    "extra_symbols": []
+  },
+  "normalization": {
+    "target_sum": 10000,
+    "pearson_theta": 100,
+    "max_dense_gib": 4
+  },
+  "strategies": [
+    {
+      "method": "none"
+    },
+    {
+      "method": "harmony"
+    },
+    {
+      "method": "scanorama"
+    }
+  ],
+  "grid": {
+    "hvg": [
+      2000
+    ],
+    "pca_fit": 50,
+    "integration_dims": 50,
+    "dims_use": [
+      30
+    ],
+    "k": [
+      15
+    ],
+    "resolutions": [
+      0.4,
+      0.8
+    ]
+  },
+  "embedding": {
+    "umap": {
+      "n_neighbors": 30,
+      "min_dist": 0.3,
+      "spread": 1.0,
+      "metric": "euclidean"
+    },
+    "tsne": null
+  },
+  "clustering": {
+    "n_iterations": 2,
+    "repeat_seeds": [
+      1235,
+      1236
+    ]
+  },
+  "panels": {
+    "preset": null,
+    "genes": null,
+    "modules": null,
+    "modules_file": null,
+    "modules_mode": "replace",
+    "cellclass_identity": null,
+    "by_celltype": {},
+    "max_rank": 1500,
+    "source": null
+  },
+  "context": {
+    "metadata": [],
+    "soupx_removed_percent": null,
+    "scrublet": null,
+    "palettes": {},
+    "technical_roles": [
+      "nCount",
+      "nFeature",
+      "mitochondrial_percent",
+      "ribosomal_percent",
+      "soupx_removed_percent",
+      "scrublet"
+    ]
+  },
+  "reference_policy": {
+    "mode": "auto",
+    "reference": null,
+    "scope": "",
+    "version": "1.0"
+  },
+  "evaluation": {
+    "label": null,
+    "parent": null,
+    "reference_kind": null,
+    "states": [],
+    "state_type_column": null,
+    "state_population": null,
+    "markers": {},
+    "contrast": null,
+    "k": 20,
+    "min_units": 3,
+    "min_cells": 20,
+    "panel_cap": 200,
+    "panel_limit": 20000,
+    "asw_cap": 4000,
+    "full_partition_limit": 100,
+    "f1_tolerance": 0.01,
+    "rho_tolerance": 0.01,
+    "confirmation": {},
+    "reference_genes": null,
+    "protected_labels": [],
+    "min_protected_recall": null,
+    "min_cluster_jaccard": null,
+    "max_effect_shift": null,
+    "direction_floor": null,
+    "representatives_per_family": 1,
+    "detail_ids": [],
+    "compare_ids": [],
+    "sample_strata": []
+  },
+  "ranking": {
+    "quantile": 0.9,
+    "workers": 1
+  },
+  "html": {
+    "gene_expression": true
+  },
+  "seed": 1234,
+  "seurat": {
+    "rscript": null,
+    "normalization_key": null,
+    "sct_ncells": 5000,
+    "prune_snn": 0.06666666666666667,
+    "nn_method": "rann"
+  }
+}

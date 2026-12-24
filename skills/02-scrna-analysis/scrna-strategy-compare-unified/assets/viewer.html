@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light;--ink:#203540;--muted:#536a76;--line:#d8e2e6;--accent:#096e67}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main{width:100%;padding:18px 22px 28px;margin:auto}h1{font-size:24px;margin:0 0 5px}h2{font-size:19px;margin:0}p{margin:6px 0}.muted{color:var(--muted);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+label{display:flex;flex-direction:column;gap:3px;min-width:105px;font-size:13px;color:var(--muted)}select,button,.signal-field input{font:inherit;color:var(--ink);background:white;border:1px solid #b6c8ce;border-radius:6px;padding:6px 9px}
+button{cursor:pointer;align-self:end}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,input:focus-visible,img:focus-visible,a:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+.pane-mode,.page-control{min-width:0;max-width:100%}.pane-mode select{max-width:100%;min-height:34px;color:var(--ink)}
+.page-buttons{display:flex;align-items:center;gap:4px}.page-buttons select{min-width:66px;max-width:100%;min-height:34px;text-overflow:ellipsis}
+.page-buttons button{align-self:center;min-height:34px;font-size:14px;white-space:nowrap;flex:none}
+.rank-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
+.rank-row label,.signal-field{min-width:0}.rank-row select,.signal-field input{width:100%;height:36px;font-size:14px}
+.signal-field{position:relative}.signal-field label{margin-bottom:3px}.signal-field input{padding-right:30px}
+.signal-field::after{content:"";position:absolute;right:13px;bottom:16px;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.signal-field input:disabled{background:#f3f6f7}.signal-options{position:absolute;z-index:5;top:100%;left:0;right:0;max-height:min(18rem,42vh);overflow-y:auto;overscroll-behavior:contain;margin-top:3px;padding:4px;background:white;border:1px solid #b6c8ce;border-radius:6px;box-shadow:0 4px 14px #20354020}
+.signal-options [role=option]{padding:5px 8px;border-radius:3px;overflow-wrap:anywhere;font-size:14px;cursor:pointer}
+.signal-options [aria-selected=true],.signal-options [role=option]:not([aria-disabled=true]):hover{background:#dbefec;color:#064c47}
+.signal-options [aria-disabled=true]{color:var(--muted);cursor:default}
+@media(max-width:760px){.rank-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.rank-row{grid-template-columns:minmax(0,1fr)}}
+.f1-result{margin:3px 0 0;color:var(--accent);font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.status{overflow-wrap:anywhere;font-size:14px;margin:8px 0}.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{min-width:0;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.panel-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;min-height:34px;margin-bottom:8px}.panel-head label{min-width:75px}
+figure{margin:0}figure img{width:100%;height:auto;display:block;max-height:calc(100vh - 260px);min-height:80px;object-fit:contain;cursor:zoom-in}figcaption{margin-top:8px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.error{color:#953e2c;background:#fff4f0;border:1px solid #eac2b7;padding:10px;overflow-wrap:anywhere}.loading{color:var(--muted);font-size:13px}
+.pane-gene{flex:1 1 150px;max-width:270px}.pane-gene input{min-width:0;padding-right:8px}.pane-gene::after{display:none}
+figure canvas{display:block;width:100%;height:auto;max-height:calc(100vh - 260px);object-fit:contain;cursor:zoom-in}
+canvas:focus-visible{outline:3px solid #d9a03f;outline-offset:2px}
+@media(max-width:900px){figure canvas{max-height:none}}
+details{margin-top:14px;font-size:13px;color:var(--muted)}summary{cursor:pointer}li{margin:5px 0}.path{font-size:12px;overflow-wrap:anywhere;color:var(--muted)}[hidden]{display:none!important}
+dialog{border:1px solid var(--line);border-radius:10px;padding:12px;max-width:96vw;max-height:95vh}dialog::backdrop{background:#12232bd9}.zoom-tools{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.zoom-area{overflow:auto;max-width:92vw;max-height:80vh}.zoom-area img{display:block;max-width:100%;height:auto}.zoom-area.full img{max-width:none}
+@media(max-width:900px){main{padding:12px}.viewer{grid-template-columns:1fr}figure img{max-height:none}.controls{gap:8px}.panel-head{flex-wrap:wrap}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:white}.controls,button,.page-control,details{display:none}main{padding:0}figure img{max-height:145mm}.viewer{gap:10px}.panel{break-inside:avoid}h1{font-size:17px}}
+.evaluation{background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:12px 16px}.eval-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.eval-head select{max-width:100%}.eval-row{display:grid;grid-template-columns:minmax(125px,1fr) minmax(0,3fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding:7px 0;font-size:14px;overflow-wrap:anywhere}.eval-row strong{display:block}.eval-row small{display:block;color:var(--muted)}.evaluation details{margin-top:6px}.eval-links a{margin-right:14px;color:var(--accent)}@media(max-width:700px){.eval-row{grid-template-columns:1fr}.eval-row button{justify-self:start}.evaluation{padding:10px}.eval-head{align-items:flex-start}}
+.ref-tools{margin:8px 0;display:grid;gap:6px 9px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.ref-tools label,.ref-tools select,.ref-tools input{width:100%;min-width:0;font-size:14px}.ref-tools input{padding:6px 8px;border:1px solid #b6c8ce;border-radius:6px;height:36px}
+.ref-wide{grid-column:1/-1}.ref-note,.ref-tools details{font-size:13px;overflow-wrap:anywhere;color:#46616c;margin:0}
+.ref-note{padding:6px 9px;background:#edf6f4;border-radius:5px}.ref-tools table{border-collapse:collapse;width:100%}
+.ref-tools td,.ref-tools th{border-bottom:1px solid #d5e4e1;text-align:left;padding:3px 5px;overflow-wrap:anywhere}
+.ref-tools .ref-best{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.ref-best button{font-size:13px;padding:4px 8px;color:#096e67}
+.ref-tools a{color:#096e67}.ref-tools [hidden],.ref-tools[hidden]{display:none!important}
+.ref-key{display:flex;flex-wrap:wrap;gap:3px 10px;line-height:1.4;margin-top:6px}.ref-key span{font-size:13px;overflow-wrap:anywhere}.ref-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+@media(max-width:540px){.ref-tools{grid-template-columns:minmax(0,1fr)}.eval-head select{width:100%;min-width:0}}
+.controls label{min-width:0;max-width:100%}.controls select{max-width:100%;text-overflow:ellipsis}
+.compare-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0}
+.compare-bar label{font-size:14px;display:flex;align-items:center;flex-direction:row;min-width:0}
+.compare-bar select{min-width:0;max-width:100%}
+#dual-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:10px 0}
+#dual-selectors label{padding:8px 12px;background:#e6f3f1;border-radius:9px;font-weight:600;min-width:0}
+#dual-selectors label+label{background:#e8edf9}#dual-selectors select{min-width:0;width:100%;font-size:15px}
+#pair-note{font-size:14px;overflow-wrap:anywhere;color:var(--accent)}
+.page-buttons{overflow:clip;overflow-clip-margin:5px}
+.compare-bar [hidden],#dual-selectors[hidden],.controls [hidden]{display:none!important}
+#dual-selectors:not([hidden]) + #controls{padding:0;border:0;background:transparent;display:inline-flex;margin:0 12px 0 0;vertical-align:middle}
+#dual-selectors:not([hidden]) + #controls label{flex-direction:row;align-items:center;gap:8px}
+#dual-selectors:not([hidden]) ~ #status{display:inline;font-size:14px;vertical-align:middle}
+#dual-selectors:not([hidden]) ~ .viewer{margin-top:10px}
+.compare-bar #pair-picker{max-width:min(48vw,620px)}
+@media(max-width:540px){.compare-bar #pair-picker{max-width:66vw}}
+@media(max-width:900px){#dual-selectors{grid-template-columns:minmax(0,1fr);gap:6px}.compare-bar label{max-width:100%}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">__TITLE__</h1><p id="description" class="muted"></p>
+<section id="evaluation" class="evaluation" hidden aria-labelledby="evaluation-title">
+<div class="eval-head"><h2 id="evaluation-title">系统评价</h2><select id="evaluation-task" aria-label="评价用途"></select></div>
+<p class="muted" id="evaluation-coverage"></p><p id="evaluation-note"></p><div id="evaluation-rows"></div>
+<details id="evaluation-more" hidden><summary>其他候选</summary><div id="evaluation-rest"></div></details>
+<details><summary>数据范围与评价表</summary><ul id="evaluation-notes"></ul><p class="eval-links" id="evaluation-links"></p></details></section>
+<section class="controls rank-row" id="rank-controls" aria-label="按指标和信号定位">
+<label>评估指标<select id="rank-metric"></select></label>
+<div class="signal-field"><label id="gene-label" for="gene-search">Gene</label>
+<input id="gene-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gene-options" autocomplete="off" spellcheck="false">
+<div id="gene-options" class="signal-options" role="listbox" aria-labelledby="gene-label" hidden></div></div>
+<div class="signal-field"><label id="module-label" for="module-search">UCell score</label>
+<input id="module-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="module-options" autocomplete="off" spellcheck="false">
+<div id="module-options" class="signal-options" role="listbox" aria-labelledby="module-label" hidden></div></div>
+<div class="signal-field"><label id="identity-label" for="identity-search">Identity</label>
+<input id="identity-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="identity-options" autocomplete="off" spellcheck="false">
+<div id="identity-options" class="signal-options" role="listbox" aria-labelledby="identity-label" hidden></div></div>
+</section>
+<section class="compare-bar" aria-label="对比模式">
+<label>对比方式<select id="compare-mode"><option value="layers">同方案 · 两种图层</option><option value="strategies">跨方案 · 左右独立</option></select></label>
+<label id="sync-label" hidden><input id="sync-signals" type="checkbox" checked>同步信号和页码</label>
+<label id="pair-label" hidden>分区对照<select id="pair-picker"></select></label>
+<span id="pair-note" aria-live="polite"></span>
+</section>
+<section id="dual-selectors" hidden aria-label="左右方案">
+<label>A · 左侧方案<select id="left-branch"></select></label>
+<label>B · 右侧方案<select id="right-branch"></select></label>
+</section>
+<section id="controls" class="controls" aria-label="策略与展示选择">
+<label>嵌入<select id="embedding"></select></label>
+<button id="reset" type="button">重置</button>
+</section>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<p id="branch-error" class="error" hidden></p>
+<p id="f1-result" class="f1-result" role="status" aria-live="polite" hidden></p>
+<section class="viewer" aria-label="分支双图对比">
+<article class="panel" aria-label="左框">
+<div class="panel-head"><label class="pane-mode">左框内容<select id="left-mode" aria-controls="left-image"></select></label>
+<div id="left-gene-field" class="signal-field pane-gene" hidden><label for="left-gene-search">查询基因</label>
+<input id="left-gene-search" type="search" role="combobox" aria-label="左框查询基因" aria-autocomplete="list" aria-expanded="false" aria-controls="left-gene-options" autocomplete="off" spellcheck="false">
+<div id="left-gene-options" class="signal-options" role="listbox" aria-label="左框基因候选" hidden></div></div>
+<div id="left-page-label" class="page-control" hidden><label for="left-page">组图页</label>
+<div class="page-buttons"><button id="left-prev" type="button" aria-controls="left-image" disabled>上一页</button>
+<select id="left-page"></select><button id="left-next" type="button" aria-controls="left-image" disabled>下一页</button></div></div></div>
+<figure><p id="left-loading" class="loading" hidden>正在加载…</p><p id="left-error" class="error" hidden></p>
+<img id="left-image" alt="左框组图" tabindex="0" role="button" hidden>
+<canvas id="left-canvas" width="1024" height="1110" tabindex="0" role="button" aria-describedby="left-caption" hidden></canvas>
+<figcaption id="left-caption"></figcaption></figure>
+<a id="left-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
+</article>
+<article class="panel" aria-label="右框">
+<div class="panel-head"><label class="pane-mode">右框内容<select id="right-mode" aria-controls="right-image"></select></label>
+<div id="right-gene-field" class="signal-field pane-gene" hidden><label for="right-gene-search">查询基因</label>
+<input id="right-gene-search" type="search" role="combobox" aria-label="右框查询基因" aria-autocomplete="list" aria-expanded="false" aria-controls="right-gene-options" autocomplete="off" spellcheck="false">
+<div id="right-gene-options" class="signal-options" role="listbox" aria-label="右框基因候选" hidden></div></div>
+<div id="right-page-label" class="page-control" hidden><label for="right-page">组图页</label>
+<div class="page-buttons"><button id="right-prev" type="button" aria-controls="right-image" disabled>上一页</button>
+<select id="right-page"></select><button id="right-next" type="button" aria-controls="right-image" disabled>下一页</button></div></div></div>
+<figure><p id="right-loading" class="loading" hidden>正在加载…</p><p id="right-error" class="error" hidden></p>
+<img id="right-image" alt="右框组图" tabindex="0" role="button" hidden>
+<canvas id="right-canvas" width="1024" height="1110" tabindex="0" role="button" aria-describedby="right-caption" hidden></canvas>
+<figcaption id="right-caption"></figcaption></figure>
+<a id="right-source" class="path" target="_blank" rel="noopener" hidden>打开原图</a>
+</article>
+</section>
+<details><summary>数据说明与使用方式</summary><ul id="notes"></ul><p>移动报告时请一并保留 HTML 与配套资源的相对位置。可双击 HTML，也可从交付目录启动本地 HTTP 服务。</p></details>
+<noscript><p class="error">本页参数切换需要启用 JavaScript。</p></noscript>
+</main>
+<dialog id="zoom"><div class="zoom-tools"><span id="zoom-title">查看组图</span><div><button id="zoom-size" type="button">原始尺寸</button> <button id="zoom-close" type="button">关闭</button></div></div><div id="zoom-area" class="zoom-area"><img id="zoom-image" alt="放大的组图"></div></dialog>
+<script id="viewer-data" type="application/json">__DATA__</script>
+<script id="viewer-runtime">
+(() => {
+  'use strict';
+  /*__SIGNAL_PICKER__*/
+  /*__GENE_EXPRESSION__*/
+  /*__REFERENCE_PANEL__*/
+  const data = JSON.parse(document.getElementById('viewer-data').textContent);
+  const byId = id => document.getElementById(id);
+  const controls = byId('controls');
+  const embedding = byId('embedding');
+  const f1Result = byId('f1-result');
+  const metricSelect = byId('rank-metric');
+  const metricNames = {f1:'F1 score', knn:'kNN Marker Purity'};
+  const metrics = Object.keys(metricNames).filter(m => (data[m+'_targets'] || []).length);
+  let metric = metrics[0] || '';
+  let selectedSignal = null;
+  const recordsById = new Map(data.records.map(record => [record.id, record]));
+  let activeTarget = null;
+  let evaluationTarget = null;
+  const modeTitles = {cluster:'Cluster / resolution', gene:'Gene', module:'UCell score', cellclass_identity:'cellclass 身份', celltype_identity:'celltype 身份', technical:'Technical', metadata:'Metadata'};
+  const modes = Object.keys(modeTitles).filter(kind =>
+    data.records.some(record => Object.values(record.views).some(v => v[kind].length)));
+  if (data.reference_panel) { modeTitles.reference = 'Reference · 统一参考'; modes.push('reference'); }
+  const firstView = Object.values(data.records.find(r=>r.status==='completed')?.views || {})[0];
+  const firstImage = modes.find(kind => kind !== 'cluster' && firstView?.[kind]?.some(page=>page.path));
+  const initialRight = data.reference_panel ? 'reference' : firstImage || modes.find(kind => kind !== 'cluster') || 'gene';
+  const panes = {left:{mode:'cluster', page:0}, right:{mode:initialRight, page:0}};
+  const explorer = data.gene_expression ? createGeneExplorer(data.gene_expression) : null;
+  const genePickers = {};
+  const renderVersion = {left:0, right:0};
+  const selectors = new Map();
+  let current = null;
+  let view = null;
+  const compareMode = byId('compare-mode'), syncSignals = byId('sync-signals');
+  const pairs = data.evaluation?.pairs || [], pairPicker = byId('pair-picker');
+  const choices = data.records.filter(r => r.status === 'completed');
+  let dual = false, pair = null;
+  function forSide(side) {
+    return dual ? recordsById.get(byId(side+'-branch').value) : current;
+  }
+  function sideView(side) { return forSide(side)?.views[embedding.value]; }
+
+  byId('description').textContent = data.description;
+  const reference = data.reference_panel ? createReferencePanel(data.reference_panel,
+    explorer || createGeneExplorer({chunks:[], n_cells:data.reference_panel.n_cells}),
+    side => { clearTarget(); updatePanes(side); },
+    id => { clearTarget(); endDual(); chooseRecord(recordsById.get(id).params); }) : null;
+  const identityKinds = ['cellclass_identity', 'celltype_identity'];
+  const catalog = new Map();
+  function register(kind, id, label = id) {
+    const key = kind + ':' + id;
+    if (!catalog.has(key)) {
+      const group = identityKinds.includes(kind) ? 'identity' : kind;
+      catalog.set(key, {kind, group, signal:id, label, aliases:new Set(), ranks:{}});
+    }
+    const signal = catalog.get(key);
+    signal.aliases.add(label);
+    if (signal.label === id) signal.label = label;
+    return signal;
+  }
+  for (const record of data.records) {
+    for (const v of Object.values(record.views)) {
+      for (const kind of identityKinds) {
+        const labels = data.identity_labels?.[kind] || {};
+        for (const page of v[kind]) {
+          for (const id of page.signals || []) register(kind, id, Object.hasOwn(labels, id) ? labels[id] : id);
+        }
+      }
+    }
+  }
+  for (const method of metrics) {
+    for (const target of data[method+'_targets']) {
+      register(target.signal_type, target.signal, target.label).ranks[method] = target;
+    }
+  }
+  for (const signal of catalog.values()) {
+    const name = signal.label === signal.signal ? signal.signal : signal.label + ' (' + signal.signal + ')';
+    signal.title = signal.group === 'identity' ? signal.kind.split('_')[0] + ' · ' + name : name;
+    signal.searchText = [signal.title, ...signal.aliases].join(' ').toLowerCase();
+  }
+  function optionState(signal) {
+    const rank = signal.ranks[metric];
+    if (rank?.branch) return {enabled:true, note:''};
+    if (signal.group === 'identity') {
+      const hasImage = view?.[signal.kind].some(page => page.path && page.signals?.includes(signal.signal));
+      return {enabled:true, note:hasImage ? '仅展示' : '当前嵌入缺图'};
+    }
+    return {enabled:false, note:rank?.reason || '当前指标无排名'};
+  }
+  const emptyHints = {gene:'未登记基因排名', module:'未登记 UCell 排名', identity:'未登记可搜索的身份信号'};
+  const pickers = Object.entries(emptyHints).map(([group, hint]) => {
+    const choices = [...catalog.values()].filter(signal => signal.group === group);
+    choices.sort((a, b) => a.title.localeCompare(b.title));
+    return createSignalPicker(byId(group+'-search'), byId(group+'-options'), choices, optionState, applySignal, hint);
+  });
+
+  function showResult(message) {
+    f1Result.textContent = message;
+    f1Result.hidden = !message;
+  }
+
+  function clearTarget() {
+    activeTarget = null;
+    evaluationTarget = null;
+    selectedSignal = null;
+    pickers.forEach(sync => sync(null));
+    showResult('');
+  }
+
+  function applySignal(signal) {
+    if (dual && signal) {
+      clearTarget();
+      for (const side of ['left','right']) {
+        const pages=sideView(side)?.[signal.kind] || [];
+        const at=pages.findIndex(p=>p.signals?.includes(signal.signal));
+        if (at<0) { clearPanel(side, '本分支缺少该信号页'); continue; }
+        panes[side]={mode:signal.kind,page:at};
+        renderPane(side);
+      }
+      pickers.forEach(sync=>sync(signal));
+      showResult('同一信号 · '+signal.title+' · 两侧保留所选方案');
+      return;
+    }
+    if (!signal) {
+      const restoreView = selectedSignal?.group === 'identity' && !byId('right-image').getAttribute('src');
+      clearTarget();
+      if (restoreView) renderPane('right');
+      return;
+    }
+    selectedSignal = signal;
+    evaluationTarget = null;
+    const target = signal.ranks[metric];
+    activeTarget = target?.branch ? target : null;
+    pickers.forEach(sync => sync(signal));
+    if (!activeTarget) {
+      if (signal.group === 'identity') {
+        panes.right.mode = signal.kind;
+        renderPane('right');
+      } else {
+        showResult(signal.title+' · '+metricNames[metric]+' · '+(target?.reason || '无可用排名'));
+      }
+      return;
+    }
+    panes.left.mode = 'cluster';
+    panes.right.mode = target.signal_type;
+    delete panes.right.gene;
+    chooseRecord(recordsById.get(target.branch).params);
+    let note, ties;
+    if (metric === 'f1') {
+      note = signal.title+' · resolution '+target.resolution+' · 簇 '+target.cluster+' · F1 '+target.f1.toFixed(3);
+      if (Object.keys(target.cluster_pages).length < Object.keys(target.pages).length) note+=' · 未登记页码的嵌入请按分辨率选图';
+      ties = target.same_f1_branches;
+    } else {
+      note = signal.title+' · k = '+target.k+' · 局部纯度 '+target.purity.toFixed(3)+' · 随机基线 '+target.baseline.toFixed(3);
+      ties = target.same_purity_branches;
+    }
+    if (ties > 1) note += '（'+ties+' 个分支并列最高）';
+    showResult(note);
+  }
+
+  setOptions(metricSelect, metrics.length ? metrics : [''], metric);
+  for (const option of metricSelect.options) option.textContent = metricNames[option.value] || '暂无排名指标';
+  metricSelect.disabled = metrics.length < 2;
+  metricSelect.addEventListener('change', () => {
+    metric = metricSelect.value;
+    applySignal(selectedSignal);
+  });
+
+  function setOptions(select, values, preferred) {
+    select.replaceChildren();
+    values.forEach(value => {
+      const option = document.createElement('option');
+      option.value = value; option.textContent = value;
+      select.appendChild(option);
+    });
+    select.value = values.includes(preferred) ? preferred : (values[0] || '');
+    select.disabled = values.length === 0;
+  }
+
+  function clearImage(side, message) {
+    const image = byId(side + '-image');
+    image.onload = null; image.onerror = null;
+    image.hidden = true; image.removeAttribute('src');
+    byId(side + '-loading').hidden = true;
+    byId(side + '-caption').textContent = '';
+    byId(side + '-source').hidden = true;
+    byId(side + '-source').removeAttribute('href');
+    byId(side + '-error').textContent = message;
+    byId(side + '-error').hidden = !message;
+  }
+
+  function clearPanel(side, message) {
+    clearImage(side, message);
+    byId(side + '-page-label').hidden = true;
+    setOptions(byId(side + '-page'), [], '');
+    byId(side + '-prev').disabled = true;
+    byId(side + '-next').disabled = true;
+  }
+
+  function showImage(side, page, kind) {
+    if (!page) { clearPanel(side, '此组合没有可用组图。'); return; }
+    if (page.reason) {
+      clearImage(side, page.reason);
+      byId(side + '-caption').textContent = page.caption || (page.celltypes || []).join('、');
+      return;
+    }
+    const image = byId(side + '-image');
+    const error = byId(side + '-error');
+    const loading = byId(side + '-loading');
+    const source = byId(side + '-source');
+    const alt = forSide(side).id + ' · ' + embedding.value + ' · ' + kind;
+    image.hidden = true; error.hidden = true; loading.hidden = false;
+    image.alt = alt;
+    image.onload = () => { image.hidden = false; loading.hidden = true; error.hidden = true; };
+    image.onerror = () => {
+      image.hidden = true; loading.hidden = true; error.hidden = false;
+      error.textContent = '图片加载失败：' + page.path + '。请检查 HTML 与图片目录的相对位置。';
+    };
+    image.src = page.path;
+    byId(side + '-caption').textContent = dual ? alt+(page.caption?' · '+page.caption:'') : page.caption || alt;
+    source.href = page.path; source.hidden = false;
+    source.textContent = '打开原图 · ' + page.path;
+  }
+
+  function updatePanel(side, pages, kind, preferred = '0') {
+    const select = byId(side + '-page');
+    const indices = pages.map((_, i) => String(i));
+    setOptions(select, indices, preferred);
+    [...select.options].forEach((option, i) => {
+      const types = pages[i].celltypes;
+      option.textContent = (i + 1) + ' / ' + pages.length + (types ? ' · ' + types.join('、') : '');
+    });
+    byId(side + '-page-label').hidden = pages.length <= 1;
+    const pageIndex = Number(select.value);
+    byId(side + '-prev').disabled = pageIndex === 0;
+    byId(side + '-next').disabled = pageIndex >= pages.length - 1;
+    const sheet=pages[pageIndex];
+    const focused=dual && pair && panes[side].mode==='cluster' ?
+      sheet?.focus?.[String(pair[side+'_resolution'])] : null;
+    showImage(side, focused || sheet, kind);
+  }
+
+  async function showGene(side, choice, coordinateURL, version) {
+    clearPanel(side, '');
+    if (choice.missing) {
+      clearImage(side, '未找到该基因 · '+choice.title);
+      return;
+    }
+    byId(side+'-loading').hidden = false;
+    try {
+      const plot = await explorer.getPlot(choice, coordinateURL);
+      if (version !== renderVersion[side]) return;
+      const canvas = byId(side+'-canvas');
+      const caption = drawGenePlot(canvas, choice.signal, embedding.value, plot);
+      canvas.setAttribute('aria-label', '放大 '+caption);
+      byId(side+'-caption').textContent = forSide(side).id+' · '+caption;
+      byId(side+'-loading').hidden = true;
+      canvas.hidden = false;
+    } catch (error) {
+      if (version === renderVersion[side]) clearImage(side, String(error.message));
+    }
+  }
+
+  function renderPane(side) {
+    const current=forSide(side), view=sideView(side);
+    const pane = panes[side];
+    const mode = byId(side + '-mode');
+    mode.value = pane.mode;
+    mode.disabled = !view;
+    for (const option of mode.options) option.disabled = option.value === 'reference' ? !view : !view?.[option.value]?.length;
+    const pages = view?.[pane.mode] || [];
+    const version = ++renderVersion[side];
+    if (reference) {
+      reference.visible(side, pane.mode === 'reference' && !!view);
+      byId(side+'-canvas').hidden = true;
+    }
+    if (explorer) {
+      const available = pane.mode === 'gene' && pages.length > 0;
+      byId(side+'-gene-field').hidden = !available;
+      byId(side+'-canvas').hidden = true;
+      genePickers[side](pane.gene || null);
+      if (available && pane.gene) {
+        showGene(side, pane.gene, data.gene_expression.coordinates[current.id][embedding.value], version);
+        return;
+      }
+    }
+    if (reference && pane.mode === 'reference' && view) {
+      clearPanel(side, '');
+      byId(side+'-loading').hidden = false;
+      reference.draw(side,current.id,embedding.value,() => version === renderVersion[side])
+        .catch(e => { if (version === renderVersion[side]) clearImage(side, e.message); });
+      return;
+    }
+    if (side === 'right' && selectedSignal?.group === 'identity' && !activeTarget) {
+      const hasSignal = page => page.signals?.includes(selectedSignal.signal);
+      const index = pages.findIndex(page => page.path && hasSignal(page));
+      const missingRank = selectedSignal.ranks[metric]?.reason || (metric ? metricNames[metric]+' 无排名' : '');
+      if (index < 0) {
+        const reason = pages.find(hasSignal)?.reason || current?.reason || '当前分支与嵌入未登记该身份图。';
+        clearPanel(side, reason);
+        showResult([selectedSignal.title, missingRank, reason].filter(Boolean).join(' · '));
+        return;
+      }
+      pane.page = index;
+      showResult([selectedSignal.title, '仅展示', missingRank].filter(Boolean).join(' · '));
+    }
+    if (!pages.length) {
+      clearPanel(side, current?.reason || '此分支与嵌入没有 '+modeTitles[pane.mode]+' 组图。');
+      return;
+    }
+    pane.page = Math.min(pane.page, pages.length - 1);
+    updatePanel(side, pages, modeTitles[pane.mode], String(pane.page));
+  }
+
+  function renderEmbedding() {
+    view = current?.views[embedding.value];
+    if (dual && pair) {
+      for (const side of ['left','right']) {
+        if (panes[side].mode!=='cluster') continue;
+        const pages=sideView(side)?.cluster || [];
+        const target=String(pair[side+'_resolution']);
+        panes[side].page=Math.max(0,pages.findIndex(p=>p.resolutions?.map(String).includes(target)));
+      }
+    }
+    if (activeTarget && view) {
+      panes.left.page = activeTarget.cluster_pages?.[embedding.value] ?? 0;
+      panes.right.page = activeTarget.pages[embedding.value];
+    } else if (evaluationTarget && view) {
+      panes.left.page = evaluationTarget.pages[embedding.value] ?? 0;
+    }
+    renderPane('left');
+    renderPane('right');
+  }
+
+  function chooseRecord(params = null) {
+    let candidates = data.records;
+    data.axes.forEach(axis => {
+      const select = selectors.get(axis.key);
+      const available = axis.values.filter(value => candidates.some(record => record.params[axis.key] === value));
+      setOptions(select, available, params ? params[axis.key] : select.value);
+      candidates = candidates.filter(record => record.params[axis.key] === select.value);
+    });
+    current = candidates[0] || null;
+    view = null;
+    const branchError = byId('branch-error');
+    if (!current) {
+      byId('status').textContent = '没有匹配的分支';
+      branchError.hidden = false; branchError.textContent = '结果清单中没有这个组合。';
+      setOptions(embedding, [], '');
+      renderEmbedding(); return;
+    }
+    byId('status').textContent = current.id + ' · ' + data.axes.map(a => a.label + '=' + current.params[a.key]).join(' · ');
+    branchError.hidden = current.status !== 'failed';
+    branchError.textContent = current.status === 'failed' ? '分支未完成：' + current.reason : '';
+    const names = Object.keys(current.views);
+    setOptions(embedding, names, embedding.value);
+    renderEmbedding();
+  }
+
+  function initEvaluation(ev) {
+    const picker=byId('evaluation-task');
+    const textNode=(tag,text)=>{const node=document.createElement(tag);node.textContent=text;return node;};
+    byId('evaluation').hidden=false;
+    const failed=data.records.filter(r=>r.status==='failed').length;
+    byId('evaluation-coverage').textContent=ev.coverage+' · 本页 '+data.records.length+' 个分支记录'+(failed?'，其中 '+failed+' 个未完成':'');
+    ev.tasks.forEach((task,i)=>{const opt=textNode('option',task.title);opt.value=String(i);picker.appendChild(opt);});
+    ev.notes.forEach(n=>byId('evaluation-notes').appendChild(textNode('li',n)));
+    ev.links.forEach(link=>{const a=textNode('a',link.label);a.href=link.path;a.download='';byId('evaluation-links').appendChild(a);});
+    function show() {
+      const task=ev.tasks[Number(picker.value)];
+      byId('evaluation-note').textContent=task.note;
+      const front=byId('evaluation-rows'),rest=byId('evaluation-rest');
+      front.replaceChildren();rest.replaceChildren();
+      byId('evaluation-more').hidden=task.rows.length<=2;byId('evaluation-more').open=false;
+      task.rows.forEach((row,i)=>{
+        const box=document.createElement('div');box.className='eval-row';
+        const name=document.createElement('div');
+        name.appendChild(textNode('strong',row.status+' · '+row.candidate));
+        name.appendChild(textNode('small',Object.entries(row.params).map(([k,v])=>k+'='+v).join(' · ')));
+        box.appendChild(name);
+        const evidence=textNode('div',row.evidence);
+        if(row.details.length){
+          const details=document.createElement('details'),list=document.createElement('ul');
+          details.appendChild(textNode('summary','指标明细'));
+          row.details.forEach(item=>list.appendChild(textNode('li',item)));
+          details.appendChild(list);evidence.appendChild(details);
+        }
+        box.appendChild(evidence);
+        if(row.record) {
+          const b=textNode('button','定位到原图');b.type='button';b.dataset.candidate=row.candidate;
+          b.addEventListener('click',()=>{
+            clearTarget();
+            endDual();
+            evaluationTarget = row;
+            panes.left.mode = 'cluster';
+            if (reference && (row.reference_id || task.purpose !== 'state')) {
+              reference.select('right',row.reference_id || 'L2',row.reference_population);
+              panes.right = {mode:'reference',page:0};
+            } else panes.right = {mode: ['state','effect'].includes(task.purpose) ? 'module' : initialRight, page:0};
+            chooseRecord(recordsById.get(row.record).params);
+            f1Result.textContent=task.title+' · '+row.candidate;f1Result.hidden=false;
+            byId('controls').scrollIntoView({block:'start'});embedding.focus({preventScroll:true});
+          });box.appendChild(b);
+        }
+        (i<2?front:rest).appendChild(box);
+      });
+    }
+    const first=ev.tasks.findIndex(task=>task.rows.some(r=>r.status!=='稳定性诊断'));picker.value=String(first<0?0:first);
+    picker.addEventListener('change',show);show();
+  }
+  if(data.evaluation) initEvaluation(data.evaluation);
+  byId('title').textContent = data.title;
+  data.notes.forEach(note => { const li = document.createElement('li'); li.textContent = note; byId('notes').appendChild(li); });
+  data.axes.forEach((axis, i) => {
+    const label = document.createElement('label');
+    const span = document.createElement('span'); span.textContent = axis.label;
+    const select = document.createElement('select'); select.id = 'axis-' + i;
+    select.setAttribute('aria-label', axis.label);
+    label.appendChild(span); label.appendChild(select);
+    controls.insertBefore(label, embedding.parentElement);
+    selectors.set(axis.key, select);
+    select.addEventListener('change', () => { clearTarget(); chooseRecord(); });
+  });
+  embedding.addEventListener('change', renderEmbedding);
+  for (const side of Object.keys(panes)) {
+    const mode = byId(side + '-mode'), page = byId(side + '-page');
+    if (explorer) {
+      const input = byId(side+'-gene-search');
+      genePickers[side] = createSignalPicker(input, byId(side+'-gene-options'), explorer.choices,
+        () => ({enabled:true}), choice => {
+          clearTarget();
+          panes[side].gene = choice;
+          updatePanes(side);
+        }, '', explorer.search);
+      input.placeholder = '输入基因名';
+    }
+    setOptions(mode, modes, panes[side].mode);
+    for (const option of mode.options) option.textContent = modeTitles[option.value];
+    function choosePane(kind, index) {
+      clearTarget();
+      Object.assign(panes[side], {mode:kind, page:index});
+      updatePanes(side);
+    }
+    mode.addEventListener('change', () => choosePane(mode.value, 0));
+    page.addEventListener('change', () => choosePane(mode.value, Number(page.value)));
+    for (const [button, delta] of [['prev', -1], ['next', 1]]) {
+      byId(side+'-'+button).addEventListener('click', () => {
+        const next = panes[side].page + delta;
+        if (next >= 0 && next < (sideView(side)?.[mode.value]?.length || 0)) choosePane(mode.value, next);
+      });
+    }
+  }
+  function enableDual(on) {
+    dual=on;
+    compareMode.value=on?'strategies':'layers';
+    for (const select of selectors.values()) select.parentElement.hidden=on;
+    byId('sync-label').hidden=byId('dual-selectors').hidden=!on;
+    byId('pair-label').hidden=!on || !pairs.length;
+    pair=null; pairPicker.value='';
+    byId('pair-note').textContent='';
+  }
+  function endDual() {
+    enableDual(false);
+    syncSignals.checked=true;
+  }
+  function updatePanes(side) {
+    renderPane(side);
+    if(!dual || !syncSignals.checked) return;
+    const other=side==='left'?'right':'left';
+    const source=panes[side], target={...source};
+    if(source.mode==='reference' && reference) reference.mirror(side,other);
+    if(source.mode==='cluster' && pair) {
+      // Pair choices explicitly identify the two resolutions. A manual page
+      // change leaves that pair rather than displaying stale agreement values.
+      pair=null; pairPicker.value=''; byId('pair-note').textContent='';
+    }
+    const ids=sideView(side)?.[source.mode]?.[source.page]?.signals;
+    if (ids?.length && !source.gene) {
+      const pages=sideView(other)?.[source.mode] || [];
+      const same=pages.findIndex(p=>p.signals?.length===ids.length && ids.every((v,i)=>p.signals[i]===v));
+      if(same<0) {
+        ++renderVersion[other];
+        if (reference) reference.visible(other,false);
+        byId(other+'-canvas').hidden=true;
+        clearPanel(other,'另一方案没有相同信号的图页。可关闭同步后独立浏览。');
+        return;
+      }
+      target.page=same;
+    }
+    panes[other]=target;
+    renderPane(other);
+  }
+  function compareBranches() {
+    clearTarget();
+    current=forSide('left');
+    const right=forSide('right');
+    const names=Object.keys(current.views).filter(name=>right.views[name]);
+    setOptions(embedding,names,embedding.value);
+    const error=byId('branch-error');
+    error.hidden=names.length>0;
+    error.textContent=names.length?'':'两侧没有共同嵌入，请选择其他分支。';
+    const axes=data.axes.filter(a=>current.params[a.key]!==right.params[a.key]);
+    byId('status').textContent=axes.length?axes.map(a=>a.label+'  '+current.params[a.key]+' → '+right.params[a.key]).join('　'):'同一建图分支';
+    byId('pair-note').textContent=pair?'A  r = '+pair.left_resolution+'　B  r = '+pair.right_resolution+
+      '　ARI '+pair.ari.toFixed(3)+'　NMI '+pair.nmi.toFixed(3):'';
+    renderEmbedding();
+  }
+  compareMode.disabled=choices.length<2 && !pairs.length;
+  for(const side of ['left','right']) {
+    const box=byId(side+'-branch');
+    setOptions(box,choices.map(r=>r.id),'');
+    for(const opt of box.options) {
+      const r=recordsById.get(opt.value);
+      opt.textContent=[r.params.backend,r.id].filter(Boolean).join(' · ');
+    }
+    box.addEventListener('change',()=>{pair=null;pairPicker.value='';compareBranches();});
+  }
+  setOptions(pairPicker,['',...pairs.map(p=>p.pair)],'');
+  pairPicker.options[0].textContent='手动选择';
+  pairs.forEach((p,i)=>{
+    pairPicker.options[i+1].textContent=p.pair+' · ARI '+p.ari.toFixed(3)+' · '+p.left_branch+' ↔ '+p.right_branch;
+  });
+  pairPicker.addEventListener('change',()=>{
+    pair=pairs.find(p=>p.pair===pairPicker.value) || null;
+    if(pair)for(const side of ['left','right']) {
+      byId(side+'-branch').value=pair[side+'_branch'];
+      panes[side]={mode:'cluster',page:0};
+    }
+    compareBranches();
+  });
+  compareMode.addEventListener('change',()=>{
+    clearTarget();
+    if(compareMode.value!=='strategies') {
+      const left=forSide('left');
+      endDual(); chooseRecord(left.params);return;
+    }
+    const left=current?.status==='completed'?current:choices[0];
+    enableDual(true);
+    byId('left-branch').value=left.id;
+    const other=choices.find(r=>r.params.backend!==left.params.backend) ||
+                choices.find(r=>r.params.strategy!==left.params.strategy) || choices.find(r=>r.id!==left.id);
+    byId('right-branch').value=(other||left).id;
+    if(syncSignals.checked)panes.right={...panes.left};
+    if(reference && panes.left.mode==='reference' && syncSignals.checked)reference.mirror('left','right');
+    compareBranches();
+  });
+  syncSignals.addEventListener('change',()=>{if(syncSignals.checked)updatePanes('left');});
+  byId('reset').addEventListener('click', () => {
+    clearTarget();
+    endDual();
+    if (metrics.length && metric !== metrics[0]) {
+      metric = metrics[0]; metricSelect.value = metric;
+    }
+    panes.left = {mode:'cluster', page:0};
+    panes.right = {mode:initialRight, page:0};
+    if (reference) { reference.select('left','L2');reference.select('right','L2'); }
+    embedding.value = '';
+    chooseRecord(data.records[0].params);
+  });
+  const zoom = byId('zoom');
+  ['left', 'right'].forEach(side => {
+    const image = byId(side + '-image');
+    const open = (source, title) => {
+      byId('zoom-image').src = source; byId('zoom-image').alt = title;
+      byId('zoom-title').textContent = title;
+      byId('zoom-area').classList.remove('full'); byId('zoom-size').textContent = '原始尺寸';
+      zoom.showModal();
+    };
+    for (const figure of (explorer || reference) ? [image, byId(side+'-canvas')] : [image]) {
+      const activate = () => {
+        if (figure.hidden) return;
+        if (figure === image) {
+          if (image.getAttribute('src')) open(image.src, image.alt);
+        } else open(figure.toDataURL(), byId(side+'-caption').textContent);
+      };
+      figure.addEventListener('click', activate);
+      figure.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); } });
+    }
+  });
+  byId('zoom-close').addEventListener('click', () => zoom.close());
+  byId('zoom-size').addEventListener('click', () => {
+    const full = byId('zoom-area').classList.toggle('full');
+    byId('zoom-size').textContent = full ? '适应窗口' : '原始尺寸';
+  });
+  byId('reset').click();
+})();
+</script>
+</body>
+</html>
