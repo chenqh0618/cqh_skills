@@ -58,7 +58,9 @@ Mouse1	ACGTTGTTAGTACCGT-1	Club
 
 ## 环境与运行
 
-Linux 使用 Python ≥3.11、NumPy、XlsxWriter、Node.js ≥18 和 IQ-TREE 3。按[环境文件](../assets/environment.yaml)安装依赖。以 IQ-TREE 3.1.4 为回归基准。`iqtree` 默认从 PATH 找 `iqtree3`，可设为二进制绝对路径或相对配置文件的路径。其他版本可能需要调整日志解析。实际版本与二进制哈希保存在输出中。
+迁移到新的 Linux 主机时，完整复制技能目录，按[环境文件](../assets/environment.yaml)创建环境。默认环境名为 `ccs-barcode-phylogeny`，安装位置由本机 Conda 管理。环境文件固定 IQ-TREE 3.1.4，其他运行依赖指定最低版本。实际版本和 IQ-TREE 二进制哈希保存在每次运行的 `provenance.json`。
+
+已有兼容环境时，直接激活该环境并执行下面两条 Python 命令即可。若按路径安装，也可用 `conda run -p "<环境目录>"` 替换主入口示例中的 `conda run -n ccs-barcode-phylogeny`。脚本从 PATH 查找 `node` 和 `iqtree3`。若要指定其他 IQ-TREE 位置，在分析 JSON 中设置 `iqtree`，相对路径从该 JSON 所在目录解析。
 
 ```bash
 skill="/path/to/ccs-barcode-phylogeny"
@@ -71,4 +73,4 @@ python -B "$skill/scripts/run_phylogeny.py" --config analysis.json --resume
 
 预检读取所有使用的序列和注释，计算分组大小，不写入结果、不执行搜索。正式运行使用新目录。`workers` 默认为 2，受可用 CPU 限制，每个 IQ-TREE 进程单线程。大组会保留多轮 UFBoot 文件，预留临时空间和离线包空间。`seed` 默认为 22701222。
 
-从 `state/progress.json` 查看进度。相同配置、输入、脚本、展示资源与软件版本下使用 `--resume` 恢复。仅复用通过回执、输入和输出哈希检查的完整搜索、共识及拟合阶段。中断轮次从相应起点重跑，未完成和隔离的文件保留在 `.work/`，不进入交付包。配置变化使用新目录。
+从 `state/progress.json` 查看进度。相同配置、输入、脚本、展示资源与软件版本下使用 `--resume` 恢复。仅复用通过回执、输入和输出哈希检查的完整搜索、共识及拟合阶段。中断轮次从相应起点重跑，未完成和隔离的文件保留在 `.work/`，不进入交付包。迁移后若输入路径、运行环境或配置发生变化，使用新输出目录。已交付的 `offline.zip` 可直接解压浏览，无需安装建树环境。
