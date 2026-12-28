@@ -8,11 +8,12 @@ disable-model-invocation: true
 
 1. **确定输入。** 优先使用已完成的 `ccs-barcode-consensus` 根目录和逐细胞类型注释。单方法目录自动识别，多方法默认取 `fast`，可指定 `cluster_based` 或 `previous`。只有独立文件时按[输入契约](references/workflow.md)填写清单。使用固定参考坐标，变长分子 FASTA 不能用于本流程。
 2. **检查参考和范围。** 优先用样本特异参考。缺失时需要原参考和筛选 celltype 前的全部通过细胞，按单一替代碱基严格超过 60% 重估。逐样本建树，默认合并所选类型，相同单倍型保留各类型成员数。默认运行可用单靶、双靶拼接和定向替换 ≥1、≥2 两档。
-3. **预检并运行。** 将[配置示例](assets/config.example.json)复制到分析目录，路径相对配置文件解析。检查预检输出的注释匹配、参考来源、组合大小、可建树组数。默认使用同名 Conda 环境，依赖见[环境文件](assets/environment.yaml)。首次安装、迁移或复用其他环境见[环境与操作](references/workflow.md#环境与运行)。
+3. **预检并运行。** 将[配置示例](assets/config.example.json)复制到分析目录，路径相对配置文件解析。检查预检输出的注释匹配、参考来源、组合大小、可建树组数。在项目根目录使用项目内的 `envs/ccs-barcode-phylogeny`。首次安装或迁移时按[环境与操作](references/workflow.md#环境与运行)和[依赖清单](assets/environment.yaml)创建环境。
 
 ```bash
-conda run -n ccs-barcode-phylogeny python -B "<技能目录>/scripts/run_phylogeny.py" --config analysis.json --dry-run
-conda run -n ccs-barcode-phylogeny python -B "<技能目录>/scripts/run_phylogeny.py" --config analysis.json --resume
+prefix="$PWD/envs/ccs-barcode-phylogeny"
+conda run -p "$prefix" python -B "<技能目录>/scripts/run_phylogeny.py" --config analysis.json --dry-run
+conda run -p "$prefix" python -B "<技能目录>/scripts/run_phylogeny.py" --config analysis.json --resume
 ```
 
 默认 `--polytomy`。可切换为 `--consensus50` 或 `--both`，后者共享一次搜索。G4 先跑 1000，未收敛再跑 2000，仍未收敛才切换 G 值。完整参数、重试顺序和分枝定义见[算法与结果](references/analysis.md)。

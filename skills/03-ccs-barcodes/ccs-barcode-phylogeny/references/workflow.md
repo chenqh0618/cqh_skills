@@ -58,18 +58,18 @@ Mouse1	ACGTTGTTAGTACCGT-1	Club
 
 ## 环境与运行
 
-迁移到新的 Linux 主机时，完整复制技能目录，按[环境文件](../assets/environment.yaml)创建环境。默认环境名为 `ccs-barcode-phylogeny`，安装位置由本机 Conda 管理。环境文件固定 IQ-TREE 3.1.4，其他运行依赖指定最低版本。实际版本和 IQ-TREE 二进制哈希保存在每次运行的 `provenance.json`。
-
-已有兼容环境时，直接激活该环境并执行下面两条 Python 命令即可。若按路径安装，也可用 `conda run -p "<环境目录>"` 替换主入口示例中的 `conda run -n ccs-barcode-phylogeny`。脚本从 PATH 查找 `node` 和 `iqtree3`。若要指定其他 IQ-TREE 位置，在分析 JSON 中设置 `iqtree`，相对路径从该 JSON 所在目录解析。
+从分析项目根目录执行下列命令，按实际位置填写技能目录和配置文件。环境安装在该项目的 `envs/ccs-barcode-phylogeny`。每个项目通过 `-p` 指定自己的安装位置。[依赖清单](../assets/environment.yaml)固定 IQ-TREE 3.1.4，其他运行依赖指定最低版本。迁移到新的 Linux 主机时，复制完整技能目录，在新项目根目录重新创建环境。
 
 ```bash
 skill="/path/to/ccs-barcode-phylogeny"
-# 仅在还未创建同名环境时执行下一行
-conda env create -f "$skill/assets/environment.yaml"
-conda activate ccs-barcode-phylogeny
-python -B "$skill/scripts/run_phylogeny.py" --config analysis.json --dry-run
-python -B "$skill/scripts/run_phylogeny.py" --config analysis.json --resume
+prefix="$PWD/envs/ccs-barcode-phylogeny"
+# 仅首次安装时执行
+conda env create -p "$prefix" -f "$skill/assets/environment.yaml"
+conda run -p "$prefix" python -B "$skill/scripts/run_phylogeny.py" --config analysis.json --dry-run
+conda run -p "$prefix" python -B "$skill/scripts/run_phylogeny.py" --config analysis.json --resume
 ```
+
+从子目录运行时，先在项目根目录设好 `prefix` 并保留该变量。脚本从环境的 PATH 查找 `node` 和 `iqtree3`。如需指定其他 IQ-TREE 位置，可在分析 JSON 中设置 `iqtree`，相对路径从该 JSON 所在目录解析。每次运行的 `provenance.json` 记录实际版本和 IQ-TREE 二进制哈希。
 
 预检读取所有使用的序列和注释，计算分组大小，不写入结果、不执行搜索。正式运行使用新目录。`workers` 默认为 2，受可用 CPU 限制，每个 IQ-TREE 进程单线程。大组会保留多轮 UFBoot 文件，预留临时空间和离线包空间。`seed` 默认为 22701222。
 
