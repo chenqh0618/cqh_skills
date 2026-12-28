@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单倍型树 · 方法与口径</title><link rel="stylesheet" href="web/style.css">
+</head><body>
+<header><nav><b class="brand">HMF <span>/</span> 单倍型树</b><a href="results.html">结果概览</a><a href="atlas.html">树图册</a><a href="method.html" aria-current="page">方法与口径</a><a class="right" href="results.html#download">下载</a></nav></header>
+<main class="prose"><section class="panel">
+<div class="kicker" id="run"></div>
+<h1>从细胞共识到单倍型树</h1>
+<p id="parameters"></p>
+<h2>如何定义参考和单倍型</h2>
+<p>逐样本、逐靶标使用提供的样本特异参考。缺少该参考时，以原始参考为起点，在全样本通过细胞中统计每个位点的 A、C、G、T。某个单一替代碱基严格超过可判数的 60% 才改写，N 和删除缺口不计入分母。可判数为零时维持原碱基。高频真实编辑可能随之被归入背景。</p>
+<p>共识序列保留固定参考坐标。previous 的删除缺口从对齐表恢复，未接受事件的位置可能来自参考回填。只保留相对最终参考的 C→T、G→A，其余替换置为 N，保留原 N 和缺口。插入不占新列。双靶标要求同一个细胞的两个靶标都通过，按 HMF9、HMF10 顺序拼接，按总替换数筛选。</p>
+<p>同组完全相同的序列折叠成一个单倍型，按成员数降序、序列字典序编号。缺测模式不同会产生不同末端，IQ-TREE 拟合中每个末端只有一份权重。单倍型编号只在当前分组内有效。含 REF 不足三个末端时仅交付序列，恰好三个末端时没有可检验内部枝。</p>
+<h2>模型与收敛</h2>
+<p>IQ-TREE 使用 DNA 模型 <code>GTR{0,1,0,0,1,0}+FO+I+G4</code>，以 REF 为外群。SH-aLRT 1000 次，UFBoot 相关阈值 0.99。含 REF 至少 300 个末端的组按候选模型执行 20 次预搜索，用未折叠二叉起点、扰动 0.2 和 NNI1 搜索。</p>
+<p>先以 G4 运行 1000 次。程序提示未收敛时同步提高 UFBoot 重复数和迭代上限至 2000。仍未收敛时按 G3、G5、G2、G6、G7、G8、G9、G10 依次运行 2000，采用首个收敛结果。若全部未收敛，保留 G4 的 2000 次结果并标记。收敛依据为程序警告，显示的相关系数有舍入。更换速率类别是收敛重试策略，不能据此断言选中模型最优。</p>
+<h2>分枝、支持度与展示</h2>
+<p data-m="polytomy">近零枝折叠采用 <code>--polytomy</code> 的 ML 树。显示 SH-aLRT 和从重复树重新计数的 UFBoot 百分比。完整视图默认标注两项都达到 50% 的内部枝。</p>
+<p data-m="consensus50">多数规则共识按每组所选轮次的重复树使用 <code>-con -minsup 0.5</code>，校验所有严格过半的非平凡二分。以同一模型固定共识拓扑重新估计 ML 枝长，保留原始精确 UFBoot。共识树没有独立的 SH-aLRT。固定拓扑拟合不改变原搜索收敛状态。</p>
+<p data-m="both">两种树共享一次选中的搜索。去掉 REF 一侧后，后代单倍型集合相同即为共有枝。集合有交集且互不包含为不兼容。两法的细胞数不能累加。</p>
+<p>在 REF 边中点定根，多叉为直接子节点数至少 3 的节点，计入内群起点。新增内群枝不计入受检内部枝。ML 枝长单位为每个位点期望替换数，短枝标记采用长度 ≤ 1 / 比对长度。拓扑视图的边数及圆形等高图仅用于展示，不能解释为时间。</p>
+<p>常规折叠保留 SH-aLRT 和 UFBoot 均 ≥50% 的 ML 枝，严格档分别为 ≥80% 和 ≥95%。共识树仅使用 UFBoot，始终保持严格过半。自定义门槛支持两位小数。折叠沿原路径累加 ML 枝长，保持根至末端距离，末端间距离可能改变。当前视图的 Newick 随布局导出 ML 长度、等高长度或纯拓扑。</p>
+<p>多个细胞类型共享末端只说明所保留的序列一致。样本内多组重复使用细胞，不能当作独立生物学重复。共享序列、支持度或分枝位置不能单独确定克隆、祖先关系或分化方向。</p>
+</section></main><script src="data/index.js"></script>
+<script>
+const r=window.runIndex
+document.getElementById('run').textContent=r.label+'  /  '+r.version
+document.getElementById('parameters').textContent='共识方法 '+r.consensus_method+'，按 '+r.column+' 关联，种子 '+r.seed+'。本次使用 '+r.methods.join(' + ')+'。'
+for(const p of document.querySelectorAll('[data-m]'))p.hidden=p.dataset.m==='both'?r.methods.length!==2:!r.methods.includes(p.dataset.m)
+</script></body></html>

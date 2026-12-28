@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCS 单倍型树 · 结果与下载</title>
+<link rel="stylesheet" href="web/style.css">
+</head><body>
+<header><nav><b class="brand">HMF <span>/</span> 单倍型树</b><a href="results.html" aria-current="page">结果概览</a><a href="atlas.html">树图册</a><a href="method.html">方法与口径</a><a class="right" href="#download">下载</a></nav></header>
+<main>
+<section class="hero">
+<div><div class="kicker" id="subtitle"></div><h1 id="title"></h1></div>
+<a class="button primary" href="atlas.html">打开树图册 ↗</a>
+</section>
+<div id="metrics" class="metrics"></div>
+<section class="panel" id="grid">
+<h2>分组索引 <small id="nGroups"></small></h2>
+<div class="bar" id="filters">
+<label>样本<select id="sample"></select></label>
+<label>细胞组合<select id="analysis_celltype"></select></label>
+<label>靶标<select id="target"></select></label>
+<label>定向替换<select id="threshold"></select></label>
+<label>UFBoot<select id="convergence"></select></label>
+<button id="reset">重置</button>
+</div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="groups"></tbody></table></div>
+<p class="note" id="caption"></p>
+</section>
+<div class="twocol">
+<section class="panel">
+<h2>注释匹配与恢复</h2>
+<div class="scroll"><table><thead><tr><th>样本</th><th>注释</th><th>匹配</th><th>未匹配</th><th>选中</th><th>任一通过</th></tr></thead><tbody id="annotations"></tbody></table></div>
+<p class="note" id="annotationNote"></p>
+</section>
+<section class="panel">
+<h2>样本参考</h2>
+<div class="scroll"><table><thead><tr><th>样本</th><th>靶标</th><th>来源</th><th>通过细胞</th><th>改写</th><th>零支持</th><th>上游状态</th></tr></thead><tbody id="references"></tbody></table></div>
+<p class="note">点击靶标下载参考。改写按原参考统计，未提供原参考时记为 NA。零支持指有可判细胞，但没有细胞与最终参考一致的位点数。低支持参考请结合上游证据判断。</p>
+</section>
+</div>
+<section class="panel" id="download">
+<h2>数据与复核</h2>
+<div class="bar"><a class="button primary" href="phylogeny.xlsx" download>Excel 工作簿</a><a class="button" href="sequences.zip" download>序列包</a><a class="button" href="trees.zip" download>树与拟合结果</a><a href="validation.json">校验记录</a><a href="SHA256SUMS">文件校验值</a></div>
+<div id="tables" class="links"></div>
+<p class="note">完整离线包为输出目录中的 offline.zip。请保留解压后的目录结构，直接打开 results.html。</p>
+</section>
+<footer>共享序列不能单独证明克隆来源或分化先后。每组汇总按样本计算，重复出现在不同设置中的成员只在总人数中计一次。</footer>
+</main>
+<script src="data/index.js"></script><script src="web/tree.js"></script><script src="web/results.js"></script>
+</body></html>

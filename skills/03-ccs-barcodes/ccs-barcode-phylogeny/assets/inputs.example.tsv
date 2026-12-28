@@ -1,0 +1,3 @@
+sample	target	consensus	sample_reference	raw_reference	stats	aligned	effective_regions	all_pass
+Mouse1	HMF9	Mouse1/HMF9/cell_consensus.fasta.gz	Mouse1/HMF9/sample_reference.fasta		Mouse1/HMF9/cell_stats.tsv.gz		Mouse1/HMF9/effective_regions.bed	1
+Mouse1	HMF10	Mouse1/HMF10/cell_consensus.fasta.gz		Mouse1/HMF10/raw_reference.fasta	Mouse1/HMF10/cell_stats.tsv.gz		Mouse1/HMF10/effective_regions.bed	1

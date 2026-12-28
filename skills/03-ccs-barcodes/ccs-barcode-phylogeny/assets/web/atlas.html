@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCS 单倍型树 · 树图册</title>
+<link rel="stylesheet" href="web/style.css">
+</head><body class="atlas">
+<header><nav><b class="brand">HMF <span>/</span> 单倍型树</b><a href="results.html">结果概览</a><a aria-current="page" href="atlas.html">树图册</a><a href="method.html">方法与口径</a><a class="right" href="results.html#download">下载</a></nav></header>
+<main>
+<section class="panel controls">
+<div class="bar">
+<label>样本<select id="sample"></select></label>
+<label>细胞组合<select id="analysis_celltype"></select></label>
+<label>靶标<select id="target"></select></label>
+<label>定向替换<select id="threshold"></select></label>
+<label>建树方法<select id="method"></select></label>
+<button id="prev" title="上一组">←</button><button id="next" title="下一组">→</button>
+<span id="state"></span>
+</div>
+<div class="bar" id="source"></div>
+<p id="notice" role="status">正在载入数据…</p>
+</section>
+<div id="ready" hidden>
+<section id="board">
+<div class="panel drawing">
+<div class="bar tools">
+<select id="view" aria-label="布局"></select>
+<button id="minus" title="缩小">−</button><button id="zoom" title="原始尺寸">100%</button><button id="plus" title="放大">＋</button><button id="fit">适配</button><button id="expand" aria-pressed="false">展开</button>
+<select id="labels" aria-label="支持度标注"><option value="joint">支持度</option><option value="high">仅高支持</option><option value="none">隐藏标签</option></select>
+<button id="svg">SVG ↓</button><button id="nwk">Newick ↓</button><button id="tsv">节点 TSV ↓</button>
+</div>
+<div class="bar fold">
+<label>折叠低支持枝<select id="fold"><option value="off">关闭</option><option value="standard">常规</option><option value="strict">严格</option><option value="custom">自定义</option></select></label>
+<label id="shWrap" hidden>SH ≥<input id="sh" type="number" min="0" max="100" value="80" step="0.01"></label>
+<label id="ufWrap" hidden>UF ≥<input id="uf" type="number" min="0" max="100" value="95" step="0.01"></label>
+<span id="criterion"></span>
+</div>
+<div id="viewport" tabindex="0" aria-label="可缩放的树图"></div>
+<div id="legend"></div>
+</div>
+<aside>
+<section class="panel side">
+<h2>分枝与成员</h2>
+<form id="find"><input id="search" placeholder="单倍型、节点或细胞 ID" aria-label="搜索单倍型、节点或细胞 ID"><button>定位</button></form>
+<div id="detail"></div>
+</section>
+<section class="panel side"><h2>搜索记录</h2><div id="history"></div></section>
+</aside>
+</section>
+</div>
+<footer>末端枝宽表示细胞数，色条表示类型构成。点击分枝或末端查看成员。支持度折叠仅调整当前视图，下载区中的原始树保持完整。</footer>
+</main>
+<script src="data/index.js"></script><script src="web/tree.js"></script><script src="web/collapse.js"></script><script src="web/atlas.js"></script>
+</body></html>

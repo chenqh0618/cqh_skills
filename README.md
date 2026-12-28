@@ -48,7 +48,9 @@ fi
 |---|---|
 | [ccs-barcode-reads](skills/03-ccs-barcodes/ccs-barcode-reads/SKILL.md) | 从 CCS BAM 按样本和靶标匹配细胞与 UMI，输出读段、元数据、样本参考、有效区及谱系位点。 |
 | [ccs-barcode-consensus](skills/03-ccs-barcodes/ccs-barcode-consensus/SKILL.md) | 从同一套 ccs-barcode-reads 产物用 fast、cluster_based 或 previous 生成细胞共识、C/G 谱系编码和证据分层，支持三法配对比较及离线质控。 |
-| [ccs-barcode-phylogeny](skills/03-ccs-barcodes/ccs-barcode-phylogeny/SKILL.md) | 利用细胞共识与变异证据构建 NJ、ML 或 MP 谱系树。 |
+| [ccs-barcode-phylogeny](skills/03-ccs-barcodes/ccs-barcode-phylogeny/SKILL.md) | 按样本从细胞共识和类型注释构建 HMF 单倍型多叉树，支持近零枝折叠、严格多数共识、两法对照和离线图册。 |
+
+旧版 [ccs-barcode-phylogeny](https://github.com/chenqh0618/cqh_skills/tree/archive-ccs-barcode-phylogeny-20261228/skills/03-ccs-barcodes/ccs-barcode-phylogeny) 已于 2026-12-28 归档，保留逐细胞二元 NJ、ML、MP 流程及原配置。
 
 旧版 [ccs-cell-barcode](https://github.com/chenqh0618/cqh_skills/tree/archive-ccs-barcodes-20261224/skills/03-ccs-barcodes/ccs-cell-barcode) 和 [ccs-barcode-qc](https://github.com/chenqh0618/cqh_skills/tree/archive-ccs-barcodes-20261224/skills/03-ccs-barcodes/ccs-barcode-qc) 已于 2026-12-24 归档，供复现历史分析时查阅。
 
